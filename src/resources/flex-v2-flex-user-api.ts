@@ -5,7 +5,8 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { flexV2FlexUserSchema, type FlexV2FlexUser } from "../models/flex-v2-flex-user.js";
+import type { Schema } from "../core/validation/schema.js";
+import { flexV2FlexUserInternalSchema, type FlexV2FlexUser } from "../models/flex-v2-flex-user.js";
 import type { Servers } from "../servers.js";
 
 export class FlexV2FlexUserApi {
@@ -40,7 +41,7 @@ export class FlexV2FlexUserApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v2/Instances/{InstanceSid}/Users/{FlexUserSid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v2/Instances/{InstanceSid}/Users/{FlexUserSid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "InstanceSid", value: request.instanceSid, schema: s.string() },
@@ -51,7 +52,7 @@ export class FlexV2FlexUserApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV2FlexUserSchema },
+        success: { kind: "json", schema: flexV2FlexUserInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -79,7 +80,7 @@ export class FlexV2FlexUserApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v2/Instances/{InstanceSid}/Users/{FlexUserSid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v2/Instances/{InstanceSid}/Users/{FlexUserSid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "InstanceSid", value: request.instanceSid, schema: s.string() },
@@ -97,7 +98,7 @@ export class FlexV2FlexUserApi {
         },
       },
       {
-        success: { kind: "json", schema: flexV2FlexUserSchema },
+        success: { kind: "json", schema: flexV2FlexUserInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -113,6 +114,13 @@ export namespace FlexV2FlexUserApi {
     flexUserSid: string;
   };
 
+  export const fetchFlexUserRequestSchema: Schema<FetchFlexUserRequest> = s.lazySchema(() =>
+    s.object<FetchFlexUserRequest>({
+      instanceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^GO[0-9a-fA-F]{32}$")),
+      flexUserSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FU[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type UpdateFlexUserRequest = {
     /** The unique ID created by Twilio to identify a Flex instance. */
     instanceSid: string;
@@ -125,4 +133,16 @@ export namespace FlexV2FlexUserApi {
     /** The locale preference of the user. */
     locale?: string;
   };
+
+  export const updateFlexUserRequestSchema: Schema<UpdateFlexUserRequest> = s.lazySchema(() =>
+    s.object<UpdateFlexUserRequest>({
+      instanceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^GO[0-9a-fA-F]{32}$")),
+      flexUserSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FU[0-9a-fA-F]{32}$")),
+      email: s.optional(s.string()),
+      userSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^US[0-9a-fA-F]{32}$")),
+      ),
+      locale: s.optional(s.string()),
+    }),
+  );
 }

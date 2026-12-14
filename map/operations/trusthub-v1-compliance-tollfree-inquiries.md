@@ -8,7 +8,7 @@ Accessor: `client.trusthubV1ComplianceTollfreeInquiries` · Source: `src/resourc
 
 ### createComplianceTollfreeInquiry
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createComplianceTollfreeInquiry(request: TrusthubV1ComplianceTollfreeInquiries.CreateComplianceTollfreeInquiryRequest, options?: RequestOptions): ApiPromise<TrusthubV1ComplianceTollfreeInquiry, ApiError>`
 - **Wire**: `POST /v1/ComplianceInquiries/Tollfree/Initialize`
 - **Auth**: `accountSidAuthToken`
@@ -48,7 +48,7 @@ Accessor: `client.trusthubV1ComplianceTollfreeInquiries` · Source: `src/resourc
 | `businessRegistrationNumber` | `form` | `BusinessRegistrationNumber` | `string` | no |
 | `businessRegistrationAuthority` | `form` | `BusinessRegistrationAuthority` | `string` | no |
 | `businessRegistrationCountry` | `form` | `BusinessRegistrationCountry` | `string` | no |
-| `businessType` | `form` | `BusinessType` | `TollfreeVerificationEnumBusinessType` | no |
+| `businessType` | `form` | `BusinessType` | `ComplianceTollfreeInquiryEnumBusinessType` | no |
 | `doingBusinessAs` | `form` | `DoingBusinessAs` | `string` | no |
 | `optInConfirmationMessage` | `form` | `OptInConfirmationMessage` | `string` | no |
 | `helpMessageSample` | `form` | `HelpMessageSample` | `string` | no |
@@ -63,6 +63,6 @@ Accessor: `client.trusthubV1ComplianceTollfreeInquiries` · Source: `src/resourc
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ComplianceTollfreeInquiryEnumOptInType` | `complianceTollfreeInquiryEnumOptInTypeSchema` | `src/models/compliance-tollfree-inquiry-enum-opt-in-type.ts` |
-| `TollfreeVerificationEnumBusinessType` | `tollfreeVerificationEnumBusinessTypeSchema` | `src/models/tollfree-verification-enum-business-type.ts` |
+| `ComplianceTollfreeInquiryEnumBusinessType` | `complianceTollfreeInquiryEnumBusinessTypeSchema` | `src/models/compliance-tollfree-inquiry-enum-business-type.ts` |
 | `TrusthubV1ComplianceTollfreeInquiry` | `trusthubV1ComplianceTollfreeInquirySchema` | `src/models/trusthub-v1-compliance-tollfree-inquiry.ts` |
 

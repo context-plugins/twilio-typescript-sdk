@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   challengeEnumChallengeReasonsSchema,
   type ChallengeEnumChallengeReasons,
@@ -60,57 +60,88 @@ export type VerifyV2ServiceEntityChallenge = {
    */
   respondedReason?: ChallengeEnumChallengeReasons;
   /** Details provided to give context about the Challenge. Intended to be shown to the end user. */
-  details?: Record<string, unknown> | null;
+  details?: unknown;
   /**
    * Details provided to give context about the Challenge. Intended to be hidden from the end user.
    * It must be a stringified JSON with only strings values eg. `{"ip": "172.168.1.234"}`
    */
-  hiddenDetails?: Record<string, unknown> | null;
+  hiddenDetails?: unknown;
   /**
    * Custom metadata associated with the challenge. This is added by the Device/SDK directly to
    * allow for the inclusion of device information. It must be a stringified JSON with only strings
    * values eg. `{"os": "Android"}`. Can be up to 1024 characters in length.
    */
-  metadata?: Record<string, unknown> | null;
+  metadata?: unknown;
   /** The Factor Type of this Challenge. Currently `push` and `totp` are supported. */
   factorType?: ChallengeEnumFactorTypes;
   /** The URL of this resource. */
   url?: string | null;
   /** Contains a dictionary of URL links to nested resources of this Challenge. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const verifyV2ServiceEntityChallengeSchema: Schema<VerifyV2ServiceEntityChallenge> =
-  s.object<VerifyV2ServiceEntityChallenge>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    serviceSid: s.optionalNullable(s.string()),
-    entitySid: s.optionalNullable(s.string()),
-    identity: s.optionalNullable(s.string()),
-    factorSid: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    dateResponded: s.optionalNullable(s.dateTime()),
-    expirationDate: s.optionalNullable(s.dateTime()),
-    status: s.optional(s.lazy(() => challengeEnumChallengeStatusesSchema)),
-    respondedReason: s.optional(s.lazy(() => challengeEnumChallengeReasonsSchema)),
-    details: s.optionalNullable(s.record(s.string(), s.unknown())),
-    hiddenDetails: s.optionalNullable(s.record(s.string(), s.unknown())),
-    metadata: s.optionalNullable(s.record(s.string(), s.unknown())),
-    factorType: s.optional(s.lazy(() => challengeEnumFactorTypesSchema)),
-    url: s.optionalNullable(s.string()),
-    links: s.optionalNullable(s.record(s.string(), s.unknown())),
-    _keysMap: {
-      accountSid: "account_sid",
-      serviceSid: "service_sid",
-      entitySid: "entity_sid",
-      factorSid: "factor_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      dateResponded: "date_responded",
-      expirationDate: "expiration_date",
-      respondedReason: "responded_reason",
-      hiddenDetails: "hidden_details",
-      factorType: "factor_type",
-    },
+const verifyV2ServiceEntityChallengeProperties: s.Shape<VerifyV2ServiceEntityChallenge> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  serviceSid: s.optionalNullable(s.string()),
+  entitySid: s.optionalNullable(s.string()),
+  identity: s.optionalNullable(s.string()),
+  factorSid: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  dateResponded: s.optionalNullable(s.dateTime()),
+  expirationDate: s.optionalNullable(s.dateTime()),
+  status: s.optional(s.lazy(() => challengeEnumChallengeStatusesSchema)),
+  respondedReason: s.optional(s.lazy(() => challengeEnumChallengeReasonsSchema)),
+  details: s.optional(s.unknown()),
+  hiddenDetails: s.optional(s.unknown()),
+  metadata: s.optional(s.unknown()),
+  factorType: s.optional(s.lazy(() => challengeEnumFactorTypesSchema)),
+  url: s.optionalNullable(s.string()),
+  links: s.optionalNullable(s.record(s.string(), s.unknown())),
+  _keysMap: {
+    accountSid: "account_sid",
+    serviceSid: "service_sid",
+    entitySid: "entity_sid",
+    factorSid: "factor_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    dateResponded: "date_responded",
+    expirationDate: "expiration_date",
+    respondedReason: "responded_reason",
+    hiddenDetails: "hidden_details",
+    factorType: "factor_type",
+  },
+};
+
+export const verifyV2ServiceEntityChallengeInternalSchema: Schema<VerifyV2ServiceEntityChallenge> =
+  s.object<VerifyV2ServiceEntityChallenge>(verifyV2ServiceEntityChallengeProperties, {
+    additionalProperties: s.json(),
   });
+
+export const verifyV2ServiceEntityChallengeSchema: Schema<VerifyV2ServiceEntityChallenge> = s.lazySchema(() =>
+  s.object<VerifyV2ServiceEntityChallenge>(
+    {
+      ...verifyV2ServiceEntityChallengeProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YC[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      serviceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      ),
+      entitySid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YE[0-9a-fA-F]{32}$")),
+      ),
+      factorSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YF[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

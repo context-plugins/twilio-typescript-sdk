@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listItemAssignmentResponseSchema,
+  listItemAssignmentResponseInternalSchema,
   type ListItemAssignmentResponse,
 } from "../models/list-item-assignment-response.js";
 import {
-  numbersV2RegulatoryComplianceBundleItemAssignmentSchema,
+  numbersV2RegulatoryComplianceBundleItemAssignmentInternalSchema,
   type NumbersV2RegulatoryComplianceBundleItemAssignment,
 } from "../models/numbers-v2-regulatory-compliance-bundle-item-assignment.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,9 @@ export class NumbersV2ItemAssignment {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments"),
+        urlTemplate: this.#servers.defaultTwilioNumbers(
+          "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "BundleSid", value: request.bundleSid, schema: s.string() }],
         query: [],
@@ -58,7 +61,7 @@ export class NumbersV2ItemAssignment {
         },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleItemAssignmentSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleItemAssignmentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -86,7 +89,7 @@ export class NumbersV2ItemAssignment {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default5(
+        urlTemplate: this.#servers.defaultTwilioNumbers(
           "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -127,7 +130,7 @@ export class NumbersV2ItemAssignment {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5(
+        urlTemplate: this.#servers.defaultTwilioNumbers(
           "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -140,7 +143,7 @@ export class NumbersV2ItemAssignment {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleItemAssignmentSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleItemAssignmentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -168,7 +171,9 @@ export class NumbersV2ItemAssignment {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments"),
+        urlTemplate: this.#servers.defaultTwilioNumbers(
+          "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "BundleSid", value: request.bundleSid, schema: s.string() }],
         query: [
@@ -180,7 +185,7 @@ export class NumbersV2ItemAssignment {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listItemAssignmentResponseSchema },
+        success: { kind: "json", schema: listItemAssignmentResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -196,6 +201,15 @@ export namespace NumbersV2ItemAssignment {
     objectSid: string;
   };
 
+  export const createItemAssignmentRequestSchema: Schema<CreateItemAssignmentRequest> = s.lazySchema(() =>
+    s.object<CreateItemAssignmentRequest>({
+      bundleSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      objectSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type DeleteItemAssignmentRequest = {
     /** The unique string that we created to identify the Bundle resource. */
     bundleSid: string;
@@ -203,12 +217,26 @@ export namespace NumbersV2ItemAssignment {
     sid: string;
   };
 
+  export const deleteItemAssignmentRequestSchema: Schema<DeleteItemAssignmentRequest> = s.lazySchema(() =>
+    s.object<DeleteItemAssignmentRequest>({
+      bundleSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BV[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchItemAssignmentRequest = {
     /** The unique string that we created to identify the Bundle resource. */
     bundleSid: string;
     /** The unique string that we created to identify the Identity resource. */
     sid: string;
   };
+
+  export const fetchItemAssignmentRequestSchema: Schema<FetchItemAssignmentRequest> = s.lazySchema(() =>
+    s.object<FetchItemAssignmentRequest>({
+      bundleSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BV[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListItemAssignmentRequest = {
     /** The unique string that we created to identify the Bundle resource. */
@@ -222,4 +250,13 @@ export namespace NumbersV2ItemAssignment {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listItemAssignmentRequestSchema: Schema<ListItemAssignmentRequest> = s.lazySchema(() =>
+    s.object<ListItemAssignmentRequest>({
+      bundleSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

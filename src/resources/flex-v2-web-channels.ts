@@ -5,7 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { flexV2WebChannelSchema, type FlexV2WebChannel } from "../models/flex-v2-web-channel.js";
+import { flexV2WebChannelInternalSchema, type FlexV2WebChannel } from "../models/flex-v2-web-channel.js";
 import type { Servers } from "../servers.js";
 
 export class FlexV2WebChannels {
@@ -26,7 +26,7 @@ export class FlexV2WebChannels {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v2/WebChats"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v2/WebChats"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -50,7 +50,7 @@ export class FlexV2WebChannels {
         },
       },
       {
-        success: { kind: "json", schema: flexV2WebChannelSchema },
+        success: { kind: "json", schema: flexV2WebChannelInternalSchema },
         errorFactory: ApiError,
       },
       options,

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics = {
   /**
@@ -8,7 +8,7 @@ export type TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics = {
    */
   accountSid?: string | null;
   /** The number of current Workers by Activity. */
-  activityStatistics?: Record<string, unknown>[] | null;
+  activityStatistics?: unknown[] | null;
   /** The age of the longest waiting Task. @default 0 */
   longestTaskWaitingAge?: number;
   /** The SID of the longest waiting Task. */
@@ -31,12 +31,12 @@ export type TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics = {
    * The number of Tasks by priority. For example: `{"0": "10", "99": "5"}` shows 10 Tasks at
    * priority 0 and 5 at priority 99.
    */
-  tasksByPriority?: Record<string, unknown> | null;
+  tasksByPriority?: unknown;
   /**
    * The number of Tasks by their current status. For example: `{"pending": "1", "reserved": "3",
    * "assigned": "2", "completed": "5"}`.
    */
-  tasksByStatus?: Record<string, unknown> | null;
+  tasksByStatus?: unknown;
   /**
    * The total number of Workers in the TaskQueue with an `available` status. Workers with an
    * `available` status may already have active interactions or may have none.
@@ -57,19 +57,21 @@ export type TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics = {
   workspaceSid?: string | null;
   /** The absolute URL of the TaskQueue statistics resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const taskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatisticsSchema: Schema<TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics> =
-  s.object<TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics>({
+const taskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatisticsProperties: s.Shape<TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics> =
+  {
     accountSid: s.optionalNullable(s.string()),
-    activityStatistics: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
+    activityStatistics: s.optionalNullable(s.array(s.unknown())),
     longestTaskWaitingAge: s.defaulted(s.int(), 0),
     longestTaskWaitingSid: s.optionalNullable(s.string()),
     longestRelativeTaskAgeInQueue: s.defaulted(s.int(), 0),
     longestRelativeTaskSidInQueue: s.optionalNullable(s.string()),
     taskQueueSid: s.optionalNullable(s.string()),
-    tasksByPriority: s.optionalNullable(s.record(s.string(), s.unknown())),
-    tasksByStatus: s.optionalNullable(s.record(s.string(), s.unknown())),
+    tasksByPriority: s.optional(s.unknown()),
+    tasksByStatus: s.optional(s.unknown()),
     totalAvailableWorkers: s.defaulted(s.int(), 0),
     totalEligibleWorkers: s.defaulted(s.int(), 0),
     totalTasks: s.defaulted(s.int(), 0),
@@ -90,4 +92,36 @@ export const taskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatisticsSchema: Sc
       totalTasks: "total_tasks",
       workspaceSid: "workspace_sid",
     },
-  });
+  };
+
+export const taskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatisticsInternalSchema: Schema<TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics> =
+  s.object<TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics>(
+    taskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatisticsProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const taskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatisticsSchema: Schema<TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics> =
+  s.lazySchema(() =>
+    s.object<TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics>(
+      {
+        ...taskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatisticsProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        longestTaskWaitingSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WT[0-9a-fA-F]{32}$")),
+        ),
+        longestRelativeTaskSidInQueue: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WT[0-9a-fA-F]{32}$")),
+        ),
+        taskQueueSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WQ[0-9a-fA-F]{32}$")),
+        ),
+        workspaceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

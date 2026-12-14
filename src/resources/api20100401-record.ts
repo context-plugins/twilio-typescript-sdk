@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listUsageRecordResponseSchema,
+  listUsageRecordResponseInternalSchema,
   type ListUsageRecordResponse,
 } from "../models/list-usage-record-response.js";
 import type { Servers } from "../servers.js";
@@ -58,7 +59,7 @@ export class Api20100401Record {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listUsageRecordResponseSchema },
+        success: { kind: "json", schema: listUsageRecordResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -106,4 +107,17 @@ export namespace Api20100401Record {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listUsageRecordRequestSchema: Schema<ListUsageRecordRequest> = s.lazySchema(() =>
+    s.object<ListUsageRecordRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      category: s.optional(s.string()),
+      startDate: s.optional(s.dateOnly()),
+      endDate: s.optional(s.dateOnly()),
+      includeSubaccounts: s.optional(s.boolean()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

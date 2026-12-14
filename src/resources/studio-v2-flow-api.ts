@@ -5,9 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import { flowEnumStatusSchema, type FlowEnumStatus } from "../models/flow-enum-status.js";
-import { listFlowResponse1Schema, type ListFlowResponse1 } from "../models/list-flow-response1.js";
-import { studioV2FlowSchema, type StudioV2Flow } from "../models/studio-v2-flow.js";
+import {
+  listFlowResponseTwilioStudioInternalSchema,
+  type ListFlowResponseTwilioStudio,
+} from "../models/list-flow-response-twilio-studio.js";
+import { studioV2FlowInternalSchema, type StudioV2Flow } from "../models/studio-v2-flow.js";
 import type { Servers } from "../servers.js";
 
 export class StudioV2FlowApi {
@@ -42,7 +46,7 @@ export class StudioV2FlowApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default11("/v2/Flows"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v2/Flows"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -52,14 +56,14 @@ export class StudioV2FlowApi {
           value: [
             { name: "FriendlyName", value: request.friendlyName, schema: s.string() },
             { name: "Status", value: request.status, schema: flowEnumStatusSchema },
-            { name: "Definition", value: request.definition, schema: s.record(s.string(), s.unknown()) },
+            { name: "Definition", value: request.definition, schema: s.unknown() },
             { name: "CommitMessage", value: request.commitMessage, schema: s.optional(s.string()) },
             { name: "AuthorSid", value: request.authorSid, schema: s.optional(s.string()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: studioV2FlowSchema },
+        success: { kind: "json", schema: studioV2FlowInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -87,7 +91,7 @@ export class StudioV2FlowApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default11("/v2/Flows/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v2/Flows/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -123,7 +127,7 @@ export class StudioV2FlowApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default11("/v2/Flows/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v2/Flows/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -131,7 +135,7 @@ export class StudioV2FlowApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: studioV2FlowSchema },
+        success: { kind: "json", schema: studioV2FlowInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -153,13 +157,13 @@ export class StudioV2FlowApi {
    * could not be obtained
    */
   listFlow2(
-    request: StudioV2FlowApi.ListFlow2Request,
+    request: StudioV2FlowApi.ListFlow2Request = {},
     options?: RequestOptions,
-  ): ApiPromise<ListFlowResponse1, ApiError> {
+  ): ApiPromise<ListFlowResponseTwilioStudio, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default11("/v2/Flows"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v2/Flows"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -171,7 +175,7 @@ export class StudioV2FlowApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listFlowResponse1Schema },
+        success: { kind: "json", schema: listFlowResponseTwilioStudioInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -199,7 +203,7 @@ export class StudioV2FlowApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default11("/v2/Flows/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v2/Flows/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -209,18 +213,14 @@ export class StudioV2FlowApi {
           value: [
             { name: "Status", value: request.status, schema: flowEnumStatusSchema },
             { name: "FriendlyName", value: request.friendlyName, schema: s.optional(s.string()) },
-            {
-              name: "Definition",
-              value: request.definition,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Definition", value: request.definition, schema: s.optional(s.unknown()) },
             { name: "CommitMessage", value: request.commitMessage, schema: s.optional(s.string()) },
             { name: "AuthorSid", value: request.authorSid, schema: s.optional(s.string()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: studioV2FlowSchema },
+        success: { kind: "json", schema: studioV2FlowInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -235,22 +235,46 @@ export namespace StudioV2FlowApi {
     /** The status of the Flow. Can be: `draft` or `published`. */
     status: FlowEnumStatus;
     /** JSON representation of flow definition. */
-    definition: Record<string, unknown>;
+    definition: unknown;
     /** Description of change made in the revision. */
     commitMessage?: string;
     /** The SID of the User that created the Flow. */
     authorSid?: string;
   };
 
+  export const createFlowRequestSchema: Schema<CreateFlowRequest> = s.lazySchema(() =>
+    s.object<CreateFlowRequest>({
+      friendlyName: s.string(),
+      status: flowEnumStatusSchema,
+      definition: s.unknown(),
+      commitMessage: s.optional(s.string()),
+      authorSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^US[0-9a-fA-F]{32}$")),
+      ),
+    }),
+  );
+
   export type DeleteFlow2Request = {
     /** The SID of the Flow resource to delete. */
     sid: string;
   };
 
+  export const deleteFlow2RequestSchema: Schema<DeleteFlow2Request> = s.lazySchema(() =>
+    s.object<DeleteFlow2Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchFlow2Request = {
     /** The SID of the Flow resource to fetch. */
     sid: string;
   };
+
+  export const fetchFlow2RequestSchema: Schema<FetchFlow2Request> = s.lazySchema(() =>
+    s.object<FetchFlow2Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListFlow2Request = {
     /**
@@ -263,6 +287,14 @@ export namespace StudioV2FlowApi {
     pageToken?: string;
   };
 
+  export const listFlow2RequestSchema: Schema<ListFlow2Request> = s.lazySchema(() =>
+    s.object<ListFlow2Request>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateFlowRequest = {
     /** The SID of the Flow resource to fetch. */
     sid: string;
@@ -271,10 +303,23 @@ export namespace StudioV2FlowApi {
     /** The string that you assigned to describe the Flow. */
     friendlyName?: string;
     /** JSON representation of flow definition. */
-    definition?: Record<string, unknown>;
+    definition?: unknown;
     /** Description of change made in the revision. */
     commitMessage?: string;
     /** The SID of the User that created or last updated the Flow. */
     authorSid?: string;
   };
+
+  export const updateFlowRequestSchema: Schema<UpdateFlowRequest> = s.lazySchema(() =>
+    s.object<UpdateFlowRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      status: flowEnumStatusSchema,
+      friendlyName: s.optional(s.string()),
+      definition: s.optional(s.unknown()),
+      commitMessage: s.optional(s.string()),
+      authorSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^US[0-9a-fA-F]{32}$")),
+      ),
+    }),
+  );
 }

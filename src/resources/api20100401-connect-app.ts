@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountConnectAppSchema,
+  apiV2010AccountConnectAppInternalSchema,
   type ApiV2010AccountConnectApp,
 } from "../models/api-v2010-account-connect-app.js";
 import {
@@ -14,11 +15,11 @@ import {
   type ConnectAppEnumPermission,
 } from "../models/connect-app-enum-permission.js";
 import {
-  deauthorizeCallbackMethod1Schema,
-  type DeauthorizeCallbackMethod1,
-} from "../models/deauthorize-callback-method1.js";
+  deauthorizeCallbackMethodUpdateConnectAppSchema,
+  type DeauthorizeCallbackMethodUpdateConnectApp,
+} from "../models/deauthorize-callback-method-update-connect-app.js";
 import {
-  listConnectAppResponseSchema,
+  listConnectAppResponseInternalSchema,
   type ListConnectAppResponse,
 } from "../models/list-connect-app-response.js";
 import type { Servers } from "../servers.js";
@@ -105,7 +106,7 @@ export class Api20100401ConnectApp {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountConnectAppSchema },
+        success: { kind: "json", schema: apiV2010AccountConnectAppInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -145,7 +146,7 @@ export class Api20100401ConnectApp {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listConnectAppResponseSchema },
+        success: { kind: "json", schema: listConnectAppResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -193,7 +194,7 @@ export class Api20100401ConnectApp {
             {
               name: "DeauthorizeCallbackMethod",
               value: request.deauthorizeCallbackMethod,
-              schema: s.optional(s.lazy(() => deauthorizeCallbackMethod1Schema)),
+              schema: s.optional(s.lazy(() => deauthorizeCallbackMethodUpdateConnectAppSchema)),
             },
             {
               name: "DeauthorizeCallbackUrl",
@@ -212,7 +213,7 @@ export class Api20100401ConnectApp {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountConnectAppSchema },
+        success: { kind: "json", schema: apiV2010AccountConnectAppInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -231,6 +232,13 @@ export namespace Api20100401ConnectApp {
     sid: string;
   };
 
+  export const deleteConnectAppRequestSchema: Schema<DeleteConnectAppRequest> = s.lazySchema(() =>
+    s.object<DeleteConnectAppRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CN[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchConnectAppRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -240,6 +248,13 @@ export namespace Api20100401ConnectApp {
     /** The Twilio-provided string that uniquely identifies the ConnectApp resource to fetch. */
     sid: string;
   };
+
+  export const fetchConnectAppRequestSchema: Schema<FetchConnectAppRequest> = s.lazySchema(() =>
+    s.object<FetchConnectAppRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CN[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListConnectAppRequest = {
     /**
@@ -257,6 +272,15 @@ export namespace Api20100401ConnectApp {
     pageToken?: string;
   };
 
+  export const listConnectAppRequestSchema: Schema<ListConnectAppRequest> = s.lazySchema(() =>
+    s.object<ListConnectAppRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateConnectAppRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -273,7 +297,7 @@ export namespace Api20100401ConnectApp {
     /** The company name to set for the Connect App. */
     companyName?: string;
     /** The HTTP method to use when calling `deauthorize_callback_url`. */
-    deauthorizeCallbackMethod?: DeauthorizeCallbackMethod1;
+    deauthorizeCallbackMethod?: DeauthorizeCallbackMethodUpdateConnectApp;
     /** The URL to call using the `deauthorize_callback_method` to de-authorize the Connect App. */
     deauthorizeCallbackUrl?: string;
     /** A description of the Connect App. */
@@ -291,4 +315,19 @@ export namespace Api20100401ConnectApp {
      */
     permissions?: ConnectAppEnumPermission[];
   };
+
+  export const updateConnectAppRequestSchema: Schema<UpdateConnectAppRequest> = s.lazySchema(() =>
+    s.object<UpdateConnectAppRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CN[0-9a-fA-F]{32}$")),
+      authorizeRedirectUrl: s.optional(s.string().check(s.url())),
+      companyName: s.optional(s.string()),
+      deauthorizeCallbackMethod: s.optional(s.lazy(() => deauthorizeCallbackMethodUpdateConnectAppSchema)),
+      deauthorizeCallbackUrl: s.optional(s.string().check(s.url())),
+      description: s.optional(s.string()),
+      friendlyName: s.optional(s.string()),
+      homepageUrl: s.optional(s.string().check(s.url())),
+      permissions: s.optional(s.array(s.lazy(() => connectAppEnumPermissionSchema))),
+    }),
+  );
 }

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type PhoneNumberResult = {
   /**
@@ -50,9 +50,11 @@ export type PhoneNumberResult = {
   /** Timestamp indicating when the Port In Phone Number resource was last modified. */
   statusLastTimeUpdatedTimestamp?: string | null;
   externalPortingVendorPhoneNumberId?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const phoneNumberResultSchema: Schema<PhoneNumberResult> = s.object<PhoneNumberResult>({
+const phoneNumberResultProperties: s.Shape<PhoneNumberResult> = {
   notPortabilityReason: s.optionalNullable(s.string()),
   notPortabilityReasonCode: s.optionalNullable(s.int()),
   numberType: s.optionalNullable(s.string()),
@@ -78,4 +80,21 @@ export const phoneNumberResultSchema: Schema<PhoneNumberResult> = s.object<Phone
     statusLastTimeUpdatedTimestamp: "status_last_time_updated_timestamp",
     externalPortingVendorPhoneNumberId: "external_porting_vendor_phone_number_id",
   },
-});
+};
+
+export const phoneNumberResultInternalSchema: Schema<PhoneNumberResult> = s.object<PhoneNumberResult>(
+  phoneNumberResultProperties,
+  { additionalProperties: s.json() },
+);
+
+export const phoneNumberResultSchema: Schema<PhoneNumberResult> = s.lazySchema(() =>
+  s.object<PhoneNumberResult>(
+    {
+      ...phoneNumberResultProperties,
+      portInPhoneNumberSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PU[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   videoParticipantSummaryEnumCodecSchema,
   type VideoParticipantSummaryEnumCodec,
@@ -50,20 +50,22 @@ export type InsightsV1VideoRoomSummaryVideoParticipantSummary = {
    * [below](https://www.twilio.com/docs/video/troubleshooting/video-log-analyzer-api#properties)
    * for more information.
    */
-  properties?: Record<string, unknown> | null;
+  properties?: unknown;
   edgeLocation?: VideoParticipantSummaryEnumEdgeLocation;
   /**
    * Object containing information about the SDK name and version. See
    * [below](https://www.twilio.com/docs/video/troubleshooting/video-log-analyzer-api#publisher_info)
    * for more information.
    */
-  publisherInfo?: Record<string, unknown> | null;
+  publisherInfo?: unknown;
   /** URL of the participant resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const insightsV1VideoRoomSummaryVideoParticipantSummarySchema: Schema<InsightsV1VideoRoomSummaryVideoParticipantSummary> =
-  s.object<InsightsV1VideoRoomSummaryVideoParticipantSummary>({
+const insightsV1VideoRoomSummaryVideoParticipantSummaryProperties: s.Shape<InsightsV1VideoRoomSummaryVideoParticipantSummary> =
+  {
     participantSid: s.optionalNullable(s.string()),
     participantIdentity: s.optionalNullable(s.string()),
     joinTime: s.optionalNullable(s.dateTime()),
@@ -77,9 +79,9 @@ export const insightsV1VideoRoomSummaryVideoParticipantSummarySchema: Schema<Ins
     errorCode: s.optionalNullable(s.int()),
     errorCodeUrl: s.optionalNullable(s.string()),
     mediaRegion: s.optional(s.lazy(() => videoParticipantSummaryEnumTwilioRealmSchema)),
-    properties: s.optionalNullable(s.record(s.string(), s.unknown())),
+    properties: s.optional(s.unknown()),
     edgeLocation: s.optional(s.lazy(() => videoParticipantSummaryEnumEdgeLocationSchema)),
-    publisherInfo: s.optionalNullable(s.record(s.string(), s.unknown())),
+    publisherInfo: s.optional(s.unknown()),
     url: s.optionalNullable(s.string()),
     _keysMap: {
       participantSid: "participant_sid",
@@ -96,4 +98,30 @@ export const insightsV1VideoRoomSummaryVideoParticipantSummarySchema: Schema<Ins
       edgeLocation: "edge_location",
       publisherInfo: "publisher_info",
     },
-  });
+  };
+
+export const insightsV1VideoRoomSummaryVideoParticipantSummaryInternalSchema: Schema<InsightsV1VideoRoomSummaryVideoParticipantSummary> =
+  s.object<InsightsV1VideoRoomSummaryVideoParticipantSummary>(
+    insightsV1VideoRoomSummaryVideoParticipantSummaryProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const insightsV1VideoRoomSummaryVideoParticipantSummarySchema: Schema<InsightsV1VideoRoomSummaryVideoParticipantSummary> =
+  s.lazySchema(() =>
+    s.object<InsightsV1VideoRoomSummaryVideoParticipantSummary>(
+      {
+        ...insightsV1VideoRoomSummaryVideoParticipantSummaryProperties,
+        participantSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PA[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        roomSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RM[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listRegulationResponseSchema,
+  listRegulationResponseInternalSchema,
   type ListRegulationResponse,
 } from "../models/list-regulation-response.js";
 import {
-  numbersV2RegulatoryComplianceRegulationSchema,
+  numbersV2RegulatoryComplianceRegulationInternalSchema,
   type NumbersV2RegulatoryComplianceRegulation,
 } from "../models/numbers-v2-regulatory-compliance-regulation.js";
 import {
@@ -50,7 +51,7 @@ export class NumbersV2Regulation {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Regulations/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/Regulations/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [
@@ -60,7 +61,7 @@ export class NumbersV2Regulation {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceRegulationSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceRegulationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -82,13 +83,13 @@ export class NumbersV2Regulation {
    * could not be obtained
    */
   listRegulation(
-    request: NumbersV2Regulation.ListRegulationRequest,
+    request: NumbersV2Regulation.ListRegulationRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListRegulationResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Regulations"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/Regulations"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -108,7 +109,7 @@ export class NumbersV2Regulation {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listRegulationResponseSchema },
+        success: { kind: "json", schema: listRegulationResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -126,6 +127,13 @@ export namespace NumbersV2Regulation {
      */
     includeConstraints?: boolean;
   };
+
+  export const fetchRegulationRequestSchema: Schema<FetchRegulationRequest> = s.lazySchema(() =>
+    s.object<FetchRegulationRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RN[0-9a-fA-F]{32}$")),
+      includeConstraints: s.optional(s.boolean()),
+    }),
+  );
 
   export type ListRegulationRequest = {
     /** The type of End User the regulation requires - can be `individual` or `business`. */
@@ -148,4 +156,16 @@ export namespace NumbersV2Regulation {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listRegulationRequestSchema: Schema<ListRegulationRequest> = s.lazySchema(() =>
+    s.object<ListRegulationRequest>({
+      endUserType: s.optional(s.lazy(() => regulationEnumEndUserTypeSchema)),
+      isoCountry: s.optional(s.string()),
+      numberType: s.optional(s.string()),
+      includeConstraints: s.optional(s.boolean()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

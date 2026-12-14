@@ -5,14 +5,15 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountValidationRequestSchema,
+  apiV2010AccountValidationRequestInternalSchema,
   type ApiV2010AccountValidationRequest,
 } from "../models/api-v2010-account-validation-request.js";
 import {
-  statusCallbackMethod15Schema,
-  type StatusCallbackMethod15,
-} from "../models/status-callback-method15.js";
+  statusCallbackMethodCreateValidationRequestSchema,
+  type StatusCallbackMethodCreateValidationRequest,
+} from "../models/status-callback-method-create-validation-request.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401ValidationRequest {
@@ -61,13 +62,13 @@ export class Api20100401ValidationRequest {
             {
               name: "StatusCallbackMethod",
               value: request.statusCallbackMethod,
-              schema: s.optional(s.lazy(() => statusCallbackMethod15Schema)),
+              schema: s.optional(s.lazy(() => statusCallbackMethodCreateValidationRequestSchema)),
             },
           ],
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountValidationRequestSchema },
+        success: { kind: "json", schema: apiV2010AccountValidationRequestInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -108,6 +109,19 @@ export namespace Api20100401ValidationRequest {
      * The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`, and the
      * default is `POST`.
      */
-    statusCallbackMethod?: StatusCallbackMethod15;
+    statusCallbackMethod?: StatusCallbackMethodCreateValidationRequest;
   };
+
+  export const createValidationRequestRequestSchema: Schema<CreateValidationRequestRequest> = s.lazySchema(
+    () =>
+      s.object<CreateValidationRequestRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        phoneNumber: s.string(),
+        friendlyName: s.optional(s.string()),
+        callDelay: s.optional(s.int()),
+        extension: s.optional(s.string()),
+        statusCallback: s.optional(s.string().check(s.url())),
+        statusCallbackMethod: s.optional(s.lazy(() => statusCallbackMethodCreateValidationRequestSchema)),
+      }),
+  );
 }

@@ -8,7 +8,7 @@ Accessor: `client.messagingV1DomainCerts` · Source: `src/resources/messaging-v1
 
 ### deleteDomainCertV4
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteDomainCertV4(request: MessagingV1DomainCerts.DeleteDomainCertV4Request, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/LinkShortening/Domains/{DomainSid}/Certificate`
 - **Auth**: `accountSidAuthToken`
@@ -25,7 +25,7 @@ Accessor: `client.messagingV1DomainCerts` · Source: `src/resources/messaging-v1
 
 ### fetchDomainCertV4
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchDomainCertV4(request: MessagingV1DomainCerts.FetchDomainCertV4Request, options?: RequestOptions): ApiPromise<MessagingV1DomainCertV4, ApiError>`
 - **Wire**: `GET /v1/LinkShortening/Domains/{DomainSid}/Certificate`
 - **Auth**: `accountSidAuthToken`
@@ -45,7 +45,7 @@ Accessor: `client.messagingV1DomainCerts` · Source: `src/resources/messaging-v1
 
 ### updateDomainCertV4
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateDomainCertV4(request: MessagingV1DomainCerts.UpdateDomainCertV4Request, options?: RequestOptions): ApiPromise<MessagingV1DomainCertV4, ApiError>`
 - **Wire**: `POST /v1/LinkShortening/Domains/{DomainSid}/Certificate`
 - **Auth**: `accountSidAuthToken`

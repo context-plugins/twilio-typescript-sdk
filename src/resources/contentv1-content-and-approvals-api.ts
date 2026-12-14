@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listContentAndApprovalsResponseSchema,
+  listContentAndApprovalsResponseInternalSchema,
   type ListContentAndApprovalsResponse,
 } from "../models/list-content-and-approvals-response.js";
 import type { Servers } from "../servers.js";
@@ -37,13 +38,13 @@ export class Contentv1ContentAndApprovalsApi {
    * could not be obtained
    */
   listContentAndApprovals(
-    request: Contentv1ContentAndApprovalsApi.ListContentAndApprovalsRequest,
+    request: Contentv1ContentAndApprovalsApi.ListContentAndApprovalsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListContentAndApprovalsResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default2("/v1/ContentAndApprovals"),
+        urlTemplate: this.#servers.defaultTwilioContent("/v1/ContentAndApprovals"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -55,7 +56,7 @@ export class Contentv1ContentAndApprovalsApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listContentAndApprovalsResponseSchema },
+        success: { kind: "json", schema: listContentAndApprovalsResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -74,4 +75,13 @@ export namespace Contentv1ContentAndApprovalsApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listContentAndApprovalsRequestSchema: Schema<ListContentAndApprovalsRequest> = s.lazySchema(
+    () =>
+      s.object<ListContentAndApprovalsRequest>({
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+  );
 }

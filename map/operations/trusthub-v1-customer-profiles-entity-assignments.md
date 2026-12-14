@@ -8,7 +8,7 @@ Accessor: `client.trusthubV1CustomerProfilesEntityAssignments` · Source: `src/r
 
 ### createCustomerProfileEntityAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createCustomerProfileEntityAssignment(request: TrusthubV1CustomerProfilesEntityAssignments.CreateCustomerProfileEntityAssignmentRequest, options?: RequestOptions): ApiPromise<TrusthubV1CustomerProfileCustomerProfileEntityAssignment, ApiError>`
 - **Wire**: `POST /v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.trusthubV1CustomerProfilesEntityAssignments` · Source: `src/r
 
 ### deleteCustomerProfileEntityAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteCustomerProfileEntityAssignment(request: TrusthubV1CustomerProfilesEntityAssignments.DeleteCustomerProfileEntityAssignmentRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -48,7 +48,7 @@ Accessor: `client.trusthubV1CustomerProfilesEntityAssignments` · Source: `src/r
 
 ### fetchCustomerProfileEntityAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchCustomerProfileEntityAssignment(request: TrusthubV1CustomerProfilesEntityAssignments.FetchCustomerProfileEntityAssignmentRequest, options?: RequestOptions): ApiPromise<TrusthubV1CustomerProfileCustomerProfileEntityAssignment, ApiError>`
 - **Wire**: `GET /v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -69,7 +69,7 @@ Accessor: `client.trusthubV1CustomerProfilesEntityAssignments` · Source: `src/r
 
 ### listCustomerProfileEntityAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listCustomerProfileEntityAssignment(request: TrusthubV1CustomerProfilesEntityAssignments.ListCustomerProfileEntityAssignmentRequest, options?: RequestOptions): ApiPromise<ListCustomerProfileEntityAssignmentResponse, ApiError>`
 - **Wire**: `GET /v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments`
 - **Auth**: `accountSidAuthToken`

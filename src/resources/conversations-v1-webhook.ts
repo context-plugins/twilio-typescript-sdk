@@ -5,6 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   configurationWebhookEnumTargetSchema,
   type ConfigurationWebhookEnumTarget,
@@ -18,27 +19,27 @@ import {
   type ConversationScopedWebhookEnumTarget,
 } from "../models/conversation-scoped-webhook-enum-target.js";
 import {
-  conversationsV1ConfigurationConfigurationWebhookSchema,
+  conversationsV1ConfigurationConfigurationWebhookInternalSchema,
   type ConversationsV1ConfigurationConfigurationWebhook,
 } from "../models/conversations-v1-configuration-configuration-webhook.js";
 import {
-  conversationsV1ConversationConversationScopedWebhookSchema,
+  conversationsV1ConversationConversationScopedWebhookInternalSchema,
   type ConversationsV1ConversationConversationScopedWebhook,
 } from "../models/conversations-v1-conversation-conversation-scoped-webhook.js";
 import {
-  conversationsV1ServiceServiceConfigurationServiceWebhookConfigurationSchema,
+  conversationsV1ServiceServiceConfigurationServiceWebhookConfigurationInternalSchema,
   type ConversationsV1ServiceServiceConfigurationServiceWebhookConfiguration,
 } from "../models/conversations-v1-service-service-configuration-service-webhook-configuration.js";
 import {
-  conversationsV1ServiceServiceConversationServiceConversationScopedWebhookSchema,
+  conversationsV1ServiceServiceConversationServiceConversationScopedWebhookInternalSchema,
   type ConversationsV1ServiceServiceConversationServiceConversationScopedWebhook,
 } from "../models/conversations-v1-service-service-conversation-service-conversation-scoped-webhook.js";
 import {
-  listConversationScopedWebhookResponseSchema,
+  listConversationScopedWebhookResponseInternalSchema,
   type ListConversationScopedWebhookResponse,
 } from "../models/list-conversation-scoped-webhook-response.js";
 import {
-  listServiceConversationScopedWebhookResponseSchema,
+  listServiceConversationScopedWebhookResponseInternalSchema,
   type ListServiceConversationScopedWebhookResponse,
 } from "../models/list-service-conversation-scoped-webhook-response.js";
 import {
@@ -83,7 +84,7 @@ export class ConversationsV1Webhook {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Conversations/{ConversationSid}/Webhooks"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Conversations/{ConversationSid}/Webhooks"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ConversationSid", value: request.conversationSid, schema: s.string() }],
         query: [],
@@ -122,7 +123,7 @@ export class ConversationsV1Webhook {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ConversationConversationScopedWebhookSchema },
+        success: { kind: "json", schema: conversationsV1ConversationConversationScopedWebhookInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -150,7 +151,7 @@ export class ConversationsV1Webhook {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Webhooks",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -200,7 +201,7 @@ export class ConversationsV1Webhook {
       {
         success: {
           kind: "json",
-          schema: conversationsV1ServiceServiceConversationServiceConversationScopedWebhookSchema,
+          schema: conversationsV1ServiceServiceConversationServiceConversationScopedWebhookInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -229,7 +230,9 @@ export class ConversationsV1Webhook {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default7("/v1/Conversations/{ConversationSid}/Webhooks/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Conversations/{ConversationSid}/Webhooks/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ConversationSid", value: request.conversationSid, schema: s.string() },
@@ -268,7 +271,7 @@ export class ConversationsV1Webhook {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Webhooks/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -307,7 +310,7 @@ export class ConversationsV1Webhook {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Configuration/Webhooks"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Configuration/Webhooks"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -315,7 +318,7 @@ export class ConversationsV1Webhook {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: conversationsV1ConfigurationConfigurationWebhookSchema },
+        success: { kind: "json", schema: conversationsV1ConfigurationConfigurationWebhookInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -343,7 +346,9 @@ export class ConversationsV1Webhook {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Conversations/{ConversationSid}/Webhooks/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Conversations/{ConversationSid}/Webhooks/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ConversationSid", value: request.conversationSid, schema: s.string() },
@@ -354,7 +359,7 @@ export class ConversationsV1Webhook {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: conversationsV1ConversationConversationScopedWebhookSchema },
+        success: { kind: "json", schema: conversationsV1ConversationConversationScopedWebhookInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -382,7 +387,7 @@ export class ConversationsV1Webhook {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Webhooks/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -398,7 +403,7 @@ export class ConversationsV1Webhook {
       {
         success: {
           kind: "json",
-          schema: conversationsV1ServiceServiceConversationServiceConversationScopedWebhookSchema,
+          schema: conversationsV1ServiceServiceConversationServiceConversationScopedWebhookInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -427,7 +432,9 @@ export class ConversationsV1Webhook {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Services/{ChatServiceSid}/Configuration/Webhooks"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Services/{ChatServiceSid}/Configuration/Webhooks",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ChatServiceSid", value: request.chatServiceSid, schema: s.string() }],
         query: [],
@@ -437,7 +444,7 @@ export class ConversationsV1Webhook {
       {
         success: {
           kind: "json",
-          schema: conversationsV1ServiceServiceConfigurationServiceWebhookConfigurationSchema,
+          schema: conversationsV1ServiceServiceConfigurationServiceWebhookConfigurationInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -466,7 +473,7 @@ export class ConversationsV1Webhook {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Conversations/{ConversationSid}/Webhooks"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Conversations/{ConversationSid}/Webhooks"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ConversationSid", value: request.conversationSid, schema: s.string() }],
         query: [
@@ -478,7 +485,7 @@ export class ConversationsV1Webhook {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listConversationScopedWebhookResponseSchema },
+        success: { kind: "json", schema: listConversationScopedWebhookResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -506,7 +513,7 @@ export class ConversationsV1Webhook {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Webhooks",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -523,7 +530,7 @@ export class ConversationsV1Webhook {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listServiceConversationScopedWebhookResponseSchema },
+        success: { kind: "json", schema: listServiceConversationScopedWebhookResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -543,13 +550,13 @@ export class ConversationsV1Webhook {
    * could not be obtained
    */
   updateConfigurationWebhook(
-    request: ConversationsV1Webhook.UpdateConfigurationWebhookRequest,
+    request: ConversationsV1Webhook.UpdateConfigurationWebhookRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ConversationsV1ConfigurationConfigurationWebhook, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Configuration/Webhooks"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Configuration/Webhooks"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -570,7 +577,7 @@ export class ConversationsV1Webhook {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ConfigurationConfigurationWebhookSchema },
+        success: { kind: "json", schema: conversationsV1ConfigurationConfigurationWebhookInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -598,7 +605,9 @@ export class ConversationsV1Webhook {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Conversations/{ConversationSid}/Webhooks/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Conversations/{ConversationSid}/Webhooks/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ConversationSid", value: request.conversationSid, schema: s.string() },
@@ -634,7 +643,7 @@ export class ConversationsV1Webhook {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ConversationConversationScopedWebhookSchema },
+        success: { kind: "json", schema: conversationsV1ConversationConversationScopedWebhookInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -662,7 +671,7 @@ export class ConversationsV1Webhook {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Webhooks/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -703,7 +712,7 @@ export class ConversationsV1Webhook {
       {
         success: {
           kind: "json",
-          schema: conversationsV1ServiceServiceConversationServiceConversationScopedWebhookSchema,
+          schema: conversationsV1ServiceServiceConversationServiceConversationScopedWebhookInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -732,7 +741,9 @@ export class ConversationsV1Webhook {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Services/{ChatServiceSid}/Configuration/Webhooks"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Services/{ChatServiceSid}/Configuration/Webhooks",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ChatServiceSid", value: request.chatServiceSid, schema: s.string() }],
         query: [],
@@ -750,7 +761,7 @@ export class ConversationsV1Webhook {
       {
         success: {
           kind: "json",
-          schema: conversationsV1ServiceServiceConfigurationServiceWebhookConfigurationSchema,
+          schema: conversationsV1ServiceServiceConfigurationServiceWebhookConfigurationInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -785,6 +796,22 @@ export namespace ConversationsV1Webhook {
     configurationReplayAfter?: number;
   };
 
+  export const createConversationScopedWebhookRequestSchema: Schema<CreateConversationScopedWebhookRequest> =
+    s.lazySchema(() =>
+      s.object<CreateConversationScopedWebhookRequest>({
+        conversationSid: s.string(),
+        target: conversationScopedWebhookEnumTargetSchema,
+        configurationUrl: s.optional(s.string()),
+        configurationMethod: s.optional(s.lazy(() => conversationScopedWebhookEnumMethodSchema)),
+        configurationFilters: s.optional(s.array(s.string())),
+        configurationTriggers: s.optional(s.array(s.string())),
+        configurationFlowSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+        ),
+        configurationReplayAfter: s.optional(s.int()),
+      }),
+    );
+
   export type CreateServiceConversationScopedWebhookRequest = {
     /**
      * The SID of the [Conversation
@@ -816,6 +843,23 @@ export namespace ConversationsV1Webhook {
     configurationReplayAfter?: number;
   };
 
+  export const createServiceConversationScopedWebhookRequestSchema: Schema<CreateServiceConversationScopedWebhookRequest> =
+    s.lazySchema(() =>
+      s.object<CreateServiceConversationScopedWebhookRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        conversationSid: s.string(),
+        target: serviceConversationScopedWebhookEnumTargetSchema,
+        configurationUrl: s.optional(s.string()),
+        configurationMethod: s.optional(s.lazy(() => serviceConversationScopedWebhookEnumMethodSchema)),
+        configurationFilters: s.optional(s.array(s.string())),
+        configurationTriggers: s.optional(s.array(s.string())),
+        configurationFlowSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+        ),
+        configurationReplayAfter: s.optional(s.int()),
+      }),
+    );
+
   export type DeleteConversationScopedWebhookRequest = {
     /**
      * The unique ID of the
@@ -826,6 +870,14 @@ export namespace ConversationsV1Webhook {
     /** A 34 character string that uniquely identifies this resource. */
     sid: string;
   };
+
+  export const deleteConversationScopedWebhookRequestSchema: Schema<DeleteConversationScopedWebhookRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteConversationScopedWebhookRequest>({
+        conversationSid: s.string(),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WH[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type DeleteServiceConversationScopedWebhookRequest = {
     /**
@@ -844,6 +896,15 @@ export namespace ConversationsV1Webhook {
     sid: string;
   };
 
+  export const deleteServiceConversationScopedWebhookRequestSchema: Schema<DeleteServiceConversationScopedWebhookRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteServiceConversationScopedWebhookRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        conversationSid: s.string(),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WH[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchConversationScopedWebhookRequest = {
     /**
      * The unique ID of the
@@ -854,6 +915,14 @@ export namespace ConversationsV1Webhook {
     /** A 34 character string that uniquely identifies this resource. */
     sid: string;
   };
+
+  export const fetchConversationScopedWebhookRequestSchema: Schema<FetchConversationScopedWebhookRequest> =
+    s.lazySchema(() =>
+      s.object<FetchConversationScopedWebhookRequest>({
+        conversationSid: s.string(),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WH[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type FetchServiceConversationScopedWebhookRequest = {
     /**
@@ -872,6 +941,15 @@ export namespace ConversationsV1Webhook {
     sid: string;
   };
 
+  export const fetchServiceConversationScopedWebhookRequestSchema: Schema<FetchServiceConversationScopedWebhookRequest> =
+    s.lazySchema(() =>
+      s.object<FetchServiceConversationScopedWebhookRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        conversationSid: s.string(),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WH[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchServiceWebhookConfigurationRequest = {
     /**
      * The unique ID of the [Conversation
@@ -880,6 +958,13 @@ export namespace ConversationsV1Webhook {
      */
     chatServiceSid: string;
   };
+
+  export const fetchServiceWebhookConfigurationRequestSchema: Schema<FetchServiceWebhookConfigurationRequest> =
+    s.lazySchema(() =>
+      s.object<FetchServiceWebhookConfigurationRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type ListConversationScopedWebhookRequest = {
     /**
@@ -895,6 +980,16 @@ export namespace ConversationsV1Webhook {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listConversationScopedWebhookRequestSchema: Schema<ListConversationScopedWebhookRequest> =
+    s.lazySchema(() =>
+      s.object<ListConversationScopedWebhookRequest>({
+        conversationSid: s.string(),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(5))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 
   export type ListServiceConversationScopedWebhookRequest = {
     /**
@@ -916,6 +1011,17 @@ export namespace ConversationsV1Webhook {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listServiceConversationScopedWebhookRequestSchema: Schema<ListServiceConversationScopedWebhookRequest> =
+    s.lazySchema(() =>
+      s.object<ListServiceConversationScopedWebhookRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        conversationSid: s.string(),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(5))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 
   export type UpdateConfigurationWebhookRequest = {
     /** The HTTP method to be used when sending a webhook request. */
@@ -958,6 +1064,21 @@ export namespace ConversationsV1Webhook {
     configurationFlowSid?: string;
   };
 
+  export const updateConversationScopedWebhookRequestSchema: Schema<UpdateConversationScopedWebhookRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateConversationScopedWebhookRequest>({
+        conversationSid: s.string(),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WH[0-9a-fA-F]{32}$")),
+        configurationUrl: s.optional(s.string()),
+        configurationMethod: s.optional(s.lazy(() => conversationScopedWebhookEnumMethodSchema)),
+        configurationFilters: s.optional(s.array(s.string())),
+        configurationTriggers: s.optional(s.array(s.string())),
+        configurationFlowSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+        ),
+      }),
+    );
+
   export type UpdateServiceConversationScopedWebhookRequest = {
     /**
      * The SID of the [Conversation
@@ -984,6 +1105,22 @@ export namespace ConversationsV1Webhook {
     configurationFlowSid?: string;
   };
 
+  export const updateServiceConversationScopedWebhookRequestSchema: Schema<UpdateServiceConversationScopedWebhookRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateServiceConversationScopedWebhookRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        conversationSid: s.string(),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WH[0-9a-fA-F]{32}$")),
+        configurationUrl: s.optional(s.string()),
+        configurationMethod: s.optional(s.lazy(() => serviceConversationScopedWebhookEnumMethodSchema)),
+        configurationFilters: s.optional(s.array(s.string())),
+        configurationTriggers: s.optional(s.array(s.string())),
+        configurationFlowSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+        ),
+      }),
+    );
+
   export type UpdateServiceWebhookConfigurationRequest = {
     /**
      * The unique ID of the [Conversation
@@ -1008,4 +1145,15 @@ export namespace ConversationsV1Webhook {
     /** The HTTP method to be used when sending a webhook request. One of `GET` or `POST`. */
     method?: string;
   };
+
+  export const updateServiceWebhookConfigurationRequestSchema: Schema<UpdateServiceWebhookConfigurationRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateServiceWebhookConfigurationRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        preWebhookUrl: s.optional(s.string().check(s.url())),
+        postWebhookUrl: s.optional(s.string().check(s.url())),
+        filters: s.optional(s.array(s.string())),
+        method: s.optional(s.string()),
+      }),
+    );
 }

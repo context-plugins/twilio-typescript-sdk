@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listWorkerChannelResponseSchema,
+  listWorkerChannelResponseInternalSchema,
   type ListWorkerChannelResponse,
 } from "../models/list-worker-channel-response.js";
 import {
-  taskrouterV1WorkspaceWorkerWorkerChannelSchema,
+  taskrouterV1WorkspaceWorkerWorkerChannelInternalSchema,
   type TaskrouterV1WorkspaceWorkerWorkerChannel,
 } from "../models/taskrouter-v1-workspace-worker-worker-channel.js";
 import type { Servers } from "../servers.js";
@@ -33,7 +34,7 @@ export class TaskrouterV1WorkerChannel {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8(
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
           "/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Channels/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -47,7 +48,7 @@ export class TaskrouterV1WorkerChannel {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceWorkerWorkerChannelSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceWorkerWorkerChannelInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -61,7 +62,9 @@ export class TaskrouterV1WorkerChannel {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Channels"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
+          "/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Channels",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -76,7 +79,7 @@ export class TaskrouterV1WorkerChannel {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listWorkerChannelResponseSchema },
+        success: { kind: "json", schema: listWorkerChannelResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -90,7 +93,7 @@ export class TaskrouterV1WorkerChannel {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8(
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
           "/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Channels/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -110,7 +113,7 @@ export class TaskrouterV1WorkerChannel {
         },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceWorkerWorkerChannelSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceWorkerWorkerChannelInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -128,6 +131,14 @@ export namespace TaskrouterV1WorkerChannel {
     sid: string;
   };
 
+  export const fetchWorkerChannelRequestSchema: Schema<FetchWorkerChannelRequest> = s.lazySchema(() =>
+    s.object<FetchWorkerChannelRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      workerSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WK[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+    }),
+  );
+
   export type ListWorkerChannelRequest = {
     /** The SID of the Workspace with the WorkerChannels to read. */
     workspaceSid: string;
@@ -142,6 +153,16 @@ export namespace TaskrouterV1WorkerChannel {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listWorkerChannelRequestSchema: Schema<ListWorkerChannelRequest> = s.lazySchema(() =>
+    s.object<ListWorkerChannelRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      workerSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WK[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateWorkerChannelRequest = {
     /** The SID of the Workspace with the WorkerChannel to update. */
@@ -162,4 +183,14 @@ export namespace TaskrouterV1WorkerChannel {
      */
     available?: boolean;
   };
+
+  export const updateWorkerChannelRequestSchema: Schema<UpdateWorkerChannelRequest> = s.lazySchema(() =>
+    s.object<UpdateWorkerChannelRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      workerSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WK[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+      capacity: s.optional(s.int()),
+      available: s.optional(s.boolean()),
+    }),
+  );
 }

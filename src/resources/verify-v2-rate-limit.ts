@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listRateLimitResponseSchema,
+  listRateLimitResponseInternalSchema,
   type ListRateLimitResponse,
 } from "../models/list-rate-limit-response.js";
 import {
-  verifyV2ServiceRateLimitSchema,
+  verifyV2ServiceRateLimitInternalSchema,
   type VerifyV2ServiceRateLimit,
 } from "../models/verify-v2-service-rate-limit.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class VerifyV2RateLimit {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/RateLimits"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/RateLimits"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -61,7 +62,7 @@ export class VerifyV2RateLimit {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceRateLimitSchema },
+        success: { kind: "json", schema: verifyV2ServiceRateLimitInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -89,7 +90,7 @@ export class VerifyV2RateLimit {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -128,7 +129,7 @@ export class VerifyV2RateLimit {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -139,7 +140,7 @@ export class VerifyV2RateLimit {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceRateLimitSchema },
+        success: { kind: "json", schema: verifyV2ServiceRateLimitInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -167,7 +168,7 @@ export class VerifyV2RateLimit {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/RateLimits"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/RateLimits"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [
@@ -179,7 +180,7 @@ export class VerifyV2RateLimit {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listRateLimitResponseSchema },
+        success: { kind: "json", schema: listRateLimitResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -207,7 +208,7 @@ export class VerifyV2RateLimit {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -221,7 +222,7 @@ export class VerifyV2RateLimit {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceRateLimitSchema },
+        success: { kind: "json", schema: verifyV2ServiceRateLimitInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -245,6 +246,14 @@ export namespace VerifyV2RateLimit {
     description?: string;
   };
 
+  export const createRateLimitRequestSchema: Schema<CreateRateLimitRequest> = s.lazySchema(() =>
+    s.object<CreateRateLimitRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      uniqueName: s.string(),
+      description: s.optional(s.string()),
+    }),
+  );
+
   export type DeleteRateLimitRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/verify/api/service) the resource is
@@ -255,6 +264,13 @@ export namespace VerifyV2RateLimit {
     sid: string;
   };
 
+  export const deleteRateLimitRequestSchema: Schema<DeleteRateLimitRequest> = s.lazySchema(() =>
+    s.object<DeleteRateLimitRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RK[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchRateLimitRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/verify/api/service) the resource is
@@ -264,6 +280,13 @@ export namespace VerifyV2RateLimit {
     /** The Twilio-provided string that uniquely identifies the Rate Limit resource to fetch. */
     sid: string;
   };
+
+  export const fetchRateLimitRequestSchema: Schema<FetchRateLimitRequest> = s.lazySchema(() =>
+    s.object<FetchRateLimitRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RK[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListRateLimitRequest = {
     /**
@@ -281,6 +304,15 @@ export namespace VerifyV2RateLimit {
     pageToken?: string;
   };
 
+  export const listRateLimitRequestSchema: Schema<ListRateLimitRequest> = s.lazySchema(() =>
+    s.object<ListRateLimitRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateRateLimitRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/verify/api/service) the resource is
@@ -292,4 +324,12 @@ export namespace VerifyV2RateLimit {
     /** Description of this Rate Limit */
     description?: string;
   };
+
+  export const updateRateLimitRequestSchema: Schema<UpdateRateLimitRequest> = s.lazySchema(() =>
+    s.object<UpdateRateLimitRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RK[0-9a-fA-F]{32}$")),
+      description: s.optional(s.string()),
+    }),
+  );
 }

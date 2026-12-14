@@ -8,7 +8,7 @@ Accessor: `client.numbersV1SenderIdRegistration` · Source: `src/resources/numbe
 
 ### createSenderIdRegistration
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createSenderIdRegistration(request: NumbersV1SenderIdRegistration.CreateSenderIdRegistrationRequest, options?: RequestOptions): ApiPromise<NumbersV1CreateEmbeddedRegistrationResponse, NumbersV1SenderIdRegistration.CreateSenderIdRegistrationError>`
 - **Wire**: `POST /v1/SenderIdRegistrations`
 - **Auth**: `accountSidAuthToken`
@@ -16,7 +16,7 @@ Accessor: `client.numbersV1SenderIdRegistration` · Source: `src/resources/numbe
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `NumbersV1CreateEmbeddedRegistrationResponse`
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `NumbersV1SenderIdRegistration.CreateSenderIdRegistrationError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [400] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error12"` [500] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"v1SenderIdRegistrations400ErrorCreateSenderIdRegistration"` [400] `V1SenderIdRegistrations400ErrorCreateSenderIdRegistration` · `"v1SenderIdRegistrations500ErrorCreateSenderIdRegistration"` [500] `V1SenderIdRegistrations500ErrorCreateSenderIdRegistration` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NumbersV1SenderIdRegistration.CreateSenderIdRegistrationRequest` (1):
 
@@ -28,5 +28,6 @@ Accessor: `client.numbersV1SenderIdRegistration` · Source: `src/resources/numbe
 | --- | --- | --- |
 | `NumbersV1CreateEmbeddedRegistrationRequest` | `numbersV1CreateEmbeddedRegistrationRequestSchema` | `src/models/numbers-v1-create-embedded-registration-request.ts` |
 | `NumbersV1CreateEmbeddedRegistrationResponse` | `numbersV1CreateEmbeddedRegistrationResponseSchema` | `src/models/numbers-v1-create-embedded-registration-response.ts` |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `V1SenderIdRegistrations400ErrorCreateSenderIdRegistration` | `v1SenderIdRegistrations400ErrorCreateSenderIdRegistrationSchema` | `src/models/v1-sender-id-registrations400-error-create-sender-id-registration.ts` |
+| `V1SenderIdRegistrations500ErrorCreateSenderIdRegistration` | `v1SenderIdRegistrations500ErrorCreateSenderIdRegistrationSchema` | `src/models/v1-sender-id-registrations500-error-create-sender-id-registration.ts` |
 

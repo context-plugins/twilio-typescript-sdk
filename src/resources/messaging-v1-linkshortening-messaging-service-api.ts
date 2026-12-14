@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  messagingV1LinkshorteningMessagingServiceSchema,
+  messagingV1LinkshorteningMessagingServiceInternalSchema,
   type MessagingV1LinkshorteningMessagingService,
 } from "../models/messaging-v1-linkshortening-messaging-service.js";
 import type { Servers } from "../servers.js";
@@ -29,7 +30,7 @@ export class MessagingV1LinkshorteningMessagingServiceApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1(
+        urlTemplate: this.#servers.defaultTwilioMessaging(
           "/v1/LinkShortening/Domains/{DomainSid}/MessagingServices/{MessagingServiceSid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -42,7 +43,7 @@ export class MessagingV1LinkshorteningMessagingServiceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1LinkshorteningMessagingServiceSchema },
+        success: { kind: "json", schema: messagingV1LinkshorteningMessagingServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -56,7 +57,7 @@ export class MessagingV1LinkshorteningMessagingServiceApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default1(
+        urlTemplate: this.#servers.defaultTwilioMessaging(
           "/v1/LinkShortening/Domains/{DomainSid}/MessagingServices/{MessagingServiceSid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -91,6 +92,16 @@ export namespace MessagingV1LinkshorteningMessagingServiceApi {
     messagingServiceSid: string;
   };
 
+  export const createLinkshorteningMessagingServiceRequestSchema: Schema<CreateLinkshorteningMessagingServiceRequest> =
+    s.lazySchema(() =>
+      s.object<CreateLinkshorteningMessagingServiceRequest>({
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DN[0-9a-fA-F]{32}$")),
+        messagingServiceSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type DeleteLinkshorteningMessagingServiceRequest = {
     /**
      * The domain SID to dissociate from a messaging service. With URL shortening enabled, links in
@@ -103,4 +114,14 @@ export namespace MessagingV1LinkshorteningMessagingServiceApi {
      */
     messagingServiceSid: string;
   };
+
+  export const deleteLinkshorteningMessagingServiceRequestSchema: Schema<DeleteLinkshorteningMessagingServiceRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteLinkshorteningMessagingServiceRequest>({
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DN[0-9a-fA-F]{32}$")),
+        messagingServiceSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      }),
+    );
 }

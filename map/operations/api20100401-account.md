@@ -8,7 +8,7 @@ Accessor: `client.api20100401Account` · Source: `src/resources/api20100401-acco
 
 ### createAccount
 
-- **Signature**: `createAccount(request: Api20100401Account.CreateAccountRequest, options?: RequestOptions): ApiPromise<ApiV2010Account, ApiError>`
+- **Signature**: `createAccount(request?: Api20100401Account.CreateAccountRequest, options?: RequestOptions): ApiPromise<ApiV2010Account, ApiError>`
 - **Wire**: `POST /2010-04-01/Accounts.json`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/x-www-form-urlencoded;charset=UTF-8` — every field marked `form`
@@ -47,7 +47,7 @@ Accessor: `client.api20100401Account` · Source: `src/resources/api20100401-acco
 
 ### listAccount
 
-- **Signature**: `listAccount(request: Api20100401Account.ListAccountRequest, options?: RequestOptions): ApiPromise<ListAccountResponse, ApiError>`
+- **Signature**: `listAccount(request?: Api20100401Account.ListAccountRequest, options?: RequestOptions): ApiPromise<ListAccountResponse, ApiError>`
 - **Wire**: `GET /2010-04-01/Accounts.json`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

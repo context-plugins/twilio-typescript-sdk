@@ -8,7 +8,7 @@ Accessor: `client.trusthubV1TrustProductsEntityAssignments` · Source: `src/reso
 
 ### createTrustProductEntityAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createTrustProductEntityAssignment(request: TrusthubV1TrustProductsEntityAssignments.CreateTrustProductEntityAssignmentRequest, options?: RequestOptions): ApiPromise<TrusthubV1TrustProductTrustProductEntityAssignment, ApiError>`
 - **Wire**: `POST /v1/TrustProducts/{TrustProductSid}/EntityAssignments`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.trusthubV1TrustProductsEntityAssignments` · Source: `src/reso
 
 ### deleteTrustProductEntityAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteTrustProductEntityAssignment(request: TrusthubV1TrustProductsEntityAssignments.DeleteTrustProductEntityAssignmentRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/TrustProducts/{TrustProductSid}/EntityAssignments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -48,7 +48,7 @@ Accessor: `client.trusthubV1TrustProductsEntityAssignments` · Source: `src/reso
 
 ### fetchTrustProductEntityAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchTrustProductEntityAssignment(request: TrusthubV1TrustProductsEntityAssignments.FetchTrustProductEntityAssignmentRequest, options?: RequestOptions): ApiPromise<TrusthubV1TrustProductTrustProductEntityAssignment, ApiError>`
 - **Wire**: `GET /v1/TrustProducts/{TrustProductSid}/EntityAssignments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -69,7 +69,7 @@ Accessor: `client.trusthubV1TrustProductsEntityAssignments` · Source: `src/reso
 
 ### listTrustProductEntityAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listTrustProductEntityAssignment(request: TrusthubV1TrustProductsEntityAssignments.ListTrustProductEntityAssignmentRequest, options?: RequestOptions): ApiPromise<ListTrustProductEntityAssignmentResponse, ApiError>`
 - **Wire**: `GET /v1/TrustProducts/{TrustProductSid}/EntityAssignments`
 - **Auth**: `accountSidAuthToken`

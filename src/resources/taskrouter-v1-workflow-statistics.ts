@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  taskrouterV1WorkspaceWorkflowWorkflowStatisticsSchema,
+  taskrouterV1WorkspaceWorkflowWorkflowStatisticsInternalSchema,
   type TaskrouterV1WorkspaceWorkflowWorkflowStatistics,
 } from "../models/taskrouter-v1-workspace-workflow-workflow-statistics.js";
 import type { Servers } from "../servers.js";
@@ -28,7 +29,7 @@ export class TaskrouterV1WorkflowStatistics {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8(
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
           "/v1/Workspaces/{WorkspaceSid}/Workflows/{WorkflowSid}/Statistics",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -47,7 +48,7 @@ export class TaskrouterV1WorkflowStatistics {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceWorkflowWorkflowStatisticsSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceWorkflowWorkflowStatisticsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -95,4 +96,17 @@ export namespace TaskrouterV1WorkflowStatistics {
      */
     splitByWaitTime?: string;
   };
+
+  export const fetchWorkflowStatisticsRequestSchema: Schema<FetchWorkflowStatisticsRequest> = s.lazySchema(
+    () =>
+      s.object<FetchWorkflowStatisticsRequest>({
+        workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        workflowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WW[0-9a-fA-F]{32}$")),
+        minutes: s.optional(s.int()),
+        startDate: s.optional(s.dateTime()),
+        endDate: s.optional(s.dateTime()),
+        taskChannel: s.optional(s.string()),
+        splitByWaitTime: s.optional(s.string()),
+      }),
+  );
 }

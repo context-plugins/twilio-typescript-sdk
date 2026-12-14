@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type MessagingV1ServiceChannelSender = {
   /**
@@ -35,25 +35,51 @@ export type MessagingV1ServiceChannelSender = {
   dateUpdated?: Date | null;
   /** The absolute URL of the ChannelSender resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const messagingV1ServiceChannelSenderSchema: Schema<MessagingV1ServiceChannelSender> =
-  s.object<MessagingV1ServiceChannelSender>({
-    accountSid: s.optionalNullable(s.string()),
-    messagingServiceSid: s.optionalNullable(s.string()),
-    sid: s.optionalNullable(s.string()),
-    sender: s.optionalNullable(s.string()),
-    senderType: s.optionalNullable(s.string()),
-    countryCode: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      messagingServiceSid: "messaging_service_sid",
-      senderType: "sender_type",
-      countryCode: "country_code",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-    },
+const messagingV1ServiceChannelSenderProperties: s.Shape<MessagingV1ServiceChannelSender> = {
+  accountSid: s.optionalNullable(s.string()),
+  messagingServiceSid: s.optionalNullable(s.string()),
+  sid: s.optionalNullable(s.string()),
+  sender: s.optionalNullable(s.string()),
+  senderType: s.optionalNullable(s.string()),
+  countryCode: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    messagingServiceSid: "messaging_service_sid",
+    senderType: "sender_type",
+    countryCode: "country_code",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+  },
+};
+
+export const messagingV1ServiceChannelSenderInternalSchema: Schema<MessagingV1ServiceChannelSender> =
+  s.object<MessagingV1ServiceChannelSender>(messagingV1ServiceChannelSenderProperties, {
+    additionalProperties: s.json(),
   });
+
+export const messagingV1ServiceChannelSenderSchema: Schema<MessagingV1ServiceChannelSender> = s.lazySchema(
+  () =>
+    s.object<MessagingV1ServiceChannelSender>(
+      {
+        ...messagingV1ServiceChannelSenderProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        messagingServiceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        ),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+);

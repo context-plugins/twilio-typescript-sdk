@@ -8,7 +8,7 @@ Accessor: `client.verifyV2RateLimit` · Source: `src/resources/verify-v2-rate-li
 
 ### createRateLimit
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createRateLimit(request: VerifyV2RateLimit.CreateRateLimitRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceRateLimit, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/RateLimits`
 - **Auth**: `accountSidAuthToken`
@@ -31,7 +31,7 @@ Accessor: `client.verifyV2RateLimit` · Source: `src/resources/verify-v2-rate-li
 
 ### deleteRateLimit
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteRateLimit(request: VerifyV2RateLimit.DeleteRateLimitRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/Services/{ServiceSid}/RateLimits/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -49,7 +49,7 @@ Accessor: `client.verifyV2RateLimit` · Source: `src/resources/verify-v2-rate-li
 
 ### fetchRateLimit
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchRateLimit(request: VerifyV2RateLimit.FetchRateLimitRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceRateLimit, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/RateLimits/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -70,7 +70,7 @@ Accessor: `client.verifyV2RateLimit` · Source: `src/resources/verify-v2-rate-li
 
 ### listRateLimit
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listRateLimit(request: VerifyV2RateLimit.ListRateLimitRequest, options?: RequestOptions): ApiPromise<ListRateLimitResponse, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/RateLimits`
 - **Auth**: `accountSidAuthToken`
@@ -93,7 +93,7 @@ Accessor: `client.verifyV2RateLimit` · Source: `src/resources/verify-v2-rate-li
 
 ### updateRateLimit
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateRateLimit(request: VerifyV2RateLimit.UpdateRateLimitRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceRateLimit, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/RateLimits/{Sid}`
 - **Auth**: `accountSidAuthToken`

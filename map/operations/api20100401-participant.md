@@ -25,7 +25,7 @@ Accessor: `client.api20100401Participant` · Source: `src/resources/api20100401-
 | `from` | `form` | `From` | `string` | yes |
 | `to` | `form` | `To` | `string` | yes |
 | `statusCallback` | `form` | `StatusCallback` | `string` | no |
-| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethod16` | no |
+| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethodCreateParticipant` | no |
 | `statusCallbackEvent` | `form` | `StatusCallbackEvent` | `string[]` | no |
 | `label` | `form` | `Label` | `string` | no |
 | `timeout` | `form` | `Timeout` | `number` | no |
@@ -45,7 +45,7 @@ Accessor: `client.api20100401Participant` · Source: `src/resources/api20100401-
 | `conferenceStatusCallbackEvent` | `form` | `ConferenceStatusCallbackEvent` | `string[]` | no |
 | `recordingChannels` | `form` | `RecordingChannels` | `string` | no |
 | `recordingStatusCallback` | `form` | `RecordingStatusCallback` | `string` | no |
-| `recordingStatusCallbackMethod` | `form` | `RecordingStatusCallbackMethod` | `RecordingStatusCallbackMethod2` | no |
+| `recordingStatusCallbackMethod` | `form` | `RecordingStatusCallbackMethod` | `RecordingStatusCallbackMethodCreateParticipant` | no |
 | `sipAuthUsername` | `form` | `SipAuthUsername` | `string` | no |
 | `sipAuthPassword` | `form` | `SipAuthPassword` | `string` | no |
 | `region` | `form` | `Region` | `string` | no |
@@ -76,10 +76,10 @@ Accessor: `client.api20100401Participant` · Source: `src/resources/api20100401-
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `StatusCallbackMethod16` | `statusCallbackMethod16Schema` | `src/models/status-callback-method16.ts` |
+| `StatusCallbackMethodCreateParticipant` | `statusCallbackMethodCreateParticipantSchema` | `src/models/status-callback-method-create-participant.ts` |
 | `WaitMethod` | `waitMethodSchema` | `src/models/wait-method.ts` |
 | `ConferenceStatusCallbackMethod` | `conferenceStatusCallbackMethodSchema` | `src/models/conference-status-callback-method.ts` |
-| `RecordingStatusCallbackMethod2` | `recordingStatusCallbackMethod2Schema` | `src/models/recording-status-callback-method2.ts` |
+| `RecordingStatusCallbackMethodCreateParticipant` | `recordingStatusCallbackMethodCreateParticipantSchema` | `src/models/recording-status-callback-method-create-participant.ts` |
 | `ConferenceRecordingStatusCallbackMethod` | `conferenceRecordingStatusCallbackMethodSchema` | `src/models/conference-recording-status-callback-method.ts` |
 | `AmdStatusCallbackMethod` | `amdStatusCallbackMethodSchema` | `src/models/amd-status-callback-method.ts` |
 | `ApiV2010AccountConferenceParticipant` | `apiV2010AccountConferenceParticipantSchema` | `src/models/api-v2010-account-conference-participant.ts` |
@@ -171,7 +171,7 @@ Accessor: `client.api20100401Participant` · Source: `src/resources/api20100401-
 | `holdUrl` | `form` | `HoldUrl` | `string` | no |
 | `holdMethod` | `form` | `HoldMethod` | `HoldMethod` | no |
 | `announceUrl` | `form` | `AnnounceUrl` | `string` | no |
-| `announceMethod` | `form` | `AnnounceMethod` | `AnnounceMethod1` | no |
+| `announceMethod` | `form` | `AnnounceMethod` | `AnnounceMethodUpdateParticipant` | no |
 | `waitUrl` | `form` | `WaitUrl` | `string` | no |
 | `waitMethod` | `form` | `WaitMethod` | `WaitMethod` | no |
 | `beepOnExit` | `form` | `BeepOnExit` | `boolean` | no |
@@ -182,7 +182,7 @@ Accessor: `client.api20100401Participant` · Source: `src/resources/api20100401-
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `HoldMethod` | `holdMethodSchema` | `src/models/hold-method.ts` |
-| `AnnounceMethod1` | `announceMethod1Schema` | `src/models/announce-method1.ts` |
+| `AnnounceMethodUpdateParticipant` | `announceMethodUpdateParticipantSchema` | `src/models/announce-method-update-participant.ts` |
 | `WaitMethod` | `waitMethodSchema` | `src/models/wait-method.ts` |
 | `ApiV2010AccountConferenceParticipant` | `apiV2010AccountConferenceParticipantSchema` | `src/models/api-v2010-account-conference-participant.ts` |
 

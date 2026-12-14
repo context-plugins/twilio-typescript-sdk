@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   answeringMachineDetectionSchema,
   type AnsweringMachineDetection,
@@ -55,38 +55,43 @@ export type AccountReport = {
   kyt?: Kyt;
   /** Number of calls made in each answering machine detection. */
   answeringMachineDetection?: AnsweringMachineDetection;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const accountReportSchema: Schema<AccountReport> = s.object<AccountReport>({
-  callDeliverabilityScore: s.optional(s.float64()),
-  callAnswerScore: s.optional(s.float64()),
-  totalCalls: s.optional(s.int()),
-  callDirection: s.optional(s.lazy(() => callDirectionSchema)),
-  callState: s.optional(s.lazy(() => callStateSchema)),
-  callType: s.optional(s.lazy(() => callTypeSchema)),
-  aloc: s.optional(s.float64()),
-  twilioEdgeLocation: s.optional(s.record(s.string(), s.int())),
-  callerCountryCode: s.optional(s.record(s.string(), s.int())),
-  calleeCountryCode: s.optional(s.record(s.string(), s.int())),
-  averageQueueTimeMs: s.optional(s.float64()),
-  silentCallsPercentage: s.optional(s.float64()),
-  networkIssues: s.optional(s.lazy(() => networkIssuesSchema)),
-  kyt: s.optional(s.lazy(() => kytSchema)),
-  answeringMachineDetection: s.optional(s.lazy(() => answeringMachineDetectionSchema)),
-  _keysMap: {
-    callDeliverabilityScore: "call_deliverability_score",
-    callAnswerScore: "call_answer_score",
-    totalCalls: "total_calls",
-    callDirection: "call_direction",
-    callState: "call_state",
-    callType: "call_type",
-    twilioEdgeLocation: "twilio_edge_location",
-    callerCountryCode: "caller_country_code",
-    calleeCountryCode: "callee_country_code",
-    averageQueueTimeMs: "average_queue_time_ms",
-    silentCallsPercentage: "silent_calls_percentage",
-    networkIssues: "network_issues",
-    kyt: "KYT",
-    answeringMachineDetection: "answering_machine_detection",
+export const accountReportSchema: Schema<AccountReport> = s.object<AccountReport>(
+  {
+    callDeliverabilityScore: s.optional(s.float64()),
+    callAnswerScore: s.optional(s.float64()),
+    totalCalls: s.optional(s.int()),
+    callDirection: s.optional(s.lazy(() => callDirectionSchema)),
+    callState: s.optional(s.lazy(() => callStateSchema)),
+    callType: s.optional(s.lazy(() => callTypeSchema)),
+    aloc: s.optional(s.float64()),
+    twilioEdgeLocation: s.optional(s.record(s.string(), s.int())),
+    callerCountryCode: s.optional(s.record(s.string(), s.int())),
+    calleeCountryCode: s.optional(s.record(s.string(), s.int())),
+    averageQueueTimeMs: s.optional(s.float64()),
+    silentCallsPercentage: s.optional(s.float64()),
+    networkIssues: s.optional(s.lazy(() => networkIssuesSchema)),
+    kyt: s.optional(s.lazy(() => kytSchema)),
+    answeringMachineDetection: s.optional(s.lazy(() => answeringMachineDetectionSchema)),
+    _keysMap: {
+      callDeliverabilityScore: "call_deliverability_score",
+      callAnswerScore: "call_answer_score",
+      totalCalls: "total_calls",
+      callDirection: "call_direction",
+      callState: "call_state",
+      callType: "call_type",
+      twilioEdgeLocation: "twilio_edge_location",
+      callerCountryCode: "caller_country_code",
+      calleeCountryCode: "callee_country_code",
+      averageQueueTimeMs: "average_queue_time_ms",
+      silentCallsPercentage: "silent_calls_percentage",
+      networkIssues: "network_issues",
+      kyt: "KYT",
+      answeringMachineDetection: "answering_machine_detection",
+    },
   },
-});
+  { additionalProperties: s.json() },
+);

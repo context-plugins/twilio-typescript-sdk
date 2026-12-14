@@ -8,7 +8,7 @@ Accessor: `client.insightsV1Metric` · Source: `src/resources/insights-v1-metric
 
 ### listMetric
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listMetric(request: InsightsV1Metric.ListMetricRequest, options?: RequestOptions): ApiPromise<ListMetricResponse, ApiError>`
 - **Wire**: `GET /v1/Voice/{CallSid}/Metrics`
 - **Auth**: `accountSidAuthToken`

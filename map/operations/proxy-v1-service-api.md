@@ -8,7 +8,7 @@ Accessor: `client.proxyV1ServiceApi` · Source: `src/resources/proxy-v1-service-
 
 ### createService4
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createService4(request: ProxyV1ServiceApi.CreateService4Request, options?: RequestOptions): ApiPromise<ProxyV1Service, ApiError>`
 - **Wire**: `POST /v1/Services`
 - **Auth**: `accountSidAuthToken`
@@ -38,7 +38,7 @@ Accessor: `client.proxyV1ServiceApi` · Source: `src/resources/proxy-v1-service-
 
 ### deleteService4
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteService4(request: ProxyV1ServiceApi.DeleteService4Request, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -55,7 +55,7 @@ Accessor: `client.proxyV1ServiceApi` · Source: `src/resources/proxy-v1-service-
 
 ### fetchService4
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchService4(request: ProxyV1ServiceApi.FetchService4Request, options?: RequestOptions): ApiPromise<ProxyV1Service, ApiError>`
 - **Wire**: `GET /v1/Services/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -75,12 +75,12 @@ Accessor: `client.proxyV1ServiceApi` · Source: `src/resources/proxy-v1-service-
 
 ### listService4
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listService4(request: ProxyV1ServiceApi.ListService4Request, options?: RequestOptions): ApiPromise<ListServiceResponse3, ApiError>`
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listService4(request?: ProxyV1ServiceApi.ListService4Request, options?: RequestOptions): ApiPromise<ListServiceResponseTwilioProxy, ApiError>`
 - **Wire**: `GET /v1/Services`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListServiceResponse3`
+- **Returns**: `ListServiceResponseTwilioProxy`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `ProxyV1ServiceApi.ListService4Request` (3):
@@ -93,11 +93,11 @@ Accessor: `client.proxyV1ServiceApi` · Source: `src/resources/proxy-v1-service-
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ListServiceResponse3` | `listServiceResponse3Schema` | `src/models/list-service-response3.ts` |
+| `ListServiceResponseTwilioProxy` | `listServiceResponseTwilioProxySchema` | `src/models/list-service-response-twilio-proxy.ts` |
 
 ### updateService3
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateService3(request: ProxyV1ServiceApi.UpdateService3Request, options?: RequestOptions): ApiPromise<ProxyV1Service, ApiError>`
 - **Wire**: `POST /v1/Services/{Sid}`
 - **Auth**: `accountSidAuthToken`

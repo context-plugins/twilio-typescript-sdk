@@ -8,7 +8,7 @@ Accessor: `client.verifyV2Bucket` · Source: `src/resources/verify-v2-bucket.ts`
 
 ### createBucket
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createBucket(request: VerifyV2Bucket.CreateBucketRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceRateLimitBucket, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets`
 - **Auth**: `accountSidAuthToken`
@@ -32,7 +32,7 @@ Accessor: `client.verifyV2Bucket` · Source: `src/resources/verify-v2-bucket.ts`
 
 ### deleteBucket
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteBucket(request: VerifyV2Bucket.DeleteBucketRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -51,7 +51,7 @@ Accessor: `client.verifyV2Bucket` · Source: `src/resources/verify-v2-bucket.ts`
 
 ### fetchBucket
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchBucket(request: VerifyV2Bucket.FetchBucketRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceRateLimitBucket, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -73,7 +73,7 @@ Accessor: `client.verifyV2Bucket` · Source: `src/resources/verify-v2-bucket.ts`
 
 ### listBucket
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listBucket(request: VerifyV2Bucket.ListBucketRequest, options?: RequestOptions): ApiPromise<ListBucketResponse, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets`
 - **Auth**: `accountSidAuthToken`
@@ -97,7 +97,7 @@ Accessor: `client.verifyV2Bucket` · Source: `src/resources/verify-v2-bucket.ts`
 
 ### updateBucket
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateBucket(request: VerifyV2Bucket.UpdateBucketRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceRateLimitBucket, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}`
 - **Auth**: `accountSidAuthToken`

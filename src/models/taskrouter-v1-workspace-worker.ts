@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type TaskrouterV1WorkspaceWorker = {
   /**
@@ -49,31 +49,59 @@ export type TaskrouterV1WorkspaceWorker = {
   url?: string | null;
   /** The URLs of related resources. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const taskrouterV1WorkspaceWorkerSchema: Schema<TaskrouterV1WorkspaceWorker> =
-  s.object<TaskrouterV1WorkspaceWorker>({
-    accountSid: s.optionalNullable(s.string()),
-    activityName: s.optionalNullable(s.string()),
-    activitySid: s.optionalNullable(s.string()),
-    attributes: s.optionalNullable(s.string()),
-    available: s.optionalNullable(s.boolean()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateStatusChanged: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    friendlyName: s.optionalNullable(s.string()),
-    sid: s.optionalNullable(s.string()),
-    workspaceSid: s.optionalNullable(s.string()),
-    url: s.optionalNullable(s.string()),
-    links: s.optionalNullable(s.record(s.string(), s.unknown())),
-    _keysMap: {
-      accountSid: "account_sid",
-      activityName: "activity_name",
-      activitySid: "activity_sid",
-      dateCreated: "date_created",
-      dateStatusChanged: "date_status_changed",
-      dateUpdated: "date_updated",
-      friendlyName: "friendly_name",
-      workspaceSid: "workspace_sid",
-    },
+const taskrouterV1WorkspaceWorkerProperties: s.Shape<TaskrouterV1WorkspaceWorker> = {
+  accountSid: s.optionalNullable(s.string()),
+  activityName: s.optionalNullable(s.string()),
+  activitySid: s.optionalNullable(s.string()),
+  attributes: s.optionalNullable(s.string()),
+  available: s.optionalNullable(s.boolean()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateStatusChanged: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  friendlyName: s.optionalNullable(s.string()),
+  sid: s.optionalNullable(s.string()),
+  workspaceSid: s.optionalNullable(s.string()),
+  url: s.optionalNullable(s.string()),
+  links: s.optionalNullable(s.record(s.string(), s.unknown())),
+  _keysMap: {
+    accountSid: "account_sid",
+    activityName: "activity_name",
+    activitySid: "activity_sid",
+    dateCreated: "date_created",
+    dateStatusChanged: "date_status_changed",
+    dateUpdated: "date_updated",
+    friendlyName: "friendly_name",
+    workspaceSid: "workspace_sid",
+  },
+};
+
+export const taskrouterV1WorkspaceWorkerInternalSchema: Schema<TaskrouterV1WorkspaceWorker> =
+  s.object<TaskrouterV1WorkspaceWorker>(taskrouterV1WorkspaceWorkerProperties, {
+    additionalProperties: s.json(),
   });
+
+export const taskrouterV1WorkspaceWorkerSchema: Schema<TaskrouterV1WorkspaceWorker> = s.lazySchema(() =>
+  s.object<TaskrouterV1WorkspaceWorker>(
+    {
+      ...taskrouterV1WorkspaceWorkerProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      activitySid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WK[0-9a-fA-F]{32}$")),
+      ),
+      workspaceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

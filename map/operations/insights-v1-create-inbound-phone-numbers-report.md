@@ -8,8 +8,8 @@ Accessor: `client.insightsV1CreateInboundPhoneNumbersReport` · Source: `src/res
 
 ### createInboundPhoneNumbersReport
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createInboundPhoneNumbersReport(request: InsightsV1CreateInboundPhoneNumbersReport.CreateInboundPhoneNumbersReportRequest, options?: RequestOptions): ApiPromise<InsightsV2CreateReportResponse, ApiError>`
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createInboundPhoneNumbersReport(request?: InsightsV1CreateInboundPhoneNumbersReport.CreateInboundPhoneNumbersReportRequest, options?: RequestOptions): ApiPromise<InsightsV2CreateReportResponse, ApiError>`
 - **Wire**: `POST /v2/Voice/Reports/PhoneNumbers/Inbound`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all

@@ -8,8 +8,8 @@ Accessor: `client.numbersV1BulkEligibilityApi` · Source: `src/resources/numbers
 
 ### createBulkEligibility
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createBulkEligibility(request: NumbersV1BulkEligibilityApi.CreateBulkEligibilityRequest, options?: RequestOptions): ApiPromise<NumbersV1BulkEligibility, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createBulkEligibility(request?: NumbersV1BulkEligibilityApi.CreateBulkEligibilityRequest, options?: RequestOptions): ApiPromise<NumbersV1BulkEligibility, ApiError>`
 - **Wire**: `POST /v1/HostedNumber/Eligibility/Bulk`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/json` — the `body` field, a bare top-level JSON map with no fixed keys. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
@@ -29,7 +29,7 @@ Accessor: `client.numbersV1BulkEligibilityApi` · Source: `src/resources/numbers
 
 ### fetchBulkEligibility
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchBulkEligibility(request: NumbersV1BulkEligibilityApi.FetchBulkEligibilityRequest, options?: RequestOptions): ApiPromise<NumbersV1BulkEligibility, ApiError>`
 - **Wire**: `GET /v1/HostedNumber/Eligibility/Bulk/{RequestId}`
 - **Auth**: `accountSidAuthToken`

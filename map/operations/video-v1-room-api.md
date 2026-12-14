@@ -8,8 +8,8 @@ Accessor: `client.videoV1RoomApi` · Source: `src/resources/video-v1-room-api.ts
 
 ### createRoom
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createRoom(request: VideoV1RoomApi.CreateRoomRequest, options?: RequestOptions): ApiPromise<VideoV1Room, ApiError>`
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createRoom(request?: VideoV1RoomApi.CreateRoomRequest, options?: RequestOptions): ApiPromise<VideoV1Room, ApiError>`
 - **Wire**: `POST /v1/Rooms`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/x-www-form-urlencoded;charset=UTF-8` — every field marked `form`
@@ -25,13 +25,13 @@ Accessor: `client.videoV1RoomApi` · Source: `src/resources/video-v1-room-api.ts
 | `type` | `form` | `Type` | `RoomEnumRoomType` | no |
 | `uniqueName` | `form` | `UniqueName` | `string` | no |
 | `statusCallback` | `form` | `StatusCallback` | `string` | no |
-| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `AmdStatusCallbackMethod` | no |
+| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethodCreateRoom` | no |
 | `maxParticipants` | `form` | `MaxParticipants` | `number` | no |
 | `recordParticipantsOnConnect` | `form` | `RecordParticipantsOnConnect` | `boolean` | no |
 | `transcribeParticipantsOnConnect` | `form` | `TranscribeParticipantsOnConnect` | `boolean` | no |
 | `videoCodecs` | `form` | `VideoCodecs` | `RoomEnumVideoCodec[]` | no |
 | `mediaRegion` | `form` | `MediaRegion` | `string` | no |
-| `recordingRules` | `form` | `RecordingRules` | `Record<string, unknown>` | no |
+| `recordingRules` | `form` | `RecordingRules` | `unknown` | no |
 | `transcriptionsConfiguration` | `form` | `TranscriptionsConfiguration` | `Record<string, unknown>` | no |
 | `audioOnly` | `form` | `AudioOnly` | `boolean` | no |
 | `maxParticipantDuration` | `form` | `MaxParticipantDuration` | `number` | no |
@@ -42,13 +42,13 @@ Accessor: `client.videoV1RoomApi` · Source: `src/resources/video-v1-room-api.ts
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `RoomEnumRoomType` | `roomEnumRoomTypeSchema` | `src/models/room-enum-room-type.ts` |
-| `AmdStatusCallbackMethod` | `amdStatusCallbackMethodSchema` | `src/models/amd-status-callback-method.ts` |
+| `StatusCallbackMethodCreateRoom` | `statusCallbackMethodCreateRoomSchema` | `src/models/status-callback-method-create-room.ts` |
 | `RoomEnumVideoCodec` | `roomEnumVideoCodecSchema` | `src/models/room-enum-video-codec.ts` |
 | `VideoV1Room` | `videoV1RoomSchema` | `src/models/video-v1-room.ts` |
 
 ### fetchRoom
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchRoom(request: VideoV1RoomApi.FetchRoomRequest, options?: RequestOptions): ApiPromise<VideoV1Room, ApiError>`
 - **Wire**: `GET /v1/Rooms/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -68,8 +68,8 @@ Accessor: `client.videoV1RoomApi` · Source: `src/resources/video-v1-room-api.ts
 
 ### listRoom
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listRoom(request: VideoV1RoomApi.ListRoomRequest, options?: RequestOptions): ApiPromise<ListRoomResponse, ApiError>`
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listRoom(request?: VideoV1RoomApi.ListRoomRequest, options?: RequestOptions): ApiPromise<ListRoomResponse, ApiError>`
 - **Wire**: `GET /v1/Rooms`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -80,7 +80,7 @@ Accessor: `client.videoV1RoomApi` · Source: `src/resources/video-v1-room-api.ts
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `status` | `query` | `Status` | `RecordingTranscriptionEnumStatus` | no |
+| `status` | `query` | `Status` | `RoomEnumRoomStatus` | no |
 | `uniqueName` | `query` | `UniqueName` | `string` | no |
 | `dateCreatedAfter` | `query` | `DateCreatedAfter` | `Date` (date-time) | no |
 | `dateCreatedBefore` | `query` | `DateCreatedBefore` | `Date` (date-time) | no |
@@ -90,12 +90,12 @@ Accessor: `client.videoV1RoomApi` · Source: `src/resources/video-v1-room-api.ts
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `RecordingTranscriptionEnumStatus` | `recordingTranscriptionEnumStatusSchema` | `src/models/recording-transcription-enum-status.ts` |
+| `RoomEnumRoomStatus` | `roomEnumRoomStatusSchema` | `src/models/room-enum-room-status.ts` |
 | `ListRoomResponse` | `listRoomResponseSchema` | `src/models/list-room-response.ts` |
 
 ### updateRoom
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateRoom(request: VideoV1RoomApi.UpdateRoomRequest, options?: RequestOptions): ApiPromise<VideoV1Room, ApiError>`
 - **Wire**: `POST /v1/Rooms/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -109,10 +109,10 @@ Accessor: `client.videoV1RoomApi` · Source: `src/resources/video-v1-room-api.ts
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `sid` | `path` | `Sid` | `string` | yes |
-| `status` | `form` | `Status` | `RecordingTranscriptionEnumStatus` | yes |
+| `status` | `form` | `Status` | `RoomEnumRoomStatus` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `RecordingTranscriptionEnumStatus` | `recordingTranscriptionEnumStatusSchema` | `src/models/recording-transcription-enum-status.ts` |
+| `RoomEnumRoomStatus` | `roomEnumRoomStatusSchema` | `src/models/room-enum-room-status.ts` |
 | `VideoV1Room` | `videoV1RoomSchema` | `src/models/video-v1-room.ts` |
 

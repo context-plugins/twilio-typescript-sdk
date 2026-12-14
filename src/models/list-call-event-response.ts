@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   apiV2010AccountCallCallEventSchema,
   type ApiV2010AccountCallCallEvent,
@@ -15,9 +15,11 @@ export type ListCallEventResponse = {
   start?: number;
   uri?: string;
   events?: ApiV2010AccountCallCallEvent[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const listCallEventResponseSchema: Schema<ListCallEventResponse> = s.object<ListCallEventResponse>({
+const listCallEventResponseProperties: s.Shape<ListCallEventResponse> = {
   end: s.optional(s.int()),
   firstPageUri: s.optional(s.string()),
   nextPageUri: s.optionalNullable(s.string()),
@@ -33,4 +35,20 @@ export const listCallEventResponseSchema: Schema<ListCallEventResponse> = s.obje
     pageSize: "page_size",
     previousPageUri: "previous_page_uri",
   },
-});
+};
+
+export const listCallEventResponseInternalSchema: Schema<ListCallEventResponse> =
+  s.object<ListCallEventResponse>(listCallEventResponseProperties, { additionalProperties: s.json() });
+
+export const listCallEventResponseSchema: Schema<ListCallEventResponse> = s.lazySchema(() =>
+  s.object<ListCallEventResponse>(
+    {
+      ...listCallEventResponseProperties,
+      firstPageUri: s.optional(s.string().check(s.url())),
+      nextPageUri: s.optionalNullable(s.string().check(s.url())),
+      previousPageUri: s.optionalNullable(s.string().check(s.url())),
+      uri: s.optional(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

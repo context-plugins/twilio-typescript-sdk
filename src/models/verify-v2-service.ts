@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type VerifyV2Service = {
   /** The unique string that we created to identify the Service resource. */
@@ -47,12 +47,12 @@ export type VerifyV2Service = {
    */
   customCodeEnabled?: boolean | null;
   /** Configurations for the Push factors (channel) created under this Service. */
-  push?: Record<string, unknown> | null;
+  push?: unknown;
   /** Configurations for the TOTP factors (channel) created under this Service. */
-  totp?: Record<string, unknown> | null;
+  totp?: unknown;
   defaultTemplateSid?: string | null;
-  whatsapp?: Record<string, unknown> | null;
-  passkeys?: Record<string, unknown> | null;
+  whatsapp?: unknown;
+  passkeys?: unknown;
   /**
    * Whether to allow verifications from the service to reach the stream-events sinks if configured
    */
@@ -71,9 +71,11 @@ export type VerifyV2Service = {
   url?: string | null;
   /** The URLs of related resources. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const verifyV2ServiceSchema: Schema<VerifyV2Service> = s.object<VerifyV2Service>({
+const verifyV2ServiceProperties: s.Shape<VerifyV2Service> = {
   sid: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
   friendlyName: s.optionalNullable(s.string()),
@@ -85,11 +87,11 @@ export const verifyV2ServiceSchema: Schema<VerifyV2Service> = s.object<VerifyV2S
   ttsName: s.optionalNullable(s.string()),
   doNotShareWarningEnabled: s.optionalNullable(s.boolean()),
   customCodeEnabled: s.optionalNullable(s.boolean()),
-  push: s.optionalNullable(s.record(s.string(), s.unknown())),
-  totp: s.optionalNullable(s.record(s.string(), s.unknown())),
+  push: s.optional(s.unknown()),
+  totp: s.optional(s.unknown()),
   defaultTemplateSid: s.optionalNullable(s.string()),
-  whatsapp: s.optionalNullable(s.record(s.string(), s.unknown())),
-  passkeys: s.optionalNullable(s.record(s.string(), s.unknown())),
+  whatsapp: s.optional(s.unknown()),
+  passkeys: s.optional(s.unknown()),
   verifyEventSubscriptionEnabled: s.optionalNullable(s.boolean()),
   dateCreated: s.optionalNullable(s.dateTime()),
   dateUpdated: s.optionalNullable(s.dateTime()),
@@ -111,4 +113,28 @@ export const verifyV2ServiceSchema: Schema<VerifyV2Service> = s.object<VerifyV2S
     dateCreated: "date_created",
     dateUpdated: "date_updated",
   },
-});
+};
+
+export const verifyV2ServiceInternalSchema: Schema<VerifyV2Service> = s.object<VerifyV2Service>(
+  verifyV2ServiceProperties,
+  { additionalProperties: s.json() },
+);
+
+export const verifyV2ServiceSchema: Schema<VerifyV2Service> = s.lazySchema(() =>
+  s.object<VerifyV2Service>(
+    {
+      ...verifyV2ServiceProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      defaultTemplateSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HJ[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

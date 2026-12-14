@@ -8,7 +8,7 @@ Accessor: `client.taskrouterV1WorkerChannel` · Source: `src/resources/taskroute
 
 ### fetchWorkerChannel
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchWorkerChannel(request: TaskrouterV1WorkerChannel.FetchWorkerChannelRequest, options?: RequestOptions): ApiPromise<TaskrouterV1WorkspaceWorkerWorkerChannel, ApiError>`
 - **Wire**: `GET /v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Channels/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.taskrouterV1WorkerChannel` · Source: `src/resources/taskroute
 
 ### listWorkerChannel
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listWorkerChannel(request: TaskrouterV1WorkerChannel.ListWorkerChannelRequest, options?: RequestOptions): ApiPromise<ListWorkerChannelResponse, ApiError>`
 - **Wire**: `GET /v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Channels`
 - **Auth**: `accountSidAuthToken`
@@ -54,7 +54,7 @@ Accessor: `client.taskrouterV1WorkerChannel` · Source: `src/resources/taskroute
 
 ### updateWorkerChannel
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateWorkerChannel(request: TaskrouterV1WorkerChannel.UpdateWorkerChannelRequest, options?: RequestOptions): ApiPromise<TaskrouterV1WorkspaceWorkerWorkerChannel, ApiError>`
 - **Wire**: `POST /v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Channels/{Sid}`
 - **Auth**: `accountSidAuthToken`

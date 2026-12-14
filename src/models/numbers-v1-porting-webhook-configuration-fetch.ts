@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type NumbersV1PortingWebhookConfigurationFetch = {
   /** The URL of the webhook configuration request */
@@ -24,10 +24,12 @@ export type NumbersV1PortingWebhookConfigurationFetch = {
   portInTargetDateCreated?: Date | null;
   /** Creation date for the port out webhook configuration */
   portOutTargetDateCreated?: Date | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV1PortingWebhookConfigurationFetchSchema: Schema<NumbersV1PortingWebhookConfigurationFetch> =
-  s.object<NumbersV1PortingWebhookConfigurationFetch>({
+const numbersV1PortingWebhookConfigurationFetchProperties: s.Shape<NumbersV1PortingWebhookConfigurationFetch> =
+  {
     url: s.optionalNullable(s.string()),
     portInTargetUrl: s.optionalNullable(s.string()),
     portOutTargetUrl: s.optionalNullable(s.string()),
@@ -41,4 +43,22 @@ export const numbersV1PortingWebhookConfigurationFetchSchema: Schema<NumbersV1Po
       portInTargetDateCreated: "port_in_target_date_created",
       portOutTargetDateCreated: "port_out_target_date_created",
     },
+  };
+
+export const numbersV1PortingWebhookConfigurationFetchInternalSchema: Schema<NumbersV1PortingWebhookConfigurationFetch> =
+  s.object<NumbersV1PortingWebhookConfigurationFetch>(numbersV1PortingWebhookConfigurationFetchProperties, {
+    additionalProperties: s.json(),
   });
+
+export const numbersV1PortingWebhookConfigurationFetchSchema: Schema<NumbersV1PortingWebhookConfigurationFetch> =
+  s.lazySchema(() =>
+    s.object<NumbersV1PortingWebhookConfigurationFetch>(
+      {
+        ...numbersV1PortingWebhookConfigurationFetchProperties,
+        url: s.optionalNullable(s.string().check(s.url())),
+        portInTargetUrl: s.optionalNullable(s.string().check(s.url())),
+        portOutTargetUrl: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

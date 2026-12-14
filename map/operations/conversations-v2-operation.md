@@ -8,14 +8,14 @@ Accessor: `client.conversationsV2Operation` · Source: `src/resources/conversati
 
 ### fetchOperationStatus
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchOperationStatus(request: ConversationsV2Operation.FetchOperationStatusRequest, options?: RequestOptions): ApiPromise<ConversationsV2OperationStatus, ConversationsV2Operation.FetchOperationStatusError>`
 - **Wire**: `GET /v2/ControlPlane/Operations/{Sid}`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `ConversationsV2OperationStatus`
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `ConversationsV2Operation.FetchOperationStatusError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [400] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error12"` [404] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error13"` [429] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error14"` [500] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error15"` [503] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"badRequestModel"` [400] `BadRequestModel` · `"notFoundModel"` [404] `NotFoundModel` · `"tooManyRequestsModel"` [429] `TooManyRequestsModel` · `"internalServerErrorModel"` [500] `InternalServerErrorModel` · `"serviceUnavailableModel"` [503] `ServiceUnavailableModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `ConversationsV2Operation.FetchOperationStatusRequest` (1):
 
@@ -26,5 +26,9 @@ Accessor: `client.conversationsV2Operation` · Source: `src/resources/conversati
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ConversationsV2OperationStatus` | `conversationsV2OperationStatusSchema` | `src/models/conversations-v2-operation-status.ts` |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `BadRequestModel` | `badRequestModelSchema` | `src/models/bad-request-model.ts` |
+| `NotFoundModel` | `notFoundModelSchema` | `src/models/not-found-model.ts` |
+| `TooManyRequestsModel` | `tooManyRequestsModelSchema` | `src/models/too-many-requests-model.ts` |
+| `InternalServerErrorModel` | `internalServerErrorModelSchema` | `src/models/internal-server-error-model.ts` |
+| `ServiceUnavailableModel` | `serviceUnavailableModelSchema` | `src/models/service-unavailable-model.ts` |
 

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type SyncV1ServiceSyncMap = {
   /** The unique string that we created to identify the Sync Map resource. */
@@ -47,9 +47,11 @@ export type SyncV1ServiceSyncMap = {
    * API, the value is `system`.
    */
   createdBy?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const syncV1ServiceSyncMapSchema: Schema<SyncV1ServiceSyncMap> = s.object<SyncV1ServiceSyncMap>({
+const syncV1ServiceSyncMapProperties: s.Shape<SyncV1ServiceSyncMap> = {
   sid: s.optionalNullable(s.string()),
   uniqueName: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
@@ -70,4 +72,26 @@ export const syncV1ServiceSyncMapSchema: Schema<SyncV1ServiceSyncMap> = s.object
     dateUpdated: "date_updated",
     createdBy: "created_by",
   },
-});
+};
+
+export const syncV1ServiceSyncMapInternalSchema: Schema<SyncV1ServiceSyncMap> =
+  s.object<SyncV1ServiceSyncMap>(syncV1ServiceSyncMapProperties, { additionalProperties: s.json() });
+
+export const syncV1ServiceSyncMapSchema: Schema<SyncV1ServiceSyncMap> = s.lazySchema(() =>
+  s.object<SyncV1ServiceSyncMap>(
+    {
+      ...syncV1ServiceSyncMapProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MP[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      serviceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

@@ -8,7 +8,7 @@ Accessor: `client.taskrouterV1TaskQueueStatistics` · Source: `src/resources/tas
 
 ### fetchTaskQueueStatistics
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchTaskQueueStatistics(request: TaskrouterV1TaskQueueStatistics.FetchTaskQueueStatisticsRequest, options?: RequestOptions): ApiPromise<TaskrouterV1WorkspaceTaskQueueTaskQueueStatistics, ApiError>`
 - **Wire**: `GET /v1/Workspaces/{WorkspaceSid}/TaskQueues/{TaskQueueSid}/Statistics`
 - **Auth**: `accountSidAuthToken`

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { accountEnumStatusSchema, type AccountEnumStatus } from "./account-enum-status.js";
 import { accountEnumTypeSchema, type AccountEnumType } from "./account-enum-type.js";
 
@@ -32,9 +32,11 @@ export type ApiV2010Account = {
   type?: AccountEnumType;
   /** The URI for this resource, relative to `https://api.twilio.com` */
   uri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountSchema: Schema<ApiV2010Account> = s.object<ApiV2010Account>({
+const apiV2010AccountProperties: s.Shape<ApiV2010Account> = {
   authToken: s.optionalNullable(s.string()),
   dateCreated: s.optionalNullable(s.string()),
   dateUpdated: s.optionalNullable(s.string()),
@@ -53,4 +55,24 @@ export const apiV2010AccountSchema: Schema<ApiV2010Account> = s.object<ApiV2010A
     ownerAccountSid: "owner_account_sid",
     subresourceUris: "subresource_uris",
   },
-});
+};
+
+export const apiV2010AccountInternalSchema: Schema<ApiV2010Account> = s.object<ApiV2010Account>(
+  apiV2010AccountProperties,
+  { additionalProperties: s.json() },
+);
+
+export const apiV2010AccountSchema: Schema<ApiV2010Account> = s.lazySchema(() =>
+  s.object<ApiV2010Account>(
+    {
+      ...apiV2010AccountProperties,
+      ownerAccountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

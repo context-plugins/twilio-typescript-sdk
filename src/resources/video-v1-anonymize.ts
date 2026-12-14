@@ -6,7 +6,7 @@ import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
-  videoV1RoomRoomParticipantRoomParticipantAnonymizeSchema,
+  videoV1RoomRoomParticipantRoomParticipantAnonymizeInternalSchema,
   type VideoV1RoomRoomParticipantRoomParticipantAnonymize,
 } from "../models/video-v1-room-room-participant-room-participant-anonymize.js";
 import type { Servers } from "../servers.js";
@@ -29,7 +29,7 @@ export class VideoV1Anonymize {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default6("/v1/Rooms/{RoomSid}/Participants/{Sid}/Anonymize"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Rooms/{RoomSid}/Participants/{Sid}/Anonymize"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "RoomSid", value: request.roomSid, schema: s.string() },
@@ -40,7 +40,7 @@ export class VideoV1Anonymize {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: videoV1RoomRoomParticipantRoomParticipantAnonymizeSchema },
+        success: { kind: "json", schema: videoV1RoomRoomParticipantRoomParticipantAnonymizeInternalSchema },
         errorFactory: ApiError,
       },
       options,

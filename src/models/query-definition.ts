@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { filterSchema, type Filter } from "./filter.js";
 import { orderBySchema, type OrderBy } from "./order-by.js";
 
@@ -22,11 +22,16 @@ export type QueryDefinition = {
    * order
    */
   orderBy?: OrderBy[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const queryDefinitionSchema: Schema<QueryDefinition> = s.object<QueryDefinition>({
-  measures: s.optional(s.array(s.string())),
-  dimensions: s.optional(s.array(s.string())),
-  filters: s.optional(s.array(s.lazy(() => filterSchema))),
-  orderBy: s.optional(s.array(s.lazy(() => orderBySchema))),
-});
+export const queryDefinitionSchema: Schema<QueryDefinition> = s.object<QueryDefinition>(
+  {
+    measures: s.optional(s.array(s.string())),
+    dimensions: s.optional(s.array(s.string())),
+    filters: s.optional(s.array(s.lazy(() => filterSchema))),
+    orderBy: s.optional(s.array(s.lazy(() => orderBySchema))),
+  },
+  { additionalProperties: s.json() },
+);

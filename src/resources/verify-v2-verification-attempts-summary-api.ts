@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   verificationAttemptsSummaryEnumChannelsSchema,
   type VerificationAttemptsSummaryEnumChannels,
 } from "../models/verification-attempts-summary-enum-channels.js";
 import {
-  verifyV2VerificationAttemptsSummarySchema,
+  verifyV2VerificationAttemptsSummaryInternalSchema,
   type VerifyV2VerificationAttemptsSummary,
 } from "../models/verify-v2-verification-attempts-summary.js";
 import type { Servers } from "../servers.js";
@@ -40,13 +41,13 @@ export class VerifyV2VerificationAttemptsSummaryApi {
    * could not be obtained
    */
   fetchVerificationAttemptsSummary(
-    request: VerifyV2VerificationAttemptsSummaryApi.FetchVerificationAttemptsSummaryRequest,
+    request: VerifyV2VerificationAttemptsSummaryApi.FetchVerificationAttemptsSummaryRequest = {},
     options?: RequestOptions,
   ): ApiPromise<VerifyV2VerificationAttemptsSummary, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Attempts/Summary"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Attempts/Summary"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -65,7 +66,7 @@ export class VerifyV2VerificationAttemptsSummaryApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: verifyV2VerificationAttemptsSummarySchema },
+        success: { kind: "json", schema: verifyV2VerificationAttemptsSummaryInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -107,4 +108,18 @@ export namespace VerifyV2VerificationAttemptsSummaryApi {
      */
     destinationPrefix?: string;
   };
+
+  export const fetchVerificationAttemptsSummaryRequestSchema: Schema<FetchVerificationAttemptsSummaryRequest> =
+    s.lazySchema(() =>
+      s.object<FetchVerificationAttemptsSummaryRequest>({
+        verifyServiceSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        ),
+        dateCreatedAfter: s.optional(s.dateTime()),
+        dateCreatedBefore: s.optional(s.dateTime()),
+        country: s.optional(s.string()),
+        channel: s.optional(s.lazy(() => verificationAttemptsSummaryEnumChannelsSchema)),
+        destinationPrefix: s.optional(s.string()),
+      }),
+    );
 }

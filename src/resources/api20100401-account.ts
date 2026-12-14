@@ -5,9 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import { accountEnumStatusSchema, type AccountEnumStatus } from "../models/account-enum-status.js";
-import { apiV2010AccountSchema, type ApiV2010Account } from "../models/api-v2010-account.js";
-import { listAccountResponseSchema, type ListAccountResponse } from "../models/list-account-response.js";
+import { apiV2010AccountInternalSchema, type ApiV2010Account } from "../models/api-v2010-account.js";
+import {
+  listAccountResponseInternalSchema,
+  type ListAccountResponse,
+} from "../models/list-account-response.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401Account {
@@ -36,7 +40,7 @@ export class Api20100401Account {
    * could not be obtained
    */
   createAccount(
-    request: Api20100401Account.CreateAccountRequest,
+    request: Api20100401Account.CreateAccountRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ApiV2010Account, ApiError> {
     return this.#rawClient.execute(
@@ -53,7 +57,7 @@ export class Api20100401Account {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSchema },
+        success: { kind: "json", schema: apiV2010AccountInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -89,7 +93,7 @@ export class Api20100401Account {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSchema },
+        success: { kind: "json", schema: apiV2010AccountInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -111,7 +115,7 @@ export class Api20100401Account {
    * could not be obtained
    */
   listAccount(
-    request: Api20100401Account.ListAccountRequest,
+    request: Api20100401Account.ListAccountRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListAccountResponse, ApiError> {
     return this.#rawClient.execute(
@@ -135,7 +139,7 @@ export class Api20100401Account {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listAccountResponseSchema },
+        success: { kind: "json", schema: listAccountResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -181,7 +185,7 @@ export class Api20100401Account {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSchema },
+        success: { kind: "json", schema: apiV2010AccountInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -203,6 +207,12 @@ export namespace Api20100401Account {
     sid: string;
   };
 
+  export const fetchAccountRequestSchema: Schema<FetchAccountRequest> = s.lazySchema(() =>
+    s.object<FetchAccountRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type ListAccountRequest = {
     /** Only return the Account resources with friendly names that exactly match this name. */
     friendlyName?: string;
@@ -221,6 +231,16 @@ export namespace Api20100401Account {
     pageToken?: string;
   };
 
+  export const listAccountRequestSchema: Schema<ListAccountRequest> = s.lazySchema(() =>
+    s.object<ListAccountRequest>({
+      friendlyName: s.optional(s.string()),
+      status: s.optional(s.lazy(() => accountEnumStatusSchema)),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateAccountRequest = {
     /** The Account Sid that uniquely identifies the account to update */
     sid: string;
@@ -229,4 +249,12 @@ export namespace Api20100401Account {
     /** The status of this account. Usually `active`, but can be `suspended` or `closed`. */
     status?: AccountEnumStatus;
   };
+
+  export const updateAccountRequestSchema: Schema<UpdateAccountRequest> = s.lazySchema(() =>
+    s.object<UpdateAccountRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      status: s.optional(s.lazy(() => accountEnumStatusSchema)),
+    }),
+  );
 }

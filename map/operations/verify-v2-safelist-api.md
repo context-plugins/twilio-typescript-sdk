@@ -8,7 +8,7 @@ Accessor: `client.verifyV2SafelistApi` · Source: `src/resources/verify-v2-safel
 
 ### createSafelist
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createSafelist(request: VerifyV2SafelistApi.CreateSafelistRequest, options?: RequestOptions): ApiPromise<VerifyV2Safelist, ApiError>`
 - **Wire**: `POST /v2/SafeList/Numbers`
 - **Auth**: `accountSidAuthToken`
@@ -29,7 +29,7 @@ Accessor: `client.verifyV2SafelistApi` · Source: `src/resources/verify-v2-safel
 
 ### deleteSafelist
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteSafelist(request: VerifyV2SafelistApi.DeleteSafelistRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/SafeList/Numbers/{PhoneNumber}`
 - **Auth**: `accountSidAuthToken`
@@ -46,7 +46,7 @@ Accessor: `client.verifyV2SafelistApi` · Source: `src/resources/verify-v2-safel
 
 ### fetchSafelist
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchSafelist(request: VerifyV2SafelistApi.FetchSafelistRequest, options?: RequestOptions): ApiPromise<VerifyV2Safelist, ApiError>`
 - **Wire**: `GET /v2/SafeList/Numbers/{PhoneNumber}`
 - **Auth**: `accountSidAuthToken`

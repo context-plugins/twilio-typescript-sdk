@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   messagingV2RcsComplianceCountryUpdatePatchResponseSchema,
   type MessagingV2RcsComplianceCountryUpdatePatchResponse,
@@ -14,13 +14,18 @@ export type MessagingV2RcsCompliancePatchUpdateResponse = {
   registrationSid: string;
   /** A list of country-specific compliance details. */
   countries?: MessagingV2RcsComplianceCountryUpdatePatchResponse[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const messagingV2RcsCompliancePatchUpdateResponseSchema: Schema<MessagingV2RcsCompliancePatchUpdateResponse> =
-  s.object<MessagingV2RcsCompliancePatchUpdateResponse>({
-    registrationSid: s.string(),
-    countries: s.optional(s.array(s.lazy(() => messagingV2RcsComplianceCountryUpdatePatchResponseSchema))),
-    _keysMap: {
-      registrationSid: "registration_sid",
+  s.object<MessagingV2RcsCompliancePatchUpdateResponse>(
+    {
+      registrationSid: s.string(),
+      countries: s.optional(s.array(s.lazy(() => messagingV2RcsComplianceCountryUpdatePatchResponseSchema))),
+      _keysMap: {
+        registrationSid: "registration_sid",
+      },
     },
-  });
+    { additionalProperties: s.json() },
+  );

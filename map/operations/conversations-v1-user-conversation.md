@@ -8,7 +8,7 @@ Accessor: `client.conversationsV1UserConversation` · Source: `src/resources/con
 
 ### deleteServiceUserConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteServiceUserConversation(request: ConversationsV1UserConversation.DeleteServiceUserConversationRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}`
 - **Auth**: `accountSidAuthToken`
@@ -27,7 +27,7 @@ Accessor: `client.conversationsV1UserConversation` · Source: `src/resources/con
 
 ### deleteUserConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteUserConversation(request: ConversationsV1UserConversation.DeleteUserConversationRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Users/{UserSid}/Conversations/{ConversationSid}`
 - **Auth**: `accountSidAuthToken`
@@ -45,7 +45,7 @@ Accessor: `client.conversationsV1UserConversation` · Source: `src/resources/con
 
 ### fetchServiceUserConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchServiceUserConversation(request: ConversationsV1UserConversation.FetchServiceUserConversationRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceUserServiceUserConversation, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}`
 - **Auth**: `accountSidAuthToken`
@@ -67,7 +67,7 @@ Accessor: `client.conversationsV1UserConversation` · Source: `src/resources/con
 
 ### fetchUserConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchUserConversation(request: ConversationsV1UserConversation.FetchUserConversationRequest, options?: RequestOptions): ApiPromise<ConversationsV1UserUserConversation, ApiError>`
 - **Wire**: `GET /v1/Users/{UserSid}/Conversations/{ConversationSid}`
 - **Auth**: `accountSidAuthToken`
@@ -88,7 +88,7 @@ Accessor: `client.conversationsV1UserConversation` · Source: `src/resources/con
 
 ### listServiceUserConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listServiceUserConversation(request: ConversationsV1UserConversation.ListServiceUserConversationRequest, options?: RequestOptions): ApiPromise<ListServiceUserConversationResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations`
 - **Auth**: `accountSidAuthToken`
@@ -112,7 +112,7 @@ Accessor: `client.conversationsV1UserConversation` · Source: `src/resources/con
 
 ### listUserConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listUserConversation(request: ConversationsV1UserConversation.ListUserConversationRequest, options?: RequestOptions): ApiPromise<ListUserConversationResponse, ApiError>`
 - **Wire**: `GET /v1/Users/{UserSid}/Conversations`
 - **Auth**: `accountSidAuthToken`
@@ -135,7 +135,7 @@ Accessor: `client.conversationsV1UserConversation` · Source: `src/resources/con
 
 ### updateServiceUserConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateServiceUserConversation(request: ConversationsV1UserConversation.UpdateServiceUserConversationRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceUserServiceUserConversation, ApiError>`
 - **Wire**: `POST /v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}`
 - **Auth**: `accountSidAuthToken`
@@ -162,7 +162,7 @@ Accessor: `client.conversationsV1UserConversation` · Source: `src/resources/con
 
 ### updateUserConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateUserConversation(request: ConversationsV1UserConversation.UpdateUserConversationRequest, options?: RequestOptions): ApiPromise<ConversationsV1UserUserConversation, ApiError>`
 - **Wire**: `POST /v1/Users/{UserSid}/Conversations/{ConversationSid}`
 - **Auth**: `accountSidAuthToken`

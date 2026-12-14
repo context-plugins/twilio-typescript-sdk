@@ -8,7 +8,7 @@ Accessor: `client.flexV1PluginApi` · Source: `src/resources/flex-v1-plugin-api.
 
 ### createPlugin
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createPlugin(request: FlexV1PluginApi.CreatePluginRequest, options?: RequestOptions): ApiPromise<FlexV1Plugin, ApiError>`
 - **Wire**: `POST /v1/PluginService/Plugins`
 - **Auth**: `accountSidAuthToken`
@@ -32,7 +32,7 @@ Accessor: `client.flexV1PluginApi` · Source: `src/resources/flex-v1-plugin-api.
 
 ### fetchPlugin
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchPlugin(request: FlexV1PluginApi.FetchPluginRequest, options?: RequestOptions): ApiPromise<FlexV1Plugin, ApiError>`
 - **Wire**: `GET /v1/PluginService/Plugins/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -53,8 +53,8 @@ Accessor: `client.flexV1PluginApi` · Source: `src/resources/flex-v1-plugin-api.
 
 ### listPlugin
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listPlugin(request: FlexV1PluginApi.ListPluginRequest, options?: RequestOptions): ApiPromise<ListPluginResponse, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listPlugin(request?: FlexV1PluginApi.ListPluginRequest, options?: RequestOptions): ApiPromise<ListPluginResponse, ApiError>`
 - **Wire**: `GET /v1/PluginService/Plugins`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -76,7 +76,7 @@ Accessor: `client.flexV1PluginApi` · Source: `src/resources/flex-v1-plugin-api.
 
 ### updatePlugin
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updatePlugin(request: FlexV1PluginApi.UpdatePluginRequest, options?: RequestOptions): ApiPromise<FlexV1Plugin, ApiError>`
 - **Wire**: `POST /v1/PluginService/Plugins/{Sid}`
 - **Auth**: `accountSidAuthToken`

@@ -5,20 +5,28 @@ import {
   type AppleTypingIndicatorRequest,
 } from "../apple-typing-indicator-request.js";
 import {
-  messagingV2WhatsappTypingIndicatorSchema,
-  type MessagingV2WhatsappTypingIndicator,
-} from "../messaging-v2-whatsapp-typing-indicator.js";
+  whatsAppTypingIndicatorRequestInternalSchema,
+  whatsAppTypingIndicatorRequestSchema,
+  type WhatsAppTypingIndicatorRequest,
+} from "../whats-app-typing-indicator-request.js";
 
 /**
  * Request body for sending a typing indicator. The schema varies by channel. Use the `channel`
  * field to determine which properties are required.
  */
 export type TypingIndicatorRequest =
-  | (MessagingV2WhatsappTypingIndicator & { channel: "WHATSAPP" })
+  | (WhatsAppTypingIndicatorRequest & { channel: "WHATSAPP" })
   | (AppleTypingIndicatorRequest & { channel: "APPLE" });
 
-export const typingIndicatorRequestSchema: Schema<TypingIndicatorRequest> =
+export const typingIndicatorRequestInternalSchema: Schema<TypingIndicatorRequest> =
   s.discriminatedUnion<TypingIndicatorRequest>("channel", {
-    WHATSAPP: messagingV2WhatsappTypingIndicatorSchema,
+    WHATSAPP: whatsAppTypingIndicatorRequestInternalSchema,
     APPLE: appleTypingIndicatorRequestSchema,
   });
+
+export const typingIndicatorRequestSchema: Schema<TypingIndicatorRequest> = s.lazySchema(() =>
+  s.discriminatedUnion<TypingIndicatorRequest>("channel", {
+    WHATSAPP: whatsAppTypingIndicatorRequestSchema,
+    APPLE: appleTypingIndicatorRequestSchema,
+  }),
+);

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type FlexV1PluginConfigurationConfiguredPlugin = {
   /**
@@ -43,10 +43,12 @@ export type FlexV1PluginConfigurationConfiguredPlugin = {
   dateCreated?: Date | null;
   /** The absolute URL of the Flex Plugin resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const flexV1PluginConfigurationConfiguredPluginSchema: Schema<FlexV1PluginConfigurationConfiguredPlugin> =
-  s.object<FlexV1PluginConfigurationConfiguredPlugin>({
+const flexV1PluginConfigurationConfiguredPluginProperties: s.Shape<FlexV1PluginConfigurationConfiguredPlugin> =
+  {
     accountSid: s.optionalNullable(s.string()),
     configurationSid: s.optionalNullable(s.string()),
     pluginSid: s.optionalNullable(s.string()),
@@ -75,4 +77,32 @@ export const flexV1PluginConfigurationConfiguredPluginSchema: Schema<FlexV1Plugi
       pluginVersionArchived: "plugin_version_archived",
       dateCreated: "date_created",
     },
+  };
+
+export const flexV1PluginConfigurationConfiguredPluginInternalSchema: Schema<FlexV1PluginConfigurationConfiguredPlugin> =
+  s.object<FlexV1PluginConfigurationConfiguredPlugin>(flexV1PluginConfigurationConfiguredPluginProperties, {
+    additionalProperties: s.json(),
   });
+
+export const flexV1PluginConfigurationConfiguredPluginSchema: Schema<FlexV1PluginConfigurationConfiguredPlugin> =
+  s.lazySchema(() =>
+    s.object<FlexV1PluginConfigurationConfiguredPlugin>(
+      {
+        ...flexV1PluginConfigurationConfiguredPluginProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        configurationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FJ[0-9a-fA-F]{32}$")),
+        ),
+        pluginSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FP[0-9a-fA-F]{32}$")),
+        ),
+        pluginVersionSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FV[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

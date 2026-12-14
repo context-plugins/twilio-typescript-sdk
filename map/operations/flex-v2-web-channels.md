@@ -8,7 +8,7 @@ Accessor: `client.flexV2WebChannels` · Source: `src/resources/flex-v2-web-chann
 
 ### createWebChannel2
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createWebChannel2(request: FlexV2WebChannels.CreateWebChannel2Request, options?: RequestOptions): ApiPromise<FlexV2WebChannel, ApiError>`
 - **Wire**: `POST /v2/WebChats`
 - **Auth**: `accountSidAuthToken`

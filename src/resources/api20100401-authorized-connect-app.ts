@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountAuthorizedConnectAppSchema,
+  apiV2010AccountAuthorizedConnectAppInternalSchema,
   type ApiV2010AccountAuthorizedConnectApp,
 } from "../models/api-v2010-account-authorized-connect-app.js";
 import {
-  listAuthorizedConnectAppResponseSchema,
+  listAuthorizedConnectAppResponseInternalSchema,
   type ListAuthorizedConnectAppResponse,
 } from "../models/list-authorized-connect-app-response.js";
 import type { Servers } from "../servers.js";
@@ -59,7 +60,7 @@ export class Api20100401AuthorizedConnectApp {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountAuthorizedConnectAppSchema },
+        success: { kind: "json", schema: apiV2010AccountAuthorizedConnectAppInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -99,7 +100,7 @@ export class Api20100401AuthorizedConnectApp {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listAuthorizedConnectAppResponseSchema },
+        success: { kind: "json", schema: listAuthorizedConnectAppResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -118,6 +119,14 @@ export namespace Api20100401AuthorizedConnectApp {
     connectAppSid: string;
   };
 
+  export const fetchAuthorizedConnectAppRequestSchema: Schema<FetchAuthorizedConnectAppRequest> =
+    s.lazySchema(() =>
+      s.object<FetchAuthorizedConnectAppRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        connectAppSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CN[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type ListAuthorizedConnectAppRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -133,4 +142,14 @@ export namespace Api20100401AuthorizedConnectApp {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listAuthorizedConnectAppRequestSchema: Schema<ListAuthorizedConnectAppRequest> = s.lazySchema(
+    () =>
+      s.object<ListAuthorizedConnectAppRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+  );
 }

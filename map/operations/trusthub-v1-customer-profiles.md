@@ -8,7 +8,7 @@ Accessor: `client.trusthubV1CustomerProfiles` · Source: `src/resources/trusthub
 
 ### createCustomerProfile
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createCustomerProfile(request: TrusthubV1CustomerProfiles.CreateCustomerProfileRequest, options?: RequestOptions): ApiPromise<TrusthubV1CustomerProfile, ApiError>`
 - **Wire**: `POST /v1/CustomerProfiles`
 - **Auth**: `accountSidAuthToken`
@@ -32,7 +32,7 @@ Accessor: `client.trusthubV1CustomerProfiles` · Source: `src/resources/trusthub
 
 ### deleteCustomerProfile
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteCustomerProfile(request: TrusthubV1CustomerProfiles.DeleteCustomerProfileRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/CustomerProfiles/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -49,7 +49,7 @@ Accessor: `client.trusthubV1CustomerProfiles` · Source: `src/resources/trusthub
 
 ### fetchCustomerProfile
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchCustomerProfile(request: TrusthubV1CustomerProfiles.FetchCustomerProfileRequest, options?: RequestOptions): ApiPromise<TrusthubV1CustomerProfile, ApiError>`
 - **Wire**: `GET /v1/CustomerProfiles/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -69,8 +69,8 @@ Accessor: `client.trusthubV1CustomerProfiles` · Source: `src/resources/trusthub
 
 ### listCustomerProfile
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listCustomerProfile(request: TrusthubV1CustomerProfiles.ListCustomerProfileRequest, options?: RequestOptions): ApiPromise<ListCustomerProfileResponse, ApiError>`
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listCustomerProfile(request?: TrusthubV1CustomerProfiles.ListCustomerProfileRequest, options?: RequestOptions): ApiPromise<ListCustomerProfileResponse, ApiError>`
 - **Wire**: `GET /v1/CustomerProfiles`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -95,7 +95,7 @@ Accessor: `client.trusthubV1CustomerProfiles` · Source: `src/resources/trusthub
 
 ### updateCustomerProfile
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateCustomerProfile(request: TrusthubV1CustomerProfiles.UpdateCustomerProfileRequest, options?: RequestOptions): ApiPromise<TrusthubV1CustomerProfile, ApiError>`
 - **Wire**: `POST /v1/CustomerProfiles/{Sid}`
 - **Auth**: `accountSidAuthToken`

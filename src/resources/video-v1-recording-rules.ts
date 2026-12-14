@@ -6,7 +6,7 @@ import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
-  videoV1RoomRoomRecordingRuleSchema,
+  videoV1RoomRoomRecordingRuleInternalSchema,
   type VideoV1RoomRoomRecordingRule,
 } from "../models/video-v1-room-room-recording-rule.js";
 import type { Servers } from "../servers.js";
@@ -43,7 +43,7 @@ export class VideoV1RecordingRules {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6("/v1/Rooms/{RoomSid}/RecordingRules"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Rooms/{RoomSid}/RecordingRules"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "RoomSid", value: request.roomSid, schema: s.string() }],
         query: [],
@@ -51,7 +51,7 @@ export class VideoV1RecordingRules {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: videoV1RoomRoomRecordingRuleSchema },
+        success: { kind: "json", schema: videoV1RoomRoomRecordingRuleInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -79,20 +79,18 @@ export class VideoV1RecordingRules {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default6("/v1/Rooms/{RoomSid}/RecordingRules"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Rooms/{RoomSid}/RecordingRules"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "RoomSid", value: request.roomSid, schema: s.string() }],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: {
           kind: "formUrlEncoded",
-          value: [
-            { name: "Rules", value: request.rules, schema: s.optional(s.record(s.string(), s.unknown())) },
-          ],
+          value: [{ name: "Rules", value: request.rules, schema: s.optional(s.unknown()) }],
         },
       },
       {
-        success: { kind: "json", schema: videoV1RoomRoomRecordingRuleSchema },
+        success: { kind: "json", schema: videoV1RoomRoomRecordingRuleInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -110,6 +108,6 @@ export namespace VideoV1RecordingRules {
     /** The SID of the Room resource where the recording rules to update apply. */
     roomSid: string;
     /** A JSON-encoded array of recording rules. */
-    rules?: Record<string, unknown>;
+    rules?: unknown;
   };
 }

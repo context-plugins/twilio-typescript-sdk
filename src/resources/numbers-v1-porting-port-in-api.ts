@@ -5,15 +5,16 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   listPortInRequestsResponseSchema,
   type ListPortInRequestsResponse,
 } from "../models/list-port-in-requests-response.js";
 import {
-  numbersV1PortingPortInSchema,
+  numbersV1PortingPortInInternalSchema,
   type NumbersV1PortingPortIn,
 } from "../models/numbers-v1-porting-port-in.js";
-import { portInRequestSchema, type PortInRequest } from "../models/port-in-request.js";
+import { portInRequestInternalSchema, type PortInRequest } from "../models/port-in-request.js";
 import type { Servers } from "../servers.js";
 
 export class NumbersV1PortingPortInApi {
@@ -48,15 +49,15 @@ export class NumbersV1PortingPortInApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v1/Porting/PortIn"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v1/Porting/PortIn"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: portInRequestSchema },
+        body: { kind: "json", value: request.body, schema: portInRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: numbersV1PortingPortInSchema },
+        success: { kind: "json", schema: numbersV1PortingPortInInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -84,7 +85,7 @@ export class NumbersV1PortingPortInApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default5("/v1/Porting/PortIn/{PortInRequestSid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v1/Porting/PortIn/{PortInRequestSid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "PortInRequestSid", value: request.portInRequestSid, schema: s.string() }],
         query: [],
@@ -120,7 +121,7 @@ export class NumbersV1PortingPortInApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v1/Porting/PortIn/{PortInRequestSid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v1/Porting/PortIn/{PortInRequestSid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "PortInRequestSid", value: request.portInRequestSid, schema: s.string() }],
         query: [],
@@ -128,7 +129,7 @@ export class NumbersV1PortingPortInApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: numbersV1PortingPortInSchema },
+        success: { kind: "json", schema: numbersV1PortingPortInInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -150,13 +151,13 @@ export class NumbersV1PortingPortInApi {
    * could not be obtained
    */
   listPortInRequests(
-    request: NumbersV1PortingPortInApi.ListPortInRequestsRequest,
+    request: NumbersV1PortingPortInApi.ListPortInRequestsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListPortInRequestsResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v1/Porting/PortIn/PortInRequests"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v1/Porting/PortIn/PortInRequests"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -189,10 +190,22 @@ export namespace NumbersV1PortingPortInApi {
     portInRequestSid: string;
   };
 
+  export const deletePortingPortInRequestSchema: Schema<DeletePortingPortInRequest> = s.lazySchema(() =>
+    s.object<DeletePortingPortInRequest>({
+      portInRequestSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KW[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchPortingPortInRequest = {
     /** The SID of the Port In request. This is a unique identifier of the port in request. */
     portInRequestSid: string;
   };
+
+  export const fetchPortingPortInRequestSchema: Schema<FetchPortingPortInRequest> = s.lazySchema(() =>
+    s.object<FetchPortingPortInRequest>({
+      portInRequestSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KW[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListPortInRequestsRequest = {
     /** Page start token, if null then it will start from the beginning */
@@ -208,4 +221,15 @@ export namespace NumbersV1PortingPortInApi {
     /** Find all created after a certain date */
     createdAfter?: string;
   };
+
+  export const listPortInRequestsRequestSchema: Schema<ListPortInRequestsRequest> = s.lazySchema(() =>
+    s.object<ListPortInRequestsRequest>({
+      token: s.optional(s.string()),
+      size: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 20),
+      portInRequestSid: s.optional(s.string()),
+      portInRequestStatus: s.optional(s.string()),
+      createdBefore: s.optional(s.string()),
+      createdAfter: s.optional(s.string()),
+    }),
+  );
 }

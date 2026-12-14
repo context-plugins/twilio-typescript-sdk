@@ -8,7 +8,7 @@ Accessor: `client.studioV1EngagementContext` · Source: `src/resources/studio-v1
 
 ### fetchEngagementContext
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchEngagementContext(request: StudioV1EngagementContext.FetchEngagementContextRequest, options?: RequestOptions): ApiPromise<StudioV1FlowEngagementEngagementContext, ApiError>`
 - **Wire**: `GET /v1/Flows/{FlowSid}/Engagements/{EngagementSid}/Context`
 - **Auth**: `accountSidAuthToken`

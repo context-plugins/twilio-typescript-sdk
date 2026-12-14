@@ -8,7 +8,7 @@ Accessor: `client.messagingV1PhoneNumber` · Source: `src/resources/messaging-v1
 
 ### createPhoneNumber
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createPhoneNumber(request: MessagingV1PhoneNumber.CreatePhoneNumberRequest, options?: RequestOptions): ApiPromise<MessagingV1ServicePhoneNumber, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/PhoneNumbers`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.messagingV1PhoneNumber` · Source: `src/resources/messaging-v1
 
 ### deletePhoneNumber
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deletePhoneNumber(request: MessagingV1PhoneNumber.DeletePhoneNumberRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/PhoneNumbers/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -48,7 +48,7 @@ Accessor: `client.messagingV1PhoneNumber` · Source: `src/resources/messaging-v1
 
 ### fetchPhoneNumber
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchPhoneNumber(request: MessagingV1PhoneNumber.FetchPhoneNumberRequest, options?: RequestOptions): ApiPromise<MessagingV1ServicePhoneNumber, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/PhoneNumbers/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -69,7 +69,7 @@ Accessor: `client.messagingV1PhoneNumber` · Source: `src/resources/messaging-v1
 
 ### listPhoneNumber
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listPhoneNumber(request: MessagingV1PhoneNumber.ListPhoneNumberRequest, options?: RequestOptions): ApiPromise<ListPhoneNumberResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/PhoneNumbers`
 - **Auth**: `accountSidAuthToken`

@@ -5,10 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import {
-  amdStatusCallbackMethodSchema,
-  type AmdStatusCallbackMethod,
-} from "../models/amd-status-callback-method.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   compositionEnumFormatSchema,
   type CompositionEnumFormat,
@@ -18,10 +15,14 @@ import {
   type CompositionEnumStatus,
 } from "../models/composition-enum-status.js";
 import {
-  listCompositionResponseSchema,
+  listCompositionResponseInternalSchema,
   type ListCompositionResponse,
 } from "../models/list-composition-response.js";
-import { videoV1CompositionSchema, type VideoV1Composition } from "../models/video-v1-composition.js";
+import {
+  statusCallbackMethodVariantXpqrofSchema,
+  type StatusCallbackMethodVariantXpqrof,
+} from "../models/status-callback-method-variant-xpqrof.js";
+import { videoV1CompositionInternalSchema, type VideoV1Composition } from "../models/video-v1-composition.js";
 import type { Servers } from "../servers.js";
 
 export class VideoV1CompositionApi {
@@ -53,7 +54,7 @@ export class VideoV1CompositionApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default6("/v1/Compositions"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Compositions"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -62,11 +63,7 @@ export class VideoV1CompositionApi {
           kind: "formUrlEncoded",
           value: [
             { name: "RoomSid", value: request.roomSid, schema: s.string() },
-            {
-              name: "VideoLayout",
-              value: request.videoLayout,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "VideoLayout", value: request.videoLayout, schema: s.optional(s.unknown()) },
             { name: "AudioSources", value: request.audioSources, schema: s.optional(s.array(s.string())) },
             {
               name: "AudioSourcesExcluded",
@@ -83,14 +80,14 @@ export class VideoV1CompositionApi {
             {
               name: "StatusCallbackMethod",
               value: request.statusCallbackMethod,
-              schema: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+              schema: s.optional(s.lazy(() => statusCallbackMethodVariantXpqrofSchema)),
             },
             { name: "Trim", value: request.trim, schema: s.optional(s.boolean()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: videoV1CompositionSchema },
+        success: { kind: "json", schema: videoV1CompositionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -118,7 +115,7 @@ export class VideoV1CompositionApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default6("/v1/Compositions/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Compositions/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -154,7 +151,7 @@ export class VideoV1CompositionApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6("/v1/Compositions/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Compositions/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -162,7 +159,7 @@ export class VideoV1CompositionApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: videoV1CompositionSchema },
+        success: { kind: "json", schema: videoV1CompositionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -184,13 +181,13 @@ export class VideoV1CompositionApi {
    * could not be obtained
    */
   listComposition(
-    request: VideoV1CompositionApi.ListCompositionRequest,
+    request: VideoV1CompositionApi.ListCompositionRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListCompositionResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6("/v1/Compositions"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Compositions"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -210,7 +207,7 @@ export class VideoV1CompositionApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listCompositionResponseSchema },
+        success: { kind: "json", schema: listCompositionResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -229,7 +226,7 @@ export namespace VideoV1CompositionApi {
      * for more info. Please, be aware that either video_layout or audio_sources have to be provided
      * to get a valid creation request
      */
-    videoLayout?: Record<string, unknown>;
+    videoLayout?: unknown;
     /**
      * An array of track names from the same group room to merge into the new composition. Can
      * include zero or more track names. The new composition includes all audio sources specified in
@@ -287,7 +284,7 @@ export namespace VideoV1CompositionApi {
      * The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the
      * default is `POST`.
      */
-    statusCallbackMethod?: AmdStatusCallbackMethod;
+    statusCallbackMethod?: StatusCallbackMethodVariantXpqrof;
     /**
      * Whether to clip the intervals where there is no active media in the composition. The default
      * is `true`. Compositions with `trim` enabled are shorter when the Room is created and no
@@ -299,15 +296,41 @@ export namespace VideoV1CompositionApi {
     trim?: boolean;
   };
 
+  export const createCompositionRequestSchema: Schema<CreateCompositionRequest> = s.lazySchema(() =>
+    s.object<CreateCompositionRequest>({
+      roomSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RM[0-9a-fA-F]{32}$")),
+      videoLayout: s.optional(s.unknown()),
+      audioSources: s.optional(s.array(s.string())),
+      audioSourcesExcluded: s.optional(s.array(s.string())),
+      resolution: s.optional(s.string()),
+      format: s.optional(s.lazy(() => compositionEnumFormatSchema)),
+      statusCallback: s.optional(s.string().check(s.url())),
+      statusCallbackMethod: s.optional(s.lazy(() => statusCallbackMethodVariantXpqrofSchema)),
+      trim: s.optional(s.boolean()),
+    }),
+  );
+
   export type DeleteCompositionRequest = {
     /** The SID of the Composition resource to delete. */
     sid: string;
   };
 
+  export const deleteCompositionRequestSchema: Schema<DeleteCompositionRequest> = s.lazySchema(() =>
+    s.object<DeleteCompositionRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CJ[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchCompositionRequest = {
     /** The SID of the Composition resource to fetch. */
     sid: string;
   };
+
+  export const fetchCompositionRequestSchema: Schema<FetchCompositionRequest> = s.lazySchema(() =>
+    s.object<FetchCompositionRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CJ[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListCompositionRequest = {
     /**
@@ -331,4 +354,18 @@ export namespace VideoV1CompositionApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listCompositionRequestSchema: Schema<ListCompositionRequest> = s.lazySchema(() =>
+    s.object<ListCompositionRequest>({
+      status: s.optional(s.lazy(() => compositionEnumStatusSchema)),
+      dateCreatedAfter: s.optional(s.dateTime()),
+      dateCreatedBefore: s.optional(s.dateTime()),
+      roomSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RM[0-9a-fA-F]{32}$")),
+      ),
+      pageSize: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 50),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

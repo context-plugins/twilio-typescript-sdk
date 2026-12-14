@@ -8,12 +8,12 @@ Accessor: `client.studioV2ExecutionStepContext` · Source: `src/resources/studio
 
 ### fetchExecutionStepContext2
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `fetchExecutionStepContext2(request: StudioV2ExecutionStepContext.FetchExecutionStepContext2Request, options?: RequestOptions): ApiPromise<StudioV1FlowExecutionExecutionStepExecutionStepContext, ApiError>`
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `fetchExecutionStepContext2(request: StudioV2ExecutionStepContext.FetchExecutionStepContext2Request, options?: RequestOptions): ApiPromise<StudioV2FlowExecutionExecutionStepExecutionStepContext, ApiError>`
 - **Wire**: `GET /v2/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps/{StepSid}/Context`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `StudioV1FlowExecutionExecutionStepExecutionStepContext`
+- **Returns**: `StudioV2FlowExecutionExecutionStepExecutionStepContext`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `StudioV2ExecutionStepContext.FetchExecutionStepContext2Request` (3):
@@ -26,5 +26,5 @@ Accessor: `client.studioV2ExecutionStepContext` · Source: `src/resources/studio
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `StudioV1FlowExecutionExecutionStepExecutionStepContext` | `studioV1FlowExecutionExecutionStepExecutionStepContextSchema` | `src/models/studio-v1-flow-execution-execution-step-execution-step-context.ts` |
+| `StudioV2FlowExecutionExecutionStepExecutionStepContext` | `studioV2FlowExecutionExecutionStepExecutionStepContextSchema` | `src/models/studio-v2-flow-execution-execution-step-execution-step-context.ts` |
 

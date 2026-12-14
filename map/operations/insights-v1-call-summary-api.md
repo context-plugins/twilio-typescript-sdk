@@ -8,7 +8,7 @@ Accessor: `client.insightsV1CallSummaryApi` · Source: `src/resources/insights-v
 
 ### fetchSummary
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchSummary(request: InsightsV1CallSummaryApi.FetchSummaryRequest, options?: RequestOptions): ApiPromise<InsightsV1CallSummary, ApiError>`
 - **Wire**: `GET /v1/Voice/{CallSid}/Summary`
 - **Auth**: `accountSidAuthToken`

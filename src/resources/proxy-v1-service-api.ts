@@ -5,8 +5,12 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { listServiceResponse3Schema, type ListServiceResponse3 } from "../models/list-service-response3.js";
-import { proxyV1ServiceSchema, type ProxyV1Service } from "../models/proxy-v1-service.js";
+import type { Schema } from "../core/validation/schema.js";
+import {
+  listServiceResponseTwilioProxyInternalSchema,
+  type ListServiceResponseTwilioProxy,
+} from "../models/list-service-response-twilio-proxy.js";
+import { proxyV1ServiceInternalSchema, type ProxyV1Service } from "../models/proxy-v1-service.js";
 import {
   serviceEnumGeoMatchLevelSchema,
   type ServiceEnumGeoMatchLevel,
@@ -49,7 +53,7 @@ export class ProxyV1ServiceApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default10("/v1/Services"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -85,7 +89,7 @@ export class ProxyV1ServiceApi {
         },
       },
       {
-        success: { kind: "json", schema: proxyV1ServiceSchema },
+        success: { kind: "json", schema: proxyV1ServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -113,7 +117,7 @@ export class ProxyV1ServiceApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default10("/v1/Services/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -149,7 +153,7 @@ export class ProxyV1ServiceApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default10("/v1/Services/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -157,7 +161,7 @@ export class ProxyV1ServiceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: proxyV1ServiceSchema },
+        success: { kind: "json", schema: proxyV1ServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -181,13 +185,13 @@ export class ProxyV1ServiceApi {
    * could not be obtained
    */
   listService4(
-    request: ProxyV1ServiceApi.ListService4Request,
+    request: ProxyV1ServiceApi.ListService4Request = {},
     options?: RequestOptions,
-  ): ApiPromise<ListServiceResponse3, ApiError> {
+  ): ApiPromise<ListServiceResponseTwilioProxy, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default10("/v1/Services"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -199,7 +203,7 @@ export class ProxyV1ServiceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listServiceResponse3Schema },
+        success: { kind: "json", schema: listServiceResponseTwilioProxyInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -227,7 +231,7 @@ export class ProxyV1ServiceApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default10("/v1/Services/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -263,7 +267,7 @@ export class ProxyV1ServiceApi {
         },
       },
       {
-        success: { kind: "json", schema: proxyV1ServiceSchema },
+        success: { kind: "json", schema: proxyV1ServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -326,10 +330,31 @@ export namespace ProxyV1ServiceApi {
     chatInstanceSid?: string;
   };
 
+  export const createService4RequestSchema: Schema<CreateService4Request> = s.lazySchema(() =>
+    s.object<CreateService4Request>({
+      uniqueName: s.string(),
+      defaultTtl: s.optional(s.int()),
+      callbackUrl: s.optional(s.string().check(s.url())),
+      geoMatchLevel: s.optional(s.lazy(() => serviceEnumGeoMatchLevelSchema)),
+      numberSelectionBehavior: s.optional(s.lazy(() => serviceEnumNumberSelectionBehaviorSchema)),
+      interceptCallbackUrl: s.optional(s.string().check(s.url())),
+      outOfSessionCallbackUrl: s.optional(s.string().check(s.url())),
+      chatInstanceSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      ),
+    }),
+  );
+
   export type DeleteService4Request = {
     /** The Twilio-provided string that uniquely identifies the Service resource to delete. */
     sid: string;
   };
+
+  export const deleteService4RequestSchema: Schema<DeleteService4Request> = s.lazySchema(() =>
+    s.object<DeleteService4Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type FetchService4Request = {
     /** The Twilio-provided string that uniquely identifies the Service resource to fetch. */
@@ -346,6 +371,14 @@ export namespace ProxyV1ServiceApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listService4RequestSchema: Schema<ListService4Request> = s.lazySchema(() =>
+    s.object<ListService4Request>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateService3Request = {
     /** The Twilio-provided string that uniquely identifies the Service resource to update. */
@@ -402,4 +435,20 @@ export namespace ProxyV1ServiceApi {
      */
     chatInstanceSid?: string;
   };
+
+  export const updateService3RequestSchema: Schema<UpdateService3Request> = s.lazySchema(() =>
+    s.object<UpdateService3Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      uniqueName: s.optional(s.string()),
+      defaultTtl: s.optional(s.int()),
+      callbackUrl: s.optional(s.string().check(s.url())),
+      geoMatchLevel: s.optional(s.lazy(() => serviceEnumGeoMatchLevelSchema)),
+      numberSelectionBehavior: s.optional(s.lazy(() => serviceEnumNumberSelectionBehaviorSchema)),
+      interceptCallbackUrl: s.optional(s.string().check(s.url())),
+      outOfSessionCallbackUrl: s.optional(s.string().check(s.url())),
+      chatInstanceSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      ),
+    }),
+  );
 }

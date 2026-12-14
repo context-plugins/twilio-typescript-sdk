@@ -8,7 +8,7 @@ Accessor: `client.numbersV3HostedNumbersHostedNumberOrderApi` · Source: `src/re
 
 ### createHostedNumbersHostedNumberOrder
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createHostedNumbersHostedNumberOrder(request: NumbersV3HostedNumbersHostedNumberOrderApi.CreateHostedNumbersHostedNumberOrderRequestParams, options?: RequestOptions): ApiPromise<NumbersV3HostedNumbersHostedNumberOrder, ApiError>`
 - **Wire**: `POST /v3/HostedNumbers/HostedNumberOrders`
 - **Auth**: `accountSidAuthToken`
@@ -28,20 +28,22 @@ Accessor: `client.numbersV3HostedNumbersHostedNumberOrderApi` · Source: `src/re
 | `uniqueName` | `form` | `string` | no |
 | `ccEmails` | `form` | `string[]` | no |
 | `smsUrl` | `form` | `string` | no |
-| `smsMethod` | `form` | `AmdStatusCallbackMethod` | no |
+| `smsMethod` | `form` | `SmsMethodTwilioNumbers` | no |
 | `smsFallbackUrl` | `form` | `string` | no |
-| `smsFallbackMethod` | `form` | `AmdStatusCallbackMethod` | no |
+| `smsFallbackMethod` | `form` | `SmsFallbackMethodTwilioNumbers` | no |
 | `statusCallbackUrl` | `form` | `string` | no |
-| `statusCallbackMethod` | `form` | `AmdStatusCallbackMethod` | no |
+| `statusCallbackMethod` | `form` | `StatusCallbackMethodTwilioNumbers` | no |
 | `smsApplicationSid` | `form` | `string` | no |
 | `addressSid` | `form` | `string` | no |
 | `email` | `form` | `string` | no |
-| `verificationType` | `form` | `DependentOrderEnumVerificationType` | no |
+| `verificationType` | `form` | `HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebill` | no |
 | `verificationDocumentSid` | `form` | `string` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `AmdStatusCallbackMethod` | `amdStatusCallbackMethodSchema` | `src/models/amd-status-callback-method.ts` |
-| `DependentOrderEnumVerificationType` | `dependentOrderEnumVerificationTypeSchema` | `src/models/dependent-order-enum-verification-type.ts` |
+| `SmsMethodTwilioNumbers` | `smsMethodTwilioNumbersSchema` | `src/models/sms-method-twilio-numbers.ts` |
+| `SmsFallbackMethodTwilioNumbers` | `smsFallbackMethodTwilioNumbersSchema` | `src/models/sms-fallback-method-twilio-numbers.ts` |
+| `StatusCallbackMethodTwilioNumbers` | `statusCallbackMethodTwilioNumbersSchema` | `src/models/status-callback-method-twilio-numbers.ts` |
+| `HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebill` | `hostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillSchema` | `src/models/hosted-number-order-enum-verification-type-twilio-numbers-phonebill.ts` |
 | `NumbersV3HostedNumbersHostedNumberOrder` | `numbersV3HostedNumbersHostedNumberOrderSchema` | `src/models/numbers-v3-hosted-numbers-hosted-number-order.ts` |
 

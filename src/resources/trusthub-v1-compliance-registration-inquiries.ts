@@ -14,12 +14,15 @@ import {
   type ComplianceRegistrationEnumBusinessRegistrationAuthority,
 } from "../models/compliance-registration-enum-business-registration-authority.js";
 import {
+  complianceRegistrationEnumEndUserTypeSchema,
+  type ComplianceRegistrationEnumEndUserType,
+} from "../models/compliance-registration-enum-end-user-type.js";
+import {
   complianceRegistrationEnumPhoneNumberTypeSchema,
   type ComplianceRegistrationEnumPhoneNumberType,
 } from "../models/compliance-registration-enum-phone-number-type.js";
-import { customerTypeSchema, type CustomerType } from "../models/customer-type.js";
 import {
-  trusthubV1ComplianceRegistrationSchema,
+  trusthubV1ComplianceRegistrationInternalSchema,
   type TrusthubV1ComplianceRegistration,
 } from "../models/trusthub-v1-compliance-registration.js";
 import type { Servers } from "../servers.js";
@@ -58,7 +61,7 @@ export class TrusthubV1ComplianceRegistrationInquiries {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9(
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
           "/v1/ComplianceInquiries/Registration/RegulatoryCompliance/GB/Initialize",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -68,7 +71,11 @@ export class TrusthubV1ComplianceRegistrationInquiries {
         body: {
           kind: "formUrlEncoded",
           value: [
-            { name: "EndUserType", value: request.endUserType, schema: customerTypeSchema },
+            {
+              name: "EndUserType",
+              value: request.endUserType,
+              schema: complianceRegistrationEnumEndUserTypeSchema,
+            },
             {
               name: "PhoneNumberType",
               value: request.phoneNumberType,
@@ -187,7 +194,7 @@ export class TrusthubV1ComplianceRegistrationInquiries {
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1ComplianceRegistrationSchema },
+        success: { kind: "json", schema: trusthubV1ComplianceRegistrationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -217,7 +224,7 @@ export class TrusthubV1ComplianceRegistrationInquiries {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9(
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
           "/v1/ComplianceInquiries/Registration/{RegistrationId}/RegulatoryCompliance/GB/Initialize",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -233,7 +240,7 @@ export class TrusthubV1ComplianceRegistrationInquiries {
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1ComplianceRegistrationSchema },
+        success: { kind: "json", schema: trusthubV1ComplianceRegistrationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -244,7 +251,7 @@ export class TrusthubV1ComplianceRegistrationInquiries {
 export namespace TrusthubV1ComplianceRegistrationInquiries {
   export type CreateComplianceRegistrationRequest = {
     /** The type of End User the regulation requires - can be `Individual` or `Business`. */
-    endUserType: CustomerType;
+    endUserType: ComplianceRegistrationEnumEndUserType;
     /**
      * The type of phone number of the Bundle's ownership request. Can be `local`, `mobile`,
      * `national`, or `toll-free`.

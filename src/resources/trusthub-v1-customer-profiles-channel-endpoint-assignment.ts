@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listCustomerProfileChannelEndpointAssignmentResponseSchema,
+  listCustomerProfileChannelEndpointAssignmentResponseInternalSchema,
   type ListCustomerProfileChannelEndpointAssignmentResponse,
 } from "../models/list-customer-profile-channel-endpoint-assignment-response.js";
 import {
-  trusthubV1CustomerProfileCustomerProfileChannelEndpointAssignmentSchema,
+  trusthubV1CustomerProfileCustomerProfileChannelEndpointAssignmentInternalSchema,
   type TrusthubV1CustomerProfileCustomerProfileChannelEndpointAssignment,
 } from "../models/trusthub-v1-customer-profile-customer-profile-channel-endpoint-assignment.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class TrusthubV1CustomerProfilesChannelEndpointAssignment {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9(
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
           "/v1/CustomerProfiles/{CustomerProfileSid}/ChannelEndpointAssignments",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -65,7 +66,7 @@ export class TrusthubV1CustomerProfilesChannelEndpointAssignment {
       {
         success: {
           kind: "json",
-          schema: trusthubV1CustomerProfileCustomerProfileChannelEndpointAssignmentSchema,
+          schema: trusthubV1CustomerProfileCustomerProfileChannelEndpointAssignmentInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -94,7 +95,7 @@ export class TrusthubV1CustomerProfilesChannelEndpointAssignment {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default9(
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
           "/v1/CustomerProfiles/{CustomerProfileSid}/ChannelEndpointAssignments/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -135,7 +136,7 @@ export class TrusthubV1CustomerProfilesChannelEndpointAssignment {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9(
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
           "/v1/CustomerProfiles/{CustomerProfileSid}/ChannelEndpointAssignments/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -150,7 +151,7 @@ export class TrusthubV1CustomerProfilesChannelEndpointAssignment {
       {
         success: {
           kind: "json",
-          schema: trusthubV1CustomerProfileCustomerProfileChannelEndpointAssignmentSchema,
+          schema: trusthubV1CustomerProfileCustomerProfileChannelEndpointAssignmentInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -179,7 +180,7 @@ export class TrusthubV1CustomerProfilesChannelEndpointAssignment {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9(
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
           "/v1/CustomerProfiles/{CustomerProfileSid}/ChannelEndpointAssignments",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -195,7 +196,7 @@ export class TrusthubV1CustomerProfilesChannelEndpointAssignment {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listCustomerProfileChannelEndpointAssignmentResponseSchema },
+        success: { kind: "json", schema: listCustomerProfileChannelEndpointAssignmentResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -213,6 +214,19 @@ export namespace TrusthubV1CustomerProfilesChannelEndpointAssignment {
     channelEndpointSid: string;
   };
 
+  export const createCustomerProfileChannelEndpointAssignmentRequestSchema: Schema<CreateCustomerProfileChannelEndpointAssignmentRequest> =
+    s.lazySchema(() =>
+      s.object<CreateCustomerProfileChannelEndpointAssignmentRequest>({
+        customerProfileSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        channelEndpointType: s.string(),
+        channelEndpointSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type DeleteCustomerProfileChannelEndpointAssignmentRequest = {
     /** The unique string that we created to identify the CustomerProfile resource. */
     customerProfileSid: string;
@@ -220,12 +234,32 @@ export namespace TrusthubV1CustomerProfilesChannelEndpointAssignment {
     sid: string;
   };
 
+  export const deleteCustomerProfileChannelEndpointAssignmentRequestSchema: Schema<DeleteCustomerProfileChannelEndpointAssignmentRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteCustomerProfileChannelEndpointAssignmentRequest>({
+        customerProfileSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RA[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchCustomerProfileChannelEndpointAssignmentRequest = {
     /** The unique string that we created to identify the CustomerProfile resource. */
     customerProfileSid: string;
     /** The unique string that we created to identify the resource. */
     sid: string;
   };
+
+  export const fetchCustomerProfileChannelEndpointAssignmentRequestSchema: Schema<FetchCustomerProfileChannelEndpointAssignmentRequest> =
+    s.lazySchema(() =>
+      s.object<FetchCustomerProfileChannelEndpointAssignmentRequest>({
+        customerProfileSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RA[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type ListCustomerProfileChannelEndpointAssignmentRequest = {
     /** The unique string that we created to identify the CustomerProfile resource. */
@@ -243,4 +277,20 @@ export namespace TrusthubV1CustomerProfilesChannelEndpointAssignment {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listCustomerProfileChannelEndpointAssignmentRequestSchema: Schema<ListCustomerProfileChannelEndpointAssignmentRequest> =
+    s.lazySchema(() =>
+      s.object<ListCustomerProfileChannelEndpointAssignmentRequest>({
+        customerProfileSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        channelEndpointSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+        ),
+        channelEndpointSids: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

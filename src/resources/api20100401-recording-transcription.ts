@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountRecordingRecordingTranscriptionSchema,
+  apiV2010AccountRecordingRecordingTranscriptionInternalSchema,
   type ApiV2010AccountRecordingRecordingTranscription,
 } from "../models/api-v2010-account-recording-recording-transcription.js";
 import {
-  listRecordingTranscriptionResponseSchema,
+  listRecordingTranscriptionResponseInternalSchema,
   type ListRecordingTranscriptionResponse,
 } from "../models/list-recording-transcription-response.js";
 import type { Servers } from "../servers.js";
@@ -97,7 +98,7 @@ export class Api20100401RecordingTranscription {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountRecordingRecordingTranscriptionSchema },
+        success: { kind: "json", schema: apiV2010AccountRecordingRecordingTranscriptionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -139,7 +140,7 @@ export class Api20100401RecordingTranscription {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listRecordingTranscriptionResponseSchema },
+        success: { kind: "json", schema: listRecordingTranscriptionResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -163,6 +164,15 @@ export namespace Api20100401RecordingTranscription {
     sid: string;
   };
 
+  export const deleteRecordingTranscriptionRequestSchema: Schema<DeleteRecordingTranscriptionRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteRecordingTranscriptionRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        recordingSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^TR[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchRecordingTranscriptionRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -177,6 +187,15 @@ export namespace Api20100401RecordingTranscription {
     /** The Twilio-provided string that uniquely identifies the Transcription resource to fetch. */
     sid: string;
   };
+
+  export const fetchRecordingTranscriptionRequestSchema: Schema<FetchRecordingTranscriptionRequest> =
+    s.lazySchema(() =>
+      s.object<FetchRecordingTranscriptionRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        recordingSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^TR[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type ListRecordingTranscriptionRequest = {
     /**
@@ -198,4 +217,15 @@ export namespace Api20100401RecordingTranscription {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listRecordingTranscriptionRequestSchema: Schema<ListRecordingTranscriptionRequest> =
+    s.lazySchema(() =>
+      s.object<ListRecordingTranscriptionRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        recordingSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

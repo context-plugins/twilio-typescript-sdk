@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { credentialEnumPushTypeSchema, type CredentialEnumPushType } from "./credential-enum-push-type.js";
 
 export type ConversationsV1Credential = {
@@ -27,22 +27,44 @@ export type ConversationsV1Credential = {
   dateUpdated?: Date | null;
   /** An absolute API resource URL for this credential. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const conversationsV1CredentialSchema: Schema<ConversationsV1Credential> =
-  s.object<ConversationsV1Credential>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    friendlyName: s.optionalNullable(s.string()),
-    type: s.optional(s.lazy(() => credentialEnumPushTypeSchema)),
-    sandbox: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      friendlyName: "friendly_name",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-    },
+const conversationsV1CredentialProperties: s.Shape<ConversationsV1Credential> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  friendlyName: s.optionalNullable(s.string()),
+  type: s.optional(s.lazy(() => credentialEnumPushTypeSchema)),
+  sandbox: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    friendlyName: "friendly_name",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+  },
+};
+
+export const conversationsV1CredentialInternalSchema: Schema<ConversationsV1Credential> =
+  s.object<ConversationsV1Credential>(conversationsV1CredentialProperties, {
+    additionalProperties: s.json(),
   });
+
+export const conversationsV1CredentialSchema: Schema<ConversationsV1Credential> = s.lazySchema(() =>
+  s.object<ConversationsV1Credential>(
+    {
+      ...conversationsV1CredentialProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

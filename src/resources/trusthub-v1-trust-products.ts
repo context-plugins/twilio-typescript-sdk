@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listTrustProductResponseSchema,
+  listTrustProductResponseInternalSchema,
   type ListTrustProductResponse,
 } from "../models/list-trust-product-response.js";
 import {
@@ -14,7 +15,7 @@ import {
   type TrustProductEnumStatus,
 } from "../models/trust-product-enum-status.js";
 import {
-  trusthubV1TrustProductSchema,
+  trusthubV1TrustProductInternalSchema,
   type TrusthubV1TrustProduct,
 } from "../models/trusthub-v1-trust-product.js";
 import type { Servers } from "../servers.js";
@@ -51,7 +52,7 @@ export class TrusthubV1TrustProducts {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9("/v1/TrustProducts"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/TrustProducts"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -67,7 +68,7 @@ export class TrusthubV1TrustProducts {
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1TrustProductSchema },
+        success: { kind: "json", schema: trusthubV1TrustProductInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -95,7 +96,7 @@ export class TrusthubV1TrustProducts {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default9("/v1/TrustProducts/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/TrustProducts/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -131,7 +132,7 @@ export class TrusthubV1TrustProducts {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/TrustProducts/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/TrustProducts/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -139,7 +140,7 @@ export class TrusthubV1TrustProducts {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: trusthubV1TrustProductSchema },
+        success: { kind: "json", schema: trusthubV1TrustProductInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -161,13 +162,13 @@ export class TrusthubV1TrustProducts {
    * could not be obtained
    */
   listTrustProduct(
-    request: TrusthubV1TrustProducts.ListTrustProductRequest,
+    request: TrusthubV1TrustProducts.ListTrustProductRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListTrustProductResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/TrustProducts"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/TrustProducts"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -186,7 +187,7 @@ export class TrusthubV1TrustProducts {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listTrustProductResponseSchema },
+        success: { kind: "json", schema: listTrustProductResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -214,7 +215,7 @@ export class TrusthubV1TrustProducts {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9("/v1/TrustProducts/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/TrustProducts/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -234,7 +235,7 @@ export class TrusthubV1TrustProducts {
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1TrustProductSchema },
+        success: { kind: "json", schema: trusthubV1TrustProductInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -256,15 +257,36 @@ export namespace TrusthubV1TrustProducts {
     statusCallback?: string;
   };
 
+  export const createTrustProductRequestSchema: Schema<CreateTrustProductRequest> = s.lazySchema(() =>
+    s.object<CreateTrustProductRequest>({
+      friendlyName: s.string(),
+      email: s.string(),
+      policySid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RN[0-9a-fA-F]{32}$")),
+      statusCallback: s.optional(s.string().check(s.url())),
+    }),
+  );
+
   export type DeleteTrustProductRequest = {
     /** The unique string that we created to identify the Trust Product resource. */
     sid: string;
   };
 
+  export const deleteTrustProductRequestSchema: Schema<DeleteTrustProductRequest> = s.lazySchema(() =>
+    s.object<DeleteTrustProductRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchTrustProductRequest = {
     /** The unique string that we created to identify the Trust Product resource. */
     sid: string;
   };
+
+  export const fetchTrustProductRequestSchema: Schema<FetchTrustProductRequest> = s.lazySchema(() =>
+    s.object<FetchTrustProductRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListTrustProductRequest = {
     /** The verification status of the Trust Product resource. */
@@ -283,6 +305,19 @@ export namespace TrusthubV1TrustProducts {
     pageToken?: string;
   };
 
+  export const listTrustProductRequestSchema: Schema<ListTrustProductRequest> = s.lazySchema(() =>
+    s.object<ListTrustProductRequest>({
+      status: s.optional(s.lazy(() => trustProductEnumStatusSchema)),
+      friendlyName: s.optional(s.string()),
+      policySid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RN[0-9a-fA-F]{32}$")),
+      ),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateTrustProductRequest = {
     /** The unique string that we created to identify the Trust Product resource. */
     sid: string;
@@ -297,4 +332,14 @@ export namespace TrusthubV1TrustProducts {
      */
     email?: string;
   };
+
+  export const updateTrustProductRequestSchema: Schema<UpdateTrustProductRequest> = s.lazySchema(() =>
+    s.object<UpdateTrustProductRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      status: s.optional(s.lazy(() => trustProductEnumStatusSchema)),
+      statusCallback: s.optional(s.string().check(s.url())),
+      friendlyName: s.optional(s.string()),
+      email: s.optional(s.string()),
+    }),
+  );
 }

@@ -5,9 +5,10 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { listWorkerResponseSchema, type ListWorkerResponse } from "../models/list-worker-response.js";
+import type { Schema } from "../core/validation/schema.js";
+import { listWorkerResponseInternalSchema, type ListWorkerResponse } from "../models/list-worker-response.js";
 import {
-  taskrouterV1WorkspaceWorkerSchema,
+  taskrouterV1WorkspaceWorkerInternalSchema,
   type TaskrouterV1WorkspaceWorker,
 } from "../models/taskrouter-v1-workspace-worker.js";
 import type { Servers } from "../servers.js";
@@ -30,7 +31,7 @@ export class TaskrouterV1Worker {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Workers"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Workers"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [],
@@ -45,7 +46,7 @@ export class TaskrouterV1Worker {
         },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceWorkerSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceWorkerInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -59,7 +60,7 @@ export class TaskrouterV1Worker {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Workers/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Workers/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -87,7 +88,7 @@ export class TaskrouterV1Worker {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Workers/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Workers/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -98,7 +99,7 @@ export class TaskrouterV1Worker {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceWorkerSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceWorkerInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -112,7 +113,7 @@ export class TaskrouterV1Worker {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Workers"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Workers"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [
@@ -136,7 +137,7 @@ export class TaskrouterV1Worker {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listWorkerResponseSchema },
+        success: { kind: "json", schema: listWorkerResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -150,7 +151,7 @@ export class TaskrouterV1Worker {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Workers/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Workers/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -176,7 +177,7 @@ export class TaskrouterV1Worker {
         },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceWorkerSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceWorkerInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -208,6 +209,17 @@ export namespace TaskrouterV1Worker {
     attributes?: string;
   };
 
+  export const createWorkerRequestSchema: Schema<CreateWorkerRequest> = s.lazySchema(() =>
+    s.object<CreateWorkerRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      friendlyName: s.string(),
+      activitySid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      attributes: s.optional(s.string()),
+    }),
+  );
+
   export type DeleteWorkerRequest = {
     /** The SID of the Workspace with the Worker to delete. */
     workspaceSid: string;
@@ -217,12 +229,27 @@ export namespace TaskrouterV1Worker {
     ifMatch?: string;
   };
 
+  export const deleteWorkerRequestSchema: Schema<DeleteWorkerRequest> = s.lazySchema(() =>
+    s.object<DeleteWorkerRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WK[0-9a-fA-F]{32}$")),
+      ifMatch: s.optional(s.string()),
+    }),
+  );
+
   export type FetchWorkerRequest = {
     /** The SID of the Workspace with the Worker to fetch. */
     workspaceSid: string;
     /** The SID of the Worker resource to fetch. */
     sid: string;
   };
+
+  export const fetchWorkerRequestSchema: Schema<FetchWorkerRequest> = s.lazySchema(() =>
+    s.object<FetchWorkerRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WK[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListWorkerRequest = {
     /** The SID of the Workspace with the Workers to read. */
@@ -261,6 +288,27 @@ export namespace TaskrouterV1Worker {
     pageToken?: string;
   };
 
+  export const listWorkerRequestSchema: Schema<ListWorkerRequest> = s.lazySchema(() =>
+    s.object<ListWorkerRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      activityName: s.optional(s.string()),
+      activitySid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      available: s.optional(s.string()),
+      friendlyName: s.optional(s.string()),
+      targetWorkersExpression: s.optional(s.string()),
+      taskQueueName: s.optional(s.string()),
+      taskQueueSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WQ[0-9a-fA-F]{32}$")),
+      ),
+      ordering: s.optional(s.string()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateWorkerRequest = {
     /** The SID of the Workspace with the Worker to update. */
     workspaceSid: string;
@@ -291,4 +339,18 @@ export namespace TaskrouterV1Worker {
      */
     rejectPendingReservations?: boolean;
   };
+
+  export const updateWorkerRequestSchema: Schema<UpdateWorkerRequest> = s.lazySchema(() =>
+    s.object<UpdateWorkerRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WK[0-9a-fA-F]{32}$")),
+      ifMatch: s.optional(s.string()),
+      activitySid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      attributes: s.optional(s.string()),
+      friendlyName: s.optional(s.string()),
+      rejectPendingReservations: s.optional(s.boolean()),
+    }),
+  );
 }

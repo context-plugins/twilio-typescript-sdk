@@ -8,7 +8,7 @@ Accessor: `client.studioV2FlowApi` · Source: `src/resources/studio-v2-flow-api.
 
 ### createFlow
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createFlow(request: StudioV2FlowApi.CreateFlowRequest, options?: RequestOptions): ApiPromise<StudioV2Flow, ApiError>`
 - **Wire**: `POST /v2/Flows`
 - **Auth**: `accountSidAuthToken`
@@ -23,7 +23,7 @@ Accessor: `client.studioV2FlowApi` · Source: `src/resources/studio-v2-flow-api.
 | --- | --- | --- | --- | --- |
 | `friendlyName` | `form` | `FriendlyName` | `string` | yes |
 | `status` | `form` | `Status` | `FlowEnumStatus` | yes |
-| `definition` | `form` | `Definition` | `Record<string, unknown>` | yes |
+| `definition` | `form` | `Definition` | `unknown` | yes |
 | `commitMessage` | `form` | `CommitMessage` | `string` | no |
 | `authorSid` | `form` | `AuthorSid` | `string` | no |
 
@@ -34,7 +34,7 @@ Accessor: `client.studioV2FlowApi` · Source: `src/resources/studio-v2-flow-api.
 
 ### deleteFlow2
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteFlow2(request: StudioV2FlowApi.DeleteFlow2Request, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/Flows/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -51,7 +51,7 @@ Accessor: `client.studioV2FlowApi` · Source: `src/resources/studio-v2-flow-api.
 
 ### fetchFlow2
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchFlow2(request: StudioV2FlowApi.FetchFlow2Request, options?: RequestOptions): ApiPromise<StudioV2Flow, ApiError>`
 - **Wire**: `GET /v2/Flows/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -71,12 +71,12 @@ Accessor: `client.studioV2FlowApi` · Source: `src/resources/studio-v2-flow-api.
 
 ### listFlow2
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listFlow2(request: StudioV2FlowApi.ListFlow2Request, options?: RequestOptions): ApiPromise<ListFlowResponse1, ApiError>`
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listFlow2(request?: StudioV2FlowApi.ListFlow2Request, options?: RequestOptions): ApiPromise<ListFlowResponseTwilioStudio, ApiError>`
 - **Wire**: `GET /v2/Flows`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListFlowResponse1`
+- **Returns**: `ListFlowResponseTwilioStudio`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `StudioV2FlowApi.ListFlow2Request` (3):
@@ -89,11 +89,11 @@ Accessor: `client.studioV2FlowApi` · Source: `src/resources/studio-v2-flow-api.
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ListFlowResponse1` | `listFlowResponse1Schema` | `src/models/list-flow-response1.ts` |
+| `ListFlowResponseTwilioStudio` | `listFlowResponseTwilioStudioSchema` | `src/models/list-flow-response-twilio-studio.ts` |
 
 ### updateFlow
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateFlow(request: StudioV2FlowApi.UpdateFlowRequest, options?: RequestOptions): ApiPromise<StudioV2Flow, ApiError>`
 - **Wire**: `POST /v2/Flows/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -109,7 +109,7 @@ Accessor: `client.studioV2FlowApi` · Source: `src/resources/studio-v2-flow-api.
 | `sid` | `path` | `Sid` | `string` | yes |
 | `status` | `form` | `Status` | `FlowEnumStatus` | yes |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
-| `definition` | `form` | `Definition` | `Record<string, unknown>` | no |
+| `definition` | `form` | `Definition` | `unknown` | no |
 | `commitMessage` | `form` | `CommitMessage` | `string` | no |
 | `authorSid` | `form` | `AuthorSid` | `string` | no |
 

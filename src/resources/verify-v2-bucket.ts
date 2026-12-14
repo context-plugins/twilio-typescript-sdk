@@ -5,9 +5,10 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { listBucketResponseSchema, type ListBucketResponse } from "../models/list-bucket-response.js";
+import type { Schema } from "../core/validation/schema.js";
+import { listBucketResponseInternalSchema, type ListBucketResponse } from "../models/list-bucket-response.js";
 import {
-  verifyV2ServiceRateLimitBucketSchema,
+  verifyV2ServiceRateLimitBucketInternalSchema,
   type VerifyV2ServiceRateLimitBucket,
 } from "../models/verify-v2-service-rate-limit-bucket.js";
 import type { Servers } from "../servers.js";
@@ -44,7 +45,9 @@ export class VerifyV2Bucket {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets"),
+        urlTemplate: this.#servers.defaultTwilioVerify(
+          "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -61,7 +64,7 @@ export class VerifyV2Bucket {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceRateLimitBucketSchema },
+        success: { kind: "json", schema: verifyV2ServiceRateLimitBucketInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -89,7 +92,7 @@ export class VerifyV2Bucket {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default3(
+        urlTemplate: this.#servers.defaultTwilioVerify(
           "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -131,7 +134,7 @@ export class VerifyV2Bucket {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3(
+        urlTemplate: this.#servers.defaultTwilioVerify(
           "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -145,7 +148,7 @@ export class VerifyV2Bucket {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceRateLimitBucketSchema },
+        success: { kind: "json", schema: verifyV2ServiceRateLimitBucketInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -173,7 +176,9 @@ export class VerifyV2Bucket {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets"),
+        urlTemplate: this.#servers.defaultTwilioVerify(
+          "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -188,7 +193,7 @@ export class VerifyV2Bucket {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listBucketResponseSchema },
+        success: { kind: "json", schema: listBucketResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -216,7 +221,7 @@ export class VerifyV2Bucket {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3(
+        urlTemplate: this.#servers.defaultTwilioVerify(
           "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -236,7 +241,7 @@ export class VerifyV2Bucket {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceRateLimitBucketSchema },
+        success: { kind: "json", schema: verifyV2ServiceRateLimitBucketInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -259,6 +264,15 @@ export namespace VerifyV2Bucket {
     interval: number;
   };
 
+  export const createBucketRequestSchema: Schema<CreateBucketRequest> = s.lazySchema(() =>
+    s.object<CreateBucketRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      rateLimitSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RK[0-9a-fA-F]{32}$")),
+      max: s.int(),
+      interval: s.int(),
+    }),
+  );
+
   export type DeleteBucketRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/verify/api/service) the resource is
@@ -271,6 +285,14 @@ export namespace VerifyV2Bucket {
     sid: string;
   };
 
+  export const deleteBucketRequestSchema: Schema<DeleteBucketRequest> = s.lazySchema(() =>
+    s.object<DeleteBucketRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      rateLimitSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RK[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BL[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchBucketRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/verify/api/service) the resource is
@@ -282,6 +304,14 @@ export namespace VerifyV2Bucket {
     /** A 34 character string that uniquely identifies this Bucket. */
     sid: string;
   };
+
+  export const fetchBucketRequestSchema: Schema<FetchBucketRequest> = s.lazySchema(() =>
+    s.object<FetchBucketRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      rateLimitSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RK[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BL[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListBucketRequest = {
     /**
@@ -301,6 +331,16 @@ export namespace VerifyV2Bucket {
     pageToken?: string;
   };
 
+  export const listBucketRequestSchema: Schema<ListBucketRequest> = s.lazySchema(() =>
+    s.object<ListBucketRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      rateLimitSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RK[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateBucketRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/verify/api/service) the resource is
@@ -316,4 +356,14 @@ export namespace VerifyV2Bucket {
     /** Number of seconds that the rate limit will be enforced over. */
     interval?: number;
   };
+
+  export const updateBucketRequestSchema: Schema<UpdateBucketRequest> = s.lazySchema(() =>
+    s.object<UpdateBucketRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      rateLimitSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RK[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BL[0-9a-fA-F]{32}$")),
+      max: s.optional(s.int()),
+      interval: s.optional(s.int()),
+    }),
+  );
 }

@@ -1,10 +1,14 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
+  losingCarrierInformationInternalSchema,
   losingCarrierInformationSchema,
   type LosingCarrierInformation,
 } from "./losing-carrier-information.js";
-import { phoneNumber1Schema, type PhoneNumber1 } from "./phone-number1.js";
+import {
+  phoneNumberTwilioNumbersSchema,
+  type PhoneNumberTwilioNumbers,
+} from "./phone-number-twilio-numbers.js";
 
 export type PortInRequest = {
   /** Account Sid or subaccount where the phone number(s) will be Ported */
@@ -15,7 +19,7 @@ export type PortInRequest = {
    */
   documents: string[];
   /** List of phone numbers to be ported. Maximum of 1,000 phone numbers per request. */
-  phoneNumbers?: PhoneNumber1[];
+  phoneNumbers?: PhoneNumberTwilioNumbers[];
   losingCarrierInformation: LosingCarrierInformation;
   /** Additional emails to send a copy of the signed LOA to. */
   notificationEmails?: string[] | null;
@@ -54,13 +58,15 @@ export type PortInRequest = {
    * cancellation.
    */
   autoCancelApprovalNumbers?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const portInRequestSchema: Schema<PortInRequest> = s.object<PortInRequest>({
+const portInRequestProperties: s.Shape<PortInRequest> = {
   accountSid: s.string(),
   documents: s.array(s.string()),
-  phoneNumbers: s.optional(s.array(s.lazy(() => phoneNumber1Schema))),
-  losingCarrierInformation: losingCarrierInformationSchema,
+  phoneNumbers: s.optional(s.array(s.lazy(() => phoneNumberTwilioNumbersSchema))),
+  losingCarrierInformation: losingCarrierInformationInternalSchema,
   notificationEmails: s.optionalNullable(s.array(s.string())),
   targetPortInDate: s.optionalNullable(s.dateOnly()),
   targetPortInTimeRangeStart: s.optionalNullable(s.string()),
@@ -80,4 +86,22 @@ export const portInRequestSchema: Schema<PortInRequest> = s.object<PortInRequest
     portabilityAdvanceCarrier: "portability_advance_carrier",
     autoCancelApprovalNumbers: "auto_cancel_approval_numbers",
   },
-});
+};
+
+export const portInRequestInternalSchema: Schema<PortInRequest> = s.object<PortInRequest>(
+  portInRequestProperties,
+  { additionalProperties: s.json() },
+);
+
+export const portInRequestSchema: Schema<PortInRequest> = s.lazySchema(() =>
+  s.object<PortInRequest>(
+    {
+      ...portInRequestProperties,
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      phoneNumbers: s.optional(s.array(s.lazy(() => phoneNumberTwilioNumbersSchema)).check(s.minLength(1))),
+      losingCarrierInformation: losingCarrierInformationSchema,
+      autoCancelApprovalNumbers: s.optionalNullable(s.string().check(s.minLength(0))),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

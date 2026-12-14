@@ -4,8 +4,12 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
-import { listPoliciesResponseSchema, type ListPoliciesResponse } from "../models/list-policies-response.js";
-import { trusthubV1PoliciesSchema, type TrusthubV1Policies } from "../models/trusthub-v1-policies.js";
+import type { Schema } from "../core/validation/schema.js";
+import {
+  listPoliciesResponseInternalSchema,
+  type ListPoliciesResponse,
+} from "../models/list-policies-response.js";
+import { trusthubV1PoliciesInternalSchema, type TrusthubV1Policies } from "../models/trusthub-v1-policies.js";
 import type { Servers } from "../servers.js";
 
 export class TrusthubV1PoliciesApi {
@@ -40,7 +44,7 @@ export class TrusthubV1PoliciesApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/Policies/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/Policies/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -48,7 +52,7 @@ export class TrusthubV1PoliciesApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: trusthubV1PoliciesSchema },
+        success: { kind: "json", schema: trusthubV1PoliciesInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -70,13 +74,13 @@ export class TrusthubV1PoliciesApi {
    * could not be obtained
    */
   listPolicies(
-    request: TrusthubV1PoliciesApi.ListPoliciesRequest,
+    request: TrusthubV1PoliciesApi.ListPoliciesRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListPoliciesResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/Policies"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/Policies"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -88,7 +92,7 @@ export class TrusthubV1PoliciesApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listPoliciesResponseSchema },
+        success: { kind: "json", schema: listPoliciesResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -102,6 +106,12 @@ export namespace TrusthubV1PoliciesApi {
     sid: string;
   };
 
+  export const fetchPoliciesRequestSchema: Schema<FetchPoliciesRequest> = s.lazySchema(() =>
+    s.object<FetchPoliciesRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RN[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type ListPoliciesRequest = {
     /**
      * How many resources to return in each list page. The default is 50, and the maximum is 1000.
@@ -112,4 +122,12 @@ export namespace TrusthubV1PoliciesApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listPoliciesRequestSchema: Schema<ListPoliciesRequest> = s.lazySchema(() =>
+    s.object<ListPoliciesRequest>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

@@ -8,7 +8,7 @@ Accessor: `client.verifyV2VerificationCheck` · Source: `src/resources/verify-v2
 
 ### createVerificationCheck
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createVerificationCheck(request: VerifyV2VerificationCheck.CreateVerificationCheckRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceVerificationCheck, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/VerificationCheck`
 - **Auth**: `accountSidAuthToken`

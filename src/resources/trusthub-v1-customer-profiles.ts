@@ -5,16 +5,17 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   customerProfileEnumStatusSchema,
   type CustomerProfileEnumStatus,
 } from "../models/customer-profile-enum-status.js";
 import {
-  listCustomerProfileResponseSchema,
+  listCustomerProfileResponseInternalSchema,
   type ListCustomerProfileResponse,
 } from "../models/list-customer-profile-response.js";
 import {
-  trusthubV1CustomerProfileSchema,
+  trusthubV1CustomerProfileInternalSchema,
   type TrusthubV1CustomerProfile,
 } from "../models/trusthub-v1-customer-profile.js";
 import type { Servers } from "../servers.js";
@@ -51,7 +52,7 @@ export class TrusthubV1CustomerProfiles {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9("/v1/CustomerProfiles"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/CustomerProfiles"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -67,7 +68,7 @@ export class TrusthubV1CustomerProfiles {
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1CustomerProfileSchema },
+        success: { kind: "json", schema: trusthubV1CustomerProfileInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -95,7 +96,7 @@ export class TrusthubV1CustomerProfiles {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default9("/v1/CustomerProfiles/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/CustomerProfiles/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -131,7 +132,7 @@ export class TrusthubV1CustomerProfiles {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/CustomerProfiles/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/CustomerProfiles/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -139,7 +140,7 @@ export class TrusthubV1CustomerProfiles {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: trusthubV1CustomerProfileSchema },
+        success: { kind: "json", schema: trusthubV1CustomerProfileInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -161,13 +162,13 @@ export class TrusthubV1CustomerProfiles {
    * could not be obtained
    */
   listCustomerProfile(
-    request: TrusthubV1CustomerProfiles.ListCustomerProfileRequest,
+    request: TrusthubV1CustomerProfiles.ListCustomerProfileRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListCustomerProfileResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/CustomerProfiles"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/CustomerProfiles"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -186,7 +187,7 @@ export class TrusthubV1CustomerProfiles {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listCustomerProfileResponseSchema },
+        success: { kind: "json", schema: listCustomerProfileResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -214,7 +215,7 @@ export class TrusthubV1CustomerProfiles {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9("/v1/CustomerProfiles/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/CustomerProfiles/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -234,7 +235,7 @@ export class TrusthubV1CustomerProfiles {
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1CustomerProfileSchema },
+        success: { kind: "json", schema: trusthubV1CustomerProfileInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -257,15 +258,36 @@ export namespace TrusthubV1CustomerProfiles {
     statusCallback?: string;
   };
 
+  export const createCustomerProfileRequestSchema: Schema<CreateCustomerProfileRequest> = s.lazySchema(() =>
+    s.object<CreateCustomerProfileRequest>({
+      friendlyName: s.string(),
+      email: s.string(),
+      policySid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RN[0-9a-fA-F]{32}$")),
+      statusCallback: s.optional(s.string().check(s.url())),
+    }),
+  );
+
   export type DeleteCustomerProfileRequest = {
     /** The unique string that we created to identify the Customer-Profile resource. */
     sid: string;
   };
 
+  export const deleteCustomerProfileRequestSchema: Schema<DeleteCustomerProfileRequest> = s.lazySchema(() =>
+    s.object<DeleteCustomerProfileRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchCustomerProfileRequest = {
     /** The unique string that we created to identify the Customer-Profile resource. */
     sid: string;
   };
+
+  export const fetchCustomerProfileRequestSchema: Schema<FetchCustomerProfileRequest> = s.lazySchema(() =>
+    s.object<FetchCustomerProfileRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListCustomerProfileRequest = {
     /** The verification status of the Customer-Profile resource. */
@@ -284,6 +306,19 @@ export namespace TrusthubV1CustomerProfiles {
     pageToken?: string;
   };
 
+  export const listCustomerProfileRequestSchema: Schema<ListCustomerProfileRequest> = s.lazySchema(() =>
+    s.object<ListCustomerProfileRequest>({
+      status: s.optional(s.lazy(() => customerProfileEnumStatusSchema)),
+      friendlyName: s.optional(s.string()),
+      policySid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RN[0-9a-fA-F]{32}$")),
+      ),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateCustomerProfileRequest = {
     /** The unique string that we created to identify the Customer-Profile resource. */
     sid: string;
@@ -299,4 +334,14 @@ export namespace TrusthubV1CustomerProfiles {
      */
     email?: string;
   };
+
+  export const updateCustomerProfileRequestSchema: Schema<UpdateCustomerProfileRequest> = s.lazySchema(() =>
+    s.object<UpdateCustomerProfileRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      status: s.optional(s.lazy(() => customerProfileEnumStatusSchema)),
+      statusCallback: s.optional(s.string().check(s.url())),
+      friendlyName: s.optional(s.string()),
+      email: s.optional(s.string()),
+    }),
+  );
 }

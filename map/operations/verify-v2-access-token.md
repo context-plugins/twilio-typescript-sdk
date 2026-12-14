@@ -8,7 +8,7 @@ Accessor: `client.verifyV2AccessToken` · Source: `src/resources/verify-v2-acces
 
 ### createAccessToken
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createAccessToken(request: VerifyV2AccessToken.CreateAccessTokenRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceAccessToken, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/AccessTokens`
 - **Auth**: `accountSidAuthToken`
@@ -34,7 +34,7 @@ Accessor: `client.verifyV2AccessToken` · Source: `src/resources/verify-v2-acces
 
 ### fetchAccessToken
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchAccessToken(request: VerifyV2AccessToken.FetchAccessTokenRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceAccessToken, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/AccessTokens/{Sid}`
 - **Auth**: `accountSidAuthToken`

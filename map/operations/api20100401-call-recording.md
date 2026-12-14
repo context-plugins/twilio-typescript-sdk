@@ -24,7 +24,7 @@ Accessor: `client.api20100401CallRecording` · Source: `src/resources/api2010040
 | `callSid` | `path` | `CallSid` | `string` | yes |
 | `recordingStatusCallbackEvent` | `form` | `RecordingStatusCallbackEvent` | `string[]` | no |
 | `recordingStatusCallback` | `form` | `RecordingStatusCallback` | `string` | no |
-| `recordingStatusCallbackMethod` | `form` | `RecordingStatusCallbackMethod` | `RecordingStatusCallbackMethod1` | no |
+| `recordingStatusCallbackMethod` | `form` | `RecordingStatusCallbackMethod` | `RecordingStatusCallbackMethodCreateCallRecording` | no |
 | `trim` | `form` | `Trim` | `string` | no |
 | `recordingChannels` | `form` | `RecordingChannels` | `string` | no |
 | `recordingTrack` | `form` | `RecordingTrack` | `string` | no |
@@ -32,7 +32,7 @@ Accessor: `client.api20100401CallRecording` · Source: `src/resources/api2010040
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `RecordingStatusCallbackMethod1` | `recordingStatusCallbackMethod1Schema` | `src/models/recording-status-callback-method1.ts` |
+| `RecordingStatusCallbackMethodCreateCallRecording` | `recordingStatusCallbackMethodCreateCallRecordingSchema` | `src/models/recording-status-callback-method-create-call-recording.ts` |
 | `ApiV2010AccountCallCallRecording` | `apiV2010AccountCallCallRecordingSchema` | `src/models/api-v2010-account-call-call-recording.ts` |
 
 ### deleteCallRecording
@@ -109,7 +109,7 @@ Accessor: `client.api20100401CallRecording` · Source: `src/resources/api2010040
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV2010AccountCallCallRecording`
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `Api20100401CallRecording.UpdateCallRecordingError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [408] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"accountsCallsRecordingsSidJson201041408ErrorUpdateCallRecording"` [408] `AccountsCallsRecordingsSidJson201041408ErrorUpdateCallRecording` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Api20100401CallRecording.UpdateCallRecordingRequest` (5):
 
@@ -125,5 +125,5 @@ Accessor: `client.api20100401CallRecording` · Source: `src/resources/api2010040
 | --- | --- | --- |
 | `CallRecordingEnumStatus` | `callRecordingEnumStatusSchema` | `src/models/call-recording-enum-status.ts` |
 | `ApiV2010AccountCallCallRecording` | `apiV2010AccountCallCallRecordingSchema` | `src/models/api-v2010-account-call-call-recording.ts` |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `AccountsCallsRecordingsSidJson201041408ErrorUpdateCallRecording` | `accountsCallsRecordingsSidJson201041408ErrorUpdateCallRecordingSchema` | `src/models/accounts-calls-recordings-sid-json201041408-error-update-call-recording.ts` |
 

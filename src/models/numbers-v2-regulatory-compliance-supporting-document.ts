@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   supportingDocumentEnumStatusSchema,
   type SupportingDocumentEnumStatus,
@@ -22,14 +22,14 @@ export type NumbersV2RegulatoryComplianceSupportingDocument = {
   /** The failure reason of the Supporting Document Resource. */
   failureReason?: string | null;
   /** A list of errors that occurred during the registering RC Bundle */
-  errors?: Record<string, unknown>[] | null;
+  errors?: unknown[] | null;
   /** The type of the Supporting Document. */
   type?: string | null;
   /**
    * The set of parameters that are the attributes of the Supporting Documents resource which are
    * listed in the Supporting Document Types.
    */
-  attributes?: Record<string, unknown> | null;
+  attributes?: unknown;
   /**
    * The date and time in GMT when the resource was created specified in [ISO
    * 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -42,19 +42,21 @@ export type NumbersV2RegulatoryComplianceSupportingDocument = {
   dateUpdated?: Date | null;
   /** The absolute URL of the Supporting Document resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV2RegulatoryComplianceSupportingDocumentSchema: Schema<NumbersV2RegulatoryComplianceSupportingDocument> =
-  s.object<NumbersV2RegulatoryComplianceSupportingDocument>({
+const numbersV2RegulatoryComplianceSupportingDocumentProperties: s.Shape<NumbersV2RegulatoryComplianceSupportingDocument> =
+  {
     sid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
     friendlyName: s.optionalNullable(s.string()),
     mimeType: s.optionalNullable(s.string()),
     status: s.optional(s.lazy(() => supportingDocumentEnumStatusSchema)),
     failureReason: s.optionalNullable(s.string()),
-    errors: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
+    errors: s.optionalNullable(s.array(s.unknown())),
     type: s.optionalNullable(s.string()),
-    attributes: s.optionalNullable(s.record(s.string(), s.unknown())),
+    attributes: s.optional(s.unknown()),
     dateCreated: s.optionalNullable(s.dateTime()),
     dateUpdated: s.optionalNullable(s.dateTime()),
     url: s.optionalNullable(s.string()),
@@ -66,4 +68,27 @@ export const numbersV2RegulatoryComplianceSupportingDocumentSchema: Schema<Numbe
       dateCreated: "date_created",
       dateUpdated: "date_updated",
     },
-  });
+  };
+
+export const numbersV2RegulatoryComplianceSupportingDocumentInternalSchema: Schema<NumbersV2RegulatoryComplianceSupportingDocument> =
+  s.object<NumbersV2RegulatoryComplianceSupportingDocument>(
+    numbersV2RegulatoryComplianceSupportingDocumentProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const numbersV2RegulatoryComplianceSupportingDocumentSchema: Schema<NumbersV2RegulatoryComplianceSupportingDocument> =
+  s.lazySchema(() =>
+    s.object<NumbersV2RegulatoryComplianceSupportingDocument>(
+      {
+        ...numbersV2RegulatoryComplianceSupportingDocumentProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RD[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

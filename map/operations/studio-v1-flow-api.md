@@ -8,7 +8,7 @@ Accessor: `client.studioV1FlowApi` · Source: `src/resources/studio-v1-flow-api.
 
 ### deleteFlow
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteFlow(request: StudioV1FlowApi.DeleteFlowRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Flows/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -25,7 +25,7 @@ Accessor: `client.studioV1FlowApi` · Source: `src/resources/studio-v1-flow-api.
 
 ### fetchFlow
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchFlow(request: StudioV1FlowApi.FetchFlowRequest, options?: RequestOptions): ApiPromise<StudioV1Flow, ApiError>`
 - **Wire**: `GET /v1/Flows/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -45,8 +45,8 @@ Accessor: `client.studioV1FlowApi` · Source: `src/resources/studio-v1-flow-api.
 
 ### listFlow
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listFlow(request: StudioV1FlowApi.ListFlowRequest, options?: RequestOptions): ApiPromise<ListFlowResponse, ApiError>`
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listFlow(request?: StudioV1FlowApi.ListFlowRequest, options?: RequestOptions): ApiPromise<ListFlowResponse, ApiError>`
 - **Wire**: `GET /v1/Flows`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

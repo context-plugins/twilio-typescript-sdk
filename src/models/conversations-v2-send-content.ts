@@ -19,10 +19,19 @@ export type ConversationsV2SendContent = {
   mediaUrls?: string[];
 };
 
-export const conversationsV2SendContentSchema: Schema<ConversationsV2SendContent> =
+const conversationsV2SendContentProperties: s.Shape<ConversationsV2SendContent> = {
+  text: s.optional(s.string()),
+  contentId: s.optional(s.string()),
+  variables: s.optional(s.record(s.string(), s.string())),
+  mediaUrls: s.optional(s.array(s.string())),
+};
+
+export const conversationsV2SendContentInternalSchema: Schema<ConversationsV2SendContent> =
+  s.object<ConversationsV2SendContent>(conversationsV2SendContentProperties);
+
+export const conversationsV2SendContentSchema: Schema<ConversationsV2SendContent> = s.lazySchema(() =>
   s.object<ConversationsV2SendContent>({
-    text: s.optional(s.string()),
-    contentId: s.optional(s.string()),
-    variables: s.optional(s.record(s.string(), s.string())),
-    mediaUrls: s.optional(s.array(s.string())),
-  });
+    ...conversationsV2SendContentProperties,
+    mediaUrls: s.optional(s.array(s.string().check(s.url()))),
+  }),
+);

@@ -5,10 +5,14 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import { endUserEnumTypeSchema, type EndUserEnumType } from "../models/end-user-enum-type.js";
-import { listEndUserResponseSchema, type ListEndUserResponse } from "../models/list-end-user-response.js";
 import {
-  numbersV2RegulatoryComplianceEndUserSchema,
+  listEndUserResponseInternalSchema,
+  type ListEndUserResponse,
+} from "../models/list-end-user-response.js";
+import {
+  numbersV2RegulatoryComplianceEndUserInternalSchema,
   type NumbersV2RegulatoryComplianceEndUser,
 } from "../models/numbers-v2-regulatory-compliance-end-user.js";
 import type { Servers } from "../servers.js";
@@ -45,7 +49,7 @@ export class NumbersV2EndUser {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/EndUsers"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/EndUsers"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -55,16 +59,12 @@ export class NumbersV2EndUser {
           value: [
             { name: "FriendlyName", value: request.friendlyName, schema: s.string() },
             { name: "Type", value: request.type, schema: endUserEnumTypeSchema },
-            {
-              name: "Attributes",
-              value: request.attributes,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Attributes", value: request.attributes, schema: s.optional(s.unknown()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceEndUserSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceEndUserInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -92,7 +92,7 @@ export class NumbersV2EndUser {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -128,7 +128,7 @@ export class NumbersV2EndUser {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -136,7 +136,7 @@ export class NumbersV2EndUser {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceEndUserSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceEndUserInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -158,13 +158,13 @@ export class NumbersV2EndUser {
    * could not be obtained
    */
   listEndUser(
-    request: NumbersV2EndUser.ListEndUserRequest,
+    request: NumbersV2EndUser.ListEndUserRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListEndUserResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/EndUsers"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/EndUsers"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -176,7 +176,7 @@ export class NumbersV2EndUser {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listEndUserResponseSchema },
+        success: { kind: "json", schema: listEndUserResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -204,7 +204,7 @@ export class NumbersV2EndUser {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -213,16 +213,12 @@ export class NumbersV2EndUser {
           kind: "formUrlEncoded",
           value: [
             { name: "FriendlyName", value: request.friendlyName, schema: s.optional(s.string()) },
-            {
-              name: "Attributes",
-              value: request.attributes,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Attributes", value: request.attributes, schema: s.optional(s.unknown()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceEndUserSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceEndUserInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -240,7 +236,7 @@ export namespace NumbersV2EndUser {
      * The set of parameters that are the attributes of the End User resource which are derived End
      * User Types.
      */
-    attributes?: Record<string, unknown>;
+    attributes?: unknown;
   };
 
   export type DeleteEndUserRequest = {
@@ -248,10 +244,22 @@ export namespace NumbersV2EndUser {
     sid: string;
   };
 
+  export const deleteEndUserRequestSchema: Schema<DeleteEndUserRequest> = s.lazySchema(() =>
+    s.object<DeleteEndUserRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IT[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchEndUserRequest = {
     /** The unique string created by Twilio to identify the End User resource. */
     sid: string;
   };
+
+  export const fetchEndUserRequestSchema: Schema<FetchEndUserRequest> = s.lazySchema(() =>
+    s.object<FetchEndUserRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IT[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListEndUserRequest = {
     /**
@@ -264,6 +272,14 @@ export namespace NumbersV2EndUser {
     pageToken?: string;
   };
 
+  export const listEndUserRequestSchema: Schema<ListEndUserRequest> = s.lazySchema(() =>
+    s.object<ListEndUserRequest>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateEndUserRequest = {
     /** The unique string created by Twilio to identify the End User resource. */
     sid: string;
@@ -273,6 +289,14 @@ export namespace NumbersV2EndUser {
      * The set of parameters that are the attributes of the End User resource which are derived End
      * User Types.
      */
-    attributes?: Record<string, unknown>;
+    attributes?: unknown;
   };
+
+  export const updateEndUserRequestSchema: Schema<UpdateEndUserRequest> = s.lazySchema(() =>
+    s.object<UpdateEndUserRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IT[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      attributes: s.optional(s.unknown()),
+    }),
+  );
 }

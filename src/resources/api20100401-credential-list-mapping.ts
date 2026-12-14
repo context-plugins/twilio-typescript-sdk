@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountSipSipDomainSipCredentialListMappingSchema,
+  apiV2010AccountSipSipDomainSipCredentialListMappingInternalSchema,
   type ApiV2010AccountSipSipDomainSipCredentialListMapping,
 } from "../models/api-v2010-account-sip-sip-domain-sip-credential-list-mapping.js";
 import {
-  listSipCredentialListMappingResponseSchema,
+  listSipCredentialListMappingResponseInternalSchema,
   type ListSipCredentialListMappingResponse,
 } from "../models/list-sip-credential-list-mapping-response.js";
 import type { Servers } from "../servers.js";
@@ -63,7 +64,7 @@ export class Api20100401CredentialListMapping {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipDomainSipCredentialListMappingSchema },
+        success: { kind: "json", schema: apiV2010AccountSipSipDomainSipCredentialListMappingInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -147,7 +148,7 @@ export class Api20100401CredentialListMapping {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipDomainSipCredentialListMappingSchema },
+        success: { kind: "json", schema: apiV2010AccountSipSipDomainSipCredentialListMappingInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -192,7 +193,7 @@ export class Api20100401CredentialListMapping {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSipCredentialListMappingResponseSchema },
+        success: { kind: "json", schema: listSipCredentialListMappingResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -219,6 +220,17 @@ export namespace Api20100401CredentialListMapping {
     credentialListSid: string;
   };
 
+  export const createSipCredentialListMappingRequestSchema: Schema<CreateSipCredentialListMappingRequest> =
+    s.lazySchema(() =>
+      s.object<CreateSipCredentialListMappingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+        credentialListSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^CL[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type DeleteSipCredentialListMappingRequest = {
     /**
      * The unique id of the [Account](https://www.twilio.com/docs/iam/api/account) responsible for
@@ -234,6 +246,15 @@ export namespace Api20100401CredentialListMapping {
     sid: string;
   };
 
+  export const deleteSipCredentialListMappingRequestSchema: Schema<DeleteSipCredentialListMappingRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteSipCredentialListMappingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CL[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchSipCredentialListMappingRequest = {
     /**
      * The unique id of the [Account](https://www.twilio.com/docs/iam/api/account) responsible for
@@ -248,6 +269,15 @@ export namespace Api20100401CredentialListMapping {
     /** A 34 character string that uniquely identifies the resource to fetch. */
     sid: string;
   };
+
+  export const fetchSipCredentialListMappingRequestSchema: Schema<FetchSipCredentialListMappingRequest> =
+    s.lazySchema(() =>
+      s.object<FetchSipCredentialListMappingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CL[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type ListSipCredentialListMappingRequest = {
     /**
@@ -269,4 +299,15 @@ export namespace Api20100401CredentialListMapping {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listSipCredentialListMappingRequestSchema: Schema<ListSipCredentialListMappingRequest> =
+    s.lazySchema(() =>
+      s.object<ListSipCredentialListMappingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

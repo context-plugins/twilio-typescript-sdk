@@ -8,7 +8,7 @@ Accessor: `client.trusthubV1CustomerProfilesEvaluations` · Source: `src/resourc
 
 ### createCustomerProfileEvaluation
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createCustomerProfileEvaluation(request: TrusthubV1CustomerProfilesEvaluations.CreateCustomerProfileEvaluationRequest, options?: RequestOptions): ApiPromise<TrusthubV1CustomerProfileCustomerProfileEvaluation, ApiError>`
 - **Wire**: `POST /v1/CustomerProfiles/{CustomerProfileSid}/Evaluations`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.trusthubV1CustomerProfilesEvaluations` · Source: `src/resourc
 
 ### fetchCustomerProfileEvaluation
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchCustomerProfileEvaluation(request: TrusthubV1CustomerProfilesEvaluations.FetchCustomerProfileEvaluationRequest, options?: RequestOptions): ApiPromise<TrusthubV1CustomerProfileCustomerProfileEvaluation, ApiError>`
 - **Wire**: `GET /v1/CustomerProfiles/{CustomerProfileSid}/Evaluations/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -51,7 +51,7 @@ Accessor: `client.trusthubV1CustomerProfilesEvaluations` · Source: `src/resourc
 
 ### listCustomerProfileEvaluation
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listCustomerProfileEvaluation(request: TrusthubV1CustomerProfilesEvaluations.ListCustomerProfileEvaluationRequest, options?: RequestOptions): ApiPromise<ListCustomerProfileEvaluationResponse, ApiError>`
 - **Wire**: `GET /v1/CustomerProfiles/{CustomerProfileSid}/Evaluations`
 - **Auth**: `accountSidAuthToken`

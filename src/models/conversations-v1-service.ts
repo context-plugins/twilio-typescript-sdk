@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ConversationsV1Service = {
   /**
@@ -22,9 +22,11 @@ export type ConversationsV1Service = {
    * configuration of this service.
    */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const conversationsV1ServiceSchema: Schema<ConversationsV1Service> = s.object<ConversationsV1Service>({
+const conversationsV1ServiceProperties: s.Shape<ConversationsV1Service> = {
   accountSid: s.optionalNullable(s.string()),
   sid: s.optionalNullable(s.string()),
   friendlyName: s.optionalNullable(s.string()),
@@ -38,4 +40,23 @@ export const conversationsV1ServiceSchema: Schema<ConversationsV1Service> = s.ob
     dateCreated: "date_created",
     dateUpdated: "date_updated",
   },
-});
+};
+
+export const conversationsV1ServiceInternalSchema: Schema<ConversationsV1Service> =
+  s.object<ConversationsV1Service>(conversationsV1ServiceProperties, { additionalProperties: s.json() });
+
+export const conversationsV1ServiceSchema: Schema<ConversationsV1Service> = s.lazySchema(() =>
+  s.object<ConversationsV1Service>(
+    {
+      ...conversationsV1ServiceProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

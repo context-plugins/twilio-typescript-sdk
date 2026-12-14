@@ -8,7 +8,7 @@ Accessor: `client.proxyV1MessageInteraction` · Source: `src/resources/proxy-v1-
 
 ### createMessageInteraction
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createMessageInteraction(request: ProxyV1MessageInteraction.CreateMessageInteractionRequest, options?: RequestOptions): ApiPromise<ProxyV1ServiceSessionParticipantMessageInteraction, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{ParticipantSid}/MessageInteractions`
 - **Auth**: `accountSidAuthToken`
@@ -33,7 +33,7 @@ Accessor: `client.proxyV1MessageInteraction` · Source: `src/resources/proxy-v1-
 
 ### fetchMessageInteraction
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchMessageInteraction(request: ProxyV1MessageInteraction.FetchMessageInteractionRequest, options?: RequestOptions): ApiPromise<ProxyV1ServiceSessionParticipantMessageInteraction, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{ParticipantSid}/MessageInteractions/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -56,7 +56,7 @@ Accessor: `client.proxyV1MessageInteraction` · Source: `src/resources/proxy-v1-
 
 ### listMessageInteraction
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listMessageInteraction(request: ProxyV1MessageInteraction.ListMessageInteractionRequest, options?: RequestOptions): ApiPromise<ListMessageInteractionResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{ParticipantSid}/MessageInteractions`
 - **Auth**: `accountSidAuthToken`

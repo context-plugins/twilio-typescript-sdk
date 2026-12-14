@@ -8,7 +8,7 @@ Accessor: `client.insightsV1GetAccountReport` · Source: `src/resources/insights
 
 ### fetchAccountReport
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchAccountReport(request: InsightsV1GetAccountReport.FetchAccountReportRequest, options?: RequestOptions): ApiPromise<InsightsV2AccountReport, ApiError>`
 - **Wire**: `GET /v2/Voice/Reports/{reportId}`
 - **Auth**: `accountSidAuthToken`

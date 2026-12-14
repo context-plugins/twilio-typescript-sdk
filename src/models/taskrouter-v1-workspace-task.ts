@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { taskEnumStatusSchema, type TaskEnumStatus } from "./task-enum-status.js";
 
 export type TaskrouterV1WorkspaceTask = {
@@ -88,49 +88,83 @@ export type TaskrouterV1WorkspaceTask = {
   ignoreCapacity?: boolean | null;
   /** A SID of a Worker, Queue, or Workflow to route a Task to */
   routingTarget?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const taskrouterV1WorkspaceTaskSchema: Schema<TaskrouterV1WorkspaceTask> =
-  s.object<TaskrouterV1WorkspaceTask>({
-    accountSid: s.optionalNullable(s.string()),
-    age: s.defaulted(s.int(), 0),
-    assignmentStatus: s.optional(s.lazy(() => taskEnumStatusSchema)),
-    attributes: s.optionalNullable(s.string()),
-    addons: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    taskQueueEnteredDate: s.optionalNullable(s.dateTime()),
-    priority: s.defaulted(s.int(), 0),
-    reason: s.optionalNullable(s.string()),
-    sid: s.optionalNullable(s.string()),
-    taskQueueSid: s.optionalNullable(s.string()),
-    taskQueueFriendlyName: s.optionalNullable(s.string()),
-    taskChannelSid: s.optionalNullable(s.string()),
-    taskChannelUniqueName: s.optionalNullable(s.string()),
-    timeout: s.defaulted(s.int(), 0),
-    workflowSid: s.optionalNullable(s.string()),
-    workflowFriendlyName: s.optionalNullable(s.string()),
-    workspaceSid: s.optionalNullable(s.string()),
-    url: s.optionalNullable(s.string()),
-    links: s.optionalNullable(s.record(s.string(), s.unknown())),
-    virtualStartTime: s.optionalNullable(s.dateTime()),
-    ignoreCapacity: s.optionalNullable(s.boolean()),
-    routingTarget: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      assignmentStatus: "assignment_status",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      taskQueueEnteredDate: "task_queue_entered_date",
-      taskQueueSid: "task_queue_sid",
-      taskQueueFriendlyName: "task_queue_friendly_name",
-      taskChannelSid: "task_channel_sid",
-      taskChannelUniqueName: "task_channel_unique_name",
-      workflowSid: "workflow_sid",
-      workflowFriendlyName: "workflow_friendly_name",
-      workspaceSid: "workspace_sid",
-      virtualStartTime: "virtual_start_time",
-      ignoreCapacity: "ignore_capacity",
-      routingTarget: "routing_target",
-    },
+const taskrouterV1WorkspaceTaskProperties: s.Shape<TaskrouterV1WorkspaceTask> = {
+  accountSid: s.optionalNullable(s.string()),
+  age: s.defaulted(s.int(), 0),
+  assignmentStatus: s.optional(s.lazy(() => taskEnumStatusSchema)),
+  attributes: s.optionalNullable(s.string()),
+  addons: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  taskQueueEnteredDate: s.optionalNullable(s.dateTime()),
+  priority: s.defaulted(s.int(), 0),
+  reason: s.optionalNullable(s.string()),
+  sid: s.optionalNullable(s.string()),
+  taskQueueSid: s.optionalNullable(s.string()),
+  taskQueueFriendlyName: s.optionalNullable(s.string()),
+  taskChannelSid: s.optionalNullable(s.string()),
+  taskChannelUniqueName: s.optionalNullable(s.string()),
+  timeout: s.defaulted(s.int(), 0),
+  workflowSid: s.optionalNullable(s.string()),
+  workflowFriendlyName: s.optionalNullable(s.string()),
+  workspaceSid: s.optionalNullable(s.string()),
+  url: s.optionalNullable(s.string()),
+  links: s.optionalNullable(s.record(s.string(), s.unknown())),
+  virtualStartTime: s.optionalNullable(s.dateTime()),
+  ignoreCapacity: s.optionalNullable(s.boolean()),
+  routingTarget: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    assignmentStatus: "assignment_status",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    taskQueueEnteredDate: "task_queue_entered_date",
+    taskQueueSid: "task_queue_sid",
+    taskQueueFriendlyName: "task_queue_friendly_name",
+    taskChannelSid: "task_channel_sid",
+    taskChannelUniqueName: "task_channel_unique_name",
+    workflowSid: "workflow_sid",
+    workflowFriendlyName: "workflow_friendly_name",
+    workspaceSid: "workspace_sid",
+    virtualStartTime: "virtual_start_time",
+    ignoreCapacity: "ignore_capacity",
+    routingTarget: "routing_target",
+  },
+};
+
+export const taskrouterV1WorkspaceTaskInternalSchema: Schema<TaskrouterV1WorkspaceTask> =
+  s.object<TaskrouterV1WorkspaceTask>(taskrouterV1WorkspaceTaskProperties, {
+    additionalProperties: s.json(),
   });
+
+export const taskrouterV1WorkspaceTaskSchema: Schema<TaskrouterV1WorkspaceTask> = s.lazySchema(() =>
+  s.object<TaskrouterV1WorkspaceTask>(
+    {
+      ...taskrouterV1WorkspaceTaskProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WT[0-9a-fA-F]{32}$")),
+      ),
+      taskQueueSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WQ[0-9a-fA-F]{32}$")),
+      ),
+      taskChannelSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^TC[0-9a-fA-F]{32}$")),
+      ),
+      workflowSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WW[0-9a-fA-F]{32}$")),
+      ),
+      workspaceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

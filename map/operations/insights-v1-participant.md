@@ -8,7 +8,7 @@ Accessor: `client.insightsV1Participant` · Source: `src/resources/insights-v1-p
 
 ### fetchVideoParticipantSummary
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchVideoParticipantSummary(request: InsightsV1Participant.FetchVideoParticipantSummaryRequest, options?: RequestOptions): ApiPromise<InsightsV1VideoRoomSummaryVideoParticipantSummary, ApiError>`
 - **Wire**: `GET /v1/Video/Rooms/{RoomSid}/Participants/{ParticipantSid}`
 - **Auth**: `accountSidAuthToken`
@@ -29,7 +29,7 @@ Accessor: `client.insightsV1Participant` · Source: `src/resources/insights-v1-p
 
 ### listVideoParticipantSummary
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listVideoParticipantSummary(request: InsightsV1Participant.ListVideoParticipantSummaryRequest, options?: RequestOptions): ApiPromise<ListVideoParticipantSummaryResponse, ApiError>`
 - **Wire**: `GET /v1/Video/Rooms/{RoomSid}/Participants`
 - **Auth**: `accountSidAuthToken`

@@ -5,15 +5,31 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  amdStatusCallbackMethodSchema,
-  type AmdStatusCallbackMethod,
-} from "../models/amd-status-callback-method.js";
-import { callEnumEventSchema, type CallEnumEvent } from "../models/call-enum-event.js";
+  conferenceRecordingStatusCallbackMethodSchema,
+  type ConferenceRecordingStatusCallbackMethod,
+} from "../models/conference-recording-status-callback-method.js";
 import {
-  listTaskReservationResponseSchema,
+  conferenceStatusCallbackMethodSchema,
+  type ConferenceStatusCallbackMethod,
+} from "../models/conference-status-callback-method.js";
+import {
+  listTaskReservationResponseInternalSchema,
   type ListTaskReservationResponse,
 } from "../models/list-task-reservation-response.js";
+import {
+  recordingStatusCallbackMethodCreateParticipantSchema,
+  type RecordingStatusCallbackMethodCreateParticipant,
+} from "../models/recording-status-callback-method-create-participant.js";
+import {
+  statusCallbackMethodVariantXpqrofSchema,
+  type StatusCallbackMethodVariantXpqrof,
+} from "../models/status-callback-method-variant-xpqrof.js";
+import {
+  taskReservationEnumCallStatusSchema,
+  type TaskReservationEnumCallStatus,
+} from "../models/task-reservation-enum-call-status.js";
 import {
   taskReservationEnumConferenceEventSchema,
   type TaskReservationEnumConferenceEvent,
@@ -27,9 +43,10 @@ import {
   type TaskReservationEnumSupervisorMode,
 } from "../models/task-reservation-enum-supervisor-mode.js";
 import {
-  taskrouterV1WorkspaceTaskTaskReservationSchema,
+  taskrouterV1WorkspaceTaskTaskReservationInternalSchema,
   type TaskrouterV1WorkspaceTaskTaskReservation,
 } from "../models/taskrouter-v1-workspace-task-task-reservation.js";
+import { waitMethodSchema, type WaitMethod } from "../models/wait-method.js";
 import type { Servers } from "../servers.js";
 
 export class TaskrouterV1TaskReservation {
@@ -61,7 +78,7 @@ export class TaskrouterV1TaskReservation {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8(
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
           "/v1/Workspaces/{WorkspaceSid}/Tasks/{TaskSid}/Reservations/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -75,7 +92,7 @@ export class TaskrouterV1TaskReservation {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceTaskTaskReservationSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceTaskTaskReservationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -100,7 +117,9 @@ export class TaskrouterV1TaskReservation {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Tasks/{TaskSid}/Reservations"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
+          "/v1/Workspaces/{WorkspaceSid}/Tasks/{TaskSid}/Reservations",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -121,7 +140,7 @@ export class TaskrouterV1TaskReservation {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listTaskReservationResponseSchema },
+        success: { kind: "json", schema: listTaskReservationResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -146,7 +165,7 @@ export class TaskrouterV1TaskReservation {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8(
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
           "/v1/Workspaces/{WorkspaceSid}/Tasks/{TaskSid}/Reservations/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -204,12 +223,12 @@ export class TaskrouterV1TaskReservation {
             {
               name: "StatusCallbackMethod",
               value: request.statusCallbackMethod,
-              schema: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+              schema: s.optional(s.lazy(() => statusCallbackMethodVariantXpqrofSchema)),
             },
             {
               name: "StatusCallbackEvent",
               value: request.statusCallbackEvent,
-              schema: s.optional(s.array(s.lazy(() => callEnumEventSchema))),
+              schema: s.optional(s.array(s.lazy(() => taskReservationEnumCallStatusSchema))),
             },
             { name: "Timeout", value: request.timeout, schema: s.optional(s.int()) },
             { name: "Record", value: request.record, schema: s.optional(s.boolean()) },
@@ -229,7 +248,7 @@ export class TaskrouterV1TaskReservation {
             {
               name: "WaitMethod",
               value: request.waitMethod,
-              schema: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+              schema: s.optional(s.lazy(() => waitMethodSchema)),
             },
             { name: "EarlyMedia", value: request.earlyMedia, schema: s.optional(s.boolean()) },
             { name: "MaxParticipants", value: request.maxParticipants, schema: s.optional(s.int()) },
@@ -241,7 +260,7 @@ export class TaskrouterV1TaskReservation {
             {
               name: "ConferenceStatusCallbackMethod",
               value: request.conferenceStatusCallbackMethod,
-              schema: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+              schema: s.optional(s.lazy(() => conferenceStatusCallbackMethodSchema)),
             },
             {
               name: "ConferenceStatusCallbackEvent",
@@ -259,7 +278,7 @@ export class TaskrouterV1TaskReservation {
             {
               name: "RecordingStatusCallbackMethod",
               value: request.recordingStatusCallbackMethod,
-              schema: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+              schema: s.optional(s.lazy(() => recordingStatusCallbackMethodCreateParticipantSchema)),
             },
             {
               name: "ConferenceRecordingStatusCallback",
@@ -269,7 +288,7 @@ export class TaskrouterV1TaskReservation {
             {
               name: "ConferenceRecordingStatusCallbackMethod",
               value: request.conferenceRecordingStatusCallbackMethod,
-              schema: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+              schema: s.optional(s.lazy(() => conferenceRecordingStatusCallbackMethodSchema)),
             },
             { name: "Region", value: request.region, schema: s.optional(s.string()) },
             { name: "SipAuthUsername", value: request.sipAuthUsername, schema: s.optional(s.string()) },
@@ -305,7 +324,7 @@ export class TaskrouterV1TaskReservation {
         },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceTaskTaskReservationSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceTaskTaskReservationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -322,6 +341,14 @@ export namespace TaskrouterV1TaskReservation {
     /** The SID of the TaskReservation resource to fetch. */
     sid: string;
   };
+
+  export const fetchTaskReservationRequestSchema: Schema<FetchTaskReservationRequest> = s.lazySchema(() =>
+    s.object<FetchTaskReservationRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      taskSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WT[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WR[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListTaskReservationRequest = {
     /** The SID of the Workspace with the TaskReservation resources to read. */
@@ -344,6 +371,20 @@ export namespace TaskrouterV1TaskReservation {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listTaskReservationRequestSchema: Schema<ListTaskReservationRequest> = s.lazySchema(() =>
+    s.object<ListTaskReservationRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      taskSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WT[0-9a-fA-F]{32}$")),
+      reservationStatus: s.optional(s.lazy(() => taskReservationEnumStatusSchema)),
+      workerSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WK[0-9a-fA-F]{32}$")),
+      ),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateTaskReservationRequest = {
     /** The SID of the Workspace with the TaskReservation resources to update. */
@@ -429,12 +470,12 @@ export namespace TaskrouterV1TaskReservation {
      * The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the
      * default is `POST`.
      */
-    statusCallbackMethod?: AmdStatusCallbackMethod;
+    statusCallbackMethod?: StatusCallbackMethodVariantXpqrof;
     /**
      * The call progress events that we will send to `status_callback`. Can be: `initiated`,
      * `ringing`, `answered`, or `completed`.
      */
-    statusCallbackEvent?: CallEnumEvent[];
+    statusCallbackEvent?: TaskReservationEnumCallStatus[];
     /** Timeout for call when executing a Conference instruction. */
     timeout?: number;
     /**
@@ -467,7 +508,7 @@ export namespace TaskrouterV1TaskReservation {
      * The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is
      * `POST`. When using a static audio file, this should be `GET` so that we can cache the file.
      */
-    waitMethod?: AmdStatusCallbackMethod;
+    waitMethod?: WaitMethod;
     /**
      * Whether to allow an agent to hear the state of the outbound call, including ringing or
      * disconnect messages. The default is `true`.
@@ -489,7 +530,7 @@ export namespace TaskrouterV1TaskReservation {
      * The HTTP method we should use to call `conference_status_callback`. Can be: `GET` or `POST`
      * and defaults to `POST`.
      */
-    conferenceStatusCallbackMethod?: AmdStatusCallbackMethod;
+    conferenceStatusCallbackMethod?: ConferenceStatusCallbackMethod;
     /**
      * The conference status events that we will send to `conference_status_callback`. Can be:
      * `start`, `end`, `join`, `leave`, `mute`, `hold`, `speaker`.
@@ -520,7 +561,7 @@ export namespace TaskrouterV1TaskReservation {
      * The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or
      * `POST` and defaults to `POST`.
      */
-    recordingStatusCallbackMethod?: AmdStatusCallbackMethod;
+    recordingStatusCallbackMethod?: RecordingStatusCallbackMethodCreateParticipant;
     /**
      * The URL we should call using the `conference_recording_status_callback_method` when the
      * conference recording is available.
@@ -530,7 +571,7 @@ export namespace TaskrouterV1TaskReservation {
      * The HTTP method we should use to call `conference_recording_status_callback`. Can be: `GET`
      * or `POST` and defaults to `POST`.
      */
-    conferenceRecordingStatusCallbackMethod?: AmdStatusCallbackMethod;
+    conferenceRecordingStatusCallbackMethod?: ConferenceRecordingStatusCallbackMethod;
     /**
      * The
      * [region](https://support.twilio.com/hc/en-us/articles/223132167-How-global-low-latency-routing-and-region-selection-work-for-conferences-and-Client-calls)
@@ -556,4 +597,81 @@ export namespace TaskrouterV1TaskReservation {
     /** The jitter buffer size for conference. Can be: `small`, `medium`, `large`, `off`. */
     jitterBufferSize?: string;
   };
+
+  export const updateTaskReservationRequestSchema: Schema<UpdateTaskReservationRequest> = s.lazySchema(() =>
+    s.object<UpdateTaskReservationRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      taskSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WT[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WR[0-9a-fA-F]{32}$")),
+      ifMatch: s.optional(s.string()),
+      reservationStatus: s.optional(s.lazy(() => taskReservationEnumStatusSchema)),
+      workerActivitySid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      instruction: s.optional(s.string()),
+      dequeuePostWorkActivitySid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      dequeueFrom: s.optional(s.string()),
+      dequeueRecord: s.optional(s.string()),
+      dequeueTimeout: s.optional(s.int()),
+      dequeueTo: s.optional(s.string()),
+      dequeueStatusCallbackUrl: s.optional(s.string().check(s.url())),
+      callFrom: s.optional(s.string()),
+      callRecord: s.optional(s.string()),
+      callTimeout: s.optional(s.int()),
+      callTo: s.optional(s.string()),
+      callUrl: s.optional(s.string().check(s.url())),
+      callStatusCallbackUrl: s.optional(s.string().check(s.url())),
+      callAccept: s.optional(s.boolean()),
+      redirectCallSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      ),
+      redirectAccept: s.optional(s.boolean()),
+      redirectUrl: s.optional(s.string().check(s.url())),
+      to: s.optional(s.string()),
+      from: s.optional(s.string()),
+      statusCallback: s.optional(s.string().check(s.url())),
+      statusCallbackMethod: s.optional(s.lazy(() => statusCallbackMethodVariantXpqrofSchema)),
+      statusCallbackEvent: s.optional(s.array(s.lazy(() => taskReservationEnumCallStatusSchema))),
+      timeout: s.optional(s.int()),
+      record: s.optional(s.boolean()),
+      muted: s.optional(s.boolean()),
+      beep: s.optional(s.string()),
+      startConferenceOnEnter: s.optional(s.boolean()),
+      endConferenceOnExit: s.optional(s.boolean()),
+      waitUrl: s.optional(s.string().check(s.url())),
+      waitMethod: s.optional(s.lazy(() => waitMethodSchema)),
+      earlyMedia: s.optional(s.boolean()),
+      maxParticipants: s.optional(s.int()),
+      conferenceStatusCallback: s.optional(s.string().check(s.url())),
+      conferenceStatusCallbackMethod: s.optional(s.lazy(() => conferenceStatusCallbackMethodSchema)),
+      conferenceStatusCallbackEvent: s.optional(
+        s.array(s.lazy(() => taskReservationEnumConferenceEventSchema)),
+      ),
+      conferenceRecord: s.optional(s.string()),
+      conferenceTrim: s.optional(s.string()),
+      recordingChannels: s.optional(s.string()),
+      recordingStatusCallback: s.optional(s.string().check(s.url())),
+      recordingStatusCallbackMethod: s.optional(
+        s.lazy(() => recordingStatusCallbackMethodCreateParticipantSchema),
+      ),
+      conferenceRecordingStatusCallback: s.optional(s.string().check(s.url())),
+      conferenceRecordingStatusCallbackMethod: s.optional(
+        s.lazy(() => conferenceRecordingStatusCallbackMethodSchema),
+      ),
+      region: s.optional(s.string()),
+      sipAuthUsername: s.optional(s.string()),
+      sipAuthPassword: s.optional(s.string()),
+      dequeueStatusCallbackEvent: s.optional(s.array(s.string())),
+      postWorkActivitySid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      supervisorMode: s.optional(s.lazy(() => taskReservationEnumSupervisorModeSchema)),
+      supervisor: s.optional(s.string()),
+      endConferenceOnCustomerExit: s.optional(s.boolean()),
+      beepOnCustomerEntrance: s.optional(s.boolean()),
+      jitterBufferSize: s.optional(s.string()),
+    }),
+  );
 }

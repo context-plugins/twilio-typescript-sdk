@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountSipSipDomainSipIpAccessControlListMappingSchema,
+  apiV2010AccountSipSipDomainSipIpAccessControlListMappingInternalSchema,
   type ApiV2010AccountSipSipDomainSipIpAccessControlListMapping,
 } from "../models/api-v2010-account-sip-sip-domain-sip-ip-access-control-list-mapping.js";
 import {
-  listSipIpAccessControlListMappingResponseSchema,
+  listSipIpAccessControlListMappingResponseInternalSchema,
   type ListSipIpAccessControlListMappingResponse,
 } from "../models/list-sip-ip-access-control-list-mapping-response.js";
 import type { Servers } from "../servers.js";
@@ -65,7 +66,10 @@ export class Api20100401IpAccessControlListMapping {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipDomainSipIpAccessControlListMappingSchema },
+        success: {
+          kind: "json",
+          schema: apiV2010AccountSipSipDomainSipIpAccessControlListMappingInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -149,7 +153,10 @@ export class Api20100401IpAccessControlListMapping {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipDomainSipIpAccessControlListMappingSchema },
+        success: {
+          kind: "json",
+          schema: apiV2010AccountSipSipDomainSipIpAccessControlListMappingInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -194,7 +201,7 @@ export class Api20100401IpAccessControlListMapping {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSipIpAccessControlListMappingResponseSchema },
+        success: { kind: "json", schema: listSipIpAccessControlListMappingResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -212,6 +219,17 @@ export namespace Api20100401IpAccessControlListMapping {
     ipAccessControlListSid: string;
   };
 
+  export const createSipIpAccessControlListMappingRequestSchema: Schema<CreateSipIpAccessControlListMappingRequest> =
+    s.lazySchema(() =>
+      s.object<CreateSipIpAccessControlListMappingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+        ipAccessControlListSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type DeleteSipIpAccessControlListMappingRequest = {
     /** The unique id of the Account that is responsible for this resource. */
     accountSid: string;
@@ -221,6 +239,15 @@ export namespace Api20100401IpAccessControlListMapping {
     sid: string;
   };
 
+  export const deleteSipIpAccessControlListMappingRequestSchema: Schema<DeleteSipIpAccessControlListMappingRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteSipIpAccessControlListMappingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchSipIpAccessControlListMappingRequest = {
     /** The unique id of the Account that is responsible for this resource. */
     accountSid: string;
@@ -229,6 +256,15 @@ export namespace Api20100401IpAccessControlListMapping {
     /** A 34 character string that uniquely identifies the resource to fetch. */
     sid: string;
   };
+
+  export const fetchSipIpAccessControlListMappingRequestSchema: Schema<FetchSipIpAccessControlListMappingRequest> =
+    s.lazySchema(() =>
+      s.object<FetchSipIpAccessControlListMappingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type ListSipIpAccessControlListMappingRequest = {
     /** The unique id of the Account that is responsible for this resource. */
@@ -244,4 +280,15 @@ export namespace Api20100401IpAccessControlListMapping {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listSipIpAccessControlListMappingRequestSchema: Schema<ListSipIpAccessControlListMappingRequest> =
+    s.lazySchema(() =>
+      s.object<ListSipIpAccessControlListMappingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { rejectionReasonSchema, type RejectionReason } from "./rejection-reason.js";
 
 export type PortInPhoneNumberRequest = {
@@ -16,16 +16,30 @@ export type PortInPhoneNumberRequest = {
    * if the number has not been rejected by the losing carrier.
    */
   rejectionReason?: RejectionReason | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const portInPhoneNumberRequestSchema: Schema<PortInPhoneNumberRequest> =
-  s.object<PortInPhoneNumberRequest>({
-    portInPhoneNumberSid: s.string(),
-    portDate: s.optionalNullable(s.dateTime()),
-    rejectionReason: s.optionalNullable(s.lazy(() => rejectionReasonSchema)),
-    _keysMap: {
-      portInPhoneNumberSid: "port_in_phone_number_sid",
-      portDate: "port_date",
-      rejectionReason: "rejection_reason",
+const portInPhoneNumberRequestProperties: s.Shape<PortInPhoneNumberRequest> = {
+  portInPhoneNumberSid: s.string(),
+  portDate: s.optionalNullable(s.dateTime()),
+  rejectionReason: s.optionalNullable(s.lazy(() => rejectionReasonSchema)),
+  _keysMap: {
+    portInPhoneNumberSid: "port_in_phone_number_sid",
+    portDate: "port_date",
+    rejectionReason: "rejection_reason",
+  },
+};
+
+export const portInPhoneNumberRequestInternalSchema: Schema<PortInPhoneNumberRequest> =
+  s.object<PortInPhoneNumberRequest>(portInPhoneNumberRequestProperties, { additionalProperties: s.json() });
+
+export const portInPhoneNumberRequestSchema: Schema<PortInPhoneNumberRequest> = s.lazySchema(() =>
+  s.object<PortInPhoneNumberRequest>(
+    {
+      ...portInPhoneNumberRequestProperties,
+      portInPhoneNumberSid: s.string().check(s.minLength(34), s.pattern("^PU[0-9a-fA-F]{32}$")),
     },
-  });
+    { additionalProperties: s.json() },
+  ),
+);

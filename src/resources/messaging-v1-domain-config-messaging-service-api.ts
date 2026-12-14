@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  messagingV1DomainConfigMessagingServiceSchema,
+  messagingV1DomainConfigMessagingServiceInternalSchema,
   type MessagingV1DomainConfigMessagingService,
 } from "../models/messaging-v1-domain-config-messaging-service.js";
 import type { Servers } from "../servers.js";
@@ -28,7 +29,7 @@ export class MessagingV1DomainConfigMessagingServiceApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1(
+        urlTemplate: this.#servers.defaultTwilioMessaging(
           "/v1/LinkShortening/MessagingService/{MessagingServiceSid}/DomainConfig",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -38,7 +39,7 @@ export class MessagingV1DomainConfigMessagingServiceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1DomainConfigMessagingServiceSchema },
+        success: { kind: "json", schema: messagingV1DomainConfigMessagingServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -54,4 +55,13 @@ export namespace MessagingV1DomainConfigMessagingServiceApi {
      */
     messagingServiceSid: string;
   };
+
+  export const fetchDomainConfigMessagingServiceRequestSchema: Schema<FetchDomainConfigMessagingServiceRequest> =
+    s.lazySchema(() =>
+      s.object<FetchDomainConfigMessagingServiceRequest>({
+        messagingServiceSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      }),
+    );
 }

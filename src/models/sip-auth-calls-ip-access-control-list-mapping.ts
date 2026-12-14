@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type SipAuthCallsIpAccessControlListMapping = {
   /**
@@ -21,19 +21,41 @@ export type SipAuthCallsIpAccessControlListMapping = {
   friendlyName?: string | null;
   /** The unique string that that we created to identify the IpAccessControlListMapping resource. */
   sid?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const sipAuthCallsIpAccessControlListMappingSchema: Schema<SipAuthCallsIpAccessControlListMapping> =
-  s.object<SipAuthCallsIpAccessControlListMapping>({
-    accountSid: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.string()),
-    dateUpdated: s.optionalNullable(s.string()),
-    friendlyName: s.optionalNullable(s.string()),
-    sid: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      friendlyName: "friendly_name",
-    },
+const sipAuthCallsIpAccessControlListMappingProperties: s.Shape<SipAuthCallsIpAccessControlListMapping> = {
+  accountSid: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.string()),
+  dateUpdated: s.optionalNullable(s.string()),
+  friendlyName: s.optionalNullable(s.string()),
+  sid: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    friendlyName: "friendly_name",
+  },
+};
+
+export const sipAuthCallsIpAccessControlListMappingInternalSchema: Schema<SipAuthCallsIpAccessControlListMapping> =
+  s.object<SipAuthCallsIpAccessControlListMapping>(sipAuthCallsIpAccessControlListMappingProperties, {
+    additionalProperties: s.json(),
   });
+
+export const sipAuthCallsIpAccessControlListMappingSchema: Schema<SipAuthCallsIpAccessControlListMapping> =
+  s.lazySchema(() =>
+    s.object<SipAuthCallsIpAccessControlListMapping>(
+      {
+        ...sipAuthCallsIpAccessControlListMappingProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

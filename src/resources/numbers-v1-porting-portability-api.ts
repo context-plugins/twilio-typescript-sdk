@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  numbersV1PortingPortabilitySchema,
+  numbersV1PortingPortabilityInternalSchema,
   type NumbersV1PortingPortability,
 } from "../models/numbers-v1-porting-portability.js";
 import type { Servers } from "../servers.js";
@@ -42,7 +43,7 @@ export class NumbersV1PortingPortabilityApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v1/Porting/Portability/PhoneNumber/{PhoneNumber}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v1/Porting/Portability/PhoneNumber/{PhoneNumber}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "PhoneNumber", value: request.phoneNumber, schema: s.string() }],
         query: [
@@ -53,7 +54,7 @@ export class NumbersV1PortingPortabilityApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: numbersV1PortingPortabilitySchema },
+        success: { kind: "json", schema: numbersV1PortingPortabilityInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -74,4 +75,17 @@ export namespace NumbersV1PortingPortabilityApi {
     /** Address Sid of customer to which the number will be ported. */
     addressSid?: string;
   };
+
+  export const fetchPortingPortabilityRequestSchema: Schema<FetchPortingPortabilityRequest> = s.lazySchema(
+    () =>
+      s.object<FetchPortingPortabilityRequest>({
+        phoneNumber: s.string(),
+        targetAccountSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        addressSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+        ),
+      }),
+  );
 }

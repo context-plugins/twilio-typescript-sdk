@@ -8,7 +8,7 @@ Accessor: `client.studioV2FlowRevision` · Source: `src/resources/studio-v2-flow
 
 ### fetchFlowRevision
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchFlowRevision(request: StudioV2FlowRevision.FetchFlowRevisionRequest, options?: RequestOptions): ApiPromise<StudioV2FlowFlowRevision, ApiError>`
 - **Wire**: `GET /v2/Flows/{Sid}/Revisions/{Revision}`
 - **Auth**: `accountSidAuthToken`
@@ -29,7 +29,7 @@ Accessor: `client.studioV2FlowRevision` · Source: `src/resources/studio-v2-flow
 
 ### listFlowRevision
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listFlowRevision(request: StudioV2FlowRevision.ListFlowRevisionRequest, options?: RequestOptions): ApiPromise<ListFlowRevisionResponse, ApiError>`
 - **Wire**: `GET /v2/Flows/{Sid}/Revisions`
 - **Auth**: `accountSidAuthToken`

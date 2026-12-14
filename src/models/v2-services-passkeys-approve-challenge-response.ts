@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   challengeEnumChallengeReasonsSchema,
   type ChallengeEnumChallengeReasons,
@@ -54,11 +54,11 @@ export type V2ServicesPasskeysApproveChallengeResponse = {
    */
   respondedReason?: ChallengeEnumChallengeReasons;
   /** Details provided to give context about the Challenge. */
-  details?: Record<string, unknown> | null;
+  details?: unknown;
   /** Details provided to give context about the Challenge. */
-  hiddenDetails?: Record<string, unknown> | null;
+  hiddenDetails?: unknown;
   /** Custom metadata associated with the challenge. */
-  metadata?: Record<string, unknown> | null;
+  metadata?: unknown;
   /** The Factor Type of this Challenge. Currently `push` and `totp` are supported. */
   factorType?: ChallengeEnumFactorTypes;
   /** The URL of this resource. */
@@ -67,10 +67,12 @@ export type V2ServicesPasskeysApproveChallengeResponse = {
   links?: Record<string, unknown> | null;
   /** An object that contains challenge options. Currently only used for `passkeys`. */
   options?: Record<string, unknown>;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const v2ServicesPasskeysApproveChallengeResponseSchema: Schema<V2ServicesPasskeysApproveChallengeResponse> =
-  s.object<V2ServicesPasskeysApproveChallengeResponse>({
+const v2ServicesPasskeysApproveChallengeResponseProperties: s.Shape<V2ServicesPasskeysApproveChallengeResponse> =
+  {
     sid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
     serviceSid: s.optionalNullable(s.string()),
@@ -83,9 +85,9 @@ export const v2ServicesPasskeysApproveChallengeResponseSchema: Schema<V2Services
     expirationDate: s.optionalNullable(s.dateTime()),
     status: s.optional(s.lazy(() => challengeEnumChallengeStatusesSchema)),
     respondedReason: s.optional(s.lazy(() => challengeEnumChallengeReasonsSchema)),
-    details: s.optionalNullable(s.record(s.string(), s.unknown())),
-    hiddenDetails: s.optionalNullable(s.record(s.string(), s.unknown())),
-    metadata: s.optionalNullable(s.record(s.string(), s.unknown())),
+    details: s.optional(s.unknown()),
+    hiddenDetails: s.optional(s.unknown()),
+    metadata: s.optional(s.unknown()),
     factorType: s.optional(s.lazy(() => challengeEnumFactorTypesSchema)),
     url: s.optionalNullable(s.string()),
     links: s.optionalNullable(s.record(s.string(), s.unknown())),
@@ -103,4 +105,35 @@ export const v2ServicesPasskeysApproveChallengeResponseSchema: Schema<V2Services
       hiddenDetails: "hidden_details",
       factorType: "factor_type",
     },
+  };
+
+export const v2ServicesPasskeysApproveChallengeResponseInternalSchema: Schema<V2ServicesPasskeysApproveChallengeResponse> =
+  s.object<V2ServicesPasskeysApproveChallengeResponse>(v2ServicesPasskeysApproveChallengeResponseProperties, {
+    additionalProperties: s.json(),
   });
+
+export const v2ServicesPasskeysApproveChallengeResponseSchema: Schema<V2ServicesPasskeysApproveChallengeResponse> =
+  s.lazySchema(() =>
+    s.object<V2ServicesPasskeysApproveChallengeResponse>(
+      {
+        ...v2ServicesPasskeysApproveChallengeResponseProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YC[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        serviceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        ),
+        entitySid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YE[0-9a-fA-F]{32}$")),
+        ),
+        factorSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YF[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

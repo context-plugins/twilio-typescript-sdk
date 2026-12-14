@@ -8,7 +8,7 @@ Accessor: `client.contentv1ApprovalCreate` · Source: `src/resources/contentv1-a
 
 ### createApprovalCreate
 
-- **Server**: `default2` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioContent` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createApprovalCreate(request: Contentv1ApprovalCreate.CreateApprovalCreateRequest, options?: RequestOptions): ApiPromise<ContentV1ContentApprovalCreate, ApiError>`
 - **Wire**: `POST /v1/Content/{ContentSid}/ApprovalRequests/whatsapp`
 - **Auth**: `accountSidAuthToken`

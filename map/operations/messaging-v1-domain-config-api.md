@@ -8,7 +8,7 @@ Accessor: `client.messagingV1DomainConfigApi` · Source: `src/resources/messagin
 
 ### fetchDomainConfig
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchDomainConfig(request: MessagingV1DomainConfigApi.FetchDomainConfigRequest, options?: RequestOptions): ApiPromise<MessagingV1DomainConfig, ApiError>`
 - **Wire**: `GET /v1/LinkShortening/Domains/{DomainSid}/Config`
 - **Auth**: `accountSidAuthToken`
@@ -28,7 +28,7 @@ Accessor: `client.messagingV1DomainConfigApi` · Source: `src/resources/messagin
 
 ### updateDomainConfig
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateDomainConfig(request: MessagingV1DomainConfigApi.UpdateDomainConfigRequest, options?: RequestOptions): ApiPromise<MessagingV1DomainConfig, ApiError>`
 - **Wire**: `POST /v1/LinkShortening/Domains/{DomainSid}/Config`
 - **Auth**: `accountSidAuthToken`

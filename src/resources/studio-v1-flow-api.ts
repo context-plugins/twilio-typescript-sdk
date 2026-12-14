@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { listFlowResponseSchema, type ListFlowResponse } from "../models/list-flow-response.js";
-import { studioV1FlowSchema, type StudioV1Flow } from "../models/studio-v1-flow.js";
+import type { Schema } from "../core/validation/schema.js";
+import { listFlowResponseInternalSchema, type ListFlowResponse } from "../models/list-flow-response.js";
+import { studioV1FlowInternalSchema, type StudioV1Flow } from "../models/studio-v1-flow.js";
 import type { Servers } from "../servers.js";
 
 export class StudioV1FlowApi {
@@ -41,7 +42,7 @@ export class StudioV1FlowApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default11("/v1/Flows/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v1/Flows/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -77,7 +78,7 @@ export class StudioV1FlowApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default11("/v1/Flows/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v1/Flows/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -85,7 +86,7 @@ export class StudioV1FlowApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: studioV1FlowSchema },
+        success: { kind: "json", schema: studioV1FlowInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -107,13 +108,13 @@ export class StudioV1FlowApi {
    * could not be obtained
    */
   listFlow(
-    request: StudioV1FlowApi.ListFlowRequest,
+    request: StudioV1FlowApi.ListFlowRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListFlowResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default11("/v1/Flows"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v1/Flows"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -125,7 +126,7 @@ export class StudioV1FlowApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listFlowResponseSchema },
+        success: { kind: "json", schema: listFlowResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -139,10 +140,22 @@ export namespace StudioV1FlowApi {
     sid: string;
   };
 
+  export const deleteFlowRequestSchema: Schema<DeleteFlowRequest> = s.lazySchema(() =>
+    s.object<DeleteFlowRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchFlowRequest = {
     /** The SID of the Flow resource to fetch. */
     sid: string;
   };
+
+  export const fetchFlowRequestSchema: Schema<FetchFlowRequest> = s.lazySchema(() =>
+    s.object<FetchFlowRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListFlowRequest = {
     /**
@@ -154,4 +167,12 @@ export namespace StudioV1FlowApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listFlowRequestSchema: Schema<ListFlowRequest> = s.lazySchema(() =>
+    s.object<ListFlowRequest>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

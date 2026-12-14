@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listVerificationAttemptResponseSchema,
+  listVerificationAttemptResponseInternalSchema,
   type ListVerificationAttemptResponse,
 } from "../models/list-verification-attempt-response.js";
 import {
@@ -17,7 +18,7 @@ import {
   type VerificationAttemptEnumConversionStatus,
 } from "../models/verification-attempt-enum-conversion-status.js";
 import {
-  verifyV2VerificationAttemptSchema,
+  verifyV2VerificationAttemptInternalSchema,
   type VerifyV2VerificationAttempt,
 } from "../models/verify-v2-verification-attempt.js";
 import type { Servers } from "../servers.js";
@@ -54,7 +55,7 @@ export class VerifyV2VerificationAttemptApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Attempts/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Attempts/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -62,7 +63,7 @@ export class VerifyV2VerificationAttemptApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: verifyV2VerificationAttemptSchema },
+        success: { kind: "json", schema: verifyV2VerificationAttemptInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -84,13 +85,13 @@ export class VerifyV2VerificationAttemptApi {
    * could not be obtained
    */
   listVerificationAttempt(
-    request: VerifyV2VerificationAttemptApi.ListVerificationAttemptRequest,
+    request: VerifyV2VerificationAttemptApi.ListVerificationAttemptRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListVerificationAttemptResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Attempts"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Attempts"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -118,7 +119,7 @@ export class VerifyV2VerificationAttemptApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listVerificationAttemptResponseSchema },
+        success: { kind: "json", schema: listVerificationAttemptResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -131,6 +132,13 @@ export namespace VerifyV2VerificationAttemptApi {
     /** The unique SID identifier of a Verification Attempt */
     sid: string;
   };
+
+  export const fetchVerificationAttemptRequestSchema: Schema<FetchVerificationAttemptRequest> = s.lazySchema(
+    () =>
+      s.object<FetchVerificationAttemptRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VL[0-9a-fA-F]{32}$")),
+      }),
+  );
 
   export type ListVerificationAttemptRequest = {
     /**
@@ -176,4 +184,25 @@ export namespace VerifyV2VerificationAttemptApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listVerificationAttemptRequestSchema: Schema<ListVerificationAttemptRequest> = s.lazySchema(
+    () =>
+      s.object<ListVerificationAttemptRequest>({
+        dateCreatedAfter: s.optional(s.dateTime()),
+        dateCreatedBefore: s.optional(s.dateTime()),
+        channelDataTo: s.optional(s.string()),
+        country: s.optional(s.string()),
+        channel: s.optional(s.lazy(() => verificationAttemptEnumChannelsSchema)),
+        verifyServiceSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        ),
+        verificationSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VE[0-9a-fA-F]{32}$")),
+        ),
+        status: s.optional(s.lazy(() => verificationAttemptEnumConversionStatusSchema)),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+  );
 }

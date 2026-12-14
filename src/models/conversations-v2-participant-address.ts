@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { channel11Schema, type Channel11 } from "./channel11.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { channelVariantTyikiuSchema, type ChannelVariantTyikiu } from "./channel-variant-tyikiu.js";
 
 export type ConversationsV2ParticipantAddress = {
   /**
@@ -13,14 +13,19 @@ export type ConversationsV2ParticipantAddress = {
    */
   address: string;
   /** Channel type for the Participant address. */
-  channel: Channel11;
+  channel: ChannelVariantTyikiu;
   /** Participant ID associated with this address. */
   participantId?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const conversationsV2ParticipantAddressSchema: Schema<ConversationsV2ParticipantAddress> =
-  s.object<ConversationsV2ParticipantAddress>({
-    address: s.string(),
-    channel: channel11Schema,
-    participantId: s.optional(s.string()),
-  });
+  s.object<ConversationsV2ParticipantAddress>(
+    {
+      address: s.string(),
+      channel: channelVariantTyikiuSchema,
+      participantId: s.optional(s.string()),
+    },
+    { additionalProperties: s.json() },
+  );

@@ -4,7 +4,11 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
-import { listContentResponseSchema, type ListContentResponse } from "../models/list-content-response.js";
+import type { Schema } from "../core/validation/schema.js";
+import {
+  listContentResponseInternalSchema,
+  type ListContentResponse,
+} from "../models/list-content-response.js";
 import type { Servers } from "../servers.js";
 
 export class ContentV2Content {
@@ -30,13 +34,13 @@ export class ContentV2Content {
    * could not be obtained
    */
   listContent2(
-    request: ContentV2Content.ListContent2Request,
+    request: ContentV2Content.ListContent2Request = {},
     options?: RequestOptions,
   ): ApiPromise<ListContentResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default2("/v2/Content"),
+        urlTemplate: this.#servers.defaultTwilioContent("/v2/Content"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -61,7 +65,7 @@ export class ContentV2Content {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listContentResponseSchema },
+        success: { kind: "json", schema: listContentResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -98,4 +102,21 @@ export namespace ContentV2Content {
     /** Filter by array of ChannelEligibility(s), where ChannelEligibility=<channel>:<status> */
     channelEligibility?: string[];
   };
+
+  export const listContent2RequestSchema: Schema<ListContent2Request> = s.lazySchema(() =>
+    s.object<ListContent2Request>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+      sortByDate: s.optional(s.string()),
+      sortByContentName: s.optional(s.string()),
+      dateCreatedAfter: s.optional(s.dateTime()),
+      dateCreatedBefore: s.optional(s.dateTime()),
+      contentName: s.optional(s.string()),
+      content: s.optional(s.string()),
+      language: s.optional(s.array(s.string())),
+      contentType: s.optional(s.array(s.string())),
+      channelEligibility: s.optional(s.array(s.string())),
+    }),
+  );
 }

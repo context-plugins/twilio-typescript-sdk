@@ -8,8 +8,8 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 
 ### createConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createConversation(request: ConversationsV1ConversationApi.CreateConversationRequest, options?: RequestOptions): ApiPromise<ConversationsV1Conversation, ApiError>`
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createConversation(request?: ConversationsV1ConversationApi.CreateConversationRequest, options?: RequestOptions): ApiPromise<ConversationsV1Conversation, ApiError>`
 - **Wire**: `POST /v1/Conversations`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/x-www-form-urlencoded;charset=UTF-8` — every field marked `form`
@@ -21,7 +21,7 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `Confirmation` | no |
+| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `ConversationEnumWebhookEnabledType` | no |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
 | `uniqueName` | `form` | `UniqueName` | `string` | no |
 | `dateCreated` | `form` | `DateCreated` | `Date` (date-time) | no |
@@ -36,13 +36,13 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Confirmation` | `confirmationSchema` | `src/models/confirmation.ts` |
+| `ConversationEnumWebhookEnabledType` | `conversationEnumWebhookEnabledTypeSchema` | `src/models/conversation-enum-webhook-enabled-type.ts` |
 | `ConversationEnumState` | `conversationEnumStateSchema` | `src/models/conversation-enum-state.ts` |
 | `ConversationsV1Conversation` | `conversationsV1ConversationSchema` | `src/models/conversations-v1-conversation.ts` |
 
 ### createServiceConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createServiceConversation(request: ConversationsV1ConversationApi.CreateServiceConversationRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceConversation, ApiError>`
 - **Wire**: `POST /v1/Services/{ChatServiceSid}/Conversations`
 - **Auth**: `accountSidAuthToken`
@@ -56,7 +56,7 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `chatServiceSid` | `path` | `ChatServiceSid` | `string` | yes |
-| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `Confirmation` | no |
+| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `ServiceConversationEnumWebhookEnabledType` | no |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
 | `uniqueName` | `form` | `UniqueName` | `string` | no |
 | `attributes` | `form` | `Attributes` | `string` | no |
@@ -71,13 +71,13 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Confirmation` | `confirmationSchema` | `src/models/confirmation.ts` |
+| `ServiceConversationEnumWebhookEnabledType` | `serviceConversationEnumWebhookEnabledTypeSchema` | `src/models/service-conversation-enum-webhook-enabled-type.ts` |
 | `ServiceConversationEnumState` | `serviceConversationEnumStateSchema` | `src/models/service-conversation-enum-state.ts` |
 | `ConversationsV1ServiceServiceConversation` | `conversationsV1ServiceServiceConversationSchema` | `src/models/conversations-v1-service-service-conversation.ts` |
 
 ### deleteConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteConversation(request: ConversationsV1ConversationApi.DeleteConversationRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Conversations/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -91,15 +91,15 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `sid` | `path` | `Sid` | `string` | yes |
-| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `Confirmation` | no |
+| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `ConversationEnumWebhookEnabledType` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Confirmation` | `confirmationSchema` | `src/models/confirmation.ts` |
+| `ConversationEnumWebhookEnabledType` | `conversationEnumWebhookEnabledTypeSchema` | `src/models/conversation-enum-webhook-enabled-type.ts` |
 
 ### deleteServiceConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteServiceConversation(request: ConversationsV1ConversationApi.DeleteServiceConversationRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ChatServiceSid}/Conversations/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -114,15 +114,15 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 | --- | --- | --- | --- | --- |
 | `chatServiceSid` | `path` | `ChatServiceSid` | `string` | yes |
 | `sid` | `path` | `Sid` | `string` | yes |
-| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `Confirmation` | no |
+| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `ServiceConversationEnumWebhookEnabledType` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Confirmation` | `confirmationSchema` | `src/models/confirmation.ts` |
+| `ServiceConversationEnumWebhookEnabledType` | `serviceConversationEnumWebhookEnabledTypeSchema` | `src/models/service-conversation-enum-webhook-enabled-type.ts` |
 
 ### fetchConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchConversation(request: ConversationsV1ConversationApi.FetchConversationRequest, options?: RequestOptions): ApiPromise<ConversationsV1Conversation, ApiError>`
 - **Wire**: `GET /v1/Conversations/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -142,7 +142,7 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 
 ### fetchServiceConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchServiceConversation(request: ConversationsV1ConversationApi.FetchServiceConversationRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceConversation, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Conversations/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -163,8 +163,8 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 
 ### listConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listConversation(request: ConversationsV1ConversationApi.ListConversationRequest, options?: RequestOptions): ApiPromise<ListConversationResponse, ApiError>`
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listConversation(request?: ConversationsV1ConversationApi.ListConversationRequest, options?: RequestOptions): ApiPromise<ListConversationResponse, ApiError>`
 - **Wire**: `GET /v1/Conversations`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -189,7 +189,7 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 
 ### listServiceConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listServiceConversation(request: ConversationsV1ConversationApi.ListServiceConversationRequest, options?: RequestOptions): ApiPromise<ListServiceConversationResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Conversations`
 - **Auth**: `accountSidAuthToken`
@@ -216,7 +216,7 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 
 ### updateConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateConversation(request: ConversationsV1ConversationApi.UpdateConversationRequest, options?: RequestOptions): ApiPromise<ConversationsV1Conversation, ApiError>`
 - **Wire**: `POST /v1/Conversations/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -230,7 +230,7 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `sid` | `path` | `Sid` | `string` | yes |
-| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `Confirmation` | no |
+| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `ConversationEnumWebhookEnabledType` | no |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
 | `dateCreated` | `form` | `DateCreated` | `Date` (date-time) | no |
 | `dateUpdated` | `form` | `DateUpdated` | `Date` (date-time) | no |
@@ -245,13 +245,13 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Confirmation` | `confirmationSchema` | `src/models/confirmation.ts` |
+| `ConversationEnumWebhookEnabledType` | `conversationEnumWebhookEnabledTypeSchema` | `src/models/conversation-enum-webhook-enabled-type.ts` |
 | `ConversationEnumState` | `conversationEnumStateSchema` | `src/models/conversation-enum-state.ts` |
 | `ConversationsV1Conversation` | `conversationsV1ConversationSchema` | `src/models/conversations-v1-conversation.ts` |
 
 ### updateServiceConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateServiceConversation(request: ConversationsV1ConversationApi.UpdateServiceConversationRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceConversation, ApiError>`
 - **Wire**: `POST /v1/Services/{ChatServiceSid}/Conversations/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -266,7 +266,7 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 | --- | --- | --- | --- | --- |
 | `chatServiceSid` | `path` | `ChatServiceSid` | `string` | yes |
 | `sid` | `path` | `Sid` | `string` | yes |
-| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `Confirmation` | no |
+| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `ServiceConversationEnumWebhookEnabledType` | no |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
 | `dateCreated` | `form` | `DateCreated` | `Date` (date-time) | no |
 | `dateUpdated` | `form` | `DateUpdated` | `Date` (date-time) | no |
@@ -281,7 +281,7 @@ Accessor: `client.conversationsV1ConversationApi` · Source: `src/resources/conv
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Confirmation` | `confirmationSchema` | `src/models/confirmation.ts` |
+| `ServiceConversationEnumWebhookEnabledType` | `serviceConversationEnumWebhookEnabledTypeSchema` | `src/models/service-conversation-enum-webhook-enabled-type.ts` |
 | `ServiceConversationEnumState` | `serviceConversationEnumStateSchema` | `src/models/service-conversation-enum-state.ts` |
 | `ConversationsV1ServiceServiceConversation` | `conversationsV1ServiceServiceConversationSchema` | `src/models/conversations-v1-service-service-conversation.ts` |
 

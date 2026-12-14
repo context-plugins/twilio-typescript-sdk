@@ -5,11 +5,15 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountMessageSchema,
+  apiV2010AccountMessageInternalSchema,
   type ApiV2010AccountMessage,
 } from "../models/api-v2010-account-message.js";
-import { listMessageResponseSchema, type ListMessageResponse } from "../models/list-message-response.js";
+import {
+  listMessageResponseInternalSchema,
+  type ListMessageResponse,
+} from "../models/list-message-response.js";
 import {
   messageEnumAddressRetentionSchema,
   type MessageEnumAddressRetention,
@@ -130,7 +134,7 @@ export class Api20100401Message {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountMessageSchema },
+        success: { kind: "json", schema: apiV2010AccountMessageInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -208,7 +212,7 @@ export class Api20100401Message {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountMessageSchema },
+        success: { kind: "json", schema: apiV2010AccountMessageInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -253,7 +257,7 @@ export class Api20100401Message {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listMessageResponseSchema },
+        success: { kind: "json", schema: listMessageResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -304,7 +308,7 @@ export class Api20100401Message {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountMessageSchema },
+        success: { kind: "json", schema: apiV2010AccountMessageInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -481,6 +485,43 @@ export namespace Api20100401Message {
     contentSid?: string;
   };
 
+  export const createMessageRequestSchema: Schema<CreateMessageRequest> = s.lazySchema(() =>
+    s.object<CreateMessageRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      to: s.string(),
+      statusCallback: s.optional(s.string().check(s.url())),
+      applicationSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+      ),
+      maxPrice: s.optional(s.float64()),
+      provideFeedback: s.optional(s.boolean()),
+      attempt: s.optional(s.int()),
+      validityPeriod: s.optional(s.int()),
+      forceDelivery: s.optional(s.boolean()),
+      contentRetention: s.optional(s.lazy(() => messageEnumContentRetentionSchema)),
+      addressRetention: s.optional(s.lazy(() => messageEnumAddressRetentionSchema)),
+      smartEncoded: s.optional(s.boolean()),
+      persistentAction: s.optional(s.array(s.string())),
+      trafficType: s.optional(s.lazy(() => messageEnumTrafficTypeSchema)),
+      shortenUrls: s.optional(s.boolean()),
+      scheduleType: s.optional(s.lazy(() => messageEnumScheduleTypeSchema)),
+      sendAt: s.optional(s.dateTime()),
+      sendAsMms: s.optional(s.boolean()),
+      contentVariables: s.optional(s.string()),
+      riskCheck: s.optional(s.lazy(() => messageEnumRiskCheckSchema)),
+      from: s.optional(s.string()),
+      fallbackFrom: s.optional(s.string()),
+      messagingServiceSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      ),
+      body2: s.optional(s.string()),
+      mediaUrl: s.optional(s.array(s.string().check(s.url()))),
+      contentSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HX[0-9a-fA-F]{32}$")),
+      ),
+    }),
+  );
+
   export type DeleteMessageRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) associated with the
@@ -491,6 +532,13 @@ export namespace Api20100401Message {
     sid: string;
   };
 
+  export const deleteMessageRequestSchema: Schema<DeleteMessageRequest> = s.lazySchema(() =>
+    s.object<DeleteMessageRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^(SM|MM)[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchMessageRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) associated with the
@@ -500,6 +548,13 @@ export namespace Api20100401Message {
     /** The SID of the Message resource to be fetched */
     sid: string;
   };
+
+  export const fetchMessageRequestSchema: Schema<FetchMessageRequest> = s.lazySchema(() =>
+    s.object<FetchMessageRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^(SM|MM)[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListMessageRequest = {
     /**
@@ -548,6 +603,20 @@ export namespace Api20100401Message {
     pageToken?: string;
   };
 
+  export const listMessageRequestSchema: Schema<ListMessageRequest> = s.lazySchema(() =>
+    s.object<ListMessageRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      to: s.optional(s.string()),
+      from: s.optional(s.string()),
+      dateSent: s.optional(s.dateTime()),
+      dateSentQuery: s.optional(s.dateTime()),
+      dateSentQueryQuery: s.optional(s.dateTime()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateMessageRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -563,4 +632,13 @@ export namespace Api20100401Message {
     body2?: string;
     status?: MessageEnumUpdateStatus;
   };
+
+  export const updateMessageRequestSchema: Schema<UpdateMessageRequest> = s.lazySchema(() =>
+    s.object<UpdateMessageRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^(SM|MM)[0-9a-fA-F]{32}$")),
+      body2: s.optional(s.string()),
+      status: s.optional(s.lazy(() => messageEnumUpdateStatusSchema)),
+    }),
+  );
 }

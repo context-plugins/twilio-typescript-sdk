@@ -8,8 +8,8 @@ Accessor: `client.syncV1ServiceApi` · Source: `src/resources/sync-v1-service-ap
 
 ### createService5
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createService5(request: SyncV1ServiceApi.CreateService5Request, options?: RequestOptions): ApiPromise<SyncV1Service, ApiError>`
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createService5(request?: SyncV1ServiceApi.CreateService5Request, options?: RequestOptions): ApiPromise<SyncV1Service, ApiError>`
 - **Wire**: `POST /v1/Services`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/x-www-form-urlencoded;charset=UTF-8` — every field marked `form`
@@ -35,7 +35,7 @@ Accessor: `client.syncV1ServiceApi` · Source: `src/resources/sync-v1-service-ap
 
 ### deleteService5
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteService5(request: SyncV1ServiceApi.DeleteService5Request, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -52,7 +52,7 @@ Accessor: `client.syncV1ServiceApi` · Source: `src/resources/sync-v1-service-ap
 
 ### fetchService5
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchService5(request: SyncV1ServiceApi.FetchService5Request, options?: RequestOptions): ApiPromise<SyncV1Service, ApiError>`
 - **Wire**: `GET /v1/Services/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -72,12 +72,12 @@ Accessor: `client.syncV1ServiceApi` · Source: `src/resources/sync-v1-service-ap
 
 ### listService5
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listService5(request: SyncV1ServiceApi.ListService5Request, options?: RequestOptions): ApiPromise<ListServiceResponse4, ApiError>`
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listService5(request?: SyncV1ServiceApi.ListService5Request, options?: RequestOptions): ApiPromise<ListServiceResponseTwilioSync, ApiError>`
 - **Wire**: `GET /v1/Services`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListServiceResponse4`
+- **Returns**: `ListServiceResponseTwilioSync`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `SyncV1ServiceApi.ListService5Request` (3):
@@ -90,11 +90,11 @@ Accessor: `client.syncV1ServiceApi` · Source: `src/resources/sync-v1-service-ap
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ListServiceResponse4` | `listServiceResponse4Schema` | `src/models/list-service-response4.ts` |
+| `ListServiceResponseTwilioSync` | `listServiceResponseTwilioSyncSchema` | `src/models/list-service-response-twilio-sync.ts` |
 
 ### updateService4
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateService4(request: SyncV1ServiceApi.UpdateService4Request, options?: RequestOptions): ApiPromise<SyncV1Service, ApiError>`
 - **Wire**: `POST /v1/Services/{Sid}`
 - **Auth**: `accountSidAuthToken`

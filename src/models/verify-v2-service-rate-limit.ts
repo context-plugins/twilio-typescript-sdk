@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type VerifyV2ServiceRateLimit = {
   /** A 34 character string that uniquely identifies this Rate Limit. */
@@ -35,24 +35,47 @@ export type VerifyV2ServiceRateLimit = {
   url?: string | null;
   /** The URLs of related resources. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const verifyV2ServiceRateLimitSchema: Schema<VerifyV2ServiceRateLimit> =
-  s.object<VerifyV2ServiceRateLimit>({
-    sid: s.optionalNullable(s.string()),
-    serviceSid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    uniqueName: s.optionalNullable(s.string()),
-    description: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    url: s.optionalNullable(s.string()),
-    links: s.optionalNullable(s.record(s.string(), s.unknown())),
-    _keysMap: {
-      serviceSid: "service_sid",
-      accountSid: "account_sid",
-      uniqueName: "unique_name",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
+const verifyV2ServiceRateLimitProperties: s.Shape<VerifyV2ServiceRateLimit> = {
+  sid: s.optionalNullable(s.string()),
+  serviceSid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  uniqueName: s.optionalNullable(s.string()),
+  description: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  url: s.optionalNullable(s.string()),
+  links: s.optionalNullable(s.record(s.string(), s.unknown())),
+  _keysMap: {
+    serviceSid: "service_sid",
+    accountSid: "account_sid",
+    uniqueName: "unique_name",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+  },
+};
+
+export const verifyV2ServiceRateLimitInternalSchema: Schema<VerifyV2ServiceRateLimit> =
+  s.object<VerifyV2ServiceRateLimit>(verifyV2ServiceRateLimitProperties, { additionalProperties: s.json() });
+
+export const verifyV2ServiceRateLimitSchema: Schema<VerifyV2ServiceRateLimit> = s.lazySchema(() =>
+  s.object<VerifyV2ServiceRateLimit>(
+    {
+      ...verifyV2ServiceRateLimitProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RK[0-9a-fA-F]{32}$")),
+      ),
+      serviceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
     },
-  });
+    { additionalProperties: s.json() },
+  ),
+);

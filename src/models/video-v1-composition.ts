@@ -1,8 +1,11 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { amdStatusCallbackMethodSchema, type AmdStatusCallbackMethod } from "./amd-status-callback-method.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { compositionEnumFormatSchema, type CompositionEnumFormat } from "./composition-enum-format.js";
 import { compositionEnumStatusSchema, type CompositionEnumStatus } from "./composition-enum-status.js";
+import {
+  statusCallbackMethodTwilioVideoSchema,
+  type StatusCallbackMethodTwilioVideo,
+} from "./status-callback-method-twilio-video.js";
 
 export type VideoV1Composition = {
   /**
@@ -64,7 +67,7 @@ export type VideoV1Composition = {
    * Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts)
    * for more info.
    */
-  videoLayout?: Record<string, unknown> | null;
+  videoLayout?: unknown;
   /**
    * The dimensions of the video image in pixels expressed as columns (width) and rows (height). The
    * string's format is `{width}x{height}`, such as `640x480`.
@@ -105,14 +108,16 @@ export type VideoV1Composition = {
   /**
    * The HTTP method used to call `status_callback`. Can be: `POST` or `GET`, defaults to `POST`.
    */
-  statusCallbackMethod?: AmdStatusCallbackMethod | null;
+  statusCallbackMethod?: StatusCallbackMethodTwilioVideo | null;
   /** The absolute URL of the resource. */
   url?: string | null;
   /** The URL of the media file associated with the composition. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const videoV1CompositionSchema: Schema<VideoV1Composition> = s.object<VideoV1Composition>({
+const videoV1CompositionProperties: s.Shape<VideoV1Composition> = {
   accountSid: s.optionalNullable(s.string()),
   status: s.optional(s.lazy(() => compositionEnumStatusSchema)),
   dateCreated: s.optionalNullable(s.dateTime()),
@@ -122,7 +127,7 @@ export const videoV1CompositionSchema: Schema<VideoV1Composition> = s.object<Vid
   roomSid: s.optionalNullable(s.string()),
   audioSources: s.optionalNullable(s.array(s.string())),
   audioSourcesExcluded: s.optionalNullable(s.array(s.string())),
-  videoLayout: s.optionalNullable(s.record(s.string(), s.unknown())),
+  videoLayout: s.optional(s.unknown()),
   resolution: s.optionalNullable(s.string()),
   trim: s.optionalNullable(s.boolean()),
   format: s.optional(s.lazy(() => compositionEnumFormatSchema)),
@@ -131,7 +136,7 @@ export const videoV1CompositionSchema: Schema<VideoV1Composition> = s.object<Vid
   duration: s.defaulted(s.int(), 0),
   mediaExternalLocation: s.optionalNullable(s.string()),
   statusCallback: s.optionalNullable(s.string()),
-  statusCallbackMethod: s.optionalNullable(s.lazy(() => amdStatusCallbackMethodSchema)),
+  statusCallbackMethod: s.optionalNullable(s.lazy(() => statusCallbackMethodTwilioVideoSchema)),
   url: s.optionalNullable(s.string()),
   links: s.optionalNullable(s.record(s.string(), s.unknown())),
   _keysMap: {
@@ -147,4 +152,30 @@ export const videoV1CompositionSchema: Schema<VideoV1Composition> = s.object<Vid
     statusCallback: "status_callback",
     statusCallbackMethod: "status_callback_method",
   },
-});
+};
+
+export const videoV1CompositionInternalSchema: Schema<VideoV1Composition> = s.object<VideoV1Composition>(
+  videoV1CompositionProperties,
+  { additionalProperties: s.json() },
+);
+
+export const videoV1CompositionSchema: Schema<VideoV1Composition> = s.lazySchema(() =>
+  s.object<VideoV1Composition>(
+    {
+      ...videoV1CompositionProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CJ[0-9a-fA-F]{32}$")),
+      ),
+      roomSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RM[0-9a-fA-F]{32}$")),
+      ),
+      mediaExternalLocation: s.optionalNullable(s.string().check(s.url())),
+      statusCallback: s.optionalNullable(s.string().check(s.url())),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

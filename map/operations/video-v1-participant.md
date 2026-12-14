@@ -8,7 +8,7 @@ Accessor: `client.videoV1Participant` · Source: `src/resources/video-v1-partici
 
 ### fetchRoomParticipant
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchRoomParticipant(request: VideoV1Participant.FetchRoomParticipantRequest, options?: RequestOptions): ApiPromise<VideoV1RoomRoomParticipant, ApiError>`
 - **Wire**: `GET /v1/Rooms/{RoomSid}/Participants/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -29,7 +29,7 @@ Accessor: `client.videoV1Participant` · Source: `src/resources/video-v1-partici
 
 ### listRoomParticipant
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listRoomParticipant(request: VideoV1Participant.ListRoomParticipantRequest, options?: RequestOptions): ApiPromise<ListRoomParticipantResponse, ApiError>`
 - **Wire**: `GET /v1/Rooms/{RoomSid}/Participants`
 - **Auth**: `accountSidAuthToken`
@@ -57,7 +57,7 @@ Accessor: `client.videoV1Participant` · Source: `src/resources/video-v1-partici
 
 ### updateRoomParticipant
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateRoomParticipant(request: VideoV1Participant.UpdateRoomParticipantRequest, options?: RequestOptions): ApiPromise<VideoV1RoomRoomParticipant, ApiError>`
 - **Wire**: `POST /v1/Rooms/{RoomSid}/Participants/{Sid}`
 - **Auth**: `accountSidAuthToken`

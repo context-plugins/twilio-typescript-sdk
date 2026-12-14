@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listRoomParticipantResponseSchema,
+  listRoomParticipantResponseInternalSchema,
   type ListRoomParticipantResponse,
 } from "../models/list-room-participant-response.js";
 import {
@@ -14,7 +15,7 @@ import {
   type RoomParticipantEnumStatus,
 } from "../models/room-participant-enum-status.js";
 import {
-  videoV1RoomRoomParticipantSchema,
+  videoV1RoomRoomParticipantInternalSchema,
   type VideoV1RoomRoomParticipant,
 } from "../models/video-v1-room-room-participant.js";
 import type { Servers } from "../servers.js";
@@ -48,7 +49,7 @@ export class VideoV1Participant {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "RoomSid", value: request.roomSid, schema: s.string() },
@@ -59,7 +60,7 @@ export class VideoV1Participant {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: videoV1RoomRoomParticipantSchema },
+        success: { kind: "json", schema: videoV1RoomRoomParticipantInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -84,7 +85,7 @@ export class VideoV1Participant {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6("/v1/Rooms/{RoomSid}/Participants"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Rooms/{RoomSid}/Participants"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "RoomSid", value: request.roomSid, schema: s.string() }],
         query: [
@@ -104,7 +105,7 @@ export class VideoV1Participant {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listRoomParticipantResponseSchema },
+        success: { kind: "json", schema: listRoomParticipantResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -129,7 +130,7 @@ export class VideoV1Participant {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default6("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "RoomSid", value: request.roomSid, schema: s.string() },
@@ -149,7 +150,7 @@ export class VideoV1Participant {
         },
       },
       {
-        success: { kind: "json", schema: videoV1RoomRoomParticipantSchema },
+        success: { kind: "json", schema: videoV1RoomRoomParticipantInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -198,6 +199,19 @@ export namespace VideoV1Participant {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listRoomParticipantRequestSchema: Schema<ListRoomParticipantRequest> = s.lazySchema(() =>
+    s.object<ListRoomParticipantRequest>({
+      roomSid: s.string(),
+      status: s.optional(s.lazy(() => roomParticipantEnumStatusSchema)),
+      identity: s.optional(s.string()),
+      dateCreatedAfter: s.optional(s.dateTime()),
+      dateCreatedBefore: s.optional(s.dateTime()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateRoomParticipantRequest = {
     /** The SID of the room with the participant to update. */

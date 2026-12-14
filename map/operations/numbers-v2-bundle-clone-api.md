@@ -8,7 +8,7 @@ Accessor: `client.numbersV2BundleCloneApi` · Source: `src/resources/numbers-v2-
 
 ### createBundleClone
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createBundleClone(request: NumbersV2BundleCloneApi.CreateBundleCloneRequest, options?: RequestOptions): ApiPromise<NumbersV2BundleClone, ApiError>`
 - **Wire**: `POST /v2/RegulatoryCompliance/Bundles/{BundleSid}/Clones`
 - **Auth**: `accountSidAuthToken`

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type TrusthubV1CustomerProfileCustomerProfileEntityAssignment = {
   /** The unique string that we created to identify the Item Assignment resource. */
@@ -20,10 +20,12 @@ export type TrusthubV1CustomerProfileCustomerProfileEntityAssignment = {
   dateCreated?: Date | null;
   /** The absolute URL of the Identity resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const trusthubV1CustomerProfileCustomerProfileEntityAssignmentSchema: Schema<TrusthubV1CustomerProfileCustomerProfileEntityAssignment> =
-  s.object<TrusthubV1CustomerProfileCustomerProfileEntityAssignment>({
+const trusthubV1CustomerProfileCustomerProfileEntityAssignmentProperties: s.Shape<TrusthubV1CustomerProfileCustomerProfileEntityAssignment> =
+  {
     sid: s.optionalNullable(s.string()),
     customerProfileSid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
@@ -36,4 +38,33 @@ export const trusthubV1CustomerProfileCustomerProfileEntityAssignmentSchema: Sch
       objectSid: "object_sid",
       dateCreated: "date_created",
     },
-  });
+  };
+
+export const trusthubV1CustomerProfileCustomerProfileEntityAssignmentInternalSchema: Schema<TrusthubV1CustomerProfileCustomerProfileEntityAssignment> =
+  s.object<TrusthubV1CustomerProfileCustomerProfileEntityAssignment>(
+    trusthubV1CustomerProfileCustomerProfileEntityAssignmentProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const trusthubV1CustomerProfileCustomerProfileEntityAssignmentSchema: Schema<TrusthubV1CustomerProfileCustomerProfileEntityAssignment> =
+  s.lazySchema(() =>
+    s.object<TrusthubV1CustomerProfileCustomerProfileEntityAssignment>(
+      {
+        ...trusthubV1CustomerProfileCustomerProfileEntityAssignmentProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BV[0-9a-fA-F]{32}$")),
+        ),
+        customerProfileSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        objectSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

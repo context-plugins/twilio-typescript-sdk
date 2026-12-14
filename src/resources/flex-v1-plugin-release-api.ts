@@ -5,9 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { flexV1PluginReleaseSchema, type FlexV1PluginRelease } from "../models/flex-v1-plugin-release.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listPluginReleaseResponseSchema,
+  flexV1PluginReleaseInternalSchema,
+  type FlexV1PluginRelease,
+} from "../models/flex-v1-plugin-release.js";
+import {
+  listPluginReleaseResponseInternalSchema,
   type ListPluginReleaseResponse,
 } from "../models/list-plugin-release-response.js";
 import type { Servers } from "../servers.js";
@@ -30,7 +34,7 @@ export class FlexV1PluginReleaseApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Releases"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Releases"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -44,7 +48,7 @@ export class FlexV1PluginReleaseApi {
         },
       },
       {
-        success: { kind: "json", schema: flexV1PluginReleaseSchema },
+        success: { kind: "json", schema: flexV1PluginReleaseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -58,7 +62,7 @@ export class FlexV1PluginReleaseApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Releases/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Releases/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -66,7 +70,7 @@ export class FlexV1PluginReleaseApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1PluginReleaseSchema },
+        success: { kind: "json", schema: flexV1PluginReleaseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -74,13 +78,13 @@ export class FlexV1PluginReleaseApi {
   }
 
   listPluginRelease(
-    request: FlexV1PluginReleaseApi.ListPluginReleaseRequest,
+    request: FlexV1PluginReleaseApi.ListPluginReleaseRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListPluginReleaseResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Releases"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Releases"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -92,7 +96,7 @@ export class FlexV1PluginReleaseApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listPluginReleaseResponseSchema },
+        success: { kind: "json", schema: listPluginReleaseResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -127,4 +131,13 @@ export namespace FlexV1PluginReleaseApi {
     /** The Flex-Metadata HTTP request header */
     flexMetadata?: string;
   };
+
+  export const listPluginReleaseRequestSchema: Schema<ListPluginReleaseRequest> = s.lazySchema(() =>
+    s.object<ListPluginReleaseRequest>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+      flexMetadata: s.optional(s.string()),
+    }),
+  );
 }

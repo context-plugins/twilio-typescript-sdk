@@ -8,8 +8,8 @@ Accessor: `client.insightsV1CallSummariesApi` · Source: `src/resources/insights
 
 ### listCallSummaries
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listCallSummaries(request: InsightsV1CallSummariesApi.ListCallSummariesRequest, options?: RequestOptions): ApiPromise<ListCallSummariesResponse, ApiError>`
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listCallSummaries(request?: InsightsV1CallSummariesApi.ListCallSummariesRequest, options?: RequestOptions): ApiPromise<ListCallSummariesResponse, ApiError>`
 - **Wire**: `GET /v1/Voice/Summaries`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

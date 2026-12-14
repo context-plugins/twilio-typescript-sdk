@@ -8,7 +8,7 @@ Accessor: `client.studioV1Execution` · Source: `src/resources/studio-v1-executi
 
 ### createExecution
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createExecution(request: StudioV1Execution.CreateExecutionRequest, options?: RequestOptions): ApiPromise<StudioV1FlowExecution, ApiError>`
 - **Wire**: `POST /v1/Flows/{FlowSid}/Executions`
 - **Auth**: `accountSidAuthToken`
@@ -24,7 +24,7 @@ Accessor: `client.studioV1Execution` · Source: `src/resources/studio-v1-executi
 | `flowSid` | `path` | `FlowSid` | `string` | yes |
 | `to` | `form` | `To` | `string` | yes |
 | `from` | `form` | `From` | `string` | yes |
-| `parameters` | `form` | `Parameters` | `Record<string, unknown>` | no |
+| `parameters` | `form` | `Parameters` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Accessor: `client.studioV1Execution` · Source: `src/resources/studio-v1-executi
 
 ### deleteExecution
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteExecution(request: StudioV1Execution.DeleteExecutionRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Flows/{FlowSid}/Executions/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -50,7 +50,7 @@ Accessor: `client.studioV1Execution` · Source: `src/resources/studio-v1-executi
 
 ### fetchExecution
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchExecution(request: StudioV1Execution.FetchExecutionRequest, options?: RequestOptions): ApiPromise<StudioV1FlowExecution, ApiError>`
 - **Wire**: `GET /v1/Flows/{FlowSid}/Executions/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -71,7 +71,7 @@ Accessor: `client.studioV1Execution` · Source: `src/resources/studio-v1-executi
 
 ### listExecution
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listExecution(request: StudioV1Execution.ListExecutionRequest, options?: RequestOptions): ApiPromise<ListExecutionResponse, ApiError>`
 - **Wire**: `GET /v1/Flows/{FlowSid}/Executions`
 - **Auth**: `accountSidAuthToken`
@@ -96,7 +96,7 @@ Accessor: `client.studioV1Execution` · Source: `src/resources/studio-v1-executi
 
 ### updateExecution
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateExecution(request: StudioV1Execution.UpdateExecutionRequest, options?: RequestOptions): ApiPromise<StudioV1FlowExecution, ApiError>`
 - **Wire**: `POST /v1/Flows/{FlowSid}/Executions/{Sid}`
 - **Auth**: `accountSidAuthToken`

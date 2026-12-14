@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnSchema,
+  apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnInternalSchema,
   type ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn,
 } from "../models/api-v2010-account-incoming-phone-number-incoming-phone-number-assigned-add-on.js";
 import {
-  listIncomingPhoneNumberAssignedAddOnResponseSchema,
+  listIncomingPhoneNumberAssignedAddOnResponseInternalSchema,
   type ListIncomingPhoneNumberAssignedAddOnResponse,
 } from "../models/list-incoming-phone-number-assigned-add-on-response.js";
 import type { Servers } from "../servers.js";
@@ -65,7 +66,7 @@ export class Api20100401AssignedAddOn {
       {
         success: {
           kind: "json",
-          schema: apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnSchema,
+          schema: apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -152,7 +153,7 @@ export class Api20100401AssignedAddOn {
       {
         success: {
           kind: "json",
-          schema: apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnSchema,
+          schema: apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -198,7 +199,7 @@ export class Api20100401AssignedAddOn {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listIncomingPhoneNumberAssignedAddOnResponseSchema },
+        success: { kind: "json", schema: listIncomingPhoneNumberAssignedAddOnResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -219,6 +220,17 @@ export namespace Api20100401AssignedAddOn {
     installedAddOnSid: string;
   };
 
+  export const createIncomingPhoneNumberAssignedAddOnRequestSchema: Schema<CreateIncomingPhoneNumberAssignedAddOnRequest> =
+    s.lazySchema(() =>
+      s.object<CreateIncomingPhoneNumberAssignedAddOnRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        resourceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        installedAddOnSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type DeleteIncomingPhoneNumberAssignedAddOnRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -231,6 +243,15 @@ export namespace Api20100401AssignedAddOn {
     sid: string;
   };
 
+  export const deleteIncomingPhoneNumberAssignedAddOnRequestSchema: Schema<DeleteIncomingPhoneNumberAssignedAddOnRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteIncomingPhoneNumberAssignedAddOnRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        resourceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchIncomingPhoneNumberAssignedAddOnRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -242,6 +263,15 @@ export namespace Api20100401AssignedAddOn {
     /** The Twilio-provided string that uniquely identifies the resource to fetch. */
     sid: string;
   };
+
+  export const fetchIncomingPhoneNumberAssignedAddOnRequestSchema: Schema<FetchIncomingPhoneNumberAssignedAddOnRequest> =
+    s.lazySchema(() =>
+      s.object<FetchIncomingPhoneNumberAssignedAddOnRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        resourceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type ListIncomingPhoneNumberAssignedAddOnRequest = {
     /**
@@ -260,4 +290,15 @@ export namespace Api20100401AssignedAddOn {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listIncomingPhoneNumberAssignedAddOnRequestSchema: Schema<ListIncomingPhoneNumberAssignedAddOnRequest> =
+    s.lazySchema(() =>
+      s.object<ListIncomingPhoneNumberAssignedAddOnRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        resourceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

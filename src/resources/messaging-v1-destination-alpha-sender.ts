@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listDestinationAlphaSenderResponseSchema,
+  listDestinationAlphaSenderResponseInternalSchema,
   type ListDestinationAlphaSenderResponse,
 } from "../models/list-destination-alpha-sender-response.js";
 import {
-  messagingV1ServiceDestinationAlphaSenderSchema,
+  messagingV1ServiceDestinationAlphaSenderInternalSchema,
   type MessagingV1ServiceDestinationAlphaSender,
 } from "../models/messaging-v1-service-destination-alpha-sender.js";
 import type { Servers } from "../servers.js";
@@ -46,7 +47,9 @@ export class MessagingV1DestinationAlphaSender {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/DestinationAlphaSenders"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/Services/{ServiceSid}/DestinationAlphaSenders",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -60,7 +63,7 @@ export class MessagingV1DestinationAlphaSender {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1ServiceDestinationAlphaSenderSchema },
+        success: { kind: "json", schema: messagingV1ServiceDestinationAlphaSenderInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -87,7 +90,9 @@ export class MessagingV1DestinationAlphaSender {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/DestinationAlphaSenders/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/Services/{ServiceSid}/DestinationAlphaSenders/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -125,7 +130,9 @@ export class MessagingV1DestinationAlphaSender {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/DestinationAlphaSenders/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/Services/{ServiceSid}/DestinationAlphaSenders/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -136,7 +143,7 @@ export class MessagingV1DestinationAlphaSender {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1ServiceDestinationAlphaSenderSchema },
+        success: { kind: "json", schema: messagingV1ServiceDestinationAlphaSenderInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -163,7 +170,9 @@ export class MessagingV1DestinationAlphaSender {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/DestinationAlphaSenders"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/Services/{ServiceSid}/DestinationAlphaSenders",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [
@@ -176,7 +185,7 @@ export class MessagingV1DestinationAlphaSender {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listDestinationAlphaSenderResponseSchema },
+        success: { kind: "json", schema: listDestinationAlphaSenderResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -205,6 +214,15 @@ export namespace MessagingV1DestinationAlphaSender {
     isoCountryCode?: string;
   };
 
+  export const createDestinationAlphaSenderRequestSchema: Schema<CreateDestinationAlphaSenderRequest> =
+    s.lazySchema(() =>
+      s.object<CreateDestinationAlphaSenderRequest>({
+        serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        alphaSender: s.string(),
+        isoCountryCode: s.optional(s.string()),
+      }),
+    );
+
   export type DeleteDestinationAlphaSenderRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/chat/rest/service-resource) to delete
@@ -215,6 +233,14 @@ export namespace MessagingV1DestinationAlphaSender {
     sid: string;
   };
 
+  export const deleteDestinationAlphaSenderRequestSchema: Schema<DeleteDestinationAlphaSenderRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteDestinationAlphaSenderRequest>({
+        serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        sid: s.string(),
+      }),
+    );
+
   export type FetchDestinationAlphaSenderRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/chat/rest/service-resource) to fetch the
@@ -224,6 +250,14 @@ export namespace MessagingV1DestinationAlphaSender {
     /** The SID of the AlphaSender resource to fetch. */
     sid: string;
   };
+
+  export const fetchDestinationAlphaSenderRequestSchema: Schema<FetchDestinationAlphaSenderRequest> =
+    s.lazySchema(() =>
+      s.object<FetchDestinationAlphaSenderRequest>({
+        serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        sid: s.string(),
+      }),
+    );
 
   export type ListDestinationAlphaSenderRequest = {
     /**
@@ -245,4 +279,15 @@ export namespace MessagingV1DestinationAlphaSender {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listDestinationAlphaSenderRequestSchema: Schema<ListDestinationAlphaSenderRequest> =
+    s.lazySchema(() =>
+      s.object<ListDestinationAlphaSenderRequest>({
+        serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        isoCountryCode: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

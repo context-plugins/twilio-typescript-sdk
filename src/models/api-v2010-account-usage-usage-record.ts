@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ApiV2010AccountUsageUsageRecord = {
   /**
@@ -56,34 +56,53 @@ export type ApiV2010AccountUsageUsageRecord = {
   usage?: string | null;
   /** The units in which `usage` is measured, such as `minutes` for calls or `messages` for SMS. */
   usageUnit?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountUsageUsageRecordSchema: Schema<ApiV2010AccountUsageUsageRecord> =
-  s.object<ApiV2010AccountUsageUsageRecord>({
-    accountSid: s.optionalNullable(s.string()),
-    apiVersion: s.optionalNullable(s.string()),
-    asOf: s.optionalNullable(s.string()),
-    category: s.optionalNullable(s.string()),
-    count: s.optionalNullable(s.string()),
-    countUnit: s.optionalNullable(s.string()),
-    description: s.optionalNullable(s.string()),
-    endDate: s.optionalNullable(s.dateOnly()),
-    price: s.optionalNullable(s.float64()),
-    priceUnit: s.optionalNullable(s.string()),
-    startDate: s.optionalNullable(s.dateOnly()),
-    subresourceUris: s.optionalNullable(s.record(s.string(), s.unknown())),
-    uri: s.optionalNullable(s.string()),
-    usage: s.optionalNullable(s.string()),
-    usageUnit: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      apiVersion: "api_version",
-      asOf: "as_of",
-      countUnit: "count_unit",
-      endDate: "end_date",
-      priceUnit: "price_unit",
-      startDate: "start_date",
-      subresourceUris: "subresource_uris",
-      usageUnit: "usage_unit",
-    },
+const apiV2010AccountUsageUsageRecordProperties: s.Shape<ApiV2010AccountUsageUsageRecord> = {
+  accountSid: s.optionalNullable(s.string()),
+  apiVersion: s.optionalNullable(s.string()),
+  asOf: s.optionalNullable(s.string()),
+  category: s.optionalNullable(s.string()),
+  count: s.optionalNullable(s.string()),
+  countUnit: s.optionalNullable(s.string()),
+  description: s.optionalNullable(s.string()),
+  endDate: s.optionalNullable(s.dateOnly()),
+  price: s.optionalNullable(s.float64()),
+  priceUnit: s.optionalNullable(s.string()),
+  startDate: s.optionalNullable(s.dateOnly()),
+  subresourceUris: s.optionalNullable(s.record(s.string(), s.unknown())),
+  uri: s.optionalNullable(s.string()),
+  usage: s.optionalNullable(s.string()),
+  usageUnit: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    apiVersion: "api_version",
+    asOf: "as_of",
+    countUnit: "count_unit",
+    endDate: "end_date",
+    priceUnit: "price_unit",
+    startDate: "start_date",
+    subresourceUris: "subresource_uris",
+    usageUnit: "usage_unit",
+  },
+};
+
+export const apiV2010AccountUsageUsageRecordInternalSchema: Schema<ApiV2010AccountUsageUsageRecord> =
+  s.object<ApiV2010AccountUsageUsageRecord>(apiV2010AccountUsageUsageRecordProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountUsageUsageRecordSchema: Schema<ApiV2010AccountUsageUsageRecord> = s.lazySchema(
+  () =>
+    s.object<ApiV2010AccountUsageUsageRecord>(
+      {
+        ...apiV2010AccountUsageUsageRecordProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+);

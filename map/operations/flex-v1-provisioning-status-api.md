@@ -8,7 +8,7 @@ Accessor: `client.flexV1ProvisioningStatusApi` · Source: `src/resources/flex-v1
 
 ### fetchProvisioningStatus
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchProvisioningStatus(options?: RequestOptions): ApiPromise<FlexV1ProvisioningStatus, ApiError>`
 - **Wire**: `GET /v1/account/provision/status`
 - **Auth**: `accountSidAuthToken`

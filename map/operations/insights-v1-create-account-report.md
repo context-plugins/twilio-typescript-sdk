@@ -8,8 +8,8 @@ Accessor: `client.insightsV1CreateAccountReport` · Source: `src/resources/insig
 
 ### createAccountReport
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createAccountReport(request: InsightsV1CreateAccountReport.CreateAccountReportRequest, options?: RequestOptions): ApiPromise<InsightsV2CreateReportResponse, ApiError>`
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createAccountReport(request?: InsightsV1CreateAccountReport.CreateAccountReportRequest, options?: RequestOptions): ApiPromise<InsightsV2CreateReportResponse, ApiError>`
 - **Wire**: `POST /v2/Voice/Reports`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all

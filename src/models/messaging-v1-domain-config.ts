@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type MessagingV1DomainConfig = {
   /** The unique string that we created to identify the Domain resource. */
@@ -34,27 +34,49 @@ export type MessagingV1DomainConfig = {
    * specified.
    */
   disableHttps?: boolean | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const messagingV1DomainConfigSchema: Schema<MessagingV1DomainConfig> =
-  s.object<MessagingV1DomainConfig>({
-    domainSid: s.optionalNullable(s.string()),
-    configSid: s.optionalNullable(s.string()),
-    fallbackUrl: s.optionalNullable(s.string()),
-    callbackUrl: s.optionalNullable(s.string()),
-    continueOnFailure: s.optionalNullable(s.boolean()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    url: s.optionalNullable(s.string()),
-    disableHttps: s.optionalNullable(s.boolean()),
-    _keysMap: {
-      domainSid: "domain_sid",
-      configSid: "config_sid",
-      fallbackUrl: "fallback_url",
-      callbackUrl: "callback_url",
-      continueOnFailure: "continue_on_failure",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      disableHttps: "disable_https",
+const messagingV1DomainConfigProperties: s.Shape<MessagingV1DomainConfig> = {
+  domainSid: s.optionalNullable(s.string()),
+  configSid: s.optionalNullable(s.string()),
+  fallbackUrl: s.optionalNullable(s.string()),
+  callbackUrl: s.optionalNullable(s.string()),
+  continueOnFailure: s.optionalNullable(s.boolean()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  url: s.optionalNullable(s.string()),
+  disableHttps: s.optionalNullable(s.boolean()),
+  _keysMap: {
+    domainSid: "domain_sid",
+    configSid: "config_sid",
+    fallbackUrl: "fallback_url",
+    callbackUrl: "callback_url",
+    continueOnFailure: "continue_on_failure",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    disableHttps: "disable_https",
+  },
+};
+
+export const messagingV1DomainConfigInternalSchema: Schema<MessagingV1DomainConfig> =
+  s.object<MessagingV1DomainConfig>(messagingV1DomainConfigProperties, { additionalProperties: s.json() });
+
+export const messagingV1DomainConfigSchema: Schema<MessagingV1DomainConfig> = s.lazySchema(() =>
+  s.object<MessagingV1DomainConfig>(
+    {
+      ...messagingV1DomainConfigProperties,
+      domainSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DN[0-9a-fA-F]{32}$")),
+      ),
+      configSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^ZK[0-9a-fA-F]{32}$")),
+      ),
+      fallbackUrl: s.optionalNullable(s.string().check(s.url())),
+      callbackUrl: s.optionalNullable(s.string().check(s.url())),
+      url: s.optionalNullable(s.string().check(s.url())),
     },
-  });
+    { additionalProperties: s.json() },
+  ),
+);

@@ -8,7 +8,7 @@ Accessor: `client.flexV1FlexFlowApi` · Source: `src/resources/flex-v1-flex-flow
 
 ### createFlexFlow
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createFlexFlow(request: FlexV1FlexFlowApi.CreateFlexFlowRequest, options?: RequestOptions): ApiPromise<FlexV1FlexFlow, ApiError>`
 - **Wire**: `POST /v1/FlexFlows`
 - **Auth**: `accountSidAuthToken`
@@ -47,7 +47,7 @@ Accessor: `client.flexV1FlexFlowApi` · Source: `src/resources/flex-v1-flex-flow
 
 ### deleteFlexFlow
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteFlexFlow(request: FlexV1FlexFlowApi.DeleteFlexFlowRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/FlexFlows/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -64,7 +64,7 @@ Accessor: `client.flexV1FlexFlowApi` · Source: `src/resources/flex-v1-flex-flow
 
 ### fetchFlexFlow
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchFlexFlow(request: FlexV1FlexFlowApi.FetchFlexFlowRequest, options?: RequestOptions): ApiPromise<FlexV1FlexFlow, ApiError>`
 - **Wire**: `GET /v1/FlexFlows/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -84,8 +84,8 @@ Accessor: `client.flexV1FlexFlowApi` · Source: `src/resources/flex-v1-flex-flow
 
 ### listFlexFlow
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listFlexFlow(request: FlexV1FlexFlowApi.ListFlexFlowRequest, options?: RequestOptions): ApiPromise<ListFlexFlowResponse, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listFlexFlow(request?: FlexV1FlexFlowApi.ListFlexFlowRequest, options?: RequestOptions): ApiPromise<ListFlexFlowResponse, ApiError>`
 - **Wire**: `GET /v1/FlexFlows`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -107,7 +107,7 @@ Accessor: `client.flexV1FlexFlowApi` · Source: `src/resources/flex-v1-flex-flow
 
 ### updateFlexFlow
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateFlexFlow(request: FlexV1FlexFlowApi.UpdateFlexFlowRequest, options?: RequestOptions): ApiPromise<FlexV1FlexFlow, ApiError>`
 - **Wire**: `POST /v1/FlexFlows/{Sid}`
 - **Auth**: `accountSidAuthToken`

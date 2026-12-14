@@ -8,7 +8,7 @@ Accessor: `client.videoV1Transcriptions` · Source: `src/resources/video-v1-tran
 
 ### createRoomTranscriptions
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createRoomTranscriptions(request: VideoV1Transcriptions.CreateRoomTranscriptionsRequest, options?: RequestOptions): ApiPromise<VideoV1RoomRoomTranscriptions, ApiError>`
 - **Wire**: `POST /v1/Rooms/{RoomSid}/Transcriptions`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.videoV1Transcriptions` · Source: `src/resources/video-v1-tran
 
 ### fetchRoomTranscriptions
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchRoomTranscriptions(request: VideoV1Transcriptions.FetchRoomTranscriptionsRequest, options?: RequestOptions): ApiPromise<VideoV1RoomRoomTranscriptions, ApiError>`
 - **Wire**: `GET /v1/Rooms/{RoomSid}/Transcriptions/{Ttid}`
 - **Auth**: `accountSidAuthToken`
@@ -51,7 +51,7 @@ Accessor: `client.videoV1Transcriptions` · Source: `src/resources/video-v1-tran
 
 ### listRoomTranscriptions
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listRoomTranscriptions(request: VideoV1Transcriptions.ListRoomTranscriptionsRequest, options?: RequestOptions): ApiPromise<ListRoomTranscriptionsResponse, ApiError>`
 - **Wire**: `GET /v1/Rooms/{RoomSid}/Transcriptions`
 - **Auth**: `accountSidAuthToken`
@@ -74,7 +74,7 @@ Accessor: `client.videoV1Transcriptions` · Source: `src/resources/video-v1-tran
 
 ### updateRoomTranscriptions
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateRoomTranscriptions(request: VideoV1Transcriptions.UpdateRoomTranscriptionsRequest, options?: RequestOptions): ApiPromise<VideoV1RoomRoomTranscriptions, ApiError>`
 - **Wire**: `POST /v1/Rooms/{RoomSid}/Transcriptions/{Ttid}`
 - **Auth**: `accountSidAuthToken`

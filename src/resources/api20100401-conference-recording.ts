@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountConferenceConferenceRecordingSchema,
+  apiV2010AccountConferenceConferenceRecordingInternalSchema,
   type ApiV2010AccountConferenceConferenceRecording,
 } from "../models/api-v2010-account-conference-conference-recording.js";
 import {
@@ -14,7 +15,7 @@ import {
   type ConferenceRecordingEnumStatus,
 } from "../models/conference-recording-enum-status.js";
 import {
-  listConferenceRecordingResponseSchema,
+  listConferenceRecordingResponseInternalSchema,
   type ListConferenceRecordingResponse,
 } from "../models/list-conference-recording-response.js";
 import type { Servers } from "../servers.js";
@@ -107,7 +108,7 @@ export class Api20100401ConferenceRecording {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountConferenceConferenceRecordingSchema },
+        success: { kind: "json", schema: apiV2010AccountConferenceConferenceRecordingInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -155,7 +156,7 @@ export class Api20100401ConferenceRecording {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listConferenceRecordingResponseSchema },
+        success: { kind: "json", schema: listConferenceRecordingResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -205,7 +206,7 @@ export class Api20100401ConferenceRecording {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountConferenceConferenceRecordingSchema },
+        success: { kind: "json", schema: apiV2010AccountConferenceConferenceRecordingInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -231,6 +232,15 @@ export namespace Api20100401ConferenceRecording {
     sid: string;
   };
 
+  export const deleteConferenceRecordingRequestSchema: Schema<DeleteConferenceRecordingRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteConferenceRecordingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        conferenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchConferenceRecordingRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -245,6 +255,15 @@ export namespace Api20100401ConferenceRecording {
      */
     sid: string;
   };
+
+  export const fetchConferenceRecordingRequestSchema: Schema<FetchConferenceRecordingRequest> = s.lazySchema(
+    () =>
+      s.object<FetchConferenceRecordingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        conferenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+      }),
+  );
 
   export type ListConferenceRecordingRequest = {
     /**
@@ -285,6 +304,20 @@ export namespace Api20100401ConferenceRecording {
     pageToken?: string;
   };
 
+  export const listConferenceRecordingRequestSchema: Schema<ListConferenceRecordingRequest> = s.lazySchema(
+    () =>
+      s.object<ListConferenceRecordingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        conferenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+        dateCreated: s.optional(s.dateOnly()),
+        dateCreatedQuery: s.optional(s.dateOnly()),
+        dateCreatedQueryQuery: s.optional(s.dateOnly()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+  );
+
   export type UpdateConferenceRecordingRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -314,4 +347,15 @@ export namespace Api20100401ConferenceRecording {
      */
     pauseBehavior?: string;
   };
+
+  export const updateConferenceRecordingRequestSchema: Schema<UpdateConferenceRecordingRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateConferenceRecordingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        conferenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+        sid: s.string(),
+        status: conferenceRecordingEnumStatusSchema,
+        pauseBehavior: s.optional(s.string()),
+      }),
+    );
 }

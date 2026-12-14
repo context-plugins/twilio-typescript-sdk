@@ -1,9 +1,9 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  authorizationDocumentEnumStatusSchema,
-  type AuthorizationDocumentEnumStatus,
-} from "./authorization-document-enum-status.js";
+  authorizationDocumentEnumStatusTwilioNumbersSchema,
+  type AuthorizationDocumentEnumStatusTwilioNumbers,
+} from "./authorization-document-enum-status-twilio-numbers.js";
 
 export type NumbersV2AuthorizationDocument = {
   /** A 34 character string that uniquely identifies this AuthorizationDocument. */
@@ -19,7 +19,7 @@ export type NumbersV2AuthorizationDocument = {
    * Values](https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/authorization-document-resource#status-values)
    * for more information on each of these statuses.
    */
-  status?: AuthorizationDocumentEnumStatus;
+  status?: AuthorizationDocumentEnumStatusTwilioNumbers;
   /** Email that this AuthorizationDocument will be sent to for signing. */
   email?: string | null;
   /**
@@ -38,23 +38,45 @@ export type NumbersV2AuthorizationDocument = {
   dateUpdated?: Date | null;
   url?: string | null;
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV2AuthorizationDocumentSchema: Schema<NumbersV2AuthorizationDocument> =
-  s.object<NumbersV2AuthorizationDocument>({
-    sid: s.optionalNullable(s.string()),
-    addressSid: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => authorizationDocumentEnumStatusSchema)),
-    email: s.optionalNullable(s.string()),
-    ccEmails: s.optionalNullable(s.array(s.string())),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    url: s.optionalNullable(s.string()),
-    links: s.optionalNullable(s.record(s.string(), s.unknown())),
-    _keysMap: {
-      addressSid: "address_sid",
-      ccEmails: "cc_emails",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-    },
+const numbersV2AuthorizationDocumentProperties: s.Shape<NumbersV2AuthorizationDocument> = {
+  sid: s.optionalNullable(s.string()),
+  addressSid: s.optionalNullable(s.string()),
+  status: s.optional(s.lazy(() => authorizationDocumentEnumStatusTwilioNumbersSchema)),
+  email: s.optionalNullable(s.string()),
+  ccEmails: s.optionalNullable(s.array(s.string())),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  url: s.optionalNullable(s.string()),
+  links: s.optionalNullable(s.record(s.string(), s.unknown())),
+  _keysMap: {
+    addressSid: "address_sid",
+    ccEmails: "cc_emails",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+  },
+};
+
+export const numbersV2AuthorizationDocumentInternalSchema: Schema<NumbersV2AuthorizationDocument> =
+  s.object<NumbersV2AuthorizationDocument>(numbersV2AuthorizationDocumentProperties, {
+    additionalProperties: s.json(),
   });
+
+export const numbersV2AuthorizationDocumentSchema: Schema<NumbersV2AuthorizationDocument> = s.lazySchema(() =>
+  s.object<NumbersV2AuthorizationDocument>(
+    {
+      ...numbersV2AuthorizationDocumentProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PX[0-9a-fA-F]{32}$")),
+      ),
+      addressSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

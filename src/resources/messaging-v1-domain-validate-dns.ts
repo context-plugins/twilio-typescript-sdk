@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  messagingV1DomainDnsValidationSchema,
+  messagingV1DomainDnsValidationInternalSchema,
   type MessagingV1DomainDnsValidation,
 } from "../models/messaging-v1-domain-dns-validation.js";
 import type { Servers } from "../servers.js";
@@ -28,7 +29,9 @@ export class MessagingV1DomainValidateDns {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/LinkShortening/Domains/{DomainSid}/ValidateDns"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/LinkShortening/Domains/{DomainSid}/ValidateDns",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "DomainSid", value: request.domainSid, schema: s.string() }],
         query: [],
@@ -36,7 +39,7 @@ export class MessagingV1DomainValidateDns {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1DomainDnsValidationSchema },
+        success: { kind: "json", schema: messagingV1DomainDnsValidationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -49,4 +52,11 @@ export namespace MessagingV1DomainValidateDns {
     /** Unique string used to identify the domain. */
     domainSid: string;
   };
+
+  export const fetchDomainDnsValidationRequestSchema: Schema<FetchDomainDnsValidationRequest> = s.lazySchema(
+    () =>
+      s.object<FetchDomainDnsValidationRequest>({
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DN[0-9a-fA-F]{32}$")),
+      }),
+  );
 }

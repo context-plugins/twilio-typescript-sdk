@@ -8,7 +8,7 @@ Accessor: `client.videoV1SubscribeRules` · Source: `src/resources/video-v1-subs
 
 ### fetchRoomParticipantSubscribeRule
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchRoomParticipantSubscribeRule(request: VideoV1SubscribeRules.FetchRoomParticipantSubscribeRuleRequest, options?: RequestOptions): ApiPromise<VideoV1RoomRoomParticipantRoomParticipantSubscribeRule, ApiError>`
 - **Wire**: `GET /v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/SubscribeRules`
 - **Auth**: `accountSidAuthToken`
@@ -29,7 +29,7 @@ Accessor: `client.videoV1SubscribeRules` · Source: `src/resources/video-v1-subs
 
 ### updateRoomParticipantSubscribeRule
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateRoomParticipantSubscribeRule(request: VideoV1SubscribeRules.UpdateRoomParticipantSubscribeRuleRequest, options?: RequestOptions): ApiPromise<VideoV1RoomRoomParticipantRoomParticipantSubscribeRule, ApiError>`
 - **Wire**: `POST /v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/SubscribeRules`
 - **Auth**: `accountSidAuthToken`
@@ -44,7 +44,7 @@ Accessor: `client.videoV1SubscribeRules` · Source: `src/resources/video-v1-subs
 | --- | --- | --- | --- | --- |
 | `roomSid` | `path` | `RoomSid` | `string` | yes |
 | `participantSid` | `path` | `ParticipantSid` | `string` | yes |
-| `rules` | `form` | `Rules` | `Record<string, unknown>` | no |
+| `rules` | `form` | `Rules` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |

@@ -8,7 +8,7 @@ Accessor: `client.videoV1RecordingRules` · Source: `src/resources/video-v1-reco
 
 ### fetchRoomRecordingRule
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchRoomRecordingRule(request: VideoV1RecordingRules.FetchRoomRecordingRuleRequest, options?: RequestOptions): ApiPromise<VideoV1RoomRoomRecordingRule, ApiError>`
 - **Wire**: `GET /v1/Rooms/{RoomSid}/RecordingRules`
 - **Auth**: `accountSidAuthToken`
@@ -28,7 +28,7 @@ Accessor: `client.videoV1RecordingRules` · Source: `src/resources/video-v1-reco
 
 ### updateRoomRecordingRule
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateRoomRecordingRule(request: VideoV1RecordingRules.UpdateRoomRecordingRuleRequest, options?: RequestOptions): ApiPromise<VideoV1RoomRoomRecordingRule, ApiError>`
 - **Wire**: `POST /v1/Rooms/{RoomSid}/RecordingRules`
 - **Auth**: `accountSidAuthToken`
@@ -42,7 +42,7 @@ Accessor: `client.videoV1RecordingRules` · Source: `src/resources/video-v1-reco
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `roomSid` | `path` | `RoomSid` | `string` | yes |
-| `rules` | `form` | `Rules` | `Record<string, unknown>` | no |
+| `rules` | `form` | `Rules` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |

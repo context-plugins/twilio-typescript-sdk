@@ -5,7 +5,10 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { flexV1ConfigurationSchema, type FlexV1Configuration } from "../models/flex-v1-configuration.js";
+import {
+  flexV1ConfigurationInternalSchema,
+  type FlexV1Configuration,
+} from "../models/flex-v1-configuration.js";
 import type { Servers } from "../servers.js";
 
 export class FlexV1ConfigurationApi {
@@ -31,13 +34,13 @@ export class FlexV1ConfigurationApi {
    * could not be obtained
    */
   fetchConfiguration3(
-    request: FlexV1ConfigurationApi.FetchConfiguration3Request,
+    request: FlexV1ConfigurationApi.FetchConfiguration3Request = {},
     options?: RequestOptions,
   ): ApiPromise<FlexV1Configuration, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/Configuration"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Configuration"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [{ name: "UiVersion", value: request.uiVersion, schema: s.optional(s.string()) }],
@@ -45,7 +48,7 @@ export class FlexV1ConfigurationApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1ConfigurationSchema },
+        success: { kind: "json", schema: flexV1ConfigurationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -64,13 +67,13 @@ export class FlexV1ConfigurationApi {
    * could not be obtained
    */
   updateConfiguration3(
-    request: FlexV1ConfigurationApi.UpdateConfiguration3Request,
+    request: FlexV1ConfigurationApi.UpdateConfiguration3Request = {},
     options?: RequestOptions,
   ): ApiPromise<FlexV1Configuration, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/Configuration"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Configuration"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -78,7 +81,7 @@ export class FlexV1ConfigurationApi {
         body: { kind: "json", value: request.body, schema: s.optional(s.record(s.string(), s.unknown())) },
       },
       {
-        success: { kind: "json", schema: flexV1ConfigurationSchema },
+        success: { kind: "json", schema: flexV1ConfigurationInternalSchema },
         errorFactory: ApiError,
       },
       options,

@@ -8,7 +8,7 @@ Accessor: `client.conversationsV1DeliveryReceipt` · Source: `src/resources/conv
 
 ### fetchConversationMessageReceipt
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchConversationMessageReceipt(request: ConversationsV1DeliveryReceipt.FetchConversationMessageReceiptRequest, options?: RequestOptions): ApiPromise<ConversationsV1ConversationConversationMessageConversationMessageReceipt, ApiError>`
 - **Wire**: `GET /v1/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.conversationsV1DeliveryReceipt` · Source: `src/resources/conv
 
 ### fetchServiceConversationMessageReceipt
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchServiceConversationMessageReceipt(request: ConversationsV1DeliveryReceipt.FetchServiceConversationMessageReceiptRequest, options?: RequestOptions): ApiPromise<ServiceConversationMessageReceipt, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -53,7 +53,7 @@ Accessor: `client.conversationsV1DeliveryReceipt` · Source: `src/resources/conv
 
 ### listConversationMessageReceipt
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listConversationMessageReceipt(request: ConversationsV1DeliveryReceipt.ListConversationMessageReceiptRequest, options?: RequestOptions): ApiPromise<ListConversationMessageReceiptResponse, ApiError>`
 - **Wire**: `GET /v1/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts`
 - **Auth**: `accountSidAuthToken`
@@ -77,7 +77,7 @@ Accessor: `client.conversationsV1DeliveryReceipt` · Source: `src/resources/conv
 
 ### listServiceConversationMessageReceipt
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listServiceConversationMessageReceipt(request: ConversationsV1DeliveryReceipt.ListServiceConversationMessageReceiptRequest, options?: RequestOptions): ApiPromise<ListServiceConversationMessageReceiptResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts`
 - **Auth**: `accountSidAuthToken`

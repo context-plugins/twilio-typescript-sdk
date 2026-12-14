@@ -8,8 +8,8 @@ Accessor: `client.verifyV2Template` · Source: `src/resources/verify-v2-template
 
 ### listVerificationTemplate
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listVerificationTemplate(request: VerifyV2Template.ListVerificationTemplateRequest, options?: RequestOptions): ApiPromise<ListVerificationTemplateResponse, ApiError>`
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listVerificationTemplate(request?: VerifyV2Template.ListVerificationTemplateRequest, options?: RequestOptions): ApiPromise<ListVerificationTemplateResponse, ApiError>`
 - **Wire**: `GET /v2/Templates`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

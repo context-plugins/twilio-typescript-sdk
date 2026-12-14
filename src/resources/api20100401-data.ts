@@ -1,11 +1,13 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  recordingAddOnResultPayloadDataSchema,
+  recordingAddOnResultPayloadDataInternalSchema,
   type RecordingAddOnResultPayloadData,
 } from "../models/recording-add-on-result-payload-data.js";
 import type { Servers } from "../servers.js";
@@ -85,16 +87,26 @@ export namespace Api20100401Data {
     payloadSid: string;
   };
 
+  export const fetchRecordingAddOnResultPayloadDataRequestSchema: Schema<FetchRecordingAddOnResultPayloadDataRequest> =
+    s.lazySchema(() =>
+      s.object<FetchRecordingAddOnResultPayloadDataRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        referenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+        addOnResultSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XR[0-9a-fA-F]{32}$")),
+        payloadSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XH[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export class FetchRecordingAddOnResultPayloadDataError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"recordingAddOnResultPayloadData", RecordingAddOnResultPayloadData>
-    >;
+    declare readonly payload:
+      | Declared<"recordingAddOnResultPayloadData", RecordingAddOnResultPayloadData>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<FetchRecordingAddOnResultPayloadDataError> = [
       {
         on: 307,
         kind: "recordingAddOnResultPayloadData",
-        decode: { kind: "json", schema: recordingAddOnResultPayloadDataSchema },
+        decode: { kind: "json", schema: recordingAddOnResultPayloadDataInternalSchema },
       },
     ];
   }

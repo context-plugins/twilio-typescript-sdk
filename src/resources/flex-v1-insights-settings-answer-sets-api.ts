@@ -5,7 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
 import {
-  flexV1InsightsSettingsAnswersetsSchema,
+  flexV1InsightsSettingsAnswersetsInternalSchema,
   type FlexV1InsightsSettingsAnswersets,
 } from "../models/flex-v1-insights-settings-answersets.js";
 import type { Servers } from "../servers.js";
@@ -36,13 +36,13 @@ export class FlexV1InsightsSettingsAnswerSetsApi {
    * could not be obtained
    */
   fetchInsightsSettingsAnswersets(
-    request: FlexV1InsightsSettingsAnswerSetsApi.FetchInsightsSettingsAnswersetsRequest,
+    request: FlexV1InsightsSettingsAnswerSetsApi.FetchInsightsSettingsAnswersetsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<FlexV1InsightsSettingsAnswersets, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Settings/AnswerSets"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Insights/QualityManagement/Settings/AnswerSets"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -50,7 +50,7 @@ export class FlexV1InsightsSettingsAnswerSetsApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1InsightsSettingsAnswersetsSchema },
+        success: { kind: "json", schema: flexV1InsightsSettingsAnswersetsInternalSchema },
         errorFactory: ApiError,
       },
       options,

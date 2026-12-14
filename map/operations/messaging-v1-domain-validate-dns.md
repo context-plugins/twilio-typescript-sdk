@@ -8,7 +8,7 @@ Accessor: `client.messagingV1DomainValidateDns` · Source: `src/resources/messag
 
 ### fetchDomainDnsValidation
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchDomainDnsValidation(request: MessagingV1DomainValidateDns.FetchDomainDnsValidationRequest, options?: RequestOptions): ApiPromise<MessagingV1DomainDnsValidation, ApiError>`
 - **Wire**: `GET /v1/LinkShortening/Domains/{DomainSid}/ValidateDns`
 - **Auth**: `accountSidAuthToken`

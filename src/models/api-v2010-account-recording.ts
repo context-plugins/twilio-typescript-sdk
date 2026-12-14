@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { recordingEnumSourceSchema, type RecordingEnumSource } from "./recording-enum-source.js";
 import { recordingEnumStatusSchema, type RecordingEnumStatus } from "./recording-enum-status.js";
 
@@ -74,7 +74,7 @@ export type ApiV2010AccountRecording = {
    * How to decrypt the recording if it was encrypted using [Call Recording
    * Encryption](https://www.twilio.com/docs/voice/tutorials/voice-recording-encryption) feature.
    */
-  encryptionDetails?: Record<string, unknown> | null;
+  encryptionDetails?: unknown;
   /** A list of related resources identified by their relative URIs. */
   subresourceUris?: Record<string, unknown> | null;
   /**
@@ -82,41 +82,67 @@ export type ApiV2010AccountRecording = {
    * is the full URL location of the media file.
    */
   mediaUrl?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountRecordingSchema: Schema<ApiV2010AccountRecording> =
-  s.object<ApiV2010AccountRecording>({
-    accountSid: s.optionalNullable(s.string()),
-    apiVersion: s.optionalNullable(s.string()),
-    callSid: s.optionalNullable(s.string()),
-    conferenceSid: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.string()),
-    dateUpdated: s.optionalNullable(s.string()),
-    startTime: s.optionalNullable(s.string()),
-    duration: s.optionalNullable(s.string()),
-    sid: s.optionalNullable(s.string()),
-    price: s.optionalNullable(s.string()),
-    priceUnit: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => recordingEnumStatusSchema)),
-    channels: s.optionalNullable(s.int()),
-    source: s.optional(s.lazy(() => recordingEnumSourceSchema)),
-    errorCode: s.optionalNullable(s.int()),
-    uri: s.optionalNullable(s.string()),
-    encryptionDetails: s.optionalNullable(s.record(s.string(), s.unknown())),
-    subresourceUris: s.optionalNullable(s.record(s.string(), s.unknown())),
-    mediaUrl: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      apiVersion: "api_version",
-      callSid: "call_sid",
-      conferenceSid: "conference_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      startTime: "start_time",
-      priceUnit: "price_unit",
-      errorCode: "error_code",
-      encryptionDetails: "encryption_details",
-      subresourceUris: "subresource_uris",
-      mediaUrl: "media_url",
+const apiV2010AccountRecordingProperties: s.Shape<ApiV2010AccountRecording> = {
+  accountSid: s.optionalNullable(s.string()),
+  apiVersion: s.optionalNullable(s.string()),
+  callSid: s.optionalNullable(s.string()),
+  conferenceSid: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.string()),
+  dateUpdated: s.optionalNullable(s.string()),
+  startTime: s.optionalNullable(s.string()),
+  duration: s.optionalNullable(s.string()),
+  sid: s.optionalNullable(s.string()),
+  price: s.optionalNullable(s.string()),
+  priceUnit: s.optionalNullable(s.string()),
+  status: s.optional(s.lazy(() => recordingEnumStatusSchema)),
+  channels: s.optionalNullable(s.int()),
+  source: s.optional(s.lazy(() => recordingEnumSourceSchema)),
+  errorCode: s.optionalNullable(s.int()),
+  uri: s.optionalNullable(s.string()),
+  encryptionDetails: s.optional(s.unknown()),
+  subresourceUris: s.optionalNullable(s.record(s.string(), s.unknown())),
+  mediaUrl: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    apiVersion: "api_version",
+    callSid: "call_sid",
+    conferenceSid: "conference_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    startTime: "start_time",
+    priceUnit: "price_unit",
+    errorCode: "error_code",
+    encryptionDetails: "encryption_details",
+    subresourceUris: "subresource_uris",
+    mediaUrl: "media_url",
+  },
+};
+
+export const apiV2010AccountRecordingInternalSchema: Schema<ApiV2010AccountRecording> =
+  s.object<ApiV2010AccountRecording>(apiV2010AccountRecordingProperties, { additionalProperties: s.json() });
+
+export const apiV2010AccountRecordingSchema: Schema<ApiV2010AccountRecording> = s.lazySchema(() =>
+  s.object<ApiV2010AccountRecording>(
+    {
+      ...apiV2010AccountRecordingProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      callSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      ),
+      conferenceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+      ),
+      mediaUrl: s.optionalNullable(s.string().check(s.url())),
     },
-  });
+    { additionalProperties: s.json() },
+  ),
+);

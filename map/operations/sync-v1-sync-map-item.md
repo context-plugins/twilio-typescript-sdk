@@ -8,7 +8,7 @@ Accessor: `client.syncV1SyncMapItem` · Source: `src/resources/sync-v1-sync-map-
 
 ### createSyncMapItem
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createSyncMapItem(request: SyncV1SyncMapItem.CreateSyncMapItemRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncMapSyncMapItem, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Maps/{MapSid}/Items`
 - **Auth**: `accountSidAuthToken`
@@ -24,7 +24,7 @@ Accessor: `client.syncV1SyncMapItem` · Source: `src/resources/sync-v1-sync-map-
 | `serviceSid` | `path` | `ServiceSid` | `string` | yes |
 | `mapSid` | `path` | `MapSid` | `string` | yes |
 | `key` | `form` | `Key` | `string` | yes |
-| `data` | `form` | `Data` | `Record<string, unknown>` | yes |
+| `data` | `form` | `Data` | `unknown` | yes |
 | `ttl` | `form` | `Ttl` | `number` | no |
 | `itemTtl` | `form` | `ItemTtl` | `number` | no |
 | `collectionTtl` | `form` | `CollectionTtl` | `number` | no |
@@ -35,7 +35,7 @@ Accessor: `client.syncV1SyncMapItem` · Source: `src/resources/sync-v1-sync-map-
 
 ### deleteSyncMapItem
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteSyncMapItem(request: SyncV1SyncMapItem.DeleteSyncMapItemRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}`
 - **Auth**: `accountSidAuthToken`
@@ -55,7 +55,7 @@ Accessor: `client.syncV1SyncMapItem` · Source: `src/resources/sync-v1-sync-map-
 
 ### fetchSyncMapItem
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchSyncMapItem(request: SyncV1SyncMapItem.FetchSyncMapItemRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncMapSyncMapItem, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}`
 - **Auth**: `accountSidAuthToken`
@@ -77,7 +77,7 @@ Accessor: `client.syncV1SyncMapItem` · Source: `src/resources/sync-v1-sync-map-
 
 ### listSyncMapItem
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listSyncMapItem(request: SyncV1SyncMapItem.ListSyncMapItemRequest, options?: RequestOptions): ApiPromise<ListSyncMapItemResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Maps/{MapSid}/Items`
 - **Auth**: `accountSidAuthToken`
@@ -91,7 +91,7 @@ Accessor: `client.syncV1SyncMapItem` · Source: `src/resources/sync-v1-sync-map-
 | --- | --- | --- | --- | --- |
 | `serviceSid` | `path` | `ServiceSid` | `string` | yes |
 | `mapSid` | `path` | `MapSid` | `string` | yes |
-| `order` | `query` | `Order` | `ChallengeEnumListOrders` | no |
+| `order` | `query` | `Order` | `SyncMapItemEnumQueryResultOrder` | no |
 | `from` | `query` | `From` | `string` | no |
 | `bounds` | `query` | `Bounds` | `SyncMapItemEnumQueryFromBoundType` | no |
 | `pageSize` | `query` | `PageSize` | `number` | no |
@@ -100,13 +100,13 @@ Accessor: `client.syncV1SyncMapItem` · Source: `src/resources/sync-v1-sync-map-
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ChallengeEnumListOrders` | `challengeEnumListOrdersSchema` | `src/models/challenge-enum-list-orders.ts` |
+| `SyncMapItemEnumQueryResultOrder` | `syncMapItemEnumQueryResultOrderSchema` | `src/models/sync-map-item-enum-query-result-order.ts` |
 | `SyncMapItemEnumQueryFromBoundType` | `syncMapItemEnumQueryFromBoundTypeSchema` | `src/models/sync-map-item-enum-query-from-bound-type.ts` |
 | `ListSyncMapItemResponse` | `listSyncMapItemResponseSchema` | `src/models/list-sync-map-item-response.ts` |
 
 ### updateSyncMapItem
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateSyncMapItem(request: SyncV1SyncMapItem.UpdateSyncMapItemRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncMapSyncMapItem, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}`
 - **Auth**: `accountSidAuthToken`
@@ -123,7 +123,7 @@ Accessor: `client.syncV1SyncMapItem` · Source: `src/resources/sync-v1-sync-map-
 | `mapSid` | `path` | `MapSid` | `string` | yes |
 | `key` | `path` | `Key` | `string` | yes |
 | `ifMatch` | `header` | `If-Match` | `string` | no |
-| `data` | `form` | `Data` | `Record<string, unknown>` | no |
+| `data` | `form` | `Data` | `unknown` | no |
 | `ttl` | `form` | `Ttl` | `number` | no |
 | `itemTtl` | `form` | `ItemTtl` | `number` | no |
 | `collectionTtl` | `form` | `CollectionTtl` | `number` | no |

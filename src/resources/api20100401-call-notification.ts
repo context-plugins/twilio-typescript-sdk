@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountCallCallNotificationInstanceSchema,
+  apiV2010AccountCallCallNotificationInstanceInternalSchema,
   type ApiV2010AccountCallCallNotificationInstance,
 } from "../models/api-v2010-account-call-call-notification-instance.js";
 import {
-  listCallNotificationResponseSchema,
+  listCallNotificationResponseInternalSchema,
   type ListCallNotificationResponse,
 } from "../models/list-call-notification-response.js";
 import type { Servers } from "../servers.js";
@@ -57,7 +58,7 @@ export class Api20100401CallNotification {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountCallCallNotificationInstanceSchema },
+        success: { kind: "json", schema: apiV2010AccountCallCallNotificationInstanceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -103,7 +104,7 @@ export class Api20100401CallNotification {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listCallNotificationResponseSchema },
+        success: { kind: "json", schema: listCallNotificationResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -128,6 +129,14 @@ export namespace Api20100401CallNotification {
      */
     sid: string;
   };
+
+  export const fetchCallNotificationRequestSchema: Schema<FetchCallNotificationRequest> = s.lazySchema(() =>
+    s.object<FetchCallNotificationRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^NO[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListCallNotificationRequest = {
     /**
@@ -173,4 +182,18 @@ export namespace Api20100401CallNotification {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listCallNotificationRequestSchema: Schema<ListCallNotificationRequest> = s.lazySchema(() =>
+    s.object<ListCallNotificationRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      log: s.optional(s.int()),
+      messageDate: s.optional(s.dateOnly()),
+      messageDateQuery: s.optional(s.dateOnly()),
+      messageDateQueryQuery: s.optional(s.dateOnly()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

@@ -8,7 +8,7 @@ Accessor: `client.messagingV1BrandVetting` · Source: `src/resources/messaging-v
 
 ### createBrandVetting
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createBrandVetting(request: MessagingV1BrandVetting.CreateBrandVettingRequest, options?: RequestOptions): ApiPromise<MessagingV1BrandRegistrationsBrandVetting, ApiError>`
 - **Wire**: `POST /v1/a2p/BrandRegistrations/{BrandSid}/Vettings`
 - **Auth**: `accountSidAuthToken`
@@ -32,7 +32,7 @@ Accessor: `client.messagingV1BrandVetting` · Source: `src/resources/messaging-v
 
 ### fetchBrandVetting
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchBrandVetting(request: MessagingV1BrandVetting.FetchBrandVettingRequest, options?: RequestOptions): ApiPromise<MessagingV1BrandRegistrationsBrandVetting, ApiError>`
 - **Wire**: `GET /v1/a2p/BrandRegistrations/{BrandSid}/Vettings/{BrandVettingSid}`
 - **Auth**: `accountSidAuthToken`
@@ -53,7 +53,7 @@ Accessor: `client.messagingV1BrandVetting` · Source: `src/resources/messaging-v
 
 ### listBrandVetting
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listBrandVetting(request: MessagingV1BrandVetting.ListBrandVettingRequest, options?: RequestOptions): ApiPromise<ListBrandVettingResponse, ApiError>`
 - **Wire**: `GET /v1/a2p/BrandRegistrations/{BrandSid}/Vettings`
 - **Auth**: `accountSidAuthToken`

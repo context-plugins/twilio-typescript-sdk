@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { authenticatorAttachmentSchema, type AuthenticatorAttachment } from "./authenticator-attachment.js";
 import { responseSchema, type Response } from "./response.js";
 import { Type, typeSchema } from "./type.js";
@@ -29,13 +29,18 @@ export type VerifyPasskeysFactorRequest = {
    * [AuthenticatorAttestationResponse](https://developer.mozilla.org/en-US/docs/Web/API/AuthenticatorAttestationResponse).
    */
   response: Response;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const verifyPasskeysFactorRequestSchema: Schema<VerifyPasskeysFactorRequest> =
-  s.object<VerifyPasskeysFactorRequest>({
-    id: s.optional(s.string()),
-    rawId: s.optional(s.string()),
-    authenticatorAttachment: s.optional(s.lazy(() => authenticatorAttachmentSchema)),
-    type: s.defaulted(typeSchema, Type.PublicKey),
-    response: responseSchema,
-  });
+  s.object<VerifyPasskeysFactorRequest>(
+    {
+      id: s.optional(s.string()),
+      rawId: s.optional(s.string()),
+      authenticatorAttachment: s.optional(s.lazy(() => authenticatorAttachmentSchema)),
+      type: s.defaulted(typeSchema, Type.PublicKey),
+      response: responseSchema,
+    },
+    { additionalProperties: s.json() },
+  );

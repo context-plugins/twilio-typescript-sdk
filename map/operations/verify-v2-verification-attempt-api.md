@@ -8,7 +8,7 @@ Accessor: `client.verifyV2VerificationAttemptApi` · Source: `src/resources/veri
 
 ### fetchVerificationAttempt
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchVerificationAttempt(request: VerifyV2VerificationAttemptApi.FetchVerificationAttemptRequest, options?: RequestOptions): ApiPromise<VerifyV2VerificationAttempt, ApiError>`
 - **Wire**: `GET /v2/Attempts/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -28,8 +28,8 @@ Accessor: `client.verifyV2VerificationAttemptApi` · Source: `src/resources/veri
 
 ### listVerificationAttempt
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listVerificationAttempt(request: VerifyV2VerificationAttemptApi.ListVerificationAttemptRequest, options?: RequestOptions): ApiPromise<ListVerificationAttemptResponse, ApiError>`
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listVerificationAttempt(request?: VerifyV2VerificationAttemptApi.ListVerificationAttemptRequest, options?: RequestOptions): ApiPromise<ListVerificationAttemptResponse, ApiError>`
 - **Wire**: `GET /v2/Attempts`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

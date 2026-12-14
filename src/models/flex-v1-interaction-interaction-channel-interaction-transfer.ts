@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   interactionTransferEnumTransferStatusSchema,
   type InteractionTransferEnumTransferStatus,
@@ -39,10 +39,12 @@ export type FlexV1InteractionInteractionChannelInteractionTransfer = {
   /** The date and time when the Transfer was last updated. */
   dateUpdated?: Date | null;
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const flexV1InteractionInteractionChannelInteractionTransferSchema: Schema<FlexV1InteractionInteractionChannelInteractionTransfer> =
-  s.object<FlexV1InteractionInteractionChannelInteractionTransfer>({
+const flexV1InteractionInteractionChannelInteractionTransferProperties: s.Shape<FlexV1InteractionInteractionChannelInteractionTransfer> =
+  {
     sid: s.optionalNullable(s.string()),
     instanceSid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
@@ -69,4 +71,48 @@ export const flexV1InteractionInteractionChannelInteractionTransferSchema: Schem
       dateCreated: "date_created",
       dateUpdated: "date_updated",
     },
-  });
+  };
+
+export const flexV1InteractionInteractionChannelInteractionTransferInternalSchema: Schema<FlexV1InteractionInteractionChannelInteractionTransfer> =
+  s.object<FlexV1InteractionInteractionChannelInteractionTransfer>(
+    flexV1InteractionInteractionChannelInteractionTransferProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const flexV1InteractionInteractionChannelInteractionTransferSchema: Schema<FlexV1InteractionInteractionChannelInteractionTransfer> =
+  s.lazySchema(() =>
+    s.object<FlexV1InteractionInteractionChannelInteractionTransfer>(
+      {
+        ...flexV1InteractionInteractionChannelInteractionTransferProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UX[0-9a-fA-F]{32}$")),
+        ),
+        instanceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^GO[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        interactionSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KD[0-9a-fA-F]{32}$")),
+        ),
+        channelSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UO[0-9a-fA-F]{32}$")),
+        ),
+        executionSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QW[0-9a-fA-F]{32}$")),
+        ),
+        from: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UT[0-9a-fA-F]{32}$")),
+        ),
+        noteSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KQ[0-9a-fA-F]{32}$")),
+        ),
+        summarySid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KQ[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

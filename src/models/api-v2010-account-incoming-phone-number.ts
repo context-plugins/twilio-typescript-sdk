@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { capabilities7Schema, type Capabilities7 } from "./capabilities7.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  capabilitiesVariantPbfouhSchema,
+  type CapabilitiesVariantPbfouh,
+} from "./capabilities-variant-pbfouh.js";
 import {
   incomingPhoneNumberEnumAddressRequirementSchema,
   type IncomingPhoneNumberEnumAddressRequirement,
@@ -45,7 +48,7 @@ export type ApiV2010AccountIncomingPhoneNumber = {
    * messages. Capabilities are `Voice`, `SMS`, and `MMS` and each capability can be: `true` or
    * `false`.
    */
-  capabilities?: Capabilities7 | null;
+  capabilities?: CapabilitiesVariantPbfouh | null;
   /**
    * The date and time in GMT that the resource was created specified in [RFC
    * 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
@@ -155,73 +158,121 @@ export type ApiV2010AccountIncomingPhoneNumber = {
   status?: string | null;
   /** The phone number type. */
   type?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountIncomingPhoneNumberSchema: Schema<ApiV2010AccountIncomingPhoneNumber> =
-  s.object<ApiV2010AccountIncomingPhoneNumber>({
-    accountSid: s.optionalNullable(s.string()),
-    addressSid: s.optionalNullable(s.string()),
-    addressRequirements: s.optional(s.lazy(() => incomingPhoneNumberEnumAddressRequirementSchema)),
-    apiVersion: s.optionalNullable(s.string()),
-    beta: s.optionalNullable(s.boolean()),
-    capabilities: s.optionalNullable(s.lazy(() => capabilities7Schema)),
-    dateCreated: s.optionalNullable(s.string()),
-    dateUpdated: s.optionalNullable(s.string()),
-    friendlyName: s.optionalNullable(s.string()),
-    identitySid: s.optionalNullable(s.string()),
-    phoneNumber: s.optionalNullable(s.string()),
-    origin: s.optionalNullable(s.string()),
-    sid: s.optionalNullable(s.string()),
-    smsApplicationSid: s.optionalNullable(s.string()),
-    smsFallbackMethod: s.optionalNullable(s.lazy(() => smsFallbackMethodSchema)),
-    smsFallbackUrl: s.optionalNullable(s.string()),
-    smsMethod: s.optionalNullable(s.lazy(() => smsMethodSchema)),
-    smsUrl: s.optionalNullable(s.string()),
-    statusCallback: s.optionalNullable(s.string()),
-    statusCallbackMethod: s.optionalNullable(s.lazy(() => statusCallbackMethodSchema)),
-    trunkSid: s.optionalNullable(s.string()),
-    uri: s.optionalNullable(s.string()),
-    voiceReceiveMode: s.optional(s.lazy(() => incomingPhoneNumberEnumVoiceReceiveModeSchema)),
-    voiceApplicationSid: s.optionalNullable(s.string()),
-    voiceCallerIdLookup: s.optionalNullable(s.boolean()),
-    voiceFallbackMethod: s.optionalNullable(s.lazy(() => voiceFallbackMethodSchema)),
-    voiceFallbackUrl: s.optionalNullable(s.string()),
-    voiceMethod: s.optionalNullable(s.lazy(() => voiceMethodSchema)),
-    voiceUrl: s.optionalNullable(s.string()),
-    emergencyStatus: s.optional(s.lazy(() => incomingPhoneNumberEnumEmergencyStatusSchema)),
-    emergencyAddressSid: s.optionalNullable(s.string()),
-    emergencyAddressStatus: s.optional(s.lazy(() => incomingPhoneNumberEnumEmergencyAddressStatusSchema)),
-    bundleSid: s.optionalNullable(s.string()),
-    status: s.optionalNullable(s.string()),
-    type: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      addressSid: "address_sid",
-      addressRequirements: "address_requirements",
-      apiVersion: "api_version",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      friendlyName: "friendly_name",
-      identitySid: "identity_sid",
-      phoneNumber: "phone_number",
-      smsApplicationSid: "sms_application_sid",
-      smsFallbackMethod: "sms_fallback_method",
-      smsFallbackUrl: "sms_fallback_url",
-      smsMethod: "sms_method",
-      smsUrl: "sms_url",
-      statusCallback: "status_callback",
-      statusCallbackMethod: "status_callback_method",
-      trunkSid: "trunk_sid",
-      voiceReceiveMode: "voice_receive_mode",
-      voiceApplicationSid: "voice_application_sid",
-      voiceCallerIdLookup: "voice_caller_id_lookup",
-      voiceFallbackMethod: "voice_fallback_method",
-      voiceFallbackUrl: "voice_fallback_url",
-      voiceMethod: "voice_method",
-      voiceUrl: "voice_url",
-      emergencyStatus: "emergency_status",
-      emergencyAddressSid: "emergency_address_sid",
-      emergencyAddressStatus: "emergency_address_status",
-      bundleSid: "bundle_sid",
-    },
+const apiV2010AccountIncomingPhoneNumberProperties: s.Shape<ApiV2010AccountIncomingPhoneNumber> = {
+  accountSid: s.optionalNullable(s.string()),
+  addressSid: s.optionalNullable(s.string()),
+  addressRequirements: s.optional(s.lazy(() => incomingPhoneNumberEnumAddressRequirementSchema)),
+  apiVersion: s.optionalNullable(s.string()),
+  beta: s.optionalNullable(s.boolean()),
+  capabilities: s.optionalNullable(s.lazy(() => capabilitiesVariantPbfouhSchema)),
+  dateCreated: s.optionalNullable(s.string()),
+  dateUpdated: s.optionalNullable(s.string()),
+  friendlyName: s.optionalNullable(s.string()),
+  identitySid: s.optionalNullable(s.string()),
+  phoneNumber: s.optionalNullable(s.string()),
+  origin: s.optionalNullable(s.string()),
+  sid: s.optionalNullable(s.string()),
+  smsApplicationSid: s.optionalNullable(s.string()),
+  smsFallbackMethod: s.optionalNullable(s.lazy(() => smsFallbackMethodSchema)),
+  smsFallbackUrl: s.optionalNullable(s.string()),
+  smsMethod: s.optionalNullable(s.lazy(() => smsMethodSchema)),
+  smsUrl: s.optionalNullable(s.string()),
+  statusCallback: s.optionalNullable(s.string()),
+  statusCallbackMethod: s.optionalNullable(s.lazy(() => statusCallbackMethodSchema)),
+  trunkSid: s.optionalNullable(s.string()),
+  uri: s.optionalNullable(s.string()),
+  voiceReceiveMode: s.optional(s.lazy(() => incomingPhoneNumberEnumVoiceReceiveModeSchema)),
+  voiceApplicationSid: s.optionalNullable(s.string()),
+  voiceCallerIdLookup: s.optionalNullable(s.boolean()),
+  voiceFallbackMethod: s.optionalNullable(s.lazy(() => voiceFallbackMethodSchema)),
+  voiceFallbackUrl: s.optionalNullable(s.string()),
+  voiceMethod: s.optionalNullable(s.lazy(() => voiceMethodSchema)),
+  voiceUrl: s.optionalNullable(s.string()),
+  emergencyStatus: s.optional(s.lazy(() => incomingPhoneNumberEnumEmergencyStatusSchema)),
+  emergencyAddressSid: s.optionalNullable(s.string()),
+  emergencyAddressStatus: s.optional(s.lazy(() => incomingPhoneNumberEnumEmergencyAddressStatusSchema)),
+  bundleSid: s.optionalNullable(s.string()),
+  status: s.optionalNullable(s.string()),
+  type: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    addressSid: "address_sid",
+    addressRequirements: "address_requirements",
+    apiVersion: "api_version",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    friendlyName: "friendly_name",
+    identitySid: "identity_sid",
+    phoneNumber: "phone_number",
+    smsApplicationSid: "sms_application_sid",
+    smsFallbackMethod: "sms_fallback_method",
+    smsFallbackUrl: "sms_fallback_url",
+    smsMethod: "sms_method",
+    smsUrl: "sms_url",
+    statusCallback: "status_callback",
+    statusCallbackMethod: "status_callback_method",
+    trunkSid: "trunk_sid",
+    voiceReceiveMode: "voice_receive_mode",
+    voiceApplicationSid: "voice_application_sid",
+    voiceCallerIdLookup: "voice_caller_id_lookup",
+    voiceFallbackMethod: "voice_fallback_method",
+    voiceFallbackUrl: "voice_fallback_url",
+    voiceMethod: "voice_method",
+    voiceUrl: "voice_url",
+    emergencyStatus: "emergency_status",
+    emergencyAddressSid: "emergency_address_sid",
+    emergencyAddressStatus: "emergency_address_status",
+    bundleSid: "bundle_sid",
+  },
+};
+
+export const apiV2010AccountIncomingPhoneNumberInternalSchema: Schema<ApiV2010AccountIncomingPhoneNumber> =
+  s.object<ApiV2010AccountIncomingPhoneNumber>(apiV2010AccountIncomingPhoneNumberProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountIncomingPhoneNumberSchema: Schema<ApiV2010AccountIncomingPhoneNumber> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountIncomingPhoneNumber>(
+      {
+        ...apiV2010AccountIncomingPhoneNumberProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        addressSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+        ),
+        identitySid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RI[0-9a-fA-F]{32}$")),
+        ),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        ),
+        smsApplicationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+        ),
+        smsFallbackUrl: s.optionalNullable(s.string().check(s.url())),
+        smsUrl: s.optionalNullable(s.string().check(s.url())),
+        statusCallback: s.optionalNullable(s.string().check(s.url())),
+        trunkSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^TK[0-9a-fA-F]{32}$")),
+        ),
+        voiceApplicationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+        ),
+        voiceFallbackUrl: s.optionalNullable(s.string().check(s.url())),
+        voiceUrl: s.optionalNullable(s.string().check(s.url())),
+        emergencyAddressSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+        ),
+        bundleSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

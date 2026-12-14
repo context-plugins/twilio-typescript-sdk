@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type MessagingV1ServiceDestinationAlphaSender = {
   /** The unique string that we created to identify the AlphaSender resource. */
@@ -38,10 +38,12 @@ export type MessagingV1ServiceDestinationAlphaSender = {
    * Alpha Senders that work across countries, this value will be an empty string
    */
   isoCountryCode?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const messagingV1ServiceDestinationAlphaSenderSchema: Schema<MessagingV1ServiceDestinationAlphaSender> =
-  s.object<MessagingV1ServiceDestinationAlphaSender>({
+const messagingV1ServiceDestinationAlphaSenderProperties: s.Shape<MessagingV1ServiceDestinationAlphaSender> =
+  {
     sid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
     serviceSid: s.optionalNullable(s.string()),
@@ -59,4 +61,29 @@ export const messagingV1ServiceDestinationAlphaSenderSchema: Schema<MessagingV1S
       alphaSender: "alpha_sender",
       isoCountryCode: "iso_country_code",
     },
+  };
+
+export const messagingV1ServiceDestinationAlphaSenderInternalSchema: Schema<MessagingV1ServiceDestinationAlphaSender> =
+  s.object<MessagingV1ServiceDestinationAlphaSender>(messagingV1ServiceDestinationAlphaSenderProperties, {
+    additionalProperties: s.json(),
   });
+
+export const messagingV1ServiceDestinationAlphaSenderSchema: Schema<MessagingV1ServiceDestinationAlphaSender> =
+  s.lazySchema(() =>
+    s.object<MessagingV1ServiceDestinationAlphaSender>(
+      {
+        ...messagingV1ServiceDestinationAlphaSenderProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AI[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        serviceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

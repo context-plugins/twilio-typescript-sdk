@@ -30,7 +30,7 @@ Accessor: `client.api20100401Payment` · Source: `src/resources/api20100401-paym
 | `description` | `form` | `Description` | `string` | no |
 | `input` | `form` | `Input` | `string` | no |
 | `minPostalCodeLength` | `form` | `MinPostalCodeLength` | `number` | no |
-| `parameter` | `form` | `Parameter` | `Record<string, unknown>` | no |
+| `parameter` | `form` | `Parameter` | `unknown` | no |
 | `paymentConnector` | `form` | `PaymentConnector` | `string` | no |
 | `paymentMethod` | `form` | `PaymentMethod` | `PaymentsEnumPaymentMethod` | no |
 | `postalCode` | `form` | `PostalCode` | `boolean` | no |

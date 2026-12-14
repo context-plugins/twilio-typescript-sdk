@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountCallRealtimeTranscriptionSchema,
+  apiV2010AccountCallRealtimeTranscriptionInternalSchema,
   type ApiV2010AccountCallRealtimeTranscription,
 } from "../models/api-v2010-account-call-realtime-transcription.js";
 import {
@@ -18,9 +19,9 @@ import {
   type RealtimeTranscriptionEnumUpdateStatus,
 } from "../models/realtime-transcription-enum-update-status.js";
 import {
-  statusCallbackMethod17Schema,
-  type StatusCallbackMethod17,
-} from "../models/status-callback-method17.js";
+  statusCallbackMethodVariantBxqwwoSchema,
+  type StatusCallbackMethodVariantBxqwwo,
+} from "../models/status-callback-method-variant-bxqwwo.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401CallTranscription {
@@ -78,7 +79,7 @@ export class Api20100401CallTranscription {
             {
               name: "StatusCallbackMethod",
               value: request.statusCallbackMethod,
-              schema: s.optional(s.lazy(() => statusCallbackMethod17Schema)),
+              schema: s.optional(s.lazy(() => statusCallbackMethodVariantBxqwwoSchema)),
             },
             { name: "InboundTrackLabel", value: request.inboundTrackLabel, schema: s.optional(s.string()) },
             { name: "OutboundTrackLabel", value: request.outboundTrackLabel, schema: s.optional(s.string()) },
@@ -122,7 +123,7 @@ export class Api20100401CallTranscription {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountCallRealtimeTranscriptionSchema },
+        success: { kind: "json", schema: apiV2010AccountCallRealtimeTranscriptionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -171,7 +172,7 @@ export class Api20100401CallTranscription {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountCallRealtimeTranscriptionSchema },
+        success: { kind: "json", schema: apiV2010AccountCallRealtimeTranscriptionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -201,7 +202,7 @@ export namespace Api20100401CallTranscription {
     /** Absolute URL of the status callback. */
     statusCallbackUrl?: string;
     /** The http method for the status_callback (one of GET, POST). */
-    statusCallbackMethod?: StatusCallbackMethod17;
+    statusCallbackMethod?: StatusCallbackMethodVariantBxqwwo;
     /** Friendly name given to the Inbound Track */
     inboundTrackLabel?: string;
     /** Friendly name given to the Outbound Track */
@@ -254,6 +255,32 @@ export namespace Api20100401CallTranscription {
     enableProviderData?: boolean;
   };
 
+  export const createRealtimeTranscriptionRequestSchema: Schema<CreateRealtimeTranscriptionRequest> =
+    s.lazySchema(() =>
+      s.object<CreateRealtimeTranscriptionRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+        name: s.optional(s.string()),
+        track: s.optional(s.lazy(() => realtimeTranscriptionEnumTrackSchema)),
+        statusCallbackUrl: s.optional(s.string().check(s.url())),
+        statusCallbackMethod: s.optional(s.lazy(() => statusCallbackMethodVariantBxqwwoSchema)),
+        inboundTrackLabel: s.optional(s.string()),
+        outboundTrackLabel: s.optional(s.string()),
+        partialResults: s.optional(s.boolean()),
+        languageCode: s.optional(s.string()),
+        transcriptionEngine: s.optional(s.string()),
+        profanityFilter: s.optional(s.boolean()),
+        speechModel: s.optional(s.string()),
+        hints: s.optional(s.string()),
+        enableAutomaticPunctuation: s.optional(s.boolean()),
+        intelligenceService: s.optional(s.string()),
+        conversationConfiguration: s.optional(s.string()),
+        conversationId: s.optional(s.string()),
+        transcriptionConfigurationId: s.optional(s.string()),
+        enableProviderData: s.optional(s.boolean()),
+      }),
+    );
+
   export type UpdateRealtimeTranscriptionRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created this
@@ -269,4 +296,14 @@ export namespace Api20100401CallTranscription {
     sid: string;
     status: RealtimeTranscriptionEnumUpdateStatus;
   };
+
+  export const updateRealtimeTranscriptionRequestSchema: Schema<UpdateRealtimeTranscriptionRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateRealtimeTranscriptionRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+        sid: s.string(),
+        status: realtimeTranscriptionEnumUpdateStatusSchema,
+      }),
+    );
 }

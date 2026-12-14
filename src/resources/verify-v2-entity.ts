@@ -5,9 +5,10 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { listEntityResponseSchema, type ListEntityResponse } from "../models/list-entity-response.js";
+import type { Schema } from "../core/validation/schema.js";
+import { listEntityResponseInternalSchema, type ListEntityResponse } from "../models/list-entity-response.js";
 import {
-  verifyV2ServiceEntitySchema,
+  verifyV2ServiceEntityInternalSchema,
   type VerifyV2ServiceEntity,
 } from "../models/verify-v2-service-entity.js";
 import type { Servers } from "../servers.js";
@@ -44,7 +45,7 @@ export class VerifyV2Entity {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Entities"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Entities"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -55,7 +56,7 @@ export class VerifyV2Entity {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceEntitySchema },
+        success: { kind: "json", schema: verifyV2ServiceEntityInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -83,7 +84,7 @@ export class VerifyV2Entity {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Entities/{Identity}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Entities/{Identity}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -122,7 +123,7 @@ export class VerifyV2Entity {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Entities/{Identity}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Entities/{Identity}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -133,7 +134,7 @@ export class VerifyV2Entity {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceEntitySchema },
+        success: { kind: "json", schema: verifyV2ServiceEntityInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -161,7 +162,7 @@ export class VerifyV2Entity {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Entities"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Entities"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [
@@ -173,7 +174,7 @@ export class VerifyV2Entity {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listEntityResponseSchema },
+        success: { kind: "json", schema: listEntityResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -194,6 +195,13 @@ export namespace VerifyV2Entity {
     identity: string;
   };
 
+  export const createEntityRequestSchema: Schema<CreateEntityRequest> = s.lazySchema(() =>
+    s.object<CreateEntityRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+    }),
+  );
+
   export type DeleteEntityRequest = {
     /** The unique SID identifier of the Service. */
     serviceSid: string;
@@ -205,6 +213,13 @@ export namespace VerifyV2Entity {
      */
     identity: string;
   };
+
+  export const deleteEntityRequestSchema: Schema<DeleteEntityRequest> = s.lazySchema(() =>
+    s.object<DeleteEntityRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+    }),
+  );
 
   export type FetchEntityRequest = {
     /** The unique SID identifier of the Service. */
@@ -218,6 +233,13 @@ export namespace VerifyV2Entity {
     identity: string;
   };
 
+  export const fetchEntityRequestSchema: Schema<FetchEntityRequest> = s.lazySchema(() =>
+    s.object<FetchEntityRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+    }),
+  );
+
   export type ListEntityRequest = {
     /** The unique SID identifier of the Service. */
     serviceSid: string;
@@ -230,4 +252,13 @@ export namespace VerifyV2Entity {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listEntityRequestSchema: Schema<ListEntityRequest> = s.lazySchema(() =>
+    s.object<ListEntityRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

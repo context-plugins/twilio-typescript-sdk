@@ -8,7 +8,7 @@ Accessor: `client.trusthubV1ComplianceRegistrationInquiries` · Source: `src/res
 
 ### createComplianceRegistration
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createComplianceRegistration(request: TrusthubV1ComplianceRegistrationInquiries.CreateComplianceRegistrationRequest, options?: RequestOptions): ApiPromise<TrusthubV1ComplianceRegistration, ApiError>`
 - **Wire**: `POST /v1/ComplianceInquiries/Registration/RegulatoryCompliance/GB/Initialize`
 - **Auth**: `accountSidAuthToken`
@@ -21,7 +21,7 @@ Accessor: `client.trusthubV1ComplianceRegistrationInquiries` · Source: `src/res
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `endUserType` | `form` | `EndUserType` | `CustomerType` | yes |
+| `endUserType` | `form` | `EndUserType` | `ComplianceRegistrationEnumEndUserType` | yes |
 | `phoneNumberType` | `form` | `PhoneNumberType` | `ComplianceRegistrationEnumPhoneNumberType` | yes |
 | `businessIdentityType` | `form` | `BusinessIdentityType` | `ComplianceRegistrationEnumBusinessIdentityType` | no |
 | `businessRegistrationAuthority` | `form` | `BusinessRegistrationAuthority` | `ComplianceRegistrationEnumBusinessRegistrationAuthority` | no |
@@ -63,7 +63,7 @@ Accessor: `client.trusthubV1ComplianceRegistrationInquiries` · Source: `src/res
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `CustomerType` | `customerTypeSchema` | `src/models/customer-type.ts` |
+| `ComplianceRegistrationEnumEndUserType` | `complianceRegistrationEnumEndUserTypeSchema` | `src/models/compliance-registration-enum-end-user-type.ts` |
 | `ComplianceRegistrationEnumPhoneNumberType` | `complianceRegistrationEnumPhoneNumberTypeSchema` | `src/models/compliance-registration-enum-phone-number-type.ts` |
 | `ComplianceRegistrationEnumBusinessIdentityType` | `complianceRegistrationEnumBusinessIdentityTypeSchema` | `src/models/compliance-registration-enum-business-identity-type.ts` |
 | `ComplianceRegistrationEnumBusinessRegistrationAuthority` | `complianceRegistrationEnumBusinessRegistrationAuthoritySchema` | `src/models/compliance-registration-enum-business-registration-authority.ts` |
@@ -71,7 +71,7 @@ Accessor: `client.trusthubV1ComplianceRegistrationInquiries` · Source: `src/res
 
 ### updateComplianceRegistration
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateComplianceRegistration(request: TrusthubV1ComplianceRegistrationInquiries.UpdateComplianceRegistrationRequest, options?: RequestOptions): ApiPromise<TrusthubV1ComplianceRegistration, ApiError>`
 - **Wire**: `POST /v1/ComplianceInquiries/Registration/{RegistrationId}/RegulatoryCompliance/GB/Initialize`
 - **Auth**: `accountSidAuthToken`

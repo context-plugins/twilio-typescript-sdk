@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listSipAuthCallsIpAccessControlListMappingResponseSchema,
+  listSipAuthCallsIpAccessControlListMappingResponseInternalSchema,
   type ListSipAuthCallsIpAccessControlListMappingResponse,
 } from "../models/list-sip-auth-calls-ip-access-control-list-mapping-response.js";
 import {
-  sipAuthCallsIpAccessControlListMappingSchema,
+  sipAuthCallsIpAccessControlListMappingInternalSchema,
   type SipAuthCallsIpAccessControlListMapping,
 } from "../models/sip-auth-calls-ip-access-control-list-mapping.js";
 import type { Servers } from "../servers.js";
@@ -65,7 +66,7 @@ export class Api20100401AuthCallsIpAccessControlListMapping {
         },
       },
       {
-        success: { kind: "json", schema: sipAuthCallsIpAccessControlListMappingSchema },
+        success: { kind: "json", schema: sipAuthCallsIpAccessControlListMappingInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -149,7 +150,7 @@ export class Api20100401AuthCallsIpAccessControlListMapping {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: sipAuthCallsIpAccessControlListMappingSchema },
+        success: { kind: "json", schema: sipAuthCallsIpAccessControlListMappingInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -194,7 +195,7 @@ export class Api20100401AuthCallsIpAccessControlListMapping {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSipAuthCallsIpAccessControlListMappingResponseSchema },
+        success: { kind: "json", schema: listSipAuthCallsIpAccessControlListMappingResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -215,6 +216,17 @@ export namespace Api20100401AuthCallsIpAccessControlListMapping {
     ipAccessControlListSid: string;
   };
 
+  export const createSipAuthCallsIpAccessControlListMappingRequestSchema: Schema<CreateSipAuthCallsIpAccessControlListMappingRequest> =
+    s.lazySchema(() =>
+      s.object<CreateSipAuthCallsIpAccessControlListMappingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+        ipAccessControlListSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type DeleteSipAuthCallsIpAccessControlListMappingRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -230,6 +242,15 @@ export namespace Api20100401AuthCallsIpAccessControlListMapping {
     sid: string;
   };
 
+  export const deleteSipAuthCallsIpAccessControlListMappingRequestSchema: Schema<DeleteSipAuthCallsIpAccessControlListMappingRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteSipAuthCallsIpAccessControlListMappingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchSipAuthCallsIpAccessControlListMappingRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -244,6 +265,15 @@ export namespace Api20100401AuthCallsIpAccessControlListMapping {
      */
     sid: string;
   };
+
+  export const fetchSipAuthCallsIpAccessControlListMappingRequestSchema: Schema<FetchSipAuthCallsIpAccessControlListMappingRequest> =
+    s.lazySchema(() =>
+      s.object<FetchSipAuthCallsIpAccessControlListMappingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type ListSipAuthCallsIpAccessControlListMappingRequest = {
     /**
@@ -262,4 +292,15 @@ export namespace Api20100401AuthCallsIpAccessControlListMapping {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listSipAuthCallsIpAccessControlListMappingRequestSchema: Schema<ListSipAuthCallsIpAccessControlListMappingRequest> =
+    s.lazySchema(() =>
+      s.object<ListSipAuthCallsIpAccessControlListMappingRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

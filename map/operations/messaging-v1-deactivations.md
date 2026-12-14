@@ -8,14 +8,14 @@ Accessor: `client.messagingV1Deactivations` · Source: `src/resources/messaging-
 
 ### fetchDeactivation
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `fetchDeactivation(request: MessagingV1Deactivations.FetchDeactivationRequest, options?: RequestOptions): ApiPromise<undefined, MessagingV1Deactivations.FetchDeactivationError>`
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `fetchDeactivation(request?: MessagingV1Deactivations.FetchDeactivationRequest, options?: RequestOptions): ApiPromise<undefined, MessagingV1Deactivations.FetchDeactivationError>`
 - **Wire**: `GET /v1/Deactivations`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `undefined` — the operation resolves to nothing
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `MessagingV1Deactivations.FetchDeactivationError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"recordingAddOnResultPayloadData"` [307] `RecordingAddOnResultPayloadData` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"messagingV1Deactivation"` [307] `MessagingV1Deactivation` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `MessagingV1Deactivations.FetchDeactivationRequest` (1):
 
@@ -25,5 +25,5 @@ Accessor: `client.messagingV1Deactivations` · Source: `src/resources/messaging-
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `RecordingAddOnResultPayloadData` | `recordingAddOnResultPayloadDataSchema` | `src/models/recording-add-on-result-payload-data.ts` |
+| `MessagingV1Deactivation` | `messagingV1DeactivationSchema` | `src/models/messaging-v1-deactivation.ts` |
 

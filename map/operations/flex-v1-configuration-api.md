@@ -8,8 +8,8 @@ Accessor: `client.flexV1ConfigurationApi` · Source: `src/resources/flex-v1-conf
 
 ### fetchConfiguration3
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `fetchConfiguration3(request: FlexV1ConfigurationApi.FetchConfiguration3Request, options?: RequestOptions): ApiPromise<FlexV1Configuration, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `fetchConfiguration3(request?: FlexV1ConfigurationApi.FetchConfiguration3Request, options?: RequestOptions): ApiPromise<FlexV1Configuration, ApiError>`
 - **Wire**: `GET /v1/Configuration`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -28,8 +28,8 @@ Accessor: `client.flexV1ConfigurationApi` · Source: `src/resources/flex-v1-conf
 
 ### updateConfiguration3
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `updateConfiguration3(request: FlexV1ConfigurationApi.UpdateConfiguration3Request, options?: RequestOptions): ApiPromise<FlexV1Configuration, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `updateConfiguration3(request?: FlexV1ConfigurationApi.UpdateConfiguration3Request, options?: RequestOptions): ApiPromise<FlexV1Configuration, ApiError>`
 - **Wire**: `POST /v1/Configuration`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/json` — the `body` field, a bare top-level JSON map with no fixed keys. **Optional**: omit it and the request carries no body and no `Content-Type` header at all

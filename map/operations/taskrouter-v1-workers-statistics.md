@@ -8,7 +8,7 @@ Accessor: `client.taskrouterV1WorkersStatistics` · Source: `src/resources/taskr
 
 ### fetchWorkerStatistics
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchWorkerStatistics(request: TaskrouterV1WorkersStatistics.FetchWorkerStatisticsRequest, options?: RequestOptions): ApiPromise<TaskrouterV1WorkspaceWorkerWorkerStatistics, ApiError>`
 - **Wire**: `GET /v1/Workspaces/{WorkspaceSid}/Workers/Statistics`
 - **Auth**: `accountSidAuthToken`

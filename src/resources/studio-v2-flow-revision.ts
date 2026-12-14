@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listFlowRevisionResponseSchema,
+  listFlowRevisionResponseInternalSchema,
   type ListFlowRevisionResponse,
 } from "../models/list-flow-revision-response.js";
 import {
-  studioV2FlowFlowRevisionSchema,
+  studioV2FlowFlowRevisionInternalSchema,
   type StudioV2FlowFlowRevision,
 } from "../models/studio-v2-flow-flow-revision.js";
 import type { Servers } from "../servers.js";
@@ -46,7 +47,7 @@ export class StudioV2FlowRevision {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default11("/v2/Flows/{Sid}/Revisions/{Revision}"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v2/Flows/{Sid}/Revisions/{Revision}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "Sid", value: request.sid, schema: s.string() },
@@ -57,7 +58,7 @@ export class StudioV2FlowRevision {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: studioV2FlowFlowRevisionSchema },
+        success: { kind: "json", schema: studioV2FlowFlowRevisionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -85,7 +86,7 @@ export class StudioV2FlowRevision {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default11("/v2/Flows/{Sid}/Revisions"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v2/Flows/{Sid}/Revisions"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [
@@ -97,7 +98,7 @@ export class StudioV2FlowRevision {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listFlowRevisionResponseSchema },
+        success: { kind: "json", schema: listFlowRevisionResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -113,6 +114,13 @@ export namespace StudioV2FlowRevision {
     revision: string;
   };
 
+  export const fetchFlowRevisionRequestSchema: Schema<FetchFlowRevisionRequest> = s.lazySchema(() =>
+    s.object<FetchFlowRevisionRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      revision: s.string(),
+    }),
+  );
+
   export type ListFlowRevisionRequest = {
     /** The SID of the Flow resource to fetch. */
     sid: string;
@@ -125,4 +133,13 @@ export namespace StudioV2FlowRevision {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listFlowRevisionRequestSchema: Schema<ListFlowRevisionRequest> = s.lazySchema(() =>
+    s.object<ListFlowRevisionRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

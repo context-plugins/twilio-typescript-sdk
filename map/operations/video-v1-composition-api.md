@@ -8,7 +8,7 @@ Accessor: `client.videoV1CompositionApi` · Source: `src/resources/video-v1-comp
 
 ### createComposition
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createComposition(request: VideoV1CompositionApi.CreateCompositionRequest, options?: RequestOptions): ApiPromise<VideoV1Composition, ApiError>`
 - **Wire**: `POST /v1/Compositions`
 - **Auth**: `accountSidAuthToken`
@@ -22,24 +22,24 @@ Accessor: `client.videoV1CompositionApi` · Source: `src/resources/video-v1-comp
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `roomSid` | `form` | `RoomSid` | `string` | yes |
-| `videoLayout` | `form` | `VideoLayout` | `Record<string, unknown>` | no |
+| `videoLayout` | `form` | `VideoLayout` | `unknown` | no |
 | `audioSources` | `form` | `AudioSources` | `string[]` | no |
 | `audioSourcesExcluded` | `form` | `AudioSourcesExcluded` | `string[]` | no |
 | `resolution` | `form` | `Resolution` | `string` | no |
 | `format` | `form` | `Format` | `CompositionEnumFormat` | no |
 | `statusCallback` | `form` | `StatusCallback` | `string` | no |
-| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `AmdStatusCallbackMethod` | no |
+| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethodVariantXpqrof` | no |
 | `trim` | `form` | `Trim` | `boolean` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `CompositionEnumFormat` | `compositionEnumFormatSchema` | `src/models/composition-enum-format.ts` |
-| `AmdStatusCallbackMethod` | `amdStatusCallbackMethodSchema` | `src/models/amd-status-callback-method.ts` |
+| `StatusCallbackMethodVariantXpqrof` | `statusCallbackMethodVariantXpqrofSchema` | `src/models/status-callback-method-variant-xpqrof.ts` |
 | `VideoV1Composition` | `videoV1CompositionSchema` | `src/models/video-v1-composition.ts` |
 
 ### deleteComposition
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteComposition(request: VideoV1CompositionApi.DeleteCompositionRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Compositions/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -56,7 +56,7 @@ Accessor: `client.videoV1CompositionApi` · Source: `src/resources/video-v1-comp
 
 ### fetchComposition
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchComposition(request: VideoV1CompositionApi.FetchCompositionRequest, options?: RequestOptions): ApiPromise<VideoV1Composition, ApiError>`
 - **Wire**: `GET /v1/Compositions/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -76,8 +76,8 @@ Accessor: `client.videoV1CompositionApi` · Source: `src/resources/video-v1-comp
 
 ### listComposition
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listComposition(request: VideoV1CompositionApi.ListCompositionRequest, options?: RequestOptions): ApiPromise<ListCompositionResponse, ApiError>`
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listComposition(request?: VideoV1CompositionApi.ListCompositionRequest, options?: RequestOptions): ApiPromise<ListCompositionResponse, ApiError>`
 - **Wire**: `GET /v1/Compositions`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

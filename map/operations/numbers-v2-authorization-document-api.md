@@ -8,7 +8,7 @@ Accessor: `client.numbersV2AuthorizationDocumentApi` · Source: `src/resources/n
 
 ### createAuthorizationDocument
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createAuthorizationDocument(request: NumbersV2AuthorizationDocumentApi.CreateAuthorizationDocumentRequest, options?: RequestOptions): ApiPromise<NumbersV2AuthorizationDocument, ApiError>`
 - **Wire**: `POST /v2/HostedNumber/AuthorizationDocuments`
 - **Auth**: `accountSidAuthToken`
@@ -34,7 +34,7 @@ Accessor: `client.numbersV2AuthorizationDocumentApi` · Source: `src/resources/n
 
 ### deleteAuthorizationDocument
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteAuthorizationDocument(request: NumbersV2AuthorizationDocumentApi.DeleteAuthorizationDocumentRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/HostedNumber/AuthorizationDocuments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -51,7 +51,7 @@ Accessor: `client.numbersV2AuthorizationDocumentApi` · Source: `src/resources/n
 
 ### fetchAuthorizationDocument
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchAuthorizationDocument(request: NumbersV2AuthorizationDocumentApi.FetchAuthorizationDocumentRequest, options?: RequestOptions): ApiPromise<NumbersV2AuthorizationDocument, ApiError>`
 - **Wire**: `GET /v2/HostedNumber/AuthorizationDocuments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -71,8 +71,8 @@ Accessor: `client.numbersV2AuthorizationDocumentApi` · Source: `src/resources/n
 
 ### listAuthorizationDocument
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listAuthorizationDocument(request: NumbersV2AuthorizationDocumentApi.ListAuthorizationDocumentRequest, options?: RequestOptions): ApiPromise<ListAuthorizationDocumentResponse, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listAuthorizationDocument(request?: NumbersV2AuthorizationDocumentApi.ListAuthorizationDocumentRequest, options?: RequestOptions): ApiPromise<ListAuthorizationDocumentResponse, ApiError>`
 - **Wire**: `GET /v2/HostedNumber/AuthorizationDocuments`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -84,13 +84,13 @@ Accessor: `client.numbersV2AuthorizationDocumentApi` · Source: `src/resources/n
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `email` | `query` | `Email` | `string` | no |
-| `status` | `query` | `Status` | `AuthorizationDocumentEnumStatus` | no |
+| `status` | `query` | `Status` | `AuthorizationDocumentEnumStatusTwilioNumbers` | no |
 | `pageSize` | `query` | `PageSize` | `number` | no |
 | `page` | `query` | `Page` | `number` | no |
 | `pageToken` | `query` | `PageToken` | `string` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `AuthorizationDocumentEnumStatus` | `authorizationDocumentEnumStatusSchema` | `src/models/authorization-document-enum-status.ts` |
+| `AuthorizationDocumentEnumStatusTwilioNumbers` | `authorizationDocumentEnumStatusTwilioNumbersSchema` | `src/models/authorization-document-enum-status-twilio-numbers.ts` |
 | `ListAuthorizationDocumentResponse` | `listAuthorizationDocumentResponseSchema` | `src/models/list-authorization-document-response.ts` |
 

@@ -1,11 +1,17 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  authenticatorAttachment2Schema,
-  type AuthenticatorAttachment2,
-} from "./authenticator-attachment2.js";
-import { response1Schema, type Response1 } from "./response1.js";
-import { Type1, type1Schema } from "./type1.js";
+  authenticatorAttachmentApprovePasskeysChallengeRequestSchema,
+  type AuthenticatorAttachmentApprovePasskeysChallengeRequest,
+} from "./authenticator-attachment-approve-passkeys-challenge-request.js";
+import {
+  responseApprovePasskeysChallengeRequestSchema,
+  type ResponseApprovePasskeysChallengeRequest,
+} from "./response-approve-passkeys-challenge-request.js";
+import {
+  TypeApprovePasskeysChallengeRequest,
+  typeApprovePasskeysChallengeRequestSchema,
+} from "./type-approve-passkeys-challenge-request.js";
 
 export type ApprovePasskeysChallengeRequest = {
   /** A [base64url](https://base64.guru/standards/base64url) encoded representation of `rawId`. */
@@ -17,28 +23,36 @@ export type ApprovePasskeysChallengeRequest = {
    * authenticator at the time the associated `navigator.credentials.create()` or
    * `navigator.credentials.get()` call completes.
    */
-  authenticatorAttachment: AuthenticatorAttachment2;
+  authenticatorAttachment: AuthenticatorAttachmentApprovePasskeysChallengeRequest;
   /**
    * The valid credential types supported by the API. The values of this enumeration are used for
    * versioning the `AuthenticatorAssertion` and `AuthenticatorAttestation` structures according to
    * the type of the authenticator.
    *
-   * @default Type1.PublicKey
+   * @default TypeApprovePasskeysChallengeRequest.PublicKey
    */
-  type?: Type1;
+  type?: TypeApprovePasskeysChallengeRequest;
   /**
    * The result of a WebAuthn authentication via a `navigator.credentials.get()` request, as
    * specified in
    * [AuthenticatorAttestationResponse](https://developer.mozilla.org/en-US/docs/Web/API/AuthenticatorAttestationResponse).
    */
-  response: Response1;
+  response: ResponseApprovePasskeysChallengeRequest;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const approvePasskeysChallengeRequestSchema: Schema<ApprovePasskeysChallengeRequest> =
-  s.object<ApprovePasskeysChallengeRequest>({
-    id: s.string(),
-    rawId: s.string(),
-    authenticatorAttachment: authenticatorAttachment2Schema,
-    type: s.defaulted(type1Schema, Type1.PublicKey),
-    response: response1Schema,
-  });
+  s.object<ApprovePasskeysChallengeRequest>(
+    {
+      id: s.string(),
+      rawId: s.string(),
+      authenticatorAttachment: authenticatorAttachmentApprovePasskeysChallengeRequestSchema,
+      type: s.defaulted(
+        typeApprovePasskeysChallengeRequestSchema,
+        TypeApprovePasskeysChallengeRequest.PublicKey,
+      ),
+      response: responseApprovePasskeysChallengeRequestSchema,
+    },
+    { additionalProperties: s.json() },
+  );

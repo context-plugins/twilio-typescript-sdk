@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type NumbersV2Address = {
   /** A 34 character string that uniquely identifies this Address resource. */
@@ -38,9 +38,11 @@ export type NumbersV2Address = {
   validated?: boolean;
   /** Whether this address has been verified. */
   verified?: boolean;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV2AddressSchema: Schema<NumbersV2Address> = s.object<NumbersV2Address>({
+const numbersV2AddressProperties: s.Shape<NumbersV2Address> = {
   sid: s.optional(s.string()),
   accountSid: s.optional(s.string()),
   customerName: s.optionalNullable(s.string()),
@@ -71,4 +73,22 @@ export const numbersV2AddressSchema: Schema<NumbersV2Address> = s.object<Numbers
     streetSecondary: "street_secondary",
     subresourceUris: "subresource_uris",
   },
-});
+};
+
+export const numbersV2AddressInternalSchema: Schema<NumbersV2Address> = s.object<NumbersV2Address>(
+  numbersV2AddressProperties,
+  { additionalProperties: s.json() },
+);
+
+export const numbersV2AddressSchema: Schema<NumbersV2Address> = s.lazySchema(() =>
+  s.object<NumbersV2Address>(
+    {
+      ...numbersV2AddressProperties,
+      sid: s.optional(s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$"))),
+      accountSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

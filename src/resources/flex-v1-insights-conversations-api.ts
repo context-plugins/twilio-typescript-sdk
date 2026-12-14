@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listInsightsConversationsResponseSchema,
+  listInsightsConversationsResponseInternalSchema,
   type ListInsightsConversationsResponse,
 } from "../models/list-insights-conversations-response.js";
 import type { Servers } from "../servers.js";
@@ -36,13 +37,13 @@ export class FlexV1InsightsConversationsApi {
    * could not be obtained
    */
   listInsightsConversations(
-    request: FlexV1InsightsConversationsApi.ListInsightsConversationsRequest,
+    request: FlexV1InsightsConversationsApi.ListInsightsConversationsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListInsightsConversationsResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/Insights/Conversations"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Insights/Conversations"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -55,7 +56,7 @@ export class FlexV1InsightsConversationsApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listInsightsConversationsResponseSchema },
+        success: { kind: "json", schema: listInsightsConversationsResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -78,4 +79,15 @@ export namespace FlexV1InsightsConversationsApi {
     /** The Authorization HTTP request header */
     authorization?: string;
   };
+
+  export const listInsightsConversationsRequestSchema: Schema<ListInsightsConversationsRequest> =
+    s.lazySchema(() =>
+      s.object<ListInsightsConversationsRequest>({
+        segmentId: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+        authorization: s.optional(s.string()),
+      }),
+    );
 }

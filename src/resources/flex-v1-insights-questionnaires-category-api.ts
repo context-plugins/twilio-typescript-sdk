@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  flexV1InsightsQuestionnairesCategorySchema,
+  flexV1InsightsQuestionnairesCategoryInternalSchema,
   type FlexV1InsightsQuestionnairesCategory,
 } from "../models/flex-v1-insights-questionnaires-category.js";
 import {
-  listInsightsQuestionnairesCategoryResponseSchema,
+  listInsightsQuestionnairesCategoryResponseInternalSchema,
   type ListInsightsQuestionnairesCategoryResponse,
 } from "../models/list-insights-questionnaires-category-response.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class FlexV1InsightsQuestionnairesCategoryApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Categories"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Insights/QualityManagement/Categories"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -58,7 +59,7 @@ export class FlexV1InsightsQuestionnairesCategoryApi {
         body: { kind: "formUrlEncoded", value: [{ name: "Name", value: request.name, schema: s.string() }] },
       },
       {
-        success: { kind: "json", schema: flexV1InsightsQuestionnairesCategorySchema },
+        success: { kind: "json", schema: flexV1InsightsQuestionnairesCategoryInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -72,7 +73,9 @@ export class FlexV1InsightsQuestionnairesCategoryApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Categories/{CategorySid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex(
+          "/v1/Insights/QualityManagement/Categories/{CategorySid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "CategorySid", value: request.categorySid, schema: s.string() }],
         query: [],
@@ -105,13 +108,13 @@ export class FlexV1InsightsQuestionnairesCategoryApi {
    * could not be obtained
    */
   listInsightsQuestionnairesCategory(
-    request: FlexV1InsightsQuestionnairesCategoryApi.ListInsightsQuestionnairesCategoryRequest,
+    request: FlexV1InsightsQuestionnairesCategoryApi.ListInsightsQuestionnairesCategoryRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListInsightsQuestionnairesCategoryResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Categories"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Insights/QualityManagement/Categories"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -123,7 +126,7 @@ export class FlexV1InsightsQuestionnairesCategoryApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listInsightsQuestionnairesCategoryResponseSchema },
+        success: { kind: "json", schema: listInsightsQuestionnairesCategoryResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -151,7 +154,9 @@ export class FlexV1InsightsQuestionnairesCategoryApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Categories/{CategorySid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex(
+          "/v1/Insights/QualityManagement/Categories/{CategorySid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "CategorySid", value: request.categorySid, schema: s.string() }],
         query: [],
@@ -162,7 +167,7 @@ export class FlexV1InsightsQuestionnairesCategoryApi {
         body: { kind: "formUrlEncoded", value: [{ name: "Name", value: request.name, schema: s.string() }] },
       },
       {
-        success: { kind: "json", schema: flexV1InsightsQuestionnairesCategorySchema },
+        success: { kind: "json", schema: flexV1InsightsQuestionnairesCategoryInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -185,6 +190,14 @@ export namespace FlexV1InsightsQuestionnairesCategoryApi {
     authorization?: string;
   };
 
+  export const deleteInsightsQuestionnairesCategoryRequestSchema: Schema<DeleteInsightsQuestionnairesCategoryRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteInsightsQuestionnairesCategoryRequest>({
+        categorySid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FY[0-9a-fA-F]{32}$")),
+        authorization: s.optional(s.string()),
+      }),
+    );
+
   export type ListInsightsQuestionnairesCategoryRequest = {
     /**
      * How many resources to return in each list page. The default is 50, and the maximum is 1000.
@@ -198,6 +211,16 @@ export namespace FlexV1InsightsQuestionnairesCategoryApi {
     authorization?: string;
   };
 
+  export const listInsightsQuestionnairesCategoryRequestSchema: Schema<ListInsightsQuestionnairesCategoryRequest> =
+    s.lazySchema(() =>
+      s.object<ListInsightsQuestionnairesCategoryRequest>({
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+        authorization: s.optional(s.string()),
+      }),
+    );
+
   export type UpdateInsightsQuestionnairesCategoryRequest = {
     /** The SID of the category to be updated */
     categorySid: string;
@@ -206,4 +229,13 @@ export namespace FlexV1InsightsQuestionnairesCategoryApi {
     /** The name of this category. */
     name: string;
   };
+
+  export const updateInsightsQuestionnairesCategoryRequestSchema: Schema<UpdateInsightsQuestionnairesCategoryRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateInsightsQuestionnairesCategoryRequest>({
+        categorySid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FY[0-9a-fA-F]{32}$")),
+        authorization: s.optional(s.string()),
+        name: s.string(),
+      }),
+    );
 }

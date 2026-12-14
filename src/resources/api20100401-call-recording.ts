@@ -1,16 +1,18 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  accountsCallsRecordingsSidJson201041408Error1Schema,
-  type AccountsCallsRecordingsSidJson201041408Error1,
-} from "../models/accounts-calls-recordings-sid-json201041408-error1.js";
+  accountsCallsRecordingsSidJson201041408ErrorUpdateCallRecordingSchema,
+  type AccountsCallsRecordingsSidJson201041408ErrorUpdateCallRecording,
+} from "../models/accounts-calls-recordings-sid-json201041408-error-update-call-recording.js";
 import {
-  apiV2010AccountCallCallRecordingSchema,
+  apiV2010AccountCallCallRecordingInternalSchema,
   type ApiV2010AccountCallCallRecording,
 } from "../models/api-v2010-account-call-call-recording.js";
 import {
@@ -18,13 +20,13 @@ import {
   type CallRecordingEnumStatus,
 } from "../models/call-recording-enum-status.js";
 import {
-  listCallRecordingResponseSchema,
+  listCallRecordingResponseInternalSchema,
   type ListCallRecordingResponse,
 } from "../models/list-call-recording-response.js";
 import {
-  recordingStatusCallbackMethod1Schema,
-  type RecordingStatusCallbackMethod1,
-} from "../models/recording-status-callback-method1.js";
+  recordingStatusCallbackMethodCreateCallRecordingSchema,
+  type RecordingStatusCallbackMethodCreateCallRecording,
+} from "../models/recording-status-callback-method-create-call-recording.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401CallRecording {
@@ -85,7 +87,7 @@ export class Api20100401CallRecording {
             {
               name: "RecordingStatusCallbackMethod",
               value: request.recordingStatusCallbackMethod,
-              schema: s.optional(s.lazy(() => recordingStatusCallbackMethod1Schema)),
+              schema: s.optional(s.lazy(() => recordingStatusCallbackMethodCreateCallRecordingSchema)),
             },
             { name: "Trim", value: request.trim, schema: s.optional(s.string()) },
             { name: "RecordingChannels", value: request.recordingChannels, schema: s.optional(s.string()) },
@@ -99,7 +101,7 @@ export class Api20100401CallRecording {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountCallCallRecordingSchema },
+        success: { kind: "json", schema: apiV2010AccountCallCallRecordingInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -183,7 +185,7 @@ export class Api20100401CallRecording {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountCallCallRecordingSchema },
+        success: { kind: "json", schema: apiV2010AccountCallCallRecordingInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -231,7 +233,7 @@ export class Api20100401CallRecording {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listCallRecordingResponseSchema },
+        success: { kind: "json", schema: listCallRecordingResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -282,7 +284,7 @@ export class Api20100401CallRecording {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountCallCallRecordingSchema },
+        success: { kind: "json", schema: apiV2010AccountCallCallRecordingInternalSchema },
         errorFactory: Api20100401CallRecording.UpdateCallRecordingError,
       },
       options,
@@ -319,7 +321,7 @@ export namespace Api20100401CallRecording {
      * The HTTP method we should use to call `recording_status_callback`. Can be: `GET` or `POST`
      * and the default is `POST`.
      */
-    recordingStatusCallbackMethod?: RecordingStatusCallbackMethod1;
+    recordingStatusCallbackMethod?: RecordingStatusCallbackMethodCreateCallRecording;
     /**
      * Whether to trim any leading and trailing silence in the recording. Can be: `trim-silence` or
      * `do-not-trim` and the default is `do-not-trim`. `trim-silence` trims the silence from the
@@ -343,6 +345,22 @@ export namespace Api20100401CallRecording {
     recordingConfigurationId?: string;
   };
 
+  export const createCallRecordingRequestSchema: Schema<CreateCallRecordingRequest> = s.lazySchema(() =>
+    s.object<CreateCallRecordingRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      recordingStatusCallbackEvent: s.optional(s.array(s.string())),
+      recordingStatusCallback: s.optional(s.string().check(s.url())),
+      recordingStatusCallbackMethod: s.optional(
+        s.lazy(() => recordingStatusCallbackMethodCreateCallRecordingSchema),
+      ),
+      trim: s.optional(s.string()),
+      recordingChannels: s.optional(s.string()),
+      recordingTrack: s.optional(s.string()),
+      recordingConfigurationId: s.optional(s.string()),
+    }),
+  );
+
   export type DeleteCallRecordingRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -358,6 +376,14 @@ export namespace Api20100401CallRecording {
     sid: string;
   };
 
+  export const deleteCallRecordingRequestSchema: Schema<DeleteCallRecordingRequest> = s.lazySchema(() =>
+    s.object<DeleteCallRecordingRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchCallRecordingRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -371,6 +397,14 @@ export namespace Api20100401CallRecording {
     /** The Twilio-provided string that uniquely identifies the Recording resource to fetch. */
     sid: string;
   };
+
+  export const fetchCallRecordingRequestSchema: Schema<FetchCallRecordingRequest> = s.lazySchema(() =>
+    s.object<FetchCallRecordingRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListCallRecordingRequest = {
     /**
@@ -413,6 +447,19 @@ export namespace Api20100401CallRecording {
     pageToken?: string;
   };
 
+  export const listCallRecordingRequestSchema: Schema<ListCallRecordingRequest> = s.lazySchema(() =>
+    s.object<ListCallRecordingRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      dateCreated: s.optional(s.dateOnly()),
+      dateCreatedQuery: s.optional(s.dateOnly()),
+      dateCreatedQueryQuery: s.optional(s.dateOnly()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateCallRecordingRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -441,16 +488,32 @@ export namespace Api20100401CallRecording {
     pauseBehavior?: string;
   };
 
+  export const updateCallRecordingRequestSchema: Schema<UpdateCallRecordingRequest> = s.lazySchema(() =>
+    s.object<UpdateCallRecordingRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+      status: callRecordingEnumStatusSchema,
+      pauseBehavior: s.optional(s.string()),
+    }),
+  );
+
   export class UpdateCallRecordingError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"accountsCallsRecordingsSidJson201041408Error1", AccountsCallsRecordingsSidJson201041408Error1>
-    >;
+    declare readonly payload:
+      | Declared<
+          "accountsCallsRecordingsSidJson201041408ErrorUpdateCallRecording",
+          AccountsCallsRecordingsSidJson201041408ErrorUpdateCallRecording
+        >
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateCallRecordingError> = [
       {
         on: 408,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "accountsCallsRecordingsSidJson201041408ErrorUpdateCallRecording",
+        decode: {
+          kind: "json",
+          schema: accountsCallsRecordingsSidJson201041408ErrorUpdateCallRecordingSchema,
+        },
       },
     ];
   }

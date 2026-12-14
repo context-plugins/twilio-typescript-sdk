@@ -8,7 +8,7 @@ Accessor: `client.studioV1StepContext` · Source: `src/resources/studio-v1-step-
 
 ### fetchStepContext
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchStepContext(request: StudioV1StepContext.FetchStepContextRequest, options?: RequestOptions): ApiPromise<StudioV1FlowEngagementStepStepContext, ApiError>`
 - **Wire**: `GET /v1/Flows/{FlowSid}/Engagements/{EngagementSid}/Steps/{StepSid}/Context`
 - **Auth**: `accountSidAuthToken`

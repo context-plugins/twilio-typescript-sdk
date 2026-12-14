@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   messagingV2ChannelsSenderConfigurationSchema,
   type MessagingV2ChannelsSenderConfiguration,
@@ -20,11 +20,16 @@ export type MessagingV2ChannelsSenderRequestsUpdate = {
   webhook?: MessagingV2ChannelsSenderWebhook | null;
   /** The profile information for the sender. */
   profile?: MessagingV2ChannelsSenderProfile | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const messagingV2ChannelsSenderRequestsUpdateSchema: Schema<MessagingV2ChannelsSenderRequestsUpdate> =
-  s.object<MessagingV2ChannelsSenderRequestsUpdate>({
-    configuration: s.optionalNullable(s.lazy(() => messagingV2ChannelsSenderConfigurationSchema)),
-    webhook: s.optionalNullable(s.lazy(() => messagingV2ChannelsSenderWebhookSchema)),
-    profile: s.optionalNullable(s.lazy(() => messagingV2ChannelsSenderProfileSchema)),
-  });
+  s.object<MessagingV2ChannelsSenderRequestsUpdate>(
+    {
+      configuration: s.optionalNullable(s.lazy(() => messagingV2ChannelsSenderConfigurationSchema)),
+      webhook: s.optionalNullable(s.lazy(() => messagingV2ChannelsSenderWebhookSchema)),
+      profile: s.optionalNullable(s.lazy(() => messagingV2ChannelsSenderProfileSchema)),
+    },
+    { additionalProperties: s.json() },
+  );

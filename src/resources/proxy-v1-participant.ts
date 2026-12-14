@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listParticipantResponse1Schema,
-  type ListParticipantResponse1,
-} from "../models/list-participant-response1.js";
+  listParticipantResponseTwilioProxyInternalSchema,
+  type ListParticipantResponseTwilioProxy,
+} from "../models/list-participant-response-twilio-proxy.js";
 import {
-  proxyV1ServiceSessionParticipantSchema,
+  proxyV1ServiceSessionParticipantInternalSchema,
   type ProxyV1ServiceSessionParticipant,
 } from "../models/proxy-v1-service-session-participant.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,9 @@ export class ProxyV1Participant {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants"),
+        urlTemplate: this.#servers.defaultTwilioProxy(
+          "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -66,7 +69,7 @@ export class ProxyV1Participant {
         },
       },
       {
-        success: { kind: "json", schema: proxyV1ServiceSessionParticipantSchema },
+        success: { kind: "json", schema: proxyV1ServiceSessionParticipantInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -98,7 +101,7 @@ export class ProxyV1Participant {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default10(
+        urlTemplate: this.#servers.defaultTwilioProxy(
           "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -140,7 +143,7 @@ export class ProxyV1Participant {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default10(
+        urlTemplate: this.#servers.defaultTwilioProxy(
           "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -154,7 +157,7 @@ export class ProxyV1Participant {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: proxyV1ServiceSessionParticipantSchema },
+        success: { kind: "json", schema: proxyV1ServiceSessionParticipantInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -178,11 +181,13 @@ export class ProxyV1Participant {
   listParticipant2(
     request: ProxyV1Participant.ListParticipant2Request,
     options?: RequestOptions,
-  ): ApiPromise<ListParticipantResponse1, ApiError> {
+  ): ApiPromise<ListParticipantResponseTwilioProxy, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants"),
+        urlTemplate: this.#servers.defaultTwilioProxy(
+          "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -197,7 +202,7 @@ export class ProxyV1Participant {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listParticipantResponse1Schema },
+        success: { kind: "json", schema: listParticipantResponseTwilioProxyInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -227,6 +232,19 @@ export namespace ProxyV1Participant {
     proxyIdentifierSid?: string;
   };
 
+  export const createParticipant2RequestSchema: Schema<CreateParticipant2Request> = s.lazySchema(() =>
+    s.object<CreateParticipant2Request>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sessionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KC[0-9a-fA-F]{32}$")),
+      identifier: s.string(),
+      friendlyName: s.optional(s.string()),
+      proxyIdentifier: s.optional(s.string()),
+      proxyIdentifierSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+      ),
+    }),
+  );
+
   export type DeleteParticipant2Request = {
     /**
      * The SID of the parent [Service](https://www.twilio.com/docs/proxy/api/service) of the
@@ -242,6 +260,14 @@ export namespace ProxyV1Participant {
     sid: string;
   };
 
+  export const deleteParticipant2RequestSchema: Schema<DeleteParticipant2Request> = s.lazySchema(() =>
+    s.object<DeleteParticipant2Request>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sessionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KP[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchParticipant3Request = {
     /**
      * The SID of the parent [Service](https://www.twilio.com/docs/proxy/api/service) of the
@@ -256,6 +282,14 @@ export namespace ProxyV1Participant {
     /** The Twilio-provided string that uniquely identifies the Participant resource to fetch. */
     sid: string;
   };
+
+  export const fetchParticipant3RequestSchema: Schema<FetchParticipant3Request> = s.lazySchema(() =>
+    s.object<FetchParticipant3Request>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sessionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KP[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListParticipant2Request = {
     /**
@@ -277,4 +311,14 @@ export namespace ProxyV1Participant {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listParticipant2RequestSchema: Schema<ListParticipant2Request> = s.lazySchema(() =>
+    s.object<ListParticipant2Request>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sessionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KC[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

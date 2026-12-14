@@ -34,13 +34,13 @@ export class NumbersV1EligibilityApi {
    * could not be obtained
    */
   createEligibility(
-    request: NumbersV1EligibilityApi.CreateEligibilityRequest,
+    request: NumbersV1EligibilityApi.CreateEligibilityRequest = {},
     options?: RequestOptions,
   ): ApiPromise<NumbersV1Eligibility, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v1/HostedNumber/Eligibility"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v1/HostedNumber/Eligibility"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],

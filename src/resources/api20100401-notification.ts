@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountNotificationInstanceSchema,
+  apiV2010AccountNotificationInstanceInternalSchema,
   type ApiV2010AccountNotificationInstance,
 } from "../models/api-v2010-account-notification-instance.js";
 import {
-  listNotificationResponseSchema,
+  listNotificationResponseInternalSchema,
   type ListNotificationResponse,
 } from "../models/list-notification-response.js";
 import type { Servers } from "../servers.js";
@@ -57,7 +58,7 @@ export class Api20100401Notification {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountNotificationInstanceSchema },
+        success: { kind: "json", schema: apiV2010AccountNotificationInstanceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -101,7 +102,7 @@ export class Api20100401Notification {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listNotificationResponseSchema },
+        success: { kind: "json", schema: listNotificationResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -119,6 +120,13 @@ export namespace Api20100401Notification {
     /** The Twilio-provided string that uniquely identifies the Notification resource to fetch. */
     sid: string;
   };
+
+  export const fetchNotificationRequestSchema: Schema<FetchNotificationRequest> = s.lazySchema(() =>
+    s.object<FetchNotificationRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^NO[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListNotificationRequest = {
     /**
@@ -159,4 +167,17 @@ export namespace Api20100401Notification {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listNotificationRequestSchema: Schema<ListNotificationRequest> = s.lazySchema(() =>
+    s.object<ListNotificationRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      log: s.optional(s.int()),
+      messageDate: s.optional(s.dateOnly()),
+      messageDateQuery: s.optional(s.dateOnly()),
+      messageDateQueryQuery: s.optional(s.dateOnly()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

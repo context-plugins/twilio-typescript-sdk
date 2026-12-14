@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type TrusthubV1TrustProductTrustProductChannelEndpointAssignment = {
   /** The unique string that we created to identify the Item Assignment resource. */
@@ -22,10 +22,12 @@ export type TrusthubV1TrustProductTrustProductChannelEndpointAssignment = {
   dateCreated?: Date | null;
   /** The absolute URL of the Identity resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const trusthubV1TrustProductTrustProductChannelEndpointAssignmentSchema: Schema<TrusthubV1TrustProductTrustProductChannelEndpointAssignment> =
-  s.object<TrusthubV1TrustProductTrustProductChannelEndpointAssignment>({
+const trusthubV1TrustProductTrustProductChannelEndpointAssignmentProperties: s.Shape<TrusthubV1TrustProductTrustProductChannelEndpointAssignment> =
+  {
     sid: s.optionalNullable(s.string()),
     trustProductSid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
@@ -40,4 +42,33 @@ export const trusthubV1TrustProductTrustProductChannelEndpointAssignmentSchema: 
       channelEndpointSid: "channel_endpoint_sid",
       dateCreated: "date_created",
     },
-  });
+  };
+
+export const trusthubV1TrustProductTrustProductChannelEndpointAssignmentInternalSchema: Schema<TrusthubV1TrustProductTrustProductChannelEndpointAssignment> =
+  s.object<TrusthubV1TrustProductTrustProductChannelEndpointAssignment>(
+    trusthubV1TrustProductTrustProductChannelEndpointAssignmentProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const trusthubV1TrustProductTrustProductChannelEndpointAssignmentSchema: Schema<TrusthubV1TrustProductTrustProductChannelEndpointAssignment> =
+  s.lazySchema(() =>
+    s.object<TrusthubV1TrustProductTrustProductChannelEndpointAssignment>(
+      {
+        ...trusthubV1TrustProductTrustProductChannelEndpointAssignmentProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RA[0-9a-fA-F]{32}$")),
+        ),
+        trustProductSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        channelEndpointSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

@@ -5,18 +5,16 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import {
-  amdStatusCallbackMethodSchema,
-  type AmdStatusCallbackMethod,
-} from "../models/amd-status-callback-method.js";
-import { listRoomResponseSchema, type ListRoomResponse } from "../models/list-room-response.js";
-import {
-  recordingTranscriptionEnumStatusSchema,
-  type RecordingTranscriptionEnumStatus,
-} from "../models/recording-transcription-enum-status.js";
+import type { Schema } from "../core/validation/schema.js";
+import { listRoomResponseInternalSchema, type ListRoomResponse } from "../models/list-room-response.js";
+import { roomEnumRoomStatusSchema, type RoomEnumRoomStatus } from "../models/room-enum-room-status.js";
 import { roomEnumRoomTypeSchema, type RoomEnumRoomType } from "../models/room-enum-room-type.js";
 import { roomEnumVideoCodecSchema, type RoomEnumVideoCodec } from "../models/room-enum-video-codec.js";
-import { videoV1RoomSchema, type VideoV1Room } from "../models/video-v1-room.js";
+import {
+  statusCallbackMethodCreateRoomSchema,
+  type StatusCallbackMethodCreateRoom,
+} from "../models/status-callback-method-create-room.js";
+import { videoV1RoomInternalSchema, type VideoV1Room } from "../models/video-v1-room.js";
 import type { Servers } from "../servers.js";
 
 export class VideoV1RoomApi {
@@ -42,13 +40,13 @@ export class VideoV1RoomApi {
    * could not be obtained
    */
   createRoom(
-    request: VideoV1RoomApi.CreateRoomRequest,
+    request: VideoV1RoomApi.CreateRoomRequest = {},
     options?: RequestOptions,
   ): ApiPromise<VideoV1Room, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default6("/v1/Rooms"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Rooms"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -63,7 +61,7 @@ export class VideoV1RoomApi {
             {
               name: "StatusCallbackMethod",
               value: request.statusCallbackMethod,
-              schema: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+              schema: s.optional(s.lazy(() => statusCallbackMethodCreateRoomSchema)),
             },
             { name: "MaxParticipants", value: request.maxParticipants, schema: s.optional(s.int()) },
             {
@@ -82,11 +80,7 @@ export class VideoV1RoomApi {
               schema: s.optional(s.array(s.lazy(() => roomEnumVideoCodecSchema))),
             },
             { name: "MediaRegion", value: request.mediaRegion, schema: s.optional(s.string()) },
-            {
-              name: "RecordingRules",
-              value: request.recordingRules,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "RecordingRules", value: request.recordingRules, schema: s.optional(s.unknown()) },
             {
               name: "TranscriptionsConfiguration",
               value: request.transcriptionsConfiguration,
@@ -105,7 +99,7 @@ export class VideoV1RoomApi {
         },
       },
       {
-        success: { kind: "json", schema: videoV1RoomSchema },
+        success: { kind: "json", schema: videoV1RoomInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -130,7 +124,7 @@ export class VideoV1RoomApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6("/v1/Rooms/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Rooms/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -138,7 +132,7 @@ export class VideoV1RoomApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: videoV1RoomSchema },
+        success: { kind: "json", schema: videoV1RoomInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -157,20 +151,20 @@ export class VideoV1RoomApi {
    * could not be obtained
    */
   listRoom(
-    request: VideoV1RoomApi.ListRoomRequest,
+    request: VideoV1RoomApi.ListRoomRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListRoomResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6("/v1/Rooms"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Rooms"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
           {
             name: "Status",
             value: request.status,
-            schema: s.optional(s.lazy(() => recordingTranscriptionEnumStatusSchema)),
+            schema: s.optional(s.lazy(() => roomEnumRoomStatusSchema)),
           },
           { name: "UniqueName", value: request.uniqueName, schema: s.optional(s.string()) },
           { name: "DateCreatedAfter", value: request.dateCreatedAfter, schema: s.optional(s.dateTime()) },
@@ -183,7 +177,7 @@ export class VideoV1RoomApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listRoomResponseSchema },
+        success: { kind: "json", schema: listRoomResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -208,18 +202,18 @@ export class VideoV1RoomApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default6("/v1/Rooms/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Rooms/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: {
           kind: "formUrlEncoded",
-          value: [{ name: "Status", value: request.status, schema: recordingTranscriptionEnumStatusSchema }],
+          value: [{ name: "Status", value: request.status, schema: roomEnumRoomStatusSchema }],
         },
       },
       {
-        success: { kind: "json", schema: videoV1RoomSchema },
+        success: { kind: "json", schema: videoV1RoomInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -252,7 +246,7 @@ export namespace VideoV1RoomApi {
      */
     statusCallback?: string;
     /** The HTTP method Twilio should use to call `status_callback`. Can be `POST` or `GET`. */
-    statusCallbackMethod?: AmdStatusCallbackMethod;
+    statusCallbackMethod?: StatusCallbackMethodCreateRoom;
     /**
      * The maximum number of concurrent Participants allowed in the room. The maximum allowed value
      * is 50.
@@ -279,7 +273,7 @@ export namespace VideoV1RoomApi {
      * A collection of Recording Rules that describe how to include or exclude matching tracks for
      * recording
      */
-    recordingRules?: Record<string, unknown>;
+    recordingRules?: unknown;
     /**
      * A collection of properties that describe transcription behaviour. If
      * TranscribeParticipantsOnConnect is set to true and TranscriptionsConfiguration is not
@@ -310,6 +304,28 @@ export namespace VideoV1RoomApi {
     largeRoom?: boolean;
   };
 
+  export const createRoomRequestSchema: Schema<CreateRoomRequest> = s.lazySchema(() =>
+    s.object<CreateRoomRequest>({
+      enableTurn: s.optional(s.boolean()),
+      type: s.optional(s.lazy(() => roomEnumRoomTypeSchema)),
+      uniqueName: s.optional(s.string()),
+      statusCallback: s.optional(s.string().check(s.url())),
+      statusCallbackMethod: s.optional(s.lazy(() => statusCallbackMethodCreateRoomSchema)),
+      maxParticipants: s.optional(s.int()),
+      recordParticipantsOnConnect: s.optional(s.boolean()),
+      transcribeParticipantsOnConnect: s.optional(s.boolean()),
+      videoCodecs: s.optional(s.array(s.lazy(() => roomEnumVideoCodecSchema))),
+      mediaRegion: s.optional(s.string()),
+      recordingRules: s.optional(s.unknown()),
+      transcriptionsConfiguration: s.optional(s.record(s.string(), s.unknown())),
+      audioOnly: s.optional(s.boolean()),
+      maxParticipantDuration: s.optional(s.int()),
+      emptyRoomTimeout: s.optional(s.int()),
+      unusedRoomTimeout: s.optional(s.int()),
+      largeRoom: s.optional(s.boolean()),
+    }),
+  );
+
   export type FetchRoomRequest = {
     /** The SID of the Room resource to fetch. */
     sid: string;
@@ -317,7 +333,7 @@ export namespace VideoV1RoomApi {
 
   export type ListRoomRequest = {
     /** Read only the rooms with this status. Can be: `in-progress` (default) or `completed` */
-    status?: RecordingTranscriptionEnumStatus;
+    status?: RoomEnumRoomStatus;
     /** Read only rooms with the this `unique_name`. */
     uniqueName?: string;
     /** Read only rooms that started on or after this date, given as `YYYY-MM-DD`. */
@@ -334,9 +350,21 @@ export namespace VideoV1RoomApi {
     pageToken?: string;
   };
 
+  export const listRoomRequestSchema: Schema<ListRoomRequest> = s.lazySchema(() =>
+    s.object<ListRoomRequest>({
+      status: s.optional(s.lazy(() => roomEnumRoomStatusSchema)),
+      uniqueName: s.optional(s.string()),
+      dateCreatedAfter: s.optional(s.dateTime()),
+      dateCreatedBefore: s.optional(s.dateTime()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateRoomRequest = {
     /** The SID of the Room resource to update. */
     sid: string;
-    status: RecordingTranscriptionEnumStatus;
+    status: RoomEnumRoomStatus;
   };
 }

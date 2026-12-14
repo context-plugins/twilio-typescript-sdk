@@ -8,7 +8,7 @@ Accessor: `client.conversationsV1ServiceApi` · Source: `src/resources/conversat
 
 ### createService3
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createService3(request: ConversationsV1ServiceApi.CreateService3Request, options?: RequestOptions): ApiPromise<ConversationsV1Service, ApiError>`
 - **Wire**: `POST /v1/Services`
 - **Auth**: `accountSidAuthToken`
@@ -29,7 +29,7 @@ Accessor: `client.conversationsV1ServiceApi` · Source: `src/resources/conversat
 
 ### deleteService3
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteService3(request: ConversationsV1ServiceApi.DeleteService3Request, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -46,7 +46,7 @@ Accessor: `client.conversationsV1ServiceApi` · Source: `src/resources/conversat
 
 ### fetchService3
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchService3(request: ConversationsV1ServiceApi.FetchService3Request, options?: RequestOptions): ApiPromise<ConversationsV1Service, ApiError>`
 - **Wire**: `GET /v1/Services/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -66,12 +66,12 @@ Accessor: `client.conversationsV1ServiceApi` · Source: `src/resources/conversat
 
 ### listService3
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listService3(request: ConversationsV1ServiceApi.ListService3Request, options?: RequestOptions): ApiPromise<ListServiceResponse2, ApiError>`
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listService3(request?: ConversationsV1ServiceApi.ListService3Request, options?: RequestOptions): ApiPromise<ListServiceResponseTwilioConversations, ApiError>`
 - **Wire**: `GET /v1/Services`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListServiceResponse2`
+- **Returns**: `ListServiceResponseTwilioConversations`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `ConversationsV1ServiceApi.ListService3Request` (3):
@@ -84,5 +84,5 @@ Accessor: `client.conversationsV1ServiceApi` · Source: `src/resources/conversat
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ListServiceResponse2` | `listServiceResponse2Schema` | `src/models/list-service-response2.ts` |
+| `ListServiceResponseTwilioConversations` | `listServiceResponseTwilioConversationsSchema` | `src/models/list-service-response-twilio-conversations.ts` |
 

@@ -8,7 +8,7 @@ Accessor: `client.numbersV2ReplaceItems` · Source: `src/resources/numbers-v2-re
 
 ### createReplaceItems
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createReplaceItems(request: NumbersV2ReplaceItems.CreateReplaceItemsRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceBundleReplaceItems, ApiError>`
 - **Wire**: `POST /v2/RegulatoryCompliance/Bundles/{BundleSid}/ReplaceItems`
 - **Auth**: `accountSidAuthToken`

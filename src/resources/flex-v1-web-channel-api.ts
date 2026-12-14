@@ -5,9 +5,10 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { flexV1WebChannelSchema, type FlexV1WebChannel } from "../models/flex-v1-web-channel.js";
+import type { Schema } from "../core/validation/schema.js";
+import { flexV1WebChannelInternalSchema, type FlexV1WebChannel } from "../models/flex-v1-web-channel.js";
 import {
-  listWebChannelResponseSchema,
+  listWebChannelResponseInternalSchema,
   type ListWebChannelResponse,
 } from "../models/list-web-channel-response.js";
 import {
@@ -34,7 +35,7 @@ export class FlexV1WebChannelApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/WebChannels"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/WebChannels"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -52,7 +53,7 @@ export class FlexV1WebChannelApi {
         },
       },
       {
-        success: { kind: "json", schema: flexV1WebChannelSchema },
+        success: { kind: "json", schema: flexV1WebChannelInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -66,7 +67,7 @@ export class FlexV1WebChannelApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default13("/v1/WebChannels/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/WebChannels/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -88,7 +89,7 @@ export class FlexV1WebChannelApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/WebChannels/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/WebChannels/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -96,7 +97,7 @@ export class FlexV1WebChannelApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1WebChannelSchema },
+        success: { kind: "json", schema: flexV1WebChannelInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -104,13 +105,13 @@ export class FlexV1WebChannelApi {
   }
 
   listWebChannel(
-    request: FlexV1WebChannelApi.ListWebChannelRequest,
+    request: FlexV1WebChannelApi.ListWebChannelRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListWebChannelResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/WebChannels"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/WebChannels"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -122,7 +123,7 @@ export class FlexV1WebChannelApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listWebChannelResponseSchema },
+        success: { kind: "json", schema: listWebChannelResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -136,7 +137,7 @@ export class FlexV1WebChannelApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/WebChannels/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/WebChannels/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -154,7 +155,7 @@ export class FlexV1WebChannelApi {
         },
       },
       {
-        success: { kind: "json", schema: flexV1WebChannelSchema },
+        success: { kind: "json", schema: flexV1WebChannelInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -178,15 +179,38 @@ export namespace FlexV1WebChannelApi {
     preEngagementData?: string;
   };
 
+  export const createWebChannelRequestSchema: Schema<CreateWebChannelRequest> = s.lazySchema(() =>
+    s.object<CreateWebChannelRequest>({
+      flexFlowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FO[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+      customerFriendlyName: s.string(),
+      chatFriendlyName: s.string(),
+      chatUniqueName: s.optional(s.string()),
+      preEngagementData: s.optional(s.string()),
+    }),
+  );
+
   export type DeleteWebChannelRequest = {
     /** The SID of the WebChannel resource to delete. */
     sid: string;
   };
 
+  export const deleteWebChannelRequestSchema: Schema<DeleteWebChannelRequest> = s.lazySchema(() =>
+    s.object<DeleteWebChannelRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CH[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchWebChannelRequest = {
     /** The SID of the WebChannel resource to fetch. */
     sid: string;
   };
+
+  export const fetchWebChannelRequestSchema: Schema<FetchWebChannelRequest> = s.lazySchema(() =>
+    s.object<FetchWebChannelRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CH[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListWebChannelRequest = {
     /**
@@ -199,6 +223,14 @@ export namespace FlexV1WebChannelApi {
     pageToken?: string;
   };
 
+  export const listWebChannelRequestSchema: Schema<ListWebChannelRequest> = s.lazySchema(() =>
+    s.object<ListWebChannelRequest>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateWebChannelRequest = {
     /** The SID of the WebChannel resource to update. */
     sid: string;
@@ -206,4 +238,12 @@ export namespace FlexV1WebChannelApi {
     /** The post-engagement data. */
     postEngagementData?: string;
   };
+
+  export const updateWebChannelRequestSchema: Schema<UpdateWebChannelRequest> = s.lazySchema(() =>
+    s.object<UpdateWebChannelRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CH[0-9a-fA-F]{32}$")),
+      chatStatus: s.optional(s.lazy(() => webChannelEnumChatStatusSchema)),
+      postEngagementData: s.optional(s.string()),
+    }),
+  );
 }

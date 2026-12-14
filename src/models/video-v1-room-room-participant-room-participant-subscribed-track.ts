@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   roomParticipantSubscribedTrackEnumKindSchema,
   type RoomParticipantSubscribedTrackEnumKind,
@@ -35,10 +35,12 @@ export type VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack = {
   kind?: RoomParticipantSubscribedTrackEnumKind;
   /** The absolute URL of the resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const videoV1RoomRoomParticipantRoomParticipantSubscribedTrackSchema: Schema<VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack> =
-  s.object<VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack>({
+const videoV1RoomRoomParticipantRoomParticipantSubscribedTrackProperties: s.Shape<VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack> =
+  {
     sid: s.optionalNullable(s.string()),
     participantSid: s.optionalNullable(s.string()),
     publisherSid: s.optionalNullable(s.string()),
@@ -56,4 +58,33 @@ export const videoV1RoomRoomParticipantRoomParticipantSubscribedTrackSchema: Sch
       dateCreated: "date_created",
       dateUpdated: "date_updated",
     },
-  });
+  };
+
+export const videoV1RoomRoomParticipantRoomParticipantSubscribedTrackInternalSchema: Schema<VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack> =
+  s.object<VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack>(
+    videoV1RoomRoomParticipantRoomParticipantSubscribedTrackProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const videoV1RoomRoomParticipantRoomParticipantSubscribedTrackSchema: Schema<VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack> =
+  s.lazySchema(() =>
+    s.object<VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack>(
+      {
+        ...videoV1RoomRoomParticipantRoomParticipantSubscribedTrackProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MT[0-9a-fA-F]{32}$")),
+        ),
+        participantSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PA[0-9a-fA-F]{32}$")),
+        ),
+        publisherSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PA[0-9a-fA-F]{32}$")),
+        ),
+        roomSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RM[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

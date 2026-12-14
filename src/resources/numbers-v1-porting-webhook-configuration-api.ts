@@ -6,7 +6,7 @@ import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
-  numbersV1PortingWebhookConfigurationSchema,
+  numbersV1PortingWebhookConfigurationInternalSchema,
   type NumbersV1PortingWebhookConfiguration,
 } from "../models/numbers-v1-porting-webhook-configuration.js";
 import type { Servers } from "../servers.js";
@@ -37,13 +37,13 @@ export class NumbersV1PortingWebhookConfigurationApi {
    * could not be obtained
    */
   createPortingWebhookConfiguration(
-    request: NumbersV1PortingWebhookConfigurationApi.CreatePortingWebhookConfigurationRequest,
+    request: NumbersV1PortingWebhookConfigurationApi.CreatePortingWebhookConfigurationRequest = {},
     options?: RequestOptions,
   ): ApiPromise<NumbersV1PortingWebhookConfiguration, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v1/Porting/Configuration/Webhook"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v1/Porting/Configuration/Webhook"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -51,7 +51,7 @@ export class NumbersV1PortingWebhookConfigurationApi {
         body: { kind: "json", value: request.body, schema: s.optional(s.record(s.string(), s.unknown())) },
       },
       {
-        success: { kind: "json", schema: numbersV1PortingWebhookConfigurationSchema },
+        success: { kind: "json", schema: numbersV1PortingWebhookConfigurationInternalSchema },
         errorFactory: ApiError,
       },
       options,

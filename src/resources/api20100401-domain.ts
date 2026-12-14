@@ -5,21 +5,31 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountSipSipDomainSchema,
+  apiV2010AccountSipSipDomainInternalSchema,
   type ApiV2010AccountSipSipDomain,
 } from "../models/api-v2010-account-sip-sip-domain.js";
 import {
-  listSipDomainResponseSchema,
+  listSipDomainResponseInternalSchema,
   type ListSipDomainResponse,
 } from "../models/list-sip-domain-response.js";
-import { voiceFallbackMethod7Schema, type VoiceFallbackMethod7 } from "../models/voice-fallback-method7.js";
-import { voiceMethod15Schema, type VoiceMethod15 } from "../models/voice-method15.js";
-import { voiceMethod7Schema, type VoiceMethod7 } from "../models/voice-method7.js";
 import {
-  voiceStatusCallbackMethod1Schema,
-  type VoiceStatusCallbackMethod1,
-} from "../models/voice-status-callback-method1.js";
+  voiceFallbackMethodVariantSsuqwcSchema,
+  type VoiceFallbackMethodVariantSsuqwc,
+} from "../models/voice-fallback-method-variant-ssuqwc.js";
+import {
+  voiceMethodUpdateSipDomainSchema,
+  type VoiceMethodUpdateSipDomain,
+} from "../models/voice-method-update-sip-domain.js";
+import {
+  voiceMethodVariantVtdubxSchema,
+  type VoiceMethodVariantVtdubx,
+} from "../models/voice-method-variant-vtdubx.js";
+import {
+  voiceStatusCallbackMethodVariantQqkszqSchema,
+  type VoiceStatusCallbackMethodVariantQqkszq,
+} from "../models/voice-status-callback-method-variant-qqkszq.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401Domain {
@@ -68,13 +78,13 @@ export class Api20100401Domain {
             {
               name: "VoiceMethod",
               value: request.voiceMethod,
-              schema: s.optional(s.lazy(() => voiceMethod7Schema)),
+              schema: s.optional(s.lazy(() => voiceMethodVariantVtdubxSchema)),
             },
             { name: "VoiceFallbackUrl", value: request.voiceFallbackUrl, schema: s.optional(s.string()) },
             {
               name: "VoiceFallbackMethod",
               value: request.voiceFallbackMethod,
-              schema: s.optional(s.lazy(() => voiceFallbackMethod7Schema)),
+              schema: s.optional(s.lazy(() => voiceFallbackMethodVariantSsuqwcSchema)),
             },
             {
               name: "VoiceStatusCallbackUrl",
@@ -84,7 +94,7 @@ export class Api20100401Domain {
             {
               name: "VoiceStatusCallbackMethod",
               value: request.voiceStatusCallbackMethod,
-              schema: s.optional(s.lazy(() => voiceStatusCallbackMethod1Schema)),
+              schema: s.optional(s.lazy(() => voiceStatusCallbackMethodVariantQqkszqSchema)),
             },
             { name: "SipRegistration", value: request.sipRegistration, schema: s.optional(s.boolean()) },
             {
@@ -99,7 +109,7 @@ export class Api20100401Domain {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipDomainSchema },
+        success: { kind: "json", schema: apiV2010AccountSipSipDomainInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -177,7 +187,7 @@ export class Api20100401Domain {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipDomainSchema },
+        success: { kind: "json", schema: apiV2010AccountSipSipDomainInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -217,7 +227,7 @@ export class Api20100401Domain {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSipDomainResponseSchema },
+        success: { kind: "json", schema: listSipDomainResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -260,18 +270,18 @@ export class Api20100401Domain {
             {
               name: "VoiceFallbackMethod",
               value: request.voiceFallbackMethod,
-              schema: s.optional(s.lazy(() => voiceFallbackMethod7Schema)),
+              schema: s.optional(s.lazy(() => voiceFallbackMethodVariantSsuqwcSchema)),
             },
             { name: "VoiceFallbackUrl", value: request.voiceFallbackUrl, schema: s.optional(s.string()) },
             {
               name: "VoiceMethod",
               value: request.voiceMethod,
-              schema: s.optional(s.lazy(() => voiceMethod15Schema)),
+              schema: s.optional(s.lazy(() => voiceMethodUpdateSipDomainSchema)),
             },
             {
               name: "VoiceStatusCallbackMethod",
               value: request.voiceStatusCallbackMethod,
-              schema: s.optional(s.lazy(() => voiceStatusCallbackMethod1Schema)),
+              schema: s.optional(s.lazy(() => voiceStatusCallbackMethodVariantQqkszqSchema)),
             },
             {
               name: "VoiceStatusCallbackUrl",
@@ -293,7 +303,7 @@ export class Api20100401Domain {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipDomainSchema },
+        success: { kind: "json", schema: apiV2010AccountSipSipDomainInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -321,14 +331,14 @@ export namespace Api20100401Domain {
     /** The URL we should when the domain receives a call. */
     voiceUrl?: string;
     /** The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`. */
-    voiceMethod?: VoiceMethod7;
+    voiceMethod?: VoiceMethodVariantVtdubx;
     /**
      * The URL that we should call when an error occurs while retrieving or executing the TwiML from
      * `voice_url`.
      */
     voiceFallbackUrl?: string;
     /** The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`. */
-    voiceFallbackMethod?: VoiceFallbackMethod7;
+    voiceFallbackMethod?: VoiceFallbackMethodVariantSsuqwc;
     /**
      * The URL that we should call to pass status parameters (such as call ended) to your
      * application.
@@ -337,7 +347,7 @@ export namespace Api20100401Domain {
     /**
      * The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`.
      */
-    voiceStatusCallbackMethod?: VoiceStatusCallbackMethod1;
+    voiceStatusCallbackMethod?: VoiceStatusCallbackMethodVariantQqkszq;
     /**
      * Whether to allow SIP Endpoints to register with the domain to receive calls. Can be `true` or
      * `false`. `true` allows SIP Endpoints to register with the domain to receive calls, `false`
@@ -366,6 +376,29 @@ export namespace Api20100401Domain {
     emergencyCallerSid?: string;
   };
 
+  export const createSipDomainRequestSchema: Schema<CreateSipDomainRequest> = s.lazySchema(() =>
+    s.object<CreateSipDomainRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      domainName: s.string(),
+      friendlyName: s.optional(s.string()),
+      voiceUrl: s.optional(s.string().check(s.url())),
+      voiceMethod: s.optional(s.lazy(() => voiceMethodVariantVtdubxSchema)),
+      voiceFallbackUrl: s.optional(s.string().check(s.url())),
+      voiceFallbackMethod: s.optional(s.lazy(() => voiceFallbackMethodVariantSsuqwcSchema)),
+      voiceStatusCallbackUrl: s.optional(s.string().check(s.url())),
+      voiceStatusCallbackMethod: s.optional(s.lazy(() => voiceStatusCallbackMethodVariantQqkszqSchema)),
+      sipRegistration: s.optional(s.boolean()),
+      emergencyCallingEnabled: s.optional(s.boolean()),
+      secure: s.optional(s.boolean()),
+      byocTrunkSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BY[0-9a-fA-F]{32}$")),
+      ),
+      emergencyCallerSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+      ),
+    }),
+  );
+
   export type DeleteSipDomainRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -376,6 +409,13 @@ export namespace Api20100401Domain {
     sid: string;
   };
 
+  export const deleteSipDomainRequestSchema: Schema<DeleteSipDomainRequest> = s.lazySchema(() =>
+    s.object<DeleteSipDomainRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchSipDomainRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -385,6 +425,13 @@ export namespace Api20100401Domain {
     /** The Twilio-provided string that uniquely identifies the SipDomain resource to fetch. */
     sid: string;
   };
+
+  export const fetchSipDomainRequestSchema: Schema<FetchSipDomainRequest> = s.lazySchema(() =>
+    s.object<FetchSipDomainRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListSipDomainRequest = {
     /**
@@ -402,6 +449,15 @@ export namespace Api20100401Domain {
     pageToken?: string;
   };
 
+  export const listSipDomainRequestSchema: Schema<ListSipDomainRequest> = s.lazySchema(() =>
+    s.object<ListSipDomainRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateSipDomainRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -416,18 +472,18 @@ export namespace Api20100401Domain {
      */
     friendlyName?: string;
     /** The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`. */
-    voiceFallbackMethod?: VoiceFallbackMethod7;
+    voiceFallbackMethod?: VoiceFallbackMethodVariantSsuqwc;
     /**
      * The URL that we should call when an error occurs while retrieving or executing the TwiML
      * requested by `voice_url`.
      */
     voiceFallbackUrl?: string;
     /** The HTTP method we should use to call `voice_url` */
-    voiceMethod?: VoiceMethod15;
+    voiceMethod?: VoiceMethodUpdateSipDomain;
     /**
      * The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`.
      */
-    voiceStatusCallbackMethod?: VoiceStatusCallbackMethod1;
+    voiceStatusCallbackMethod?: VoiceStatusCallbackMethodVariantQqkszq;
     /**
      * The URL that we should call to pass status parameters (such as call ended) to your
      * application.
@@ -467,4 +523,28 @@ export namespace Api20100401Domain {
      */
     emergencyCallerSid?: string;
   };
+
+  export const updateSipDomainRequestSchema: Schema<UpdateSipDomainRequest> = s.lazySchema(() =>
+    s.object<UpdateSipDomainRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      voiceFallbackMethod: s.optional(s.lazy(() => voiceFallbackMethodVariantSsuqwcSchema)),
+      voiceFallbackUrl: s.optional(s.string().check(s.url())),
+      voiceMethod: s.optional(s.lazy(() => voiceMethodUpdateSipDomainSchema)),
+      voiceStatusCallbackMethod: s.optional(s.lazy(() => voiceStatusCallbackMethodVariantQqkszqSchema)),
+      voiceStatusCallbackUrl: s.optional(s.string().check(s.url())),
+      voiceUrl: s.optional(s.string().check(s.url())),
+      sipRegistration: s.optional(s.boolean()),
+      domainName: s.optional(s.string()),
+      emergencyCallingEnabled: s.optional(s.boolean()),
+      secure: s.optional(s.boolean()),
+      byocTrunkSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BY[0-9a-fA-F]{32}$")),
+      ),
+      emergencyCallerSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+      ),
+    }),
+  );
 }

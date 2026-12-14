@@ -8,7 +8,7 @@ Accessor: `client.flexV2FlexUserApi` · Source: `src/resources/flex-v2-flex-user
 
 ### fetchFlexUser
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchFlexUser(request: FlexV2FlexUserApi.FetchFlexUserRequest, options?: RequestOptions): ApiPromise<FlexV2FlexUser, ApiError>`
 - **Wire**: `GET /v2/Instances/{InstanceSid}/Users/{FlexUserSid}`
 - **Auth**: `accountSidAuthToken`
@@ -29,7 +29,7 @@ Accessor: `client.flexV2FlexUserApi` · Source: `src/resources/flex-v2-flex-user
 
 ### updateFlexUser
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateFlexUser(request: FlexV2FlexUserApi.UpdateFlexUserRequest, options?: RequestOptions): ApiPromise<FlexV2FlexUser, ApiError>`
 - **Wire**: `POST /v2/Instances/{InstanceSid}/Users/{FlexUserSid}`
 - **Auth**: `accountSidAuthToken`

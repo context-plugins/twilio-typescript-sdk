@@ -1,14 +1,17 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { capabilities2Schema, type Capabilities2 } from "./capabilities2.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  dependentOrderEnumStatusSchema,
-  type DependentOrderEnumStatus,
-} from "./dependent-order-enum-status.js";
+  capabilitiesTwilioNumbersWithoutRestrictedVoiceWithoutFaxSchema,
+  type CapabilitiesTwilioNumbersWithoutRestrictedVoiceWithoutFax,
+} from "./capabilities-twilio-numbers-without-restricted-voice-without-fax.js";
 import {
-  dependentOrderEnumVerificationTypeSchema,
-  type DependentOrderEnumVerificationType,
-} from "./dependent-order-enum-verification-type.js";
+  hostedNumberOrderEnumStatusTwilioNumbersVariantYmbswdSchema,
+  type HostedNumberOrderEnumStatusTwilioNumbersVariantYmbswd,
+} from "./hosted-number-order-enum-status-twilio-numbers-variant-ymbswd.js";
+import {
+  hostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillSchema,
+  type HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebill,
+} from "./hosted-number-order-enum-verification-type-twilio-numbers-phonebill.js";
 
 export type NumbersV3HostedNumbersHostedNumberOrder = {
   /** A 34 character string that uniquely identifies this HostedNumberOrder. */
@@ -41,7 +44,7 @@ export type NumbersV3HostedNumbersHostedNumberOrder = {
    * Set of booleans describing the capabilities hosted on Twilio's platform. SMS is currently only
    * supported.
    */
-  capabilities?: Capabilities2 | null;
+  capabilities?: CapabilitiesTwilioNumbersWithoutRestrictedVoiceWithoutFax | null;
   /** A 64 character string that is a human-readable text that describes this resource. */
   friendlyName?: string | null;
   /**
@@ -49,7 +52,7 @@ export type NumbersV3HostedNumbersHostedNumberOrder = {
    * the developer, to be optionally used in addition to SID.
    */
   uniqueName?: string | null;
-  status?: DependentOrderEnumStatus;
+  status?: HostedNumberOrderEnumStatusTwilioNumbersVariantYmbswd;
   /** A message that explains why a hosted_number_order went to status "action-required" */
   failureReason?: string | null;
   /**
@@ -74,7 +77,7 @@ export type NumbersV3HostedNumbersHostedNumberOrder = {
   ccEmails?: string[] | null;
   /** The URL of this HostedNumberOrder. */
   url?: string | null;
-  verificationType?: DependentOrderEnumVerificationType;
+  verificationType?: HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebill;
   /**
    * A 34 character string that uniquely identifies the Identity Document resource that represents
    * the document for verifying ownership of the number to be hosted.
@@ -99,31 +102,70 @@ export type NumbersV3HostedNumbersHostedNumberOrder = {
    * ownership verification.
    */
   verificationCallSids?: string[] | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV3HostedNumbersHostedNumberOrderSchema: Schema<NumbersV3HostedNumbersHostedNumberOrder> =
-  s.object<NumbersV3HostedNumbersHostedNumberOrder>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    incomingPhoneNumberSid: s.optionalNullable(s.string()),
-    addressSid: s.optionalNullable(s.string()),
-    signingDocumentSid: s.optionalNullable(s.string()),
-    phoneNumber: s.optionalNullable(s.string()),
-    capabilities: s.optionalNullable(s.lazy(() => capabilities2Schema)),
-    friendlyName: s.optionalNullable(s.string()),
-    uniqueName: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => dependentOrderEnumStatusSchema)),
-    failureReason: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    verificationAttempts: s.defaulted(s.int(), 0),
-    email: s.optionalNullable(s.string()),
-    ccEmails: s.optionalNullable(s.array(s.string())),
-    url: s.optionalNullable(s.string()),
-    verificationType: s.optional(s.lazy(() => dependentOrderEnumVerificationTypeSchema)),
-    verificationDocumentSid: s.optionalNullable(s.string()),
-    extension: s.optionalNullable(s.string()),
-    callDelay: s.defaulted(s.int(), 0),
-    verificationCode: s.optionalNullable(s.string()),
-    verificationCallSids: s.optionalNullable(s.array(s.string())),
+const numbersV3HostedNumbersHostedNumberOrderProperties: s.Shape<NumbersV3HostedNumbersHostedNumberOrder> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  incomingPhoneNumberSid: s.optionalNullable(s.string()),
+  addressSid: s.optionalNullable(s.string()),
+  signingDocumentSid: s.optionalNullable(s.string()),
+  phoneNumber: s.optionalNullable(s.string()),
+  capabilities: s.optionalNullable(
+    s.lazy(() => capabilitiesTwilioNumbersWithoutRestrictedVoiceWithoutFaxSchema),
+  ),
+  friendlyName: s.optionalNullable(s.string()),
+  uniqueName: s.optionalNullable(s.string()),
+  status: s.optional(s.lazy(() => hostedNumberOrderEnumStatusTwilioNumbersVariantYmbswdSchema)),
+  failureReason: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  verificationAttempts: s.defaulted(s.int(), 0),
+  email: s.optionalNullable(s.string()),
+  ccEmails: s.optionalNullable(s.array(s.string())),
+  url: s.optionalNullable(s.string()),
+  verificationType: s.optional(
+    s.lazy(() => hostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillSchema),
+  ),
+  verificationDocumentSid: s.optionalNullable(s.string()),
+  extension: s.optionalNullable(s.string()),
+  callDelay: s.defaulted(s.int(), 0),
+  verificationCode: s.optionalNullable(s.string()),
+  verificationCallSids: s.optionalNullable(s.array(s.string())),
+};
+
+export const numbersV3HostedNumbersHostedNumberOrderInternalSchema: Schema<NumbersV3HostedNumbersHostedNumberOrder> =
+  s.object<NumbersV3HostedNumbersHostedNumberOrder>(numbersV3HostedNumbersHostedNumberOrderProperties, {
+    additionalProperties: s.json(),
   });
+
+export const numbersV3HostedNumbersHostedNumberOrderSchema: Schema<NumbersV3HostedNumbersHostedNumberOrder> =
+  s.lazySchema(() =>
+    s.object<NumbersV3HostedNumbersHostedNumberOrder>(
+      {
+        ...numbersV3HostedNumbersHostedNumberOrderProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HR[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        incomingPhoneNumberSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        ),
+        addressSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+        ),
+        signingDocumentSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PX[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+        verificationDocumentSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RI[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

@@ -8,7 +8,7 @@ Accessor: `client.verifyV2Webhook` · Source: `src/resources/verify-v2-webhook.t
 
 ### createWebhook
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createWebhook(request: VerifyV2Webhook.CreateWebhookRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceWebhook, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/Webhooks`
 - **Auth**: `accountSidAuthToken`
@@ -36,7 +36,7 @@ Accessor: `client.verifyV2Webhook` · Source: `src/resources/verify-v2-webhook.t
 
 ### deleteWebhook
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteWebhook(request: VerifyV2Webhook.DeleteWebhookRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/Services/{ServiceSid}/Webhooks/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -54,7 +54,7 @@ Accessor: `client.verifyV2Webhook` · Source: `src/resources/verify-v2-webhook.t
 
 ### fetchWebhook
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchWebhook(request: VerifyV2Webhook.FetchWebhookRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceWebhook, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/Webhooks/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -75,7 +75,7 @@ Accessor: `client.verifyV2Webhook` · Source: `src/resources/verify-v2-webhook.t
 
 ### listWebhook
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listWebhook(request: VerifyV2Webhook.ListWebhookRequest, options?: RequestOptions): ApiPromise<ListWebhookResponse, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/Webhooks`
 - **Auth**: `accountSidAuthToken`
@@ -98,7 +98,7 @@ Accessor: `client.verifyV2Webhook` · Source: `src/resources/verify-v2-webhook.t
 
 ### updateWebhook
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateWebhook(request: VerifyV2Webhook.UpdateWebhookRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceWebhook, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/Webhooks/{Sid}`
 - **Auth**: `accountSidAuthToken`

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type FlexV1PluginVersionArchive = {
   /** The unique string that we created to identify the Flex Plugin Version resource. */
@@ -30,24 +30,50 @@ export type FlexV1PluginVersionArchive = {
   dateCreated?: Date | null;
   /** The absolute URL of the Flex Plugin Version resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const flexV1PluginVersionArchiveSchema: Schema<FlexV1PluginVersionArchive> =
-  s.object<FlexV1PluginVersionArchive>({
-    sid: s.optionalNullable(s.string()),
-    pluginSid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    version: s.optionalNullable(s.string()),
-    pluginUrl: s.optionalNullable(s.string()),
-    changelog: s.optionalNullable(s.string()),
-    private: s.optionalNullable(s.boolean()),
-    archived: s.optionalNullable(s.boolean()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      pluginSid: "plugin_sid",
-      accountSid: "account_sid",
-      pluginUrl: "plugin_url",
-      dateCreated: "date_created",
-    },
+const flexV1PluginVersionArchiveProperties: s.Shape<FlexV1PluginVersionArchive> = {
+  sid: s.optionalNullable(s.string()),
+  pluginSid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  version: s.optionalNullable(s.string()),
+  pluginUrl: s.optionalNullable(s.string()),
+  changelog: s.optionalNullable(s.string()),
+  private: s.optionalNullable(s.boolean()),
+  archived: s.optionalNullable(s.boolean()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    pluginSid: "plugin_sid",
+    accountSid: "account_sid",
+    pluginUrl: "plugin_url",
+    dateCreated: "date_created",
+  },
+};
+
+export const flexV1PluginVersionArchiveInternalSchema: Schema<FlexV1PluginVersionArchive> =
+  s.object<FlexV1PluginVersionArchive>(flexV1PluginVersionArchiveProperties, {
+    additionalProperties: s.json(),
   });
+
+export const flexV1PluginVersionArchiveSchema: Schema<FlexV1PluginVersionArchive> = s.lazySchema(() =>
+  s.object<FlexV1PluginVersionArchive>(
+    {
+      ...flexV1PluginVersionArchiveProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FV[0-9a-fA-F]{32}$")),
+      ),
+      pluginSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FP[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      pluginUrl: s.optionalNullable(s.string().check(s.url())),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

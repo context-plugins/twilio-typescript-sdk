@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   newFactorEnumFactorStatusesSchema,
   type NewFactorEnumFactorStatuses,
@@ -36,8 +36,8 @@ export type VerifyV2ServiceEntityNewFactor = {
    *
    * The Binding property is ONLY returned upon Factor creation.
    */
-  binding?: Record<string, unknown> | null;
-  options?: Record<string, unknown> | null;
+  binding?: unknown;
+  options?: unknown;
   /**
    * The date that this Factor was created, given in [ISO
    * 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -60,41 +60,69 @@ export type VerifyV2ServiceEntityNewFactor = {
   /** The Type of this Factor. Currently `push` and `totp` are supported. */
   factorType?: NewFactorEnumFactorTypes;
   /** An object that contains configurations specific to a `factor_type`. */
-  config?: Record<string, unknown> | null;
+  config?: unknown;
   /**
    * Custom metadata associated with the factor. This is added by the Device/SDK directly to allow
    * for the inclusion of device information. It must be a stringified JSON with only strings values
    * eg. `{"os": "Android"}`. Can be up to 1024 characters in length.
    */
-  metadata?: Record<string, unknown> | null;
+  metadata?: unknown;
   /** The URL of this resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const verifyV2ServiceEntityNewFactorSchema: Schema<VerifyV2ServiceEntityNewFactor> =
-  s.object<VerifyV2ServiceEntityNewFactor>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    serviceSid: s.optionalNullable(s.string()),
-    entitySid: s.optionalNullable(s.string()),
-    identity: s.optionalNullable(s.string()),
-    binding: s.optionalNullable(s.record(s.string(), s.unknown())),
-    options: s.optionalNullable(s.record(s.string(), s.unknown())),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    friendlyName: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => newFactorEnumFactorStatusesSchema)),
-    factorType: s.optional(s.lazy(() => newFactorEnumFactorTypesSchema)),
-    config: s.optionalNullable(s.record(s.string(), s.unknown())),
-    metadata: s.optionalNullable(s.record(s.string(), s.unknown())),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      serviceSid: "service_sid",
-      entitySid: "entity_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      friendlyName: "friendly_name",
-      factorType: "factor_type",
-    },
+const verifyV2ServiceEntityNewFactorProperties: s.Shape<VerifyV2ServiceEntityNewFactor> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  serviceSid: s.optionalNullable(s.string()),
+  entitySid: s.optionalNullable(s.string()),
+  identity: s.optionalNullable(s.string()),
+  binding: s.optional(s.unknown()),
+  options: s.optional(s.unknown()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  friendlyName: s.optionalNullable(s.string()),
+  status: s.optional(s.lazy(() => newFactorEnumFactorStatusesSchema)),
+  factorType: s.optional(s.lazy(() => newFactorEnumFactorTypesSchema)),
+  config: s.optional(s.unknown()),
+  metadata: s.optional(s.unknown()),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    serviceSid: "service_sid",
+    entitySid: "entity_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    friendlyName: "friendly_name",
+    factorType: "factor_type",
+  },
+};
+
+export const verifyV2ServiceEntityNewFactorInternalSchema: Schema<VerifyV2ServiceEntityNewFactor> =
+  s.object<VerifyV2ServiceEntityNewFactor>(verifyV2ServiceEntityNewFactorProperties, {
+    additionalProperties: s.json(),
   });
+
+export const verifyV2ServiceEntityNewFactorSchema: Schema<VerifyV2ServiceEntityNewFactor> = s.lazySchema(() =>
+  s.object<VerifyV2ServiceEntityNewFactor>(
+    {
+      ...verifyV2ServiceEntityNewFactorProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YF[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      serviceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      ),
+      entitySid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YE[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

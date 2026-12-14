@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type NumbersV2RegulatoryComplianceBundleItemAssignment = {
   /** The unique string that we created to identify the Item Assignment resource. */
@@ -20,10 +20,12 @@ export type NumbersV2RegulatoryComplianceBundleItemAssignment = {
   dateCreated?: Date | null;
   /** The absolute URL of the Identity resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV2RegulatoryComplianceBundleItemAssignmentSchema: Schema<NumbersV2RegulatoryComplianceBundleItemAssignment> =
-  s.object<NumbersV2RegulatoryComplianceBundleItemAssignment>({
+const numbersV2RegulatoryComplianceBundleItemAssignmentProperties: s.Shape<NumbersV2RegulatoryComplianceBundleItemAssignment> =
+  {
     sid: s.optionalNullable(s.string()),
     bundleSid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
@@ -36,4 +38,33 @@ export const numbersV2RegulatoryComplianceBundleItemAssignmentSchema: Schema<Num
       objectSid: "object_sid",
       dateCreated: "date_created",
     },
-  });
+  };
+
+export const numbersV2RegulatoryComplianceBundleItemAssignmentInternalSchema: Schema<NumbersV2RegulatoryComplianceBundleItemAssignment> =
+  s.object<NumbersV2RegulatoryComplianceBundleItemAssignment>(
+    numbersV2RegulatoryComplianceBundleItemAssignmentProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const numbersV2RegulatoryComplianceBundleItemAssignmentSchema: Schema<NumbersV2RegulatoryComplianceBundleItemAssignment> =
+  s.lazySchema(() =>
+    s.object<NumbersV2RegulatoryComplianceBundleItemAssignment>(
+      {
+        ...numbersV2RegulatoryComplianceBundleItemAssignmentProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BV[0-9a-fA-F]{32}$")),
+        ),
+        bundleSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        objectSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

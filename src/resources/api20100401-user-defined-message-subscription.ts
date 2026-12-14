@@ -5,11 +5,15 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountCallUserDefinedMessageSubscriptionSchema,
+  apiV2010AccountCallUserDefinedMessageSubscriptionInternalSchema,
   type ApiV2010AccountCallUserDefinedMessageSubscription,
 } from "../models/api-v2010-account-call-user-defined-message-subscription.js";
-import { method3Schema, type Method3 } from "../models/method3.js";
+import {
+  methodCreateUserDefinedMessageSubscriptionSchema,
+  type MethodCreateUserDefinedMessageSubscription,
+} from "../models/method-create-user-defined-message-subscription.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401UserDefinedMessageSubscription {
@@ -59,12 +63,16 @@ export class Api20100401UserDefinedMessageSubscription {
           value: [
             { name: "Callback", value: request.callback, schema: s.string() },
             { name: "IdempotencyKey", value: request.idempotencyKey, schema: s.optional(s.string()) },
-            { name: "Method", value: request.method, schema: s.optional(s.lazy(() => method3Schema)) },
+            {
+              name: "Method",
+              value: request.method,
+              schema: s.optional(s.lazy(() => methodCreateUserDefinedMessageSubscriptionSchema)),
+            },
           ],
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountCallUserDefinedMessageSubscriptionSchema },
+        success: { kind: "json", schema: apiV2010AccountCallUserDefinedMessageSubscriptionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -141,8 +149,19 @@ export namespace Api20100401UserDefinedMessageSubscription {
      * The HTTP method Twilio will use when requesting the above `Url`. Either `GET` or `POST`.
      * Default is `POST`.
      */
-    method?: Method3;
+    method?: MethodCreateUserDefinedMessageSubscription;
   };
+
+  export const createUserDefinedMessageSubscriptionRequestSchema: Schema<CreateUserDefinedMessageSubscriptionRequest> =
+    s.lazySchema(() =>
+      s.object<CreateUserDefinedMessageSubscriptionRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+        callback: s.string().check(s.url()),
+        idempotencyKey: s.optional(s.string()),
+        method: s.optional(s.lazy(() => methodCreateUserDefinedMessageSubscriptionSchema)),
+      }),
+    );
 
   export type DeleteUserDefinedMessageSubscriptionRequest = {
     /**
@@ -159,4 +178,13 @@ export namespace Api20100401UserDefinedMessageSubscription {
     /** The SID that uniquely identifies this User Defined Message Subscription. */
     sid: string;
   };
+
+  export const deleteUserDefinedMessageSubscriptionRequestSchema: Schema<DeleteUserDefinedMessageSubscriptionRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteUserDefinedMessageSubscriptionRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^ZY[0-9a-fA-F]{32}$")),
+      }),
+    );
 }

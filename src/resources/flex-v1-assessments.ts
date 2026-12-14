@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  flexV1InsightsAssessmentsSchema,
+  flexV1InsightsAssessmentsInternalSchema,
   type FlexV1InsightsAssessments,
 } from "../models/flex-v1-insights-assessments.js";
 import {
-  listInsightsAssessmentsResponseSchema,
+  listInsightsAssessmentsResponseInternalSchema,
   type ListInsightsAssessmentsResponse,
 } from "../models/list-insights-assessments-response.js";
 import type { Servers } from "../servers.js";
@@ -49,7 +50,7 @@ export class FlexV1Assessments {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Assessments"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Insights/QualityManagement/Assessments"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -74,7 +75,7 @@ export class FlexV1Assessments {
         },
       },
       {
-        success: { kind: "json", schema: flexV1InsightsAssessmentsSchema },
+        success: { kind: "json", schema: flexV1InsightsAssessmentsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -96,13 +97,13 @@ export class FlexV1Assessments {
    * could not be obtained
    */
   listInsightsAssessments(
-    request: FlexV1Assessments.ListInsightsAssessmentsRequest,
+    request: FlexV1Assessments.ListInsightsAssessmentsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListInsightsAssessmentsResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Assessments"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Insights/QualityManagement/Assessments"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -115,7 +116,7 @@ export class FlexV1Assessments {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listInsightsAssessmentsResponseSchema },
+        success: { kind: "json", schema: listInsightsAssessmentsResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -143,7 +144,9 @@ export class FlexV1Assessments {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Assessments/{AssessmentSid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex(
+          "/v1/Insights/QualityManagement/Assessments/{AssessmentSid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "AssessmentSid", value: request.assessmentSid, schema: s.string() }],
         query: [],
@@ -161,7 +164,7 @@ export class FlexV1Assessments {
         },
       },
       {
-        success: { kind: "json", schema: flexV1InsightsAssessmentsSchema },
+        success: { kind: "json", schema: flexV1InsightsAssessmentsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -195,6 +198,25 @@ export namespace FlexV1Assessments {
     questionnaireSid: string;
   };
 
+  export const createInsightsAssessmentsRequestSchema: Schema<CreateInsightsAssessmentsRequest> =
+    s.lazySchema(() =>
+      s.object<CreateInsightsAssessmentsRequest>({
+        authorization: s.optional(s.string()),
+        categorySid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FY[0-9a-fA-F]{32}$")),
+        categoryName: s.string(),
+        segmentId: s.string(),
+        agentId: s.string(),
+        offset: s.float64(),
+        metricId: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^GE[0-9a-fA-F]{32}$")),
+        metricName: s.string(),
+        answerText: s.string(),
+        answerId: s.string(),
+        questionnaireSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^GM[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type ListInsightsAssessmentsRequest = {
     /** The id of the segment. */
     segmentId?: string;
@@ -210,6 +232,17 @@ export namespace FlexV1Assessments {
     authorization?: string;
   };
 
+  export const listInsightsAssessmentsRequestSchema: Schema<ListInsightsAssessmentsRequest> = s.lazySchema(
+    () =>
+      s.object<ListInsightsAssessmentsRequest>({
+        segmentId: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+        authorization: s.optional(s.string()),
+      }),
+  );
+
   export type UpdateInsightsAssessmentsRequest = {
     /** The SID of the assessment to be modified */
     assessmentSid: string;
@@ -222,4 +255,15 @@ export namespace FlexV1Assessments {
     /** The id of the answer selected by user */
     answerId: string;
   };
+
+  export const updateInsightsAssessmentsRequestSchema: Schema<UpdateInsightsAssessmentsRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateInsightsAssessmentsRequest>({
+        assessmentSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FM[0-9a-fA-F]{32}$")),
+        authorization: s.optional(s.string()),
+        offset: s.float64(),
+        answerText: s.string(),
+        answerId: s.string(),
+      }),
+    );
 }

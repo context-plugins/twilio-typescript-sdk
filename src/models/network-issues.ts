@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { sdkSchema, type Sdk } from "./sdk.js";
 import { twilioGatewaySchema, type TwilioGateway } from "./twilio-gateway.js";
 
@@ -9,12 +9,17 @@ export type NetworkIssues = {
   sdk?: Sdk;
   /** Network related metrics for Twilio Gateway calls only. */
   twilioGateway?: TwilioGateway;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const networkIssuesSchema: Schema<NetworkIssues> = s.object<NetworkIssues>({
-  sdk: s.optional(s.lazy(() => sdkSchema)),
-  twilioGateway: s.optional(s.lazy(() => twilioGatewaySchema)),
-  _keysMap: {
-    twilioGateway: "twilio_gateway",
+export const networkIssuesSchema: Schema<NetworkIssues> = s.object<NetworkIssues>(
+  {
+    sdk: s.optional(s.lazy(() => sdkSchema)),
+    twilioGateway: s.optional(s.lazy(() => twilioGatewaySchema)),
+    _keysMap: {
+      twilioGateway: "twilio_gateway",
+    },
   },
-});
+  { additionalProperties: s.json() },
+);

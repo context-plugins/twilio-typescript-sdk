@@ -8,7 +8,7 @@ Accessor: `client.verifyV2FormApi` · Source: `src/resources/verify-v2-form-api.
 
 ### fetchForm
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchForm(request: VerifyV2FormApi.FetchFormRequest, options?: RequestOptions): ApiPromise<VerifyV2Form, ApiError>`
 - **Wire**: `GET /v2/Forms/{FormType}`
 - **Auth**: `accountSidAuthToken`

@@ -8,8 +8,8 @@ Accessor: `client.flexV1InsightsSessionApi` · Source: `src/resources/flex-v1-in
 
 ### createInsightsSession
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createInsightsSession(request: FlexV1InsightsSessionApi.CreateInsightsSessionRequest, options?: RequestOptions): ApiPromise<FlexV1InsightsSession, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createInsightsSession(request?: FlexV1InsightsSessionApi.CreateInsightsSessionRequest, options?: RequestOptions): ApiPromise<FlexV1InsightsSession, ApiError>`
 - **Wire**: `POST /v1/Insights/Session`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

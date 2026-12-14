@@ -5,13 +5,14 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   factorEnumTotpAlgorithmsSchema,
   type FactorEnumTotpAlgorithms,
 } from "../models/factor-enum-totp-algorithms.js";
-import { listFactorResponseSchema, type ListFactorResponse } from "../models/list-factor-response.js";
+import { listFactorResponseInternalSchema, type ListFactorResponse } from "../models/list-factor-response.js";
 import {
-  verifyV2ServiceEntityFactorSchema,
+  verifyV2ServiceEntityFactorInternalSchema,
   type VerifyV2ServiceEntityFactor,
 } from "../models/verify-v2-service-entity-factor.js";
 import type { Servers } from "../servers.js";
@@ -48,7 +49,9 @@ export class VerifyV2Factor {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Factors/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify(
+          "/v2/Services/{ServiceSid}/Entities/{Identity}/Factors/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -88,7 +91,9 @@ export class VerifyV2Factor {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Factors/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify(
+          "/v2/Services/{ServiceSid}/Entities/{Identity}/Factors/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -100,7 +105,7 @@ export class VerifyV2Factor {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceEntityFactorSchema },
+        success: { kind: "json", schema: verifyV2ServiceEntityFactorInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -128,7 +133,9 @@ export class VerifyV2Factor {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Factors"),
+        urlTemplate: this.#servers.defaultTwilioVerify(
+          "/v2/Services/{ServiceSid}/Entities/{Identity}/Factors",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -143,7 +150,7 @@ export class VerifyV2Factor {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listFactorResponseSchema },
+        success: { kind: "json", schema: listFactorResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -173,7 +180,9 @@ export class VerifyV2Factor {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Factors/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify(
+          "/v2/Services/{ServiceSid}/Entities/{Identity}/Factors/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -210,7 +219,7 @@ export class VerifyV2Factor {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceEntityFactorSchema },
+        success: { kind: "json", schema: verifyV2ServiceEntityFactorInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -233,6 +242,14 @@ export namespace VerifyV2Factor {
     sid: string;
   };
 
+  export const deleteFactorRequestSchema: Schema<DeleteFactorRequest> = s.lazySchema(() =>
+    s.object<DeleteFactorRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YF[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchFactorRequest = {
     /** The unique SID identifier of the Service. */
     serviceSid: string;
@@ -246,6 +263,14 @@ export namespace VerifyV2Factor {
     /** A 34 character string that uniquely identifies this Factor. */
     sid: string;
   };
+
+  export const fetchFactorRequestSchema: Schema<FetchFactorRequest> = s.lazySchema(() =>
+    s.object<FetchFactorRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YF[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListFactorRequest = {
     /** The unique SID identifier of the Service. */
@@ -266,6 +291,16 @@ export namespace VerifyV2Factor {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listFactorRequestSchema: Schema<ListFactorRequest> = s.lazySchema(() =>
+    s.object<ListFactorRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateFactorRequest = {
     /** The unique SID identifier of the Service. */
@@ -315,4 +350,21 @@ export namespace VerifyV2Factor {
      */
     configNotificationPlatform?: string;
   };
+
+  export const updateFactorRequestSchema: Schema<UpdateFactorRequest> = s.lazySchema(() =>
+    s.object<UpdateFactorRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YF[0-9a-fA-F]{32}$")),
+      authPayload: s.optional(s.string()),
+      friendlyName: s.optional(s.string()),
+      configNotificationToken: s.optional(s.string()),
+      configSdkVersion: s.optional(s.string()),
+      configTimeStep: s.optional(s.int()),
+      configSkew: s.optional(s.int()),
+      configCodeLength: s.optional(s.int()),
+      configAlg: s.optional(s.lazy(() => factorEnumTotpAlgorithmsSchema)),
+      configNotificationPlatform: s.optional(s.string()),
+    }),
+  );
 }

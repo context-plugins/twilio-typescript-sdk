@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ConversationsV1User = {
   /** The unique string that we created to identify the User resource. */
@@ -63,9 +63,11 @@ export type ConversationsV1User = {
   /** An absolute API resource URL for this user. */
   url?: string | null;
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const conversationsV1UserSchema: Schema<ConversationsV1User> = s.object<ConversationsV1User>({
+const conversationsV1UserProperties: s.Shape<ConversationsV1User> = {
   sid: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
   chatServiceSid: s.optionalNullable(s.string()),
@@ -89,4 +91,31 @@ export const conversationsV1UserSchema: Schema<ConversationsV1User> = s.object<C
     dateCreated: "date_created",
     dateUpdated: "date_updated",
   },
-});
+};
+
+export const conversationsV1UserInternalSchema: Schema<ConversationsV1User> = s.object<ConversationsV1User>(
+  conversationsV1UserProperties,
+  { additionalProperties: s.json() },
+);
+
+export const conversationsV1UserSchema: Schema<ConversationsV1User> = s.lazySchema(() =>
+  s.object<ConversationsV1User>(
+    {
+      ...conversationsV1UserProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^US[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      chatServiceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      ),
+      roleSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

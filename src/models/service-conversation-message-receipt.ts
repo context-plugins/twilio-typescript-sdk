@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   serviceConversationMessageReceiptEnumDeliveryStatusSchema,
   type ServiceConversationMessageReceiptEnumDeliveryStatus,
@@ -60,31 +60,69 @@ export type ServiceConversationMessageReceipt = {
   dateUpdated?: Date | null;
   /** An absolute API resource URL for this delivery receipt. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const serviceConversationMessageReceiptSchema: Schema<ServiceConversationMessageReceipt> =
-  s.object<ServiceConversationMessageReceipt>({
-    accountSid: s.optionalNullable(s.string()),
-    chatServiceSid: s.optionalNullable(s.string()),
-    conversationSid: s.optionalNullable(s.string()),
-    messageSid: s.optionalNullable(s.string()),
-    sid: s.optionalNullable(s.string()),
-    channelMessageSid: s.optionalNullable(s.string()),
-    participantSid: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => serviceConversationMessageReceiptEnumDeliveryStatusSchema)),
-    errorCode: s.defaulted(s.int(), 0),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      chatServiceSid: "chat_service_sid",
-      conversationSid: "conversation_sid",
-      messageSid: "message_sid",
-      channelMessageSid: "channel_message_sid",
-      participantSid: "participant_sid",
-      errorCode: "error_code",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-    },
+const serviceConversationMessageReceiptProperties: s.Shape<ServiceConversationMessageReceipt> = {
+  accountSid: s.optionalNullable(s.string()),
+  chatServiceSid: s.optionalNullable(s.string()),
+  conversationSid: s.optionalNullable(s.string()),
+  messageSid: s.optionalNullable(s.string()),
+  sid: s.optionalNullable(s.string()),
+  channelMessageSid: s.optionalNullable(s.string()),
+  participantSid: s.optionalNullable(s.string()),
+  status: s.optional(s.lazy(() => serviceConversationMessageReceiptEnumDeliveryStatusSchema)),
+  errorCode: s.defaulted(s.int(), 0),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    chatServiceSid: "chat_service_sid",
+    conversationSid: "conversation_sid",
+    messageSid: "message_sid",
+    channelMessageSid: "channel_message_sid",
+    participantSid: "participant_sid",
+    errorCode: "error_code",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+  },
+};
+
+export const serviceConversationMessageReceiptInternalSchema: Schema<ServiceConversationMessageReceipt> =
+  s.object<ServiceConversationMessageReceipt>(serviceConversationMessageReceiptProperties, {
+    additionalProperties: s.json(),
   });
+
+export const serviceConversationMessageReceiptSchema: Schema<ServiceConversationMessageReceipt> =
+  s.lazySchema(() =>
+    s.object<ServiceConversationMessageReceipt>(
+      {
+        ...serviceConversationMessageReceiptProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        chatServiceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        ),
+        conversationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CH[0-9a-fA-F]{32}$")),
+        ),
+        messageSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IM[0-9a-fA-F]{32}$")),
+        ),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DY[0-9a-fA-F]{32}$")),
+        ),
+        channelMessageSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+        ),
+        participantSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MB[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

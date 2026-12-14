@@ -8,12 +8,12 @@ Accessor: `client.studioV2ExecutionStep` · Source: `src/resources/studio-v2-exe
 
 ### fetchExecutionStep2
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `fetchExecutionStep2(request: StudioV2ExecutionStep.FetchExecutionStep2Request, options?: RequestOptions): ApiPromise<StudioV1FlowExecutionExecutionStep, ApiError>`
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `fetchExecutionStep2(request: StudioV2ExecutionStep.FetchExecutionStep2Request, options?: RequestOptions): ApiPromise<StudioV2FlowExecutionExecutionStep, ApiError>`
 - **Wire**: `GET /v2/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps/{Sid}`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `StudioV1FlowExecutionExecutionStep`
+- **Returns**: `StudioV2FlowExecutionExecutionStep`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `StudioV2ExecutionStep.FetchExecutionStep2Request` (3):
@@ -26,16 +26,16 @@ Accessor: `client.studioV2ExecutionStep` · Source: `src/resources/studio-v2-exe
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `StudioV1FlowExecutionExecutionStep` | `studioV1FlowExecutionExecutionStepSchema` | `src/models/studio-v1-flow-execution-execution-step.ts` |
+| `StudioV2FlowExecutionExecutionStep` | `studioV2FlowExecutionExecutionStepSchema` | `src/models/studio-v2-flow-execution-execution-step.ts` |
 
 ### listExecutionStep2
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listExecutionStep2(request: StudioV2ExecutionStep.ListExecutionStep2Request, options?: RequestOptions): ApiPromise<ListExecutionStepResponse, ApiError>`
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listExecutionStep2(request: StudioV2ExecutionStep.ListExecutionStep2Request, options?: RequestOptions): ApiPromise<ListExecutionStepResponseTwilioStudio, ApiError>`
 - **Wire**: `GET /v2/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListExecutionStepResponse`
+- **Returns**: `ListExecutionStepResponseTwilioStudio`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `StudioV2ExecutionStep.ListExecutionStep2Request` (5):
@@ -50,5 +50,5 @@ Accessor: `client.studioV2ExecutionStep` · Source: `src/resources/studio-v2-exe
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ListExecutionStepResponse` | `listExecutionStepResponseSchema` | `src/models/list-execution-step-response.ts` |
+| `ListExecutionStepResponseTwilioStudio` | `listExecutionStepResponseTwilioStudioSchema` | `src/models/list-execution-step-response-twilio-studio.ts` |
 

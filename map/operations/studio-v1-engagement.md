@@ -8,7 +8,7 @@ Accessor: `client.studioV1Engagement` · Source: `src/resources/studio-v1-engage
 
 ### createEngagement
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createEngagement(request: StudioV1Engagement.CreateEngagementRequest, options?: RequestOptions): ApiPromise<StudioV1FlowEngagement, ApiError>`
 - **Wire**: `POST /v1/Flows/{FlowSid}/Engagements`
 - **Auth**: `accountSidAuthToken`
@@ -24,7 +24,7 @@ Accessor: `client.studioV1Engagement` · Source: `src/resources/studio-v1-engage
 | `flowSid` | `path` | `FlowSid` | `string` | yes |
 | `to` | `form` | `To` | `string` | yes |
 | `from` | `form` | `From` | `string` | yes |
-| `parameters` | `form` | `Parameters` | `Record<string, unknown>` | no |
+| `parameters` | `form` | `Parameters` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Accessor: `client.studioV1Engagement` · Source: `src/resources/studio-v1-engage
 
 ### deleteEngagement
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteEngagement(request: StudioV1Engagement.DeleteEngagementRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Flows/{FlowSid}/Engagements/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -50,7 +50,7 @@ Accessor: `client.studioV1Engagement` · Source: `src/resources/studio-v1-engage
 
 ### fetchEngagement
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchEngagement(request: StudioV1Engagement.FetchEngagementRequest, options?: RequestOptions): ApiPromise<StudioV1FlowEngagement, ApiError>`
 - **Wire**: `GET /v1/Flows/{FlowSid}/Engagements/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -71,7 +71,7 @@ Accessor: `client.studioV1Engagement` · Source: `src/resources/studio-v1-engage
 
 ### listEngagement
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listEngagement(request: StudioV1Engagement.ListEngagementRequest, options?: RequestOptions): ApiPromise<ListEngagementResponse, ApiError>`
 - **Wire**: `GET /v1/Flows/{FlowSid}/Engagements`
 - **Auth**: `accountSidAuthToken`

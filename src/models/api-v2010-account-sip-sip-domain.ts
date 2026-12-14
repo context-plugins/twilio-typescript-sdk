@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { voiceFallbackMethodSchema, type VoiceFallbackMethod } from "./voice-fallback-method.js";
 import { voiceMethodSchema, type VoiceMethod } from "./voice-method.js";
 import {
@@ -85,49 +85,79 @@ export type ApiV2010AccountSipSipDomain = {
    * will be used as the callback for the emergency call.
    */
   emergencyCallerSid?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountSipSipDomainSchema: Schema<ApiV2010AccountSipSipDomain> =
-  s.object<ApiV2010AccountSipSipDomain>({
-    accountSid: s.optionalNullable(s.string()),
-    apiVersion: s.optionalNullable(s.string()),
-    authType: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.string()),
-    dateUpdated: s.optionalNullable(s.string()),
-    domainName: s.optionalNullable(s.string()),
-    friendlyName: s.optionalNullable(s.string()),
-    sid: s.optionalNullable(s.string()),
-    uri: s.optionalNullable(s.string()),
-    voiceFallbackMethod: s.optionalNullable(s.lazy(() => voiceFallbackMethodSchema)),
-    voiceFallbackUrl: s.optionalNullable(s.string()),
-    voiceMethod: s.optionalNullable(s.lazy(() => voiceMethodSchema)),
-    voiceStatusCallbackMethod: s.optionalNullable(s.lazy(() => voiceStatusCallbackMethodSchema)),
-    voiceStatusCallbackUrl: s.optionalNullable(s.string()),
-    voiceUrl: s.optionalNullable(s.string()),
-    subresourceUris: s.optionalNullable(s.record(s.string(), s.unknown())),
-    sipRegistration: s.optionalNullable(s.boolean()),
-    emergencyCallingEnabled: s.optionalNullable(s.boolean()),
-    secure: s.optionalNullable(s.boolean()),
-    byocTrunkSid: s.optionalNullable(s.string()),
-    emergencyCallerSid: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      apiVersion: "api_version",
-      authType: "auth_type",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      domainName: "domain_name",
-      friendlyName: "friendly_name",
-      voiceFallbackMethod: "voice_fallback_method",
-      voiceFallbackUrl: "voice_fallback_url",
-      voiceMethod: "voice_method",
-      voiceStatusCallbackMethod: "voice_status_callback_method",
-      voiceStatusCallbackUrl: "voice_status_callback_url",
-      voiceUrl: "voice_url",
-      subresourceUris: "subresource_uris",
-      sipRegistration: "sip_registration",
-      emergencyCallingEnabled: "emergency_calling_enabled",
-      byocTrunkSid: "byoc_trunk_sid",
-      emergencyCallerSid: "emergency_caller_sid",
-    },
+const apiV2010AccountSipSipDomainProperties: s.Shape<ApiV2010AccountSipSipDomain> = {
+  accountSid: s.optionalNullable(s.string()),
+  apiVersion: s.optionalNullable(s.string()),
+  authType: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.string()),
+  dateUpdated: s.optionalNullable(s.string()),
+  domainName: s.optionalNullable(s.string()),
+  friendlyName: s.optionalNullable(s.string()),
+  sid: s.optionalNullable(s.string()),
+  uri: s.optionalNullable(s.string()),
+  voiceFallbackMethod: s.optionalNullable(s.lazy(() => voiceFallbackMethodSchema)),
+  voiceFallbackUrl: s.optionalNullable(s.string()),
+  voiceMethod: s.optionalNullable(s.lazy(() => voiceMethodSchema)),
+  voiceStatusCallbackMethod: s.optionalNullable(s.lazy(() => voiceStatusCallbackMethodSchema)),
+  voiceStatusCallbackUrl: s.optionalNullable(s.string()),
+  voiceUrl: s.optionalNullable(s.string()),
+  subresourceUris: s.optionalNullable(s.record(s.string(), s.unknown())),
+  sipRegistration: s.optionalNullable(s.boolean()),
+  emergencyCallingEnabled: s.optionalNullable(s.boolean()),
+  secure: s.optionalNullable(s.boolean()),
+  byocTrunkSid: s.optionalNullable(s.string()),
+  emergencyCallerSid: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    apiVersion: "api_version",
+    authType: "auth_type",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    domainName: "domain_name",
+    friendlyName: "friendly_name",
+    voiceFallbackMethod: "voice_fallback_method",
+    voiceFallbackUrl: "voice_fallback_url",
+    voiceMethod: "voice_method",
+    voiceStatusCallbackMethod: "voice_status_callback_method",
+    voiceStatusCallbackUrl: "voice_status_callback_url",
+    voiceUrl: "voice_url",
+    subresourceUris: "subresource_uris",
+    sipRegistration: "sip_registration",
+    emergencyCallingEnabled: "emergency_calling_enabled",
+    byocTrunkSid: "byoc_trunk_sid",
+    emergencyCallerSid: "emergency_caller_sid",
+  },
+};
+
+export const apiV2010AccountSipSipDomainInternalSchema: Schema<ApiV2010AccountSipSipDomain> =
+  s.object<ApiV2010AccountSipSipDomain>(apiV2010AccountSipSipDomainProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountSipSipDomainSchema: Schema<ApiV2010AccountSipSipDomain> = s.lazySchema(() =>
+  s.object<ApiV2010AccountSipSipDomain>(
+    {
+      ...apiV2010AccountSipSipDomainProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+      ),
+      voiceFallbackUrl: s.optionalNullable(s.string().check(s.url())),
+      voiceStatusCallbackUrl: s.optionalNullable(s.string().check(s.url())),
+      voiceUrl: s.optionalNullable(s.string().check(s.url())),
+      byocTrunkSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BY[0-9a-fA-F]{32}$")),
+      ),
+      emergencyCallerSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

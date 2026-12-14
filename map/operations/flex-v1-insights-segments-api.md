@@ -8,8 +8,8 @@ Accessor: `client.flexV1InsightsSegmentsApi` · Source: `src/resources/flex-v1-i
 
 ### listInsightsSegments
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listInsightsSegments(request: FlexV1InsightsSegmentsApi.ListInsightsSegmentsRequest, options?: RequestOptions): ApiPromise<ListInsightsSegmentsResponse, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listInsightsSegments(request?: FlexV1InsightsSegmentsApi.ListInsightsSegmentsRequest, options?: RequestOptions): ApiPromise<ListInsightsSegmentsResponse, ApiError>`
 - **Wire**: `GET /v1/Insights/Segments`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

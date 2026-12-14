@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  flexV1InsightsQuestionnairesQuestionSchema,
+  flexV1InsightsQuestionnairesQuestionInternalSchema,
   type FlexV1InsightsQuestionnairesQuestion,
 } from "../models/flex-v1-insights-questionnaires-question.js";
 import {
-  listInsightsQuestionnairesQuestionResponseSchema,
+  listInsightsQuestionnairesQuestionResponseInternalSchema,
   type ListInsightsQuestionnairesQuestionResponse,
 } from "../models/list-insights-questionnaires-question-response.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class FlexV1InsightsQuestionnairesQuestionApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Questions"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Insights/QualityManagement/Questions"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -67,7 +68,7 @@ export class FlexV1InsightsQuestionnairesQuestionApi {
         },
       },
       {
-        success: { kind: "json", schema: flexV1InsightsQuestionnairesQuestionSchema },
+        success: { kind: "json", schema: flexV1InsightsQuestionnairesQuestionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -81,7 +82,9 @@ export class FlexV1InsightsQuestionnairesQuestionApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Questions/{QuestionSid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex(
+          "/v1/Insights/QualityManagement/Questions/{QuestionSid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "QuestionSid", value: request.questionSid, schema: s.string() }],
         query: [],
@@ -114,13 +117,13 @@ export class FlexV1InsightsQuestionnairesQuestionApi {
    * could not be obtained
    */
   listInsightsQuestionnairesQuestion(
-    request: FlexV1InsightsQuestionnairesQuestionApi.ListInsightsQuestionnairesQuestionRequest,
+    request: FlexV1InsightsQuestionnairesQuestionApi.ListInsightsQuestionnairesQuestionRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListInsightsQuestionnairesQuestionResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Questions"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Insights/QualityManagement/Questions"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -133,7 +136,7 @@ export class FlexV1InsightsQuestionnairesQuestionApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listInsightsQuestionnairesQuestionResponseSchema },
+        success: { kind: "json", schema: listInsightsQuestionnairesQuestionResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -161,7 +164,9 @@ export class FlexV1InsightsQuestionnairesQuestionApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Questions/{QuestionSid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex(
+          "/v1/Insights/QualityManagement/Questions/{QuestionSid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "QuestionSid", value: request.questionSid, schema: s.string() }],
         query: [],
@@ -181,7 +186,7 @@ export class FlexV1InsightsQuestionnairesQuestionApi {
         },
       },
       {
-        success: { kind: "json", schema: flexV1InsightsQuestionnairesQuestionSchema },
+        success: { kind: "json", schema: flexV1InsightsQuestionnairesQuestionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -205,12 +210,32 @@ export namespace FlexV1InsightsQuestionnairesQuestionApi {
     description?: string;
   };
 
+  export const createInsightsQuestionnairesQuestionRequestSchema: Schema<CreateInsightsQuestionnairesQuestionRequest> =
+    s.lazySchema(() =>
+      s.object<CreateInsightsQuestionnairesQuestionRequest>({
+        authorization: s.optional(s.string()),
+        categorySid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FY[0-9a-fA-F]{32}$")),
+        question: s.string(),
+        answerSetId: s.string(),
+        allowNa: s.boolean(),
+        description: s.optional(s.string()),
+      }),
+    );
+
   export type DeleteInsightsQuestionnairesQuestionRequest = {
     /** The SID of the question */
     questionSid: string;
     /** The Authorization HTTP request header */
     authorization?: string;
   };
+
+  export const deleteInsightsQuestionnairesQuestionRequestSchema: Schema<DeleteInsightsQuestionnairesQuestionRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteInsightsQuestionnairesQuestionRequest>({
+        questionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^GE[0-9a-fA-F]{32}$")),
+        authorization: s.optional(s.string()),
+      }),
+    );
 
   export type ListInsightsQuestionnairesQuestionRequest = {
     /** The list of category SIDs */
@@ -226,6 +251,19 @@ export namespace FlexV1InsightsQuestionnairesQuestionApi {
     /** The Authorization HTTP request header */
     authorization?: string;
   };
+
+  export const listInsightsQuestionnairesQuestionRequestSchema: Schema<ListInsightsQuestionnairesQuestionRequest> =
+    s.lazySchema(() =>
+      s.object<ListInsightsQuestionnairesQuestionRequest>({
+        categorySid: s.optional(
+          s.array(s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FY[0-9a-fA-F]{32}$"))),
+        ),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+        authorization: s.optional(s.string()),
+      }),
+    );
 
   export type UpdateInsightsQuestionnairesQuestionRequest = {
     /** The SID of the question */
@@ -243,4 +281,19 @@ export namespace FlexV1InsightsQuestionnairesQuestionApi {
     /** The answer_set for the question. */
     answerSetId?: string;
   };
+
+  export const updateInsightsQuestionnairesQuestionRequestSchema: Schema<UpdateInsightsQuestionnairesQuestionRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateInsightsQuestionnairesQuestionRequest>({
+        questionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^GE[0-9a-fA-F]{32}$")),
+        authorization: s.optional(s.string()),
+        allowNa: s.boolean(),
+        categorySid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FY[0-9a-fA-F]{32}$")),
+        ),
+        question: s.optional(s.string()),
+        description: s.optional(s.string()),
+        answerSetId: s.optional(s.string()),
+      }),
+    );
 }

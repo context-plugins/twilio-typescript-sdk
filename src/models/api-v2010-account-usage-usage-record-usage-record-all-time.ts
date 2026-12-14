@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ApiV2010AccountUsageUsageRecordUsageRecordAllTime = {
   /**
@@ -56,10 +56,12 @@ export type ApiV2010AccountUsageUsageRecordUsageRecordAllTime = {
   usage?: string | null;
   /** The units in which `usage` is measured, such as `minutes` for calls or `messages` for SMS. */
   usageUnit?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountUsageUsageRecordUsageRecordAllTimeSchema: Schema<ApiV2010AccountUsageUsageRecordUsageRecordAllTime> =
-  s.object<ApiV2010AccountUsageUsageRecordUsageRecordAllTime>({
+const apiV2010AccountUsageUsageRecordUsageRecordAllTimeProperties: s.Shape<ApiV2010AccountUsageUsageRecordUsageRecordAllTime> =
+  {
     accountSid: s.optionalNullable(s.string()),
     apiVersion: s.optionalNullable(s.string()),
     asOf: s.optionalNullable(s.string()),
@@ -86,4 +88,23 @@ export const apiV2010AccountUsageUsageRecordUsageRecordAllTimeSchema: Schema<Api
       subresourceUris: "subresource_uris",
       usageUnit: "usage_unit",
     },
-  });
+  };
+
+export const apiV2010AccountUsageUsageRecordUsageRecordAllTimeInternalSchema: Schema<ApiV2010AccountUsageUsageRecordUsageRecordAllTime> =
+  s.object<ApiV2010AccountUsageUsageRecordUsageRecordAllTime>(
+    apiV2010AccountUsageUsageRecordUsageRecordAllTimeProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const apiV2010AccountUsageUsageRecordUsageRecordAllTimeSchema: Schema<ApiV2010AccountUsageUsageRecordUsageRecordAllTime> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountUsageUsageRecordUsageRecordAllTime>(
+      {
+        ...apiV2010AccountUsageUsageRecordUsageRecordAllTimeProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

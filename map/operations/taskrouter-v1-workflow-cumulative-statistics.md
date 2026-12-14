@@ -8,7 +8,7 @@ Accessor: `client.taskrouterV1WorkflowCumulativeStatistics` · Source: `src/reso
 
 ### fetchWorkflowCumulativeStatistics
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchWorkflowCumulativeStatistics(request: TaskrouterV1WorkflowCumulativeStatistics.FetchWorkflowCumulativeStatisticsRequest, options?: RequestOptions): ApiPromise<TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics, ApiError>`
 - **Wire**: `GET /v1/Workspaces/{WorkspaceSid}/Workflows/{WorkflowSid}/CumulativeStatistics`
 - **Auth**: `accountSidAuthToken`

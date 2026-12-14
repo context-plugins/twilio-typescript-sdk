@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   dependentPhoneNumberEnumAddressRequirementSchema,
   type DependentPhoneNumberEnumAddressRequirement,
@@ -78,7 +78,7 @@ export type ApiV2010AccountAddressDependentPhoneNumber = {
    * messages. Capabilities are `Voice`, `SMS`, and `MMS` and each capability can be: `true` or
    * `false`.
    */
-  capabilities?: Record<string, unknown> | null;
+  capabilities?: unknown;
   /**
    * The URL we call using the `status_callback_method` to send status information to your
    * application.
@@ -115,10 +115,12 @@ export type ApiV2010AccountAddressDependentPhoneNumber = {
   emergencyAddressSid?: string | null;
   /** The URI of the resource, relative to `https://api.twilio.com`. */
   uri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountAddressDependentPhoneNumberSchema: Schema<ApiV2010AccountAddressDependentPhoneNumber> =
-  s.object<ApiV2010AccountAddressDependentPhoneNumber>({
+const apiV2010AccountAddressDependentPhoneNumberProperties: s.Shape<ApiV2010AccountAddressDependentPhoneNumber> =
+  {
     sid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
     friendlyName: s.optionalNullable(s.string()),
@@ -135,7 +137,7 @@ export const apiV2010AccountAddressDependentPhoneNumberSchema: Schema<ApiV2010Ac
     smsMethod: s.optionalNullable(s.lazy(() => smsMethodSchema)),
     smsUrl: s.optionalNullable(s.string()),
     addressRequirements: s.optional(s.lazy(() => dependentPhoneNumberEnumAddressRequirementSchema)),
-    capabilities: s.optionalNullable(s.record(s.string(), s.unknown())),
+    capabilities: s.optional(s.unknown()),
     statusCallback: s.optionalNullable(s.string()),
     statusCallbackMethod: s.optionalNullable(s.lazy(() => statusCallbackMethodSchema)),
     apiVersion: s.optionalNullable(s.string()),
@@ -170,4 +172,42 @@ export const apiV2010AccountAddressDependentPhoneNumberSchema: Schema<ApiV2010Ac
       emergencyStatus: "emergency_status",
       emergencyAddressSid: "emergency_address_sid",
     },
+  };
+
+export const apiV2010AccountAddressDependentPhoneNumberInternalSchema: Schema<ApiV2010AccountAddressDependentPhoneNumber> =
+  s.object<ApiV2010AccountAddressDependentPhoneNumber>(apiV2010AccountAddressDependentPhoneNumberProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountAddressDependentPhoneNumberSchema: Schema<ApiV2010AccountAddressDependentPhoneNumber> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountAddressDependentPhoneNumber>(
+      {
+        ...apiV2010AccountAddressDependentPhoneNumberProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        voiceUrl: s.optionalNullable(s.string().check(s.url())),
+        voiceFallbackUrl: s.optionalNullable(s.string().check(s.url())),
+        smsFallbackUrl: s.optionalNullable(s.string().check(s.url())),
+        smsUrl: s.optionalNullable(s.string().check(s.url())),
+        statusCallback: s.optionalNullable(s.string().check(s.url())),
+        smsApplicationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+        ),
+        voiceApplicationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+        ),
+        trunkSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^TK[0-9a-fA-F]{32}$")),
+        ),
+        emergencyAddressSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

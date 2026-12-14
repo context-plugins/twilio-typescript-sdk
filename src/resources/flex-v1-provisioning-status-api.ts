@@ -4,7 +4,7 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import {
-  flexV1ProvisioningStatusSchema,
+  flexV1ProvisioningStatusInternalSchema,
   type FlexV1ProvisioningStatus,
 } from "../models/flex-v1-provisioning-status.js";
 import type { Servers } from "../servers.js";
@@ -35,7 +35,7 @@ export class FlexV1ProvisioningStatusApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/account/provision/status"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/account/provision/status"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -43,7 +43,7 @@ export class FlexV1ProvisioningStatusApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1ProvisioningStatusSchema },
+        success: { kind: "json", schema: flexV1ProvisioningStatusInternalSchema },
         errorFactory: ApiError,
       },
       options,

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   taskReservationEnumStatusSchema,
   type TaskReservationEnumStatus,
@@ -39,10 +39,12 @@ export type TaskrouterV1WorkspaceTaskTaskReservation = {
   url?: string | null;
   /** The URLs of related resources. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const taskrouterV1WorkspaceTaskTaskReservationSchema: Schema<TaskrouterV1WorkspaceTaskTaskReservation> =
-  s.object<TaskrouterV1WorkspaceTaskTaskReservation>({
+const taskrouterV1WorkspaceTaskTaskReservationProperties: s.Shape<TaskrouterV1WorkspaceTaskTaskReservation> =
+  {
     accountSid: s.optionalNullable(s.string()),
     dateCreated: s.optionalNullable(s.dateTime()),
     dateUpdated: s.optionalNullable(s.dateTime()),
@@ -64,4 +66,35 @@ export const taskrouterV1WorkspaceTaskTaskReservationSchema: Schema<TaskrouterV1
       workerSid: "worker_sid",
       workspaceSid: "workspace_sid",
     },
+  };
+
+export const taskrouterV1WorkspaceTaskTaskReservationInternalSchema: Schema<TaskrouterV1WorkspaceTaskTaskReservation> =
+  s.object<TaskrouterV1WorkspaceTaskTaskReservation>(taskrouterV1WorkspaceTaskTaskReservationProperties, {
+    additionalProperties: s.json(),
   });
+
+export const taskrouterV1WorkspaceTaskTaskReservationSchema: Schema<TaskrouterV1WorkspaceTaskTaskReservation> =
+  s.lazySchema(() =>
+    s.object<TaskrouterV1WorkspaceTaskTaskReservation>(
+      {
+        ...taskrouterV1WorkspaceTaskTaskReservationProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WR[0-9a-fA-F]{32}$")),
+        ),
+        taskSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WT[0-9a-fA-F]{32}$")),
+        ),
+        workerSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WK[0-9a-fA-F]{32}$")),
+        ),
+        workspaceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

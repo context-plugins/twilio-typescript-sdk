@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountCallPaymentsSchema,
+  apiV2010AccountCallPaymentsInternalSchema,
   type ApiV2010AccountCallPayments,
 } from "../models/api-v2010-account-call-payments.js";
 import { confirmationSchema, type Confirmation } from "../models/confirmation.js";
@@ -81,11 +82,7 @@ export class Api20100401Payment {
             { name: "Description", value: request.description, schema: s.optional(s.string()) },
             { name: "Input", value: request.input, schema: s.optional(s.string()) },
             { name: "MinPostalCodeLength", value: request.minPostalCodeLength, schema: s.optional(s.int()) },
-            {
-              name: "Parameter",
-              value: request.parameter,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Parameter", value: request.parameter, schema: s.optional(s.unknown()) },
             { name: "PaymentConnector", value: request.paymentConnector, schema: s.optional(s.string()) },
             {
               name: "PaymentMethod",
@@ -115,7 +112,7 @@ export class Api20100401Payment {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountCallPaymentsSchema },
+        success: { kind: "json", schema: apiV2010AccountCallPaymentsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -173,7 +170,7 @@ export class Api20100401Payment {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountCallPaymentsSchema },
+        success: { kind: "json", schema: apiV2010AccountCallPaymentsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -243,7 +240,7 @@ export namespace Api20100401Payment {
      * for ACH payments). The information that has to be included here depends on the <Pay>
      * Connector. [Read more](https://www.twilio.com/console/voice/pay-connectors).
      */
-    parameter?: Record<string, unknown>;
+    parameter?: unknown;
     /**
      * This is the unique name corresponding to the Pay Connector installed in the Twilio Add-ons.
      * Learn more about [<Pay> Connectors](https://www.twilio.com/console/voice/pay-connectors). The
@@ -297,6 +294,31 @@ export namespace Api20100401Payment {
     confirmation?: Confirmation;
   };
 
+  export const createPaymentsRequestSchema: Schema<CreatePaymentsRequest> = s.lazySchema(() =>
+    s.object<CreatePaymentsRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      idempotencyKey: s.string(),
+      statusCallback: s.string().check(s.url()),
+      bankAccountType: s.optional(s.lazy(() => paymentsEnumBankAccountTypeSchema)),
+      chargeAmount: s.optional(s.float64()),
+      currency: s.optional(s.string()),
+      description: s.optional(s.string()),
+      input: s.optional(s.string()),
+      minPostalCodeLength: s.optional(s.int()),
+      parameter: s.optional(s.unknown()),
+      paymentConnector: s.optional(s.string()),
+      paymentMethod: s.optional(s.lazy(() => paymentsEnumPaymentMethodSchema)),
+      postalCode: s.optional(s.boolean()),
+      securityCode: s.optional(s.boolean()),
+      timeout: s.optional(s.int()),
+      tokenType: s.optional(s.lazy(() => paymentsEnumTokenTypeSchema)),
+      validCardTypes: s.optional(s.string()),
+      requireMatchingInputs: s.optional(s.string()),
+      confirmation: s.optional(s.lazy(() => confirmationSchema)),
+    }),
+  );
+
   export type UpdatePaymentsRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that will update the
@@ -338,4 +360,16 @@ export namespace Api20100401Payment {
      */
     status?: PaymentsEnumStatus;
   };
+
+  export const updatePaymentsRequestSchema: Schema<UpdatePaymentsRequest> = s.lazySchema(() =>
+    s.object<UpdatePaymentsRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PK[0-9a-fA-F]{32}$")),
+      idempotencyKey: s.string(),
+      statusCallback: s.string().check(s.url()),
+      capture: s.optional(s.lazy(() => paymentsEnumCaptureSchema)),
+      status: s.optional(s.lazy(() => paymentsEnumStatusSchema)),
+    }),
+  );
 }

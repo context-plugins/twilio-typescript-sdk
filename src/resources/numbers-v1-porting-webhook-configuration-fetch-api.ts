@@ -4,7 +4,7 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import {
-  numbersV1PortingWebhookConfigurationFetchSchema,
+  numbersV1PortingWebhookConfigurationFetchInternalSchema,
   type NumbersV1PortingWebhookConfigurationFetch,
 } from "../models/numbers-v1-porting-webhook-configuration-fetch.js";
 import type { Servers } from "../servers.js";
@@ -40,7 +40,7 @@ export class NumbersV1PortingWebhookConfigurationFetchApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v1/Porting/Configuration/Webhook"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v1/Porting/Configuration/Webhook"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -48,7 +48,7 @@ export class NumbersV1PortingWebhookConfigurationFetchApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: numbersV1PortingWebhookConfigurationFetchSchema },
+        success: { kind: "json", schema: numbersV1PortingWebhookConfigurationFetchInternalSchema },
         errorFactory: ApiError,
       },
       options,

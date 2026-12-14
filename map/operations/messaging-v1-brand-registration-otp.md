@@ -8,7 +8,7 @@ Accessor: `client.messagingV1BrandRegistrationOtp` · Source: `src/resources/mes
 
 ### createBrandRegistrationOtp
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createBrandRegistrationOtp(request: MessagingV1BrandRegistrationOtp.CreateBrandRegistrationOtpRequest, options?: RequestOptions): ApiPromise<MessagingV1BrandRegistrationsBrandRegistrationOtp, ApiError>`
 - **Wire**: `POST /v1/a2p/BrandRegistrations/{BrandRegistrationSid}/SmsOtp`
 - **Auth**: `accountSidAuthToken`

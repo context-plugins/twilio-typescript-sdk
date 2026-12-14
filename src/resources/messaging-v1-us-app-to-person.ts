@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listUsAppToPersonResponseSchema,
+  listUsAppToPersonResponseInternalSchema,
   type ListUsAppToPersonResponse,
 } from "../models/list-us-app-to-person-response.js";
 import {
-  messagingV1ServiceUsAppToPersonResponseSchema,
+  messagingV1ServiceUsAppToPersonResponseInternalSchema,
   type MessagingV1ServiceUsAppToPersonResponse,
 } from "../models/unions/messaging-v1-service-us-app-to-person-response.js";
 import type { Servers } from "../servers.js";
@@ -44,7 +45,9 @@ export class MessagingV1UsAppToPerson {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/Services/{MessagingServiceSid}/Compliance/Usa2p",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "MessagingServiceSid", value: request.messagingServiceSid, schema: s.string() }],
         query: [],
@@ -85,7 +88,7 @@ export class MessagingV1UsAppToPerson {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1ServiceUsAppToPersonResponseSchema },
+        success: { kind: "json", schema: messagingV1ServiceUsAppToPersonResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -110,7 +113,9 @@ export class MessagingV1UsAppToPerson {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "MessagingServiceSid", value: request.messagingServiceSid, schema: s.string() },
@@ -146,7 +151,9 @@ export class MessagingV1UsAppToPerson {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "MessagingServiceSid", value: request.messagingServiceSid, schema: s.string() },
@@ -159,7 +166,7 @@ export class MessagingV1UsAppToPerson {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1ServiceUsAppToPersonResponseSchema },
+        success: { kind: "json", schema: messagingV1ServiceUsAppToPersonResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -184,7 +191,9 @@ export class MessagingV1UsAppToPerson {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/Services/{MessagingServiceSid}/Compliance/Usa2p",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "MessagingServiceSid", value: request.messagingServiceSid, schema: s.string() }],
         query: [
@@ -198,7 +207,7 @@ export class MessagingV1UsAppToPerson {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listUsAppToPersonResponseSchema },
+        success: { kind: "json", schema: listUsAppToPersonResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -223,7 +232,9 @@ export class MessagingV1UsAppToPerson {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "MessagingServiceSid", value: request.messagingServiceSid, schema: s.string() },
@@ -254,7 +265,7 @@ export class MessagingV1UsAppToPerson {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1ServiceUsAppToPersonResponseSchema },
+        success: { kind: "json", schema: messagingV1ServiceUsAppToPersonResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -354,6 +365,35 @@ export namespace MessagingV1UsAppToPerson {
     termsAndConditionsUrl?: string;
   };
 
+  export const createUsAppToPersonRequestSchema: Schema<CreateUsAppToPersonRequest> = s.lazySchema(() =>
+    s.object<CreateUsAppToPersonRequest>({
+      messagingServiceSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      xTwilioApiVersion: s.optional(s.string()),
+      brandRegistrationSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^BN[0-9a-fA-F]{32}$")),
+      description: s.string(),
+      messageFlow: s.string(),
+      messageSamples: s.array(s.string()),
+      usAppToPersonUsecase: s.string(),
+      hasEmbeddedLinks: s.boolean(),
+      hasEmbeddedPhone: s.boolean(),
+      optInMessage: s.optional(s.string()),
+      optOutMessage: s.optional(s.string()),
+      helpMessage: s.optional(s.string()),
+      optInKeywords: s.optional(s.array(s.string())),
+      optOutKeywords: s.optional(s.array(s.string())),
+      helpKeywords: s.optional(s.array(s.string())),
+      subscriberOptIn: s.optional(s.boolean()),
+      ageGated: s.optional(s.boolean()),
+      directLending: s.optional(s.boolean()),
+      privacyPolicyUrl: s.optional(s.string().check(s.url())),
+      termsAndConditionsUrl: s.optional(s.string().check(s.url())),
+    }),
+  );
+
   export type DeleteUsAppToPersonRequest = {
     /**
      * The SID of the [Messaging
@@ -364,6 +404,15 @@ export namespace MessagingV1UsAppToPerson {
     /** The SID of the US A2P Compliance resource to delete `QE2c6890da8086d771620e9b13fadeba0b`. */
     sid: string;
   };
+
+  export const deleteUsAppToPersonRequestSchema: Schema<DeleteUsAppToPersonRequest> = s.lazySchema(() =>
+    s.object<DeleteUsAppToPersonRequest>({
+      messagingServiceSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QE[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type FetchUsAppToPersonRequest = {
     /**
@@ -377,6 +426,16 @@ export namespace MessagingV1UsAppToPerson {
     /** The version of the Messaging API to use for this request */
     xTwilioApiVersion?: string;
   };
+
+  export const fetchUsAppToPersonRequestSchema: Schema<FetchUsAppToPersonRequest> = s.lazySchema(() =>
+    s.object<FetchUsAppToPersonRequest>({
+      messagingServiceSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QE[0-9a-fA-F]{32}$")),
+      xTwilioApiVersion: s.optional(s.string()),
+    }),
+  );
 
   export type ListUsAppToPersonRequest = {
     /**
@@ -396,6 +455,18 @@ export namespace MessagingV1UsAppToPerson {
     /** The version of the Messaging API to use for this request */
     xTwilioApiVersion?: string;
   };
+
+  export const listUsAppToPersonRequestSchema: Schema<ListUsAppToPersonRequest> = s.lazySchema(() =>
+    s.object<ListUsAppToPersonRequest>({
+      messagingServiceSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+      xTwilioApiVersion: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateUsAppToPersonRequest = {
     /**
@@ -436,4 +507,23 @@ export namespace MessagingV1UsAppToPerson {
     /** The URL of the terms and conditions for the campaign. */
     termsAndConditionsUrl?: string;
   };
+
+  export const updateUsAppToPersonRequestSchema: Schema<UpdateUsAppToPersonRequest> = s.lazySchema(() =>
+    s.object<UpdateUsAppToPersonRequest>({
+      messagingServiceSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QE[0-9a-fA-F]{32}$")),
+      xTwilioApiVersion: s.optional(s.string()),
+      hasEmbeddedLinks: s.boolean(),
+      hasEmbeddedPhone: s.boolean(),
+      messageSamples: s.array(s.string()),
+      messageFlow: s.string(),
+      description: s.string(),
+      ageGated: s.boolean(),
+      directLending: s.boolean(),
+      privacyPolicyUrl: s.optional(s.string().check(s.url())),
+      termsAndConditionsUrl: s.optional(s.string().check(s.url())),
+    }),
+  );
 }

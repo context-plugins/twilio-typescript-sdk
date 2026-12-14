@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   factorEnumFactorStatusesSchema,
   type FactorEnumFactorStatuses,
@@ -34,35 +34,64 @@ export type V2ServicesPasskeysVerifyFactorResponse = {
   /** The Type of this Factor. Currently `push` and `totp` are supported. */
   factorType?: FactorEnumFactorTypes;
   /** An object that contains configurations specific to a `factor_type`. */
-  config?: Record<string, unknown> | null;
+  config?: unknown;
   /** Custom metadata associated with the factor. */
-  metadata?: Record<string, unknown> | null;
+  metadata?: unknown;
   /** The URL of this resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const v2ServicesPasskeysVerifyFactorResponseSchema: Schema<V2ServicesPasskeysVerifyFactorResponse> =
-  s.object<V2ServicesPasskeysVerifyFactorResponse>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    serviceSid: s.optionalNullable(s.string()),
-    entitySid: s.optionalNullable(s.string()),
-    identity: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    friendlyName: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => factorEnumFactorStatusesSchema)),
-    factorType: s.optional(s.lazy(() => factorEnumFactorTypesSchema)),
-    config: s.optionalNullable(s.record(s.string(), s.unknown())),
-    metadata: s.optionalNullable(s.record(s.string(), s.unknown())),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      serviceSid: "service_sid",
-      entitySid: "entity_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      friendlyName: "friendly_name",
-      factorType: "factor_type",
-    },
+const v2ServicesPasskeysVerifyFactorResponseProperties: s.Shape<V2ServicesPasskeysVerifyFactorResponse> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  serviceSid: s.optionalNullable(s.string()),
+  entitySid: s.optionalNullable(s.string()),
+  identity: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  friendlyName: s.optionalNullable(s.string()),
+  status: s.optional(s.lazy(() => factorEnumFactorStatusesSchema)),
+  factorType: s.optional(s.lazy(() => factorEnumFactorTypesSchema)),
+  config: s.optional(s.unknown()),
+  metadata: s.optional(s.unknown()),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    serviceSid: "service_sid",
+    entitySid: "entity_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    friendlyName: "friendly_name",
+    factorType: "factor_type",
+  },
+};
+
+export const v2ServicesPasskeysVerifyFactorResponseInternalSchema: Schema<V2ServicesPasskeysVerifyFactorResponse> =
+  s.object<V2ServicesPasskeysVerifyFactorResponse>(v2ServicesPasskeysVerifyFactorResponseProperties, {
+    additionalProperties: s.json(),
   });
+
+export const v2ServicesPasskeysVerifyFactorResponseSchema: Schema<V2ServicesPasskeysVerifyFactorResponse> =
+  s.lazySchema(() =>
+    s.object<V2ServicesPasskeysVerifyFactorResponse>(
+      {
+        ...v2ServicesPasskeysVerifyFactorResponseProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YF[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        serviceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        ),
+        entitySid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YE[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

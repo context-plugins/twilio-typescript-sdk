@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listContentAndApprovalsResponseSchema,
+  listContentAndApprovalsResponseInternalSchema,
   type ListContentAndApprovalsResponse,
 } from "../models/list-content-and-approvals-response.js";
 import type { Servers } from "../servers.js";
@@ -34,13 +35,13 @@ export class ContentV2ContentAndApprovals {
    * could not be obtained
    */
   listContentAndApprovals2(
-    request: ContentV2ContentAndApprovals.ListContentAndApprovals2Request,
+    request: ContentV2ContentAndApprovals.ListContentAndApprovals2Request = {},
     options?: RequestOptions,
   ): ApiPromise<ListContentAndApprovalsResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default2("/v2/ContentAndApprovals"),
+        urlTemplate: this.#servers.defaultTwilioContent("/v2/ContentAndApprovals"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -65,7 +66,7 @@ export class ContentV2ContentAndApprovals {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listContentAndApprovalsResponseSchema },
+        success: { kind: "json", schema: listContentAndApprovalsResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -102,4 +103,22 @@ export namespace ContentV2ContentAndApprovals {
     /** Filter by array of ChannelEligibility(s), where ChannelEligibility=<channel>:<status> */
     channelEligibility?: string[];
   };
+
+  export const listContentAndApprovals2RequestSchema: Schema<ListContentAndApprovals2Request> = s.lazySchema(
+    () =>
+      s.object<ListContentAndApprovals2Request>({
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+        sortByDate: s.optional(s.string()),
+        sortByContentName: s.optional(s.string()),
+        dateCreatedAfter: s.optional(s.dateTime()),
+        dateCreatedBefore: s.optional(s.dateTime()),
+        contentName: s.optional(s.string()),
+        content: s.optional(s.string()),
+        language: s.optional(s.array(s.string())),
+        contentType: s.optional(s.array(s.string())),
+        channelEligibility: s.optional(s.array(s.string())),
+      }),
+  );
 }

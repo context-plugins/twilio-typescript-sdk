@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type MessagingV1ServiceGenericSender = {
   /** The SID to identify the number or channel sender resource. */
@@ -40,24 +40,49 @@ export type MessagingV1ServiceGenericSender = {
    * number or channel sender.
    */
   countryCode?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const messagingV1ServiceGenericSenderSchema: Schema<MessagingV1ServiceGenericSender> =
-  s.object<MessagingV1ServiceGenericSender>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    serviceSid: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    sender: s.optionalNullable(s.string()),
-    senderType: s.optionalNullable(s.string()),
-    countryCode: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      serviceSid: "service_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      senderType: "sender_type",
-      countryCode: "country_code",
-    },
+const messagingV1ServiceGenericSenderProperties: s.Shape<MessagingV1ServiceGenericSender> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  serviceSid: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  sender: s.optionalNullable(s.string()),
+  senderType: s.optionalNullable(s.string()),
+  countryCode: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    serviceSid: "service_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    senderType: "sender_type",
+    countryCode: "country_code",
+  },
+};
+
+export const messagingV1ServiceGenericSenderInternalSchema: Schema<MessagingV1ServiceGenericSender> =
+  s.object<MessagingV1ServiceGenericSender>(messagingV1ServiceGenericSenderProperties, {
+    additionalProperties: s.json(),
   });
+
+export const messagingV1ServiceGenericSenderSchema: Schema<MessagingV1ServiceGenericSender> = s.lazySchema(
+  () =>
+    s.object<MessagingV1ServiceGenericSender>(
+      {
+        ...messagingV1ServiceGenericSenderProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        serviceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+);

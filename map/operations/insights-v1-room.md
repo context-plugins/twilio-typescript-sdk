@@ -8,7 +8,7 @@ Accessor: `client.insightsV1Room` · Source: `src/resources/insights-v1-room.ts`
 
 ### fetchVideoRoomSummary
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchVideoRoomSummary(request: InsightsV1Room.FetchVideoRoomSummaryRequest, options?: RequestOptions): ApiPromise<InsightsV1VideoRoomSummary, ApiError>`
 - **Wire**: `GET /v1/Video/Rooms/{RoomSid}`
 - **Auth**: `accountSidAuthToken`
@@ -28,8 +28,8 @@ Accessor: `client.insightsV1Room` · Source: `src/resources/insights-v1-room.ts`
 
 ### listVideoRoomSummary
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listVideoRoomSummary(request: InsightsV1Room.ListVideoRoomSummaryRequest, options?: RequestOptions): ApiPromise<ListVideoRoomSummaryResponse, ApiError>`
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listVideoRoomSummary(request?: InsightsV1Room.ListVideoRoomSummaryRequest, options?: RequestOptions): ApiPromise<ListVideoRoomSummaryResponse, ApiError>`
 - **Wire**: `GET /v1/Video/Rooms`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

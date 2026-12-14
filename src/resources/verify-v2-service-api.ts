@@ -5,8 +5,12 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { listServiceResponse1Schema, type ListServiceResponse1 } from "../models/list-service-response1.js";
-import { verifyV2ServiceSchema, type VerifyV2Service } from "../models/verify-v2-service.js";
+import type { Schema } from "../core/validation/schema.js";
+import {
+  listServiceResponseTwilioVerifyInternalSchema,
+  type ListServiceResponseTwilioVerify,
+} from "../models/list-service-response-twilio-verify.js";
+import { verifyV2ServiceInternalSchema, type VerifyV2Service } from "../models/verify-v2-service.js";
 import type { Servers } from "../servers.js";
 
 export class VerifyV2ServiceApi {
@@ -41,7 +45,7 @@ export class VerifyV2ServiceApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -127,7 +131,7 @@ export class VerifyV2ServiceApi {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceSchema },
+        success: { kind: "json", schema: verifyV2ServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -155,7 +159,7 @@ export class VerifyV2ServiceApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default3("/v2/Services/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -191,7 +195,7 @@ export class VerifyV2ServiceApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -199,7 +203,7 @@ export class VerifyV2ServiceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceSchema },
+        success: { kind: "json", schema: verifyV2ServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -221,13 +225,13 @@ export class VerifyV2ServiceApi {
    * could not be obtained
    */
   listService2(
-    request: VerifyV2ServiceApi.ListService2Request,
+    request: VerifyV2ServiceApi.ListService2Request = {},
     options?: RequestOptions,
-  ): ApiPromise<ListServiceResponse1, ApiError> {
+  ): ApiPromise<ListServiceResponseTwilioVerify, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -239,7 +243,7 @@ export class VerifyV2ServiceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listServiceResponse1Schema },
+        success: { kind: "json", schema: listServiceResponseTwilioVerifyInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -267,7 +271,7 @@ export class VerifyV2ServiceApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -353,7 +357,7 @@ export class VerifyV2ServiceApi {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceSchema },
+        success: { kind: "json", schema: verifyV2ServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -499,6 +503,45 @@ export namespace VerifyV2ServiceApi {
     verifyEventSubscriptionEnabled?: boolean;
   };
 
+  export const createService2RequestSchema: Schema<CreateService2Request> = s.lazySchema(() =>
+    s.object<CreateService2Request>({
+      friendlyName: s.string(),
+      codeLength: s.optional(s.int()),
+      lookupEnabled: s.optional(s.boolean()),
+      skipSmsToLandlines: s.optional(s.boolean()),
+      dtmfInputRequired: s.optional(s.boolean()),
+      ttsName: s.optional(s.string()),
+      psd2Enabled: s.optional(s.boolean()),
+      doNotShareWarningEnabled: s.optional(s.boolean()),
+      customCodeEnabled: s.optional(s.boolean()),
+      pushIncludeDate: s.optional(s.boolean()),
+      pushApnCredentialSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+      ),
+      pushFcmCredentialSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+      ),
+      totpIssuer: s.optional(s.string()),
+      totpTimeStep: s.optional(s.int()),
+      totpCodeLength: s.optional(s.int()),
+      totpSkew: s.optional(s.int()),
+      defaultTemplateSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HJ[0-9a-fA-F]{32}$")),
+      ),
+      whatsappMsgServiceSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      ),
+      whatsappFrom: s.optional(s.string()),
+      passkeysRelyingPartyId: s.optional(s.string()),
+      passkeysRelyingPartyName: s.optional(s.string()),
+      passkeysRelyingPartyOrigins: s.optional(s.string()),
+      passkeysAuthenticatorAttachment: s.optional(s.string()),
+      passkeysDiscoverableCredentials: s.optional(s.string()),
+      passkeysUserVerification: s.optional(s.string()),
+      verifyEventSubscriptionEnabled: s.optional(s.boolean()),
+    }),
+  );
+
   export type DeleteService2Request = {
     /**
      * The Twilio-provided string that uniquely identifies the Verification Service resource to
@@ -507,6 +550,12 @@ export namespace VerifyV2ServiceApi {
     sid: string;
   };
 
+  export const deleteService2RequestSchema: Schema<DeleteService2Request> = s.lazySchema(() =>
+    s.object<DeleteService2Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchService2Request = {
     /**
      * The Twilio-provided string that uniquely identifies the Verification Service resource to
@@ -514,6 +563,12 @@ export namespace VerifyV2ServiceApi {
      */
     sid: string;
   };
+
+  export const fetchService2RequestSchema: Schema<FetchService2Request> = s.lazySchema(() =>
+    s.object<FetchService2Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListService2Request = {
     /**
@@ -525,6 +580,14 @@ export namespace VerifyV2ServiceApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listService2RequestSchema: Schema<ListService2Request> = s.lazySchema(() =>
+    s.object<ListService2Request>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateService2Request = {
     /** The Twilio-provided string that uniquely identifies the Service resource to update. */
@@ -661,4 +724,44 @@ export namespace VerifyV2ServiceApi {
      */
     verifyEventSubscriptionEnabled?: boolean;
   };
+
+  export const updateService2RequestSchema: Schema<UpdateService2Request> = s.lazySchema(() =>
+    s.object<UpdateService2Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      codeLength: s.optional(s.int()),
+      lookupEnabled: s.optional(s.boolean()),
+      skipSmsToLandlines: s.optional(s.boolean()),
+      dtmfInputRequired: s.optional(s.boolean()),
+      ttsName: s.optional(s.string()),
+      psd2Enabled: s.optional(s.boolean()),
+      doNotShareWarningEnabled: s.optional(s.boolean()),
+      customCodeEnabled: s.optional(s.boolean()),
+      pushIncludeDate: s.optional(s.boolean()),
+      pushApnCredentialSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+      ),
+      pushFcmCredentialSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+      ),
+      totpIssuer: s.optional(s.string()),
+      totpTimeStep: s.optional(s.int()),
+      totpCodeLength: s.optional(s.int()),
+      totpSkew: s.optional(s.int()),
+      defaultTemplateSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HJ[0-9a-fA-F]{32}$")),
+      ),
+      whatsappMsgServiceSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      ),
+      whatsappFrom: s.optional(s.string()),
+      passkeysRelyingPartyId: s.optional(s.string()),
+      passkeysRelyingPartyName: s.optional(s.string()),
+      passkeysRelyingPartyOrigins: s.optional(s.string()),
+      passkeysAuthenticatorAttachment: s.optional(s.string()),
+      passkeysDiscoverableCredentials: s.optional(s.string()),
+      passkeysUserVerification: s.optional(s.string()),
+      verifyEventSubscriptionEnabled: s.optional(s.boolean()),
+    }),
+  );
 }

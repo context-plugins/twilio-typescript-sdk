@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { engagementEnumStatusSchema, type EngagementEnumStatus } from "./engagement-enum-status.js";
 
 export type StudioV1FlowEngagement = {
@@ -25,7 +25,7 @@ export type StudioV1FlowEngagement = {
    * context. Your widgets can access the data in the flow context as variables, either in
    * configuration fields or in text areas as variable substitution.
    */
-  context?: Record<string, unknown> | null;
+  context?: unknown;
   /** The status of the Engagement. Can be: `active` or `ended`. */
   status?: EngagementEnumStatus;
   /**
@@ -42,15 +42,17 @@ export type StudioV1FlowEngagement = {
   url?: string | null;
   /** The URLs of the Engagement's nested resources. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const studioV1FlowEngagementSchema: Schema<StudioV1FlowEngagement> = s.object<StudioV1FlowEngagement>({
+const studioV1FlowEngagementProperties: s.Shape<StudioV1FlowEngagement> = {
   sid: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
   flowSid: s.optionalNullable(s.string()),
   contactSid: s.optionalNullable(s.string()),
   contactChannelAddress: s.optionalNullable(s.string()),
-  context: s.optionalNullable(s.record(s.string(), s.unknown())),
+  context: s.optional(s.unknown()),
   status: s.optional(s.lazy(() => engagementEnumStatusSchema)),
   dateCreated: s.optionalNullable(s.dateTime()),
   dateUpdated: s.optionalNullable(s.dateTime()),
@@ -64,4 +66,29 @@ export const studioV1FlowEngagementSchema: Schema<StudioV1FlowEngagement> = s.ob
     dateCreated: "date_created",
     dateUpdated: "date_updated",
   },
-});
+};
+
+export const studioV1FlowEngagementInternalSchema: Schema<StudioV1FlowEngagement> =
+  s.object<StudioV1FlowEngagement>(studioV1FlowEngagementProperties, { additionalProperties: s.json() });
+
+export const studioV1FlowEngagementSchema: Schema<StudioV1FlowEngagement> = s.lazySchema(() =>
+  s.object<StudioV1FlowEngagement>(
+    {
+      ...studioV1FlowEngagementProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FN[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      flowSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      ),
+      contactSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FC[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountMessageMediaSchema,
+  apiV2010AccountMessageMediaInternalSchema,
   type ApiV2010AccountMessageMedia,
 } from "../models/api-v2010-account-message-media.js";
 import type { Servers } from "../servers.js";
@@ -99,7 +100,7 @@ export class Api20100401MediaInstance {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountMessageMediaSchema },
+        success: { kind: "json", schema: apiV2010AccountMessageMediaInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -120,6 +121,14 @@ export namespace Api20100401MediaInstance {
     sid: string;
   };
 
+  export const deleteMediaRequestSchema: Schema<DeleteMediaRequest> = s.lazySchema(() =>
+    s.object<DeleteMediaRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      messageSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^(SM|MM)[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^ME[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchMediaRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) associated with the
@@ -131,4 +140,12 @@ export namespace Api20100401MediaInstance {
     /** The Twilio-provided string that uniquely identifies the Media resource to fetch. */
     sid: string;
   };
+
+  export const fetchMediaRequestSchema: Schema<FetchMediaRequest> = s.lazySchema(() =>
+    s.object<FetchMediaRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      messageSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^(SM|MM)[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^ME[0-9a-fA-F]{32}$")),
+    }),
+  );
 }

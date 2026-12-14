@@ -8,7 +8,7 @@ Accessor: `client.syncV1SyncMap` · Source: `src/resources/sync-v1-sync-map.ts` 
 
 ### createSyncMap
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createSyncMap(request: SyncV1SyncMap.CreateSyncMapRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncMap, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Maps`
 - **Auth**: `accountSidAuthToken`
@@ -32,7 +32,7 @@ Accessor: `client.syncV1SyncMap` · Source: `src/resources/sync-v1-sync-map.ts` 
 
 ### deleteSyncMap
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteSyncMap(request: SyncV1SyncMap.DeleteSyncMapRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/Maps/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -50,7 +50,7 @@ Accessor: `client.syncV1SyncMap` · Source: `src/resources/sync-v1-sync-map.ts` 
 
 ### fetchSyncMap
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchSyncMap(request: SyncV1SyncMap.FetchSyncMapRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncMap, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Maps/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -71,7 +71,7 @@ Accessor: `client.syncV1SyncMap` · Source: `src/resources/sync-v1-sync-map.ts` 
 
 ### listSyncMap
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listSyncMap(request: SyncV1SyncMap.ListSyncMapRequest, options?: RequestOptions): ApiPromise<ListSyncMapResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Maps`
 - **Auth**: `accountSidAuthToken`
@@ -94,7 +94,7 @@ Accessor: `client.syncV1SyncMap` · Source: `src/resources/sync-v1-sync-map.ts` 
 
 ### updateSyncMap
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateSyncMap(request: SyncV1SyncMap.UpdateSyncMapRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncMap, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Maps/{Sid}`
 - **Auth**: `accountSidAuthToken`

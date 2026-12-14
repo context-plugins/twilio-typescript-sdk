@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { amdStatusCallbackMethodSchema, type AmdStatusCallbackMethod } from "./amd-status-callback-method.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { webhookEnumMethodsSchema, type WebhookEnumMethods } from "./webhook-enum-methods.js";
 import { webhookEnumStatusSchema, type WebhookEnumStatus } from "./webhook-enum-status.js";
 import { webhookEnumVersionSchema, type WebhookEnumVersion } from "./webhook-enum-version.js";
 
@@ -33,7 +33,7 @@ export type VerifyV2ServiceWebhook = {
   /** The URL associated with this Webhook. */
   webhookUrl?: string | null;
   /** The method to be used when calling the webhook's URL. */
-  webhookMethod?: AmdStatusCallbackMethod;
+  webhookMethod?: WebhookEnumMethods;
   /**
    * The date and time in GMT when the resource was created specified in [ISO
    * 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -46,9 +46,11 @@ export type VerifyV2ServiceWebhook = {
   dateUpdated?: Date | null;
   /** The absolute URL of the Webhook resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const verifyV2ServiceWebhookSchema: Schema<VerifyV2ServiceWebhook> = s.object<VerifyV2ServiceWebhook>({
+const verifyV2ServiceWebhookProperties: s.Shape<VerifyV2ServiceWebhook> = {
   sid: s.optionalNullable(s.string()),
   serviceSid: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
@@ -57,7 +59,7 @@ export const verifyV2ServiceWebhookSchema: Schema<VerifyV2ServiceWebhook> = s.ob
   status: s.optional(s.lazy(() => webhookEnumStatusSchema)),
   version: s.optional(s.lazy(() => webhookEnumVersionSchema)),
   webhookUrl: s.optionalNullable(s.string()),
-  webhookMethod: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+  webhookMethod: s.optional(s.lazy(() => webhookEnumMethodsSchema)),
   dateCreated: s.optionalNullable(s.dateTime()),
   dateUpdated: s.optionalNullable(s.dateTime()),
   url: s.optionalNullable(s.string()),
@@ -71,4 +73,27 @@ export const verifyV2ServiceWebhookSchema: Schema<VerifyV2ServiceWebhook> = s.ob
     dateCreated: "date_created",
     dateUpdated: "date_updated",
   },
-});
+};
+
+export const verifyV2ServiceWebhookInternalSchema: Schema<VerifyV2ServiceWebhook> =
+  s.object<VerifyV2ServiceWebhook>(verifyV2ServiceWebhookProperties, { additionalProperties: s.json() });
+
+export const verifyV2ServiceWebhookSchema: Schema<VerifyV2ServiceWebhook> = s.lazySchema(() =>
+  s.object<VerifyV2ServiceWebhook>(
+    {
+      ...verifyV2ServiceWebhookProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YW[0-9a-fA-F]{32}$")),
+      ),
+      serviceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      webhookUrl: s.optionalNullable(s.string().check(s.url())),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

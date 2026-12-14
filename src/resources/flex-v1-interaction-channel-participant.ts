@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  flexV1InteractionInteractionChannelInteractionChannelParticipantSchema,
+  flexV1InteractionInteractionChannelInteractionChannelParticipantInternalSchema,
   type FlexV1InteractionInteractionChannelInteractionChannelParticipant,
 } from "../models/flex-v1-interaction-interaction-channel-interaction-channel-participant.js";
 import {
@@ -18,7 +19,7 @@ import {
   type InteractionChannelParticipantEnumType,
 } from "../models/interaction-channel-participant-enum-type.js";
 import {
-  listInteractionChannelParticipantResponseSchema,
+  listInteractionChannelParticipantResponseInternalSchema,
   type ListInteractionChannelParticipantResponse,
 } from "../models/list-interaction-channel-participant-response.js";
 import type { Servers } from "../servers.js";
@@ -55,7 +56,7 @@ export class FlexV1InteractionChannelParticipant {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13(
+        urlTemplate: this.#servers.defaultTwilioFlex(
           "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -69,23 +70,15 @@ export class FlexV1InteractionChannelParticipant {
           kind: "formUrlEncoded",
           value: [
             { name: "Type", value: request.type, schema: interactionChannelParticipantEnumTypeSchema },
-            {
-              name: "MediaProperties",
-              value: request.mediaProperties,
-              schema: s.record(s.string(), s.unknown()),
-            },
-            {
-              name: "RoutingProperties",
-              value: request.routingProperties,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "MediaProperties", value: request.mediaProperties, schema: s.unknown() },
+            { name: "RoutingProperties", value: request.routingProperties, schema: s.optional(s.unknown()) },
           ],
         },
       },
       {
         success: {
           kind: "json",
-          schema: flexV1InteractionInteractionChannelInteractionChannelParticipantSchema,
+          schema: flexV1InteractionInteractionChannelInteractionChannelParticipantInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -114,7 +107,7 @@ export class FlexV1InteractionChannelParticipant {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13(
+        urlTemplate: this.#servers.defaultTwilioFlex(
           "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -131,7 +124,7 @@ export class FlexV1InteractionChannelParticipant {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listInteractionChannelParticipantResponseSchema },
+        success: { kind: "json", schema: listInteractionChannelParticipantResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -159,7 +152,7 @@ export class FlexV1InteractionChannelParticipant {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13(
+        urlTemplate: this.#servers.defaultTwilioFlex(
           "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -180,7 +173,7 @@ export class FlexV1InteractionChannelParticipant {
       {
         success: {
           kind: "json",
-          schema: flexV1InteractionInteractionChannelInteractionChannelParticipantSchema,
+          schema: flexV1InteractionInteractionChannelInteractionChannelParticipantInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -198,10 +191,21 @@ export namespace FlexV1InteractionChannelParticipant {
     /** Participant type. Can be: `agent`, `customer`, `supervisor`, `external`, `unknown` */
     type: InteractionChannelParticipantEnumType;
     /** JSON representing the Media Properties for the new Participant. */
-    mediaProperties: Record<string, unknown>;
+    mediaProperties: unknown;
     /** Object representing the Routing Properties for the new Participant. */
-    routingProperties?: Record<string, unknown>;
+    routingProperties?: unknown;
   };
+
+  export const createInteractionChannelParticipantRequestSchema: Schema<CreateInteractionChannelParticipantRequest> =
+    s.lazySchema(() =>
+      s.object<CreateInteractionChannelParticipantRequest>({
+        interactionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KD[0-9a-fA-F]{32}$")),
+        channelSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UO[0-9a-fA-F]{32}$")),
+        type: interactionChannelParticipantEnumTypeSchema,
+        mediaProperties: s.unknown(),
+        routingProperties: s.optional(s.unknown()),
+      }),
+    );
 
   export type ListInteractionChannelParticipantRequest = {
     /** The Interaction Sid for this channel. */
@@ -218,6 +222,17 @@ export namespace FlexV1InteractionChannelParticipant {
     pageToken?: string;
   };
 
+  export const listInteractionChannelParticipantRequestSchema: Schema<ListInteractionChannelParticipantRequest> =
+    s.lazySchema(() =>
+      s.object<ListInteractionChannelParticipantRequest>({
+        interactionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KD[0-9a-fA-F]{32}$")),
+        channelSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UO[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
+
   export type UpdateInteractionChannelParticipantRequest = {
     /** The Interaction Sid for this channel. */
     interactionSid: string;
@@ -227,4 +242,14 @@ export namespace FlexV1InteractionChannelParticipant {
     sid: string;
     status: InteractionChannelParticipantEnumStatus;
   };
+
+  export const updateInteractionChannelParticipantRequestSchema: Schema<UpdateInteractionChannelParticipantRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateInteractionChannelParticipantRequest>({
+        interactionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KD[0-9a-fA-F]{32}$")),
+        channelSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UO[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UT[0-9a-fA-F]{32}$")),
+        status: interactionChannelParticipantEnumStatusSchema,
+      }),
+    );
 }

@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  taskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatisticsSchema,
+  taskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatisticsInternalSchema,
   type TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics,
 } from "../models/taskrouter-v1-workspace-task-queue-task-queue-bulk-real-time-statistics.js";
 import type { Servers } from "../servers.js";
@@ -45,7 +46,9 @@ export class TaskrouterV1TaskQueueBulkRealTimeStatistics {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/TaskQueues/RealTimeStatistics"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
+          "/v1/Workspaces/{WorkspaceSid}/TaskQueues/RealTimeStatistics",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [],
@@ -55,7 +58,7 @@ export class TaskrouterV1TaskQueueBulkRealTimeStatistics {
       {
         success: {
           kind: "json",
-          schema: taskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatisticsSchema,
+          schema: taskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatisticsInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -70,4 +73,12 @@ export namespace TaskrouterV1TaskQueueBulkRealTimeStatistics {
     workspaceSid: string;
     body?: Record<string, unknown>;
   };
+
+  export const createTaskQueueBulkRealTimeStatisticsRequestSchema: Schema<CreateTaskQueueBulkRealTimeStatisticsRequest> =
+    s.lazySchema(() =>
+      s.object<CreateTaskQueueBulkRealTimeStatisticsRequest>({
+        workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        body: s.optional(s.record(s.string(), s.unknown())),
+      }),
+    );
 }

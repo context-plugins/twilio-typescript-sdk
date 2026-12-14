@@ -8,7 +8,7 @@ Accessor: `client.studioV1Step` · Source: `src/resources/studio-v1-step.ts` · 
 
 ### fetchStep
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchStep(request: StudioV1Step.FetchStepRequest, options?: RequestOptions): ApiPromise<StudioV1FlowEngagementStep, ApiError>`
 - **Wire**: `GET /v1/Flows/{FlowSid}/Engagements/{EngagementSid}/Steps/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.studioV1Step` · Source: `src/resources/studio-v1-step.ts` · 
 
 ### listStep
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listStep(request: StudioV1Step.ListStepRequest, options?: RequestOptions): ApiPromise<ListStepResponse, ApiError>`
 - **Wire**: `GET /v1/Flows/{FlowSid}/Engagements/{EngagementSid}/Steps`
 - **Auth**: `accountSidAuthToken`

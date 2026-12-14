@@ -5,22 +5,35 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountApplicationSchema,
+  apiV2010AccountApplicationInternalSchema,
   type ApiV2010AccountApplication,
 } from "../models/api-v2010-account-application.js";
 import {
-  listApplicationResponseSchema,
+  listApplicationResponseInternalSchema,
   type ListApplicationResponse,
 } from "../models/list-application-response.js";
-import { smsFallbackMethod7Schema, type SmsFallbackMethod7 } from "../models/sms-fallback-method7.js";
-import { smsMethod7Schema, type SmsMethod7 } from "../models/sms-method7.js";
 import {
-  statusCallbackMethod6Schema,
-  type StatusCallbackMethod6,
-} from "../models/status-callback-method6.js";
-import { voiceFallbackMethod7Schema, type VoiceFallbackMethod7 } from "../models/voice-fallback-method7.js";
-import { voiceMethod7Schema, type VoiceMethod7 } from "../models/voice-method7.js";
+  smsFallbackMethodVariantNwcsszSchema,
+  type SmsFallbackMethodVariantNwcssz,
+} from "../models/sms-fallback-method-variant-nwcssz.js";
+import {
+  smsMethodVariantHmqdymSchema,
+  type SmsMethodVariantHmqdym,
+} from "../models/sms-method-variant-hmqdym.js";
+import {
+  statusCallbackMethodVariantHhlcbjSchema,
+  type StatusCallbackMethodVariantHhlcbj,
+} from "../models/status-callback-method-variant-hhlcbj.js";
+import {
+  voiceFallbackMethodVariantSsuqwcSchema,
+  type VoiceFallbackMethodVariantSsuqwc,
+} from "../models/voice-fallback-method-variant-ssuqwc.js";
+import {
+  voiceMethodVariantVtdubxSchema,
+  type VoiceMethodVariantVtdubx,
+} from "../models/voice-method-variant-vtdubx.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401Application {
@@ -68,19 +81,19 @@ export class Api20100401Application {
             {
               name: "VoiceMethod",
               value: request.voiceMethod,
-              schema: s.optional(s.lazy(() => voiceMethod7Schema)),
+              schema: s.optional(s.lazy(() => voiceMethodVariantVtdubxSchema)),
             },
             { name: "VoiceFallbackUrl", value: request.voiceFallbackUrl, schema: s.optional(s.string()) },
             {
               name: "VoiceFallbackMethod",
               value: request.voiceFallbackMethod,
-              schema: s.optional(s.lazy(() => voiceFallbackMethod7Schema)),
+              schema: s.optional(s.lazy(() => voiceFallbackMethodVariantSsuqwcSchema)),
             },
             { name: "StatusCallback", value: request.statusCallback, schema: s.optional(s.string()) },
             {
               name: "StatusCallbackMethod",
               value: request.statusCallbackMethod,
-              schema: s.optional(s.lazy(() => statusCallbackMethod6Schema)),
+              schema: s.optional(s.lazy(() => statusCallbackMethodVariantHhlcbjSchema)),
             },
             {
               name: "VoiceCallerIdLookup",
@@ -91,13 +104,13 @@ export class Api20100401Application {
             {
               name: "SmsMethod",
               value: request.smsMethod,
-              schema: s.optional(s.lazy(() => smsMethod7Schema)),
+              schema: s.optional(s.lazy(() => smsMethodVariantHmqdymSchema)),
             },
             { name: "SmsFallbackUrl", value: request.smsFallbackUrl, schema: s.optional(s.string()) },
             {
               name: "SmsFallbackMethod",
               value: request.smsFallbackMethod,
-              schema: s.optional(s.lazy(() => smsFallbackMethod7Schema)),
+              schema: s.optional(s.lazy(() => smsFallbackMethodVariantNwcsszSchema)),
             },
             { name: "SmsStatusCallback", value: request.smsStatusCallback, schema: s.optional(s.string()) },
             {
@@ -115,7 +128,7 @@ export class Api20100401Application {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountApplicationSchema },
+        success: { kind: "json", schema: apiV2010AccountApplicationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -193,7 +206,7 @@ export class Api20100401Application {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountApplicationSchema },
+        success: { kind: "json", schema: apiV2010AccountApplicationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -234,7 +247,7 @@ export class Api20100401Application {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listApplicationResponseSchema },
+        success: { kind: "json", schema: listApplicationResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -279,19 +292,19 @@ export class Api20100401Application {
             {
               name: "VoiceMethod",
               value: request.voiceMethod,
-              schema: s.optional(s.lazy(() => voiceMethod7Schema)),
+              schema: s.optional(s.lazy(() => voiceMethodVariantVtdubxSchema)),
             },
             { name: "VoiceFallbackUrl", value: request.voiceFallbackUrl, schema: s.optional(s.string()) },
             {
               name: "VoiceFallbackMethod",
               value: request.voiceFallbackMethod,
-              schema: s.optional(s.lazy(() => voiceFallbackMethod7Schema)),
+              schema: s.optional(s.lazy(() => voiceFallbackMethodVariantSsuqwcSchema)),
             },
             { name: "StatusCallback", value: request.statusCallback, schema: s.optional(s.string()) },
             {
               name: "StatusCallbackMethod",
               value: request.statusCallbackMethod,
-              schema: s.optional(s.lazy(() => statusCallbackMethod6Schema)),
+              schema: s.optional(s.lazy(() => statusCallbackMethodVariantHhlcbjSchema)),
             },
             {
               name: "VoiceCallerIdLookup",
@@ -302,13 +315,13 @@ export class Api20100401Application {
             {
               name: "SmsMethod",
               value: request.smsMethod,
-              schema: s.optional(s.lazy(() => smsMethod7Schema)),
+              schema: s.optional(s.lazy(() => smsMethodVariantHmqdymSchema)),
             },
             { name: "SmsFallbackUrl", value: request.smsFallbackUrl, schema: s.optional(s.string()) },
             {
               name: "SmsFallbackMethod",
               value: request.smsFallbackMethod,
-              schema: s.optional(s.lazy(() => smsFallbackMethod7Schema)),
+              schema: s.optional(s.lazy(() => smsFallbackMethodVariantNwcsszSchema)),
             },
             { name: "SmsStatusCallback", value: request.smsStatusCallback, schema: s.optional(s.string()) },
             {
@@ -325,7 +338,7 @@ export class Api20100401Application {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountApplicationSchema },
+        success: { kind: "json", schema: apiV2010AccountApplicationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -350,21 +363,21 @@ export namespace Api20100401Application {
      */
     voiceUrl?: string;
     /** The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`. */
-    voiceMethod?: VoiceMethod7;
+    voiceMethod?: VoiceMethodVariantVtdubx;
     /**
      * The URL that we should call when an error occurs retrieving or executing the TwiML requested
      * by `url`.
      */
     voiceFallbackUrl?: string;
     /** The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`. */
-    voiceFallbackMethod?: VoiceFallbackMethod7;
+    voiceFallbackMethod?: VoiceFallbackMethodVariantSsuqwc;
     /**
      * The URL we should call using the `status_callback_method` to send status information to your
      * application.
      */
     statusCallback?: string;
     /** The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`. */
-    statusCallbackMethod?: StatusCallbackMethod6;
+    statusCallbackMethod?: StatusCallbackMethodVariantHhlcbj;
     /**
      * Whether we should look up the caller's caller-ID name from the CNAM database (additional
      * charges apply). Can be: `true` or `false`.
@@ -373,14 +386,14 @@ export namespace Api20100401Application {
     /** The URL we should call when the phone number receives an incoming SMS message. */
     smsUrl?: string;
     /** The HTTP method we should use to call `sms_url`. Can be: `GET` or `POST`. */
-    smsMethod?: SmsMethod7;
+    smsMethod?: SmsMethodVariantHmqdym;
     /**
      * The URL that we should call when an error occurs while retrieving or executing the TwiML from
      * `sms_url`.
      */
     smsFallbackUrl?: string;
     /** The HTTP method we should use to call `sms_fallback_url`. Can be: `GET` or `POST`. */
-    smsFallbackMethod?: SmsFallbackMethod7;
+    smsFallbackMethod?: SmsFallbackMethodVariantNwcssz;
     /**
      * The URL we should call using a POST method to send status information about SMS messages sent
      * by the application.
@@ -403,6 +416,28 @@ export namespace Api20100401Application {
     publicApplicationConnectEnabled?: boolean;
   };
 
+  export const createApplicationRequestSchema: Schema<CreateApplicationRequest> = s.lazySchema(() =>
+    s.object<CreateApplicationRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      apiVersion: s.optional(s.string()),
+      voiceUrl: s.optional(s.string().check(s.url())),
+      voiceMethod: s.optional(s.lazy(() => voiceMethodVariantVtdubxSchema)),
+      voiceFallbackUrl: s.optional(s.string().check(s.url())),
+      voiceFallbackMethod: s.optional(s.lazy(() => voiceFallbackMethodVariantSsuqwcSchema)),
+      statusCallback: s.optional(s.string().check(s.url())),
+      statusCallbackMethod: s.optional(s.lazy(() => statusCallbackMethodVariantHhlcbjSchema)),
+      voiceCallerIdLookup: s.optional(s.boolean()),
+      smsUrl: s.optional(s.string().check(s.url())),
+      smsMethod: s.optional(s.lazy(() => smsMethodVariantHmqdymSchema)),
+      smsFallbackUrl: s.optional(s.string().check(s.url())),
+      smsFallbackMethod: s.optional(s.lazy(() => smsFallbackMethodVariantNwcsszSchema)),
+      smsStatusCallback: s.optional(s.string().check(s.url())),
+      messageStatusCallback: s.optional(s.string().check(s.url())),
+      friendlyName: s.optional(s.string()),
+      publicApplicationConnectEnabled: s.optional(s.boolean()),
+    }),
+  );
+
   export type DeleteApplicationRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -413,6 +448,13 @@ export namespace Api20100401Application {
     sid: string;
   };
 
+  export const deleteApplicationRequestSchema: Schema<DeleteApplicationRequest> = s.lazySchema(() =>
+    s.object<DeleteApplicationRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchApplicationRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -422,6 +464,13 @@ export namespace Api20100401Application {
     /** The Twilio-provided string that uniquely identifies the Application resource to fetch. */
     sid: string;
   };
+
+  export const fetchApplicationRequestSchema: Schema<FetchApplicationRequest> = s.lazySchema(() =>
+    s.object<FetchApplicationRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListApplicationRequest = {
     /**
@@ -440,6 +489,16 @@ export namespace Api20100401Application {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listApplicationRequestSchema: Schema<ListApplicationRequest> = s.lazySchema(() =>
+    s.object<ListApplicationRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateApplicationRequest = {
     /**
@@ -464,21 +523,21 @@ export namespace Api20100401Application {
      */
     voiceUrl?: string;
     /** The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`. */
-    voiceMethod?: VoiceMethod7;
+    voiceMethod?: VoiceMethodVariantVtdubx;
     /**
      * The URL that we should call when an error occurs retrieving or executing the TwiML requested
      * by `url`.
      */
     voiceFallbackUrl?: string;
     /** The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`. */
-    voiceFallbackMethod?: VoiceFallbackMethod7;
+    voiceFallbackMethod?: VoiceFallbackMethodVariantSsuqwc;
     /**
      * The URL we should call using the `status_callback_method` to send status information to your
      * application.
      */
     statusCallback?: string;
     /** The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`. */
-    statusCallbackMethod?: StatusCallbackMethod6;
+    statusCallbackMethod?: StatusCallbackMethodVariantHhlcbj;
     /**
      * Whether we should look up the caller's caller-ID name from the CNAM database (additional
      * charges apply). Can be: `true` or `false`.
@@ -487,14 +546,14 @@ export namespace Api20100401Application {
     /** The URL we should call when the phone number receives an incoming SMS message. */
     smsUrl?: string;
     /** The HTTP method we should use to call `sms_url`. Can be: `GET` or `POST`. */
-    smsMethod?: SmsMethod7;
+    smsMethod?: SmsMethodVariantHmqdym;
     /**
      * The URL that we should call when an error occurs while retrieving or executing the TwiML from
      * `sms_url`.
      */
     smsFallbackUrl?: string;
     /** The HTTP method we should use to call `sms_fallback_url`. Can be: `GET` or `POST`. */
-    smsFallbackMethod?: SmsFallbackMethod7;
+    smsFallbackMethod?: SmsFallbackMethodVariantNwcssz;
     /**
      * Same as message_status_callback: The URL we should call using a POST method to send status
      * information about SMS messages sent by the application. Deprecated, included for backwards
@@ -512,4 +571,27 @@ export namespace Api20100401Application {
      */
     publicApplicationConnectEnabled?: boolean;
   };
+
+  export const updateApplicationRequestSchema: Schema<UpdateApplicationRequest> = s.lazySchema(() =>
+    s.object<UpdateApplicationRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      apiVersion: s.optional(s.string()),
+      voiceUrl: s.optional(s.string().check(s.url())),
+      voiceMethod: s.optional(s.lazy(() => voiceMethodVariantVtdubxSchema)),
+      voiceFallbackUrl: s.optional(s.string().check(s.url())),
+      voiceFallbackMethod: s.optional(s.lazy(() => voiceFallbackMethodVariantSsuqwcSchema)),
+      statusCallback: s.optional(s.string().check(s.url())),
+      statusCallbackMethod: s.optional(s.lazy(() => statusCallbackMethodVariantHhlcbjSchema)),
+      voiceCallerIdLookup: s.optional(s.boolean()),
+      smsUrl: s.optional(s.string().check(s.url())),
+      smsMethod: s.optional(s.lazy(() => smsMethodVariantHmqdymSchema)),
+      smsFallbackUrl: s.optional(s.string().check(s.url())),
+      smsFallbackMethod: s.optional(s.lazy(() => smsFallbackMethodVariantNwcsszSchema)),
+      smsStatusCallback: s.optional(s.string().check(s.url())),
+      messageStatusCallback: s.optional(s.string().check(s.url())),
+      publicApplicationConnectEnabled: s.optional(s.boolean()),
+    }),
+  );
 }

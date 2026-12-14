@@ -8,7 +8,7 @@ Accessor: `client.numbersV2EndUser` · Source: `src/resources/numbers-v2-end-use
 
 ### createEndUser
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createEndUser(request: NumbersV2EndUser.CreateEndUserRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceEndUser, ApiError>`
 - **Wire**: `POST /v2/RegulatoryCompliance/EndUsers`
 - **Auth**: `accountSidAuthToken`
@@ -23,7 +23,7 @@ Accessor: `client.numbersV2EndUser` · Source: `src/resources/numbers-v2-end-use
 | --- | --- | --- | --- | --- |
 | `friendlyName` | `form` | `FriendlyName` | `string` | yes |
 | `type` | `form` | `Type` | `EndUserEnumType` | yes |
-| `attributes` | `form` | `Attributes` | `Record<string, unknown>` | no |
+| `attributes` | `form` | `Attributes` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Accessor: `client.numbersV2EndUser` · Source: `src/resources/numbers-v2-end-use
 
 ### deleteEndUser
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteEndUser(request: NumbersV2EndUser.DeleteEndUserRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/RegulatoryCompliance/EndUsers/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -49,7 +49,7 @@ Accessor: `client.numbersV2EndUser` · Source: `src/resources/numbers-v2-end-use
 
 ### fetchEndUser
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchEndUser(request: NumbersV2EndUser.FetchEndUserRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceEndUser, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/EndUsers/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -69,8 +69,8 @@ Accessor: `client.numbersV2EndUser` · Source: `src/resources/numbers-v2-end-use
 
 ### listEndUser
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listEndUser(request: NumbersV2EndUser.ListEndUserRequest, options?: RequestOptions): ApiPromise<ListEndUserResponse, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listEndUser(request?: NumbersV2EndUser.ListEndUserRequest, options?: RequestOptions): ApiPromise<ListEndUserResponse, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/EndUsers`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -91,7 +91,7 @@ Accessor: `client.numbersV2EndUser` · Source: `src/resources/numbers-v2-end-use
 
 ### updateEndUser
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateEndUser(request: NumbersV2EndUser.UpdateEndUserRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceEndUser, ApiError>`
 - **Wire**: `POST /v2/RegulatoryCompliance/EndUsers/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -106,7 +106,7 @@ Accessor: `client.numbersV2EndUser` · Source: `src/resources/numbers-v2-end-use
 | --- | --- | --- | --- | --- |
 | `sid` | `path` | `Sid` | `string` | yes |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
-| `attributes` | `form` | `Attributes` | `Record<string, unknown>` | no |
+| `attributes` | `form` | `Attributes` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |

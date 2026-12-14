@@ -8,7 +8,7 @@ Accessor: `client.syncV1SyncList` · Source: `src/resources/sync-v1-sync-list.ts
 
 ### createSyncList
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createSyncList(request: SyncV1SyncList.CreateSyncListRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncList, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Lists`
 - **Auth**: `accountSidAuthToken`
@@ -32,7 +32,7 @@ Accessor: `client.syncV1SyncList` · Source: `src/resources/sync-v1-sync-list.ts
 
 ### deleteSyncList
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteSyncList(request: SyncV1SyncList.DeleteSyncListRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/Lists/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -50,7 +50,7 @@ Accessor: `client.syncV1SyncList` · Source: `src/resources/sync-v1-sync-list.ts
 
 ### fetchSyncList
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchSyncList(request: SyncV1SyncList.FetchSyncListRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncList, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Lists/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -71,7 +71,7 @@ Accessor: `client.syncV1SyncList` · Source: `src/resources/sync-v1-sync-list.ts
 
 ### listSyncList
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listSyncList(request: SyncV1SyncList.ListSyncListRequest, options?: RequestOptions): ApiPromise<ListSyncListResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Lists`
 - **Auth**: `accountSidAuthToken`
@@ -94,7 +94,7 @@ Accessor: `client.syncV1SyncList` · Source: `src/resources/sync-v1-sync-list.ts
 
 ### updateSyncList
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateSyncList(request: SyncV1SyncList.UpdateSyncListRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncList, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Lists/{Sid}`
 - **Auth**: `accountSidAuthToken`

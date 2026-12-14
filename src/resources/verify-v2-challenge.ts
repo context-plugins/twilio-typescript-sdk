@@ -5,6 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   challengeEnumChallengeStatusesSchema,
   type ChallengeEnumChallengeStatuses,
@@ -14,11 +15,11 @@ import {
   type ChallengeEnumListOrders,
 } from "../models/challenge-enum-list-orders.js";
 import {
-  listChallengeResponseSchema,
+  listChallengeResponseInternalSchema,
   type ListChallengeResponse,
 } from "../models/list-challenge-response.js";
 import {
-  verifyV2ServiceEntityChallengeSchema,
+  verifyV2ServiceEntityChallengeInternalSchema,
   type VerifyV2ServiceEntityChallenge,
 } from "../models/verify-v2-service-entity-challenge.js";
 import type { Servers } from "../servers.js";
@@ -55,7 +56,9 @@ export class VerifyV2Challenge {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges"),
+        urlTemplate: this.#servers.defaultTwilioVerify(
+          "/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -72,19 +75,15 @@ export class VerifyV2Challenge {
             {
               name: "Details.Fields",
               value: request.detailsFields,
-              schema: s.optional(s.array(s.record(s.string(), s.unknown()))),
+              schema: s.optional(s.array(s.unknown())),
             },
-            {
-              name: "HiddenDetails",
-              value: request.hiddenDetails,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "HiddenDetails", value: request.hiddenDetails, schema: s.optional(s.unknown()) },
             { name: "AuthPayload", value: request.authPayload, schema: s.optional(s.string()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceEntityChallengeSchema },
+        success: { kind: "json", schema: verifyV2ServiceEntityChallengeInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -112,7 +111,9 @@ export class VerifyV2Challenge {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify(
+          "/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -124,7 +125,7 @@ export class VerifyV2Challenge {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceEntityChallengeSchema },
+        success: { kind: "json", schema: verifyV2ServiceEntityChallengeInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -152,7 +153,9 @@ export class VerifyV2Challenge {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges"),
+        urlTemplate: this.#servers.defaultTwilioVerify(
+          "/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -178,7 +181,7 @@ export class VerifyV2Challenge {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listChallengeResponseSchema },
+        success: { kind: "json", schema: listChallengeResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -206,7 +209,9 @@ export class VerifyV2Challenge {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify(
+          "/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -219,16 +224,12 @@ export class VerifyV2Challenge {
           kind: "formUrlEncoded",
           value: [
             { name: "AuthPayload", value: request.authPayload, schema: s.optional(s.string()) },
-            {
-              name: "Metadata",
-              value: request.metadata,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Metadata", value: request.metadata, schema: s.optional(s.unknown()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceEntityChallengeSchema },
+        success: { kind: "json", schema: verifyV2ServiceEntityChallengeInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -266,13 +267,13 @@ export namespace VerifyV2Challenge {
      * value can be up to 128 characters in length. Used when `factor_type` is `push`. There can be
      * up to 20 details fields.
      */
-    detailsFields?: Record<string, unknown>[];
+    detailsFields?: unknown[];
     /**
      * Details provided to give context about the Challenge. Not shown to the end user. It must be a
      * stringified JSON with only strings values eg. `{"ip": "172.168.1.234"}`. Can be up to 1024
      * characters in length
      */
-    hiddenDetails?: Record<string, unknown>;
+    hiddenDetails?: unknown;
     /**
      * Optional payload used to verify the Challenge upon creation. Only used with a Factor of type
      * `totp` to carry the TOTP code that needs to be verified. For `TOTP` this value must be
@@ -280,6 +281,19 @@ export namespace VerifyV2Challenge {
      */
     authPayload?: string;
   };
+
+  export const createChallengeRequestSchema: Schema<CreateChallengeRequest> = s.lazySchema(() =>
+    s.object<CreateChallengeRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+      factorSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YF[0-9a-fA-F]{32}$")),
+      expirationDate: s.optional(s.dateTime()),
+      detailsMessage: s.optional(s.string()),
+      detailsFields: s.optional(s.array(s.unknown())),
+      hiddenDetails: s.optional(s.unknown()),
+      authPayload: s.optional(s.string()),
+    }),
+  );
 
   export type FetchChallengeRequest = {
     /** The unique SID identifier of the Service. */
@@ -294,6 +308,14 @@ export namespace VerifyV2Challenge {
     /** A 34 character string that uniquely identifies this Challenge. */
     sid: string;
   };
+
+  export const fetchChallengeRequestSchema: Schema<FetchChallengeRequest> = s.lazySchema(() =>
+    s.object<FetchChallengeRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YC[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListChallengeRequest = {
     /** The unique SID identifier of the Service. */
@@ -326,6 +348,21 @@ export namespace VerifyV2Challenge {
     pageToken?: string;
   };
 
+  export const listChallengeRequestSchema: Schema<ListChallengeRequest> = s.lazySchema(() =>
+    s.object<ListChallengeRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+      factorSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YF[0-9a-fA-F]{32}$")),
+      ),
+      status: s.optional(s.lazy(() => challengeEnumChallengeStatusesSchema)),
+      order: s.optional(s.lazy(() => challengeEnumListOrdersSchema)),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateChallengeRequest = {
     /** The unique SID identifier of the Service. */
     serviceSid: string;
@@ -349,6 +386,16 @@ export namespace VerifyV2Challenge {
      * allow for the inclusion of device information. It must be a stringified JSON with only
      * strings values eg. `{"os": "Android"}`. Can be up to 1024 characters in length.
      */
-    metadata?: Record<string, unknown>;
+    metadata?: unknown;
   };
+
+  export const updateChallengeRequestSchema: Schema<UpdateChallengeRequest> = s.lazySchema(() =>
+    s.object<UpdateChallengeRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YC[0-9a-fA-F]{32}$")),
+      authPayload: s.optional(s.string()),
+      metadata: s.optional(s.unknown()),
+    }),
+  );
 }

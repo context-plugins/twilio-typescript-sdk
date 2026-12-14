@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  messagingV1ExternalCampaignSchema,
+  messagingV1ExternalCampaignInternalSchema,
   type MessagingV1ExternalCampaign,
 } from "../models/messaging-v1-external-campaign.js";
 import type { Servers } from "../servers.js";
@@ -40,7 +41,7 @@ export class MessagingV1ExternalCampaignApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/Services/PreregisteredUsa2p"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/PreregisteredUsa2p"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -55,7 +56,7 @@ export class MessagingV1ExternalCampaignApi {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1ExternalCampaignSchema },
+        success: { kind: "json", schema: messagingV1ExternalCampaignInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -81,4 +82,14 @@ export namespace MessagingV1ExternalCampaignApi {
      */
     cnpMigration?: boolean;
   };
+
+  export const createExternalCampaignRequestSchema: Schema<CreateExternalCampaignRequest> = s.lazySchema(() =>
+    s.object<CreateExternalCampaignRequest>({
+      campaignId: s.string(),
+      messagingServiceSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      cnpMigration: s.optional(s.boolean()),
+    }),
+  );
 }

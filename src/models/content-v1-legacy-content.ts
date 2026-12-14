@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ContentV1LegacyContent = {
   /**
@@ -46,9 +46,11 @@ export type ContentV1LegacyContent = {
   legacyBody?: string | null;
   /** The URL of the resource, relative to `https://content.twilio.com`. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const contentV1LegacyContentSchema: Schema<ContentV1LegacyContent> = s.object<ContentV1LegacyContent>({
+const contentV1LegacyContentProperties: s.Shape<ContentV1LegacyContent> = {
   dateCreated: s.optionalNullable(s.dateTime()),
   dateUpdated: s.optionalNullable(s.dateTime()),
   sid: s.optionalNullable(s.string()),
@@ -68,4 +70,23 @@ export const contentV1LegacyContentSchema: Schema<ContentV1LegacyContent> = s.ob
     legacyTemplateName: "legacy_template_name",
     legacyBody: "legacy_body",
   },
-});
+};
+
+export const contentV1LegacyContentInternalSchema: Schema<ContentV1LegacyContent> =
+  s.object<ContentV1LegacyContent>(contentV1LegacyContentProperties, { additionalProperties: s.json() });
+
+export const contentV1LegacyContentSchema: Schema<ContentV1LegacyContent> = s.lazySchema(() =>
+  s.object<ContentV1LegacyContent>(
+    {
+      ...contentV1LegacyContentProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HX[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

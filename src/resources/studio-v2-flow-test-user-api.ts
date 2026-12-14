@@ -5,7 +5,11 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { studioV2FlowTestUserSchema, type StudioV2FlowTestUser } from "../models/studio-v2-flow-test-user.js";
+import type { Schema } from "../core/validation/schema.js";
+import {
+  studioV2FlowTestUserInternalSchema,
+  type StudioV2FlowTestUser,
+} from "../models/studio-v2-flow-test-user.js";
 import type { Servers } from "../servers.js";
 
 export class StudioV2FlowTestUserApi {
@@ -40,7 +44,7 @@ export class StudioV2FlowTestUserApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default11("/v2/Flows/{Sid}/TestUsers"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v2/Flows/{Sid}/TestUsers"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -48,7 +52,7 @@ export class StudioV2FlowTestUserApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: studioV2FlowTestUserSchema },
+        success: { kind: "json", schema: studioV2FlowTestUserInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -76,7 +80,7 @@ export class StudioV2FlowTestUserApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default11("/v2/Flows/{Sid}/TestUsers"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v2/Flows/{Sid}/TestUsers"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -87,7 +91,7 @@ export class StudioV2FlowTestUserApi {
         },
       },
       {
-        success: { kind: "json", schema: studioV2FlowTestUserSchema },
+        success: { kind: "json", schema: studioV2FlowTestUserInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -101,10 +105,23 @@ export namespace StudioV2FlowTestUserApi {
     sid: string;
   };
 
+  export const fetchTestUserRequestSchema: Schema<FetchTestUserRequest> = s.lazySchema(() =>
+    s.object<FetchTestUserRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type UpdateTestUserRequest = {
     /** Unique identifier of the flow. */
     sid: string;
     /** List of test user identities that can test draft versions of the flow. */
     testUsers: string[];
   };
+
+  export const updateTestUserRequestSchema: Schema<UpdateTestUserRequest> = s.lazySchema(() =>
+    s.object<UpdateTestUserRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      testUsers: s.array(s.string()),
+    }),
+  );
 }

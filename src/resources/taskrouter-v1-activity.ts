@@ -5,9 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { listActivityResponseSchema, type ListActivityResponse } from "../models/list-activity-response.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  taskrouterV1WorkspaceActivitySchema,
+  listActivityResponseInternalSchema,
+  type ListActivityResponse,
+} from "../models/list-activity-response.js";
+import {
+  taskrouterV1WorkspaceActivityInternalSchema,
   type TaskrouterV1WorkspaceActivity,
 } from "../models/taskrouter-v1-workspace-activity.js";
 import type { Servers } from "../servers.js";
@@ -30,7 +34,7 @@ export class TaskrouterV1Activity {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Activities"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Activities"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [],
@@ -44,7 +48,7 @@ export class TaskrouterV1Activity {
         },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceActivitySchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceActivityInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -58,7 +62,7 @@ export class TaskrouterV1Activity {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Activities/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Activities/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -83,7 +87,7 @@ export class TaskrouterV1Activity {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Activities/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Activities/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -94,7 +98,7 @@ export class TaskrouterV1Activity {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceActivitySchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceActivityInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -108,7 +112,7 @@ export class TaskrouterV1Activity {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Activities"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Activities"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [
@@ -122,7 +126,7 @@ export class TaskrouterV1Activity {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listActivityResponseSchema },
+        success: { kind: "json", schema: listActivityResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -136,7 +140,7 @@ export class TaskrouterV1Activity {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Activities/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Activities/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -150,7 +154,7 @@ export class TaskrouterV1Activity {
         },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceActivitySchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceActivityInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -177,6 +181,14 @@ export namespace TaskrouterV1Activity {
     available?: boolean;
   };
 
+  export const createActivityRequestSchema: Schema<CreateActivityRequest> = s.lazySchema(() =>
+    s.object<CreateActivityRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      friendlyName: s.string(),
+      available: s.optional(s.boolean()),
+    }),
+  );
+
   export type DeleteActivityRequest = {
     /** The SID of the Workspace with the Activity resources to delete. */
     workspaceSid: string;
@@ -184,12 +196,26 @@ export namespace TaskrouterV1Activity {
     sid: string;
   };
 
+  export const deleteActivityRequestSchema: Schema<DeleteActivityRequest> = s.lazySchema(() =>
+    s.object<DeleteActivityRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchActivityRequest = {
     /** The SID of the Workspace with the Activity resources to fetch. */
     workspaceSid: string;
     /** The SID of the Activity resource to fetch. */
     sid: string;
   };
+
+  export const fetchActivityRequestSchema: Schema<FetchActivityRequest> = s.lazySchema(() =>
+    s.object<FetchActivityRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListActivityRequest = {
     /** The SID of the Workspace with the Activity resources to read. */
@@ -212,6 +238,17 @@ export namespace TaskrouterV1Activity {
     pageToken?: string;
   };
 
+  export const listActivityRequestSchema: Schema<ListActivityRequest> = s.lazySchema(() =>
+    s.object<ListActivityRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      available: s.optional(s.string()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateActivityRequest = {
     /** The SID of the Workspace with the Activity resources to update. */
     workspaceSid: string;
@@ -225,4 +262,12 @@ export namespace TaskrouterV1Activity {
      */
     friendlyName?: string;
   };
+
+  export const updateActivityRequestSchema: Schema<UpdateActivityRequest> = s.lazySchema(() =>
+    s.object<UpdateActivityRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+    }),
+  );
 }

@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  messagingV1BrandRegistrationsBrandRegistrationOtpSchema,
+  messagingV1BrandRegistrationsBrandRegistrationOtpInternalSchema,
   type MessagingV1BrandRegistrationsBrandRegistrationOtp,
 } from "../models/messaging-v1-brand-registrations-brand-registration-otp.js";
 import type { Servers } from "../servers.js";
@@ -40,7 +41,9 @@ export class MessagingV1BrandRegistrationOtp {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/a2p/BrandRegistrations/{BrandRegistrationSid}/SmsOtp"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/a2p/BrandRegistrations/{BrandRegistrationSid}/SmsOtp",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "BrandRegistrationSid", value: request.brandRegistrationSid, schema: s.string() },
@@ -50,7 +53,7 @@ export class MessagingV1BrandRegistrationOtp {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1BrandRegistrationsBrandRegistrationOtpSchema },
+        success: { kind: "json", schema: messagingV1BrandRegistrationsBrandRegistrationOtpInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -63,4 +66,13 @@ export namespace MessagingV1BrandRegistrationOtp {
     /** Brand Registration Sid of Sole Proprietor Brand. */
     brandRegistrationSid: string;
   };
+
+  export const createBrandRegistrationOtpRequestSchema: Schema<CreateBrandRegistrationOtpRequest> =
+    s.lazySchema(() =>
+      s.object<CreateBrandRegistrationOtpRequest>({
+        brandRegistrationSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BN[0-9a-fA-F]{32}$")),
+      }),
+    );
 }

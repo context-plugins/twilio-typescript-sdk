@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  conversationsV1ConfigurationSchema,
+  conversationsV1ConfigurationInternalSchema,
   type ConversationsV1Configuration,
 } from "../models/conversations-v1-configuration.js";
 import {
-  conversationsV1ServiceServiceConfigurationSchema,
+  conversationsV1ServiceServiceConfigurationInternalSchema,
   type ConversationsV1ServiceServiceConfiguration,
 } from "../models/conversations-v1-service-service-configuration.js";
 import type { Servers } from "../servers.js";
@@ -44,7 +45,7 @@ export class ConversationsV1ConfigurationApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Configuration"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Configuration"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -52,7 +53,7 @@ export class ConversationsV1ConfigurationApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: conversationsV1ConfigurationSchema },
+        success: { kind: "json", schema: conversationsV1ConfigurationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -80,7 +81,7 @@ export class ConversationsV1ConfigurationApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Services/{ChatServiceSid}/Configuration"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Services/{ChatServiceSid}/Configuration"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ChatServiceSid", value: request.chatServiceSid, schema: s.string() }],
         query: [],
@@ -88,7 +89,7 @@ export class ConversationsV1ConfigurationApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: conversationsV1ServiceServiceConfigurationSchema },
+        success: { kind: "json", schema: conversationsV1ServiceServiceConfigurationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -110,13 +111,13 @@ export class ConversationsV1ConfigurationApi {
    * could not be obtained
    */
   updateConfiguration(
-    request: ConversationsV1ConfigurationApi.UpdateConfigurationRequest,
+    request: ConversationsV1ConfigurationApi.UpdateConfigurationRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ConversationsV1Configuration, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Configuration"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Configuration"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -144,7 +145,7 @@ export class ConversationsV1ConfigurationApi {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ConfigurationSchema },
+        success: { kind: "json", schema: conversationsV1ConfigurationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -172,7 +173,7 @@ export class ConversationsV1ConfigurationApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Services/{ChatServiceSid}/Configuration"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Services/{ChatServiceSid}/Configuration"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ChatServiceSid", value: request.chatServiceSid, schema: s.string() }],
         query: [],
@@ -204,7 +205,7 @@ export class ConversationsV1ConfigurationApi {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ServiceServiceConfigurationSchema },
+        success: { kind: "json", schema: conversationsV1ServiceServiceConfigurationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -217,6 +218,13 @@ export namespace ConversationsV1ConfigurationApi {
     /** The SID of the Service configuration resource to fetch. */
     chatServiceSid: string;
   };
+
+  export const fetchServiceConfigurationRequestSchema: Schema<FetchServiceConfigurationRequest> =
+    s.lazySchema(() =>
+      s.object<FetchServiceConfigurationRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type UpdateConfigurationRequest = {
     /**
@@ -242,6 +250,19 @@ export namespace ConversationsV1ConfigurationApi {
      */
     defaultClosedTimer?: string;
   };
+
+  export const updateConfigurationRequestSchema: Schema<UpdateConfigurationRequest> = s.lazySchema(() =>
+    s.object<UpdateConfigurationRequest>({
+      defaultChatServiceSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      ),
+      defaultMessagingServiceSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      ),
+      defaultInactiveTimer: s.optional(s.string()),
+      defaultClosedTimer: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateServiceConfigurationRequest = {
     /** The SID of the Service configuration resource to update. */
@@ -270,4 +291,21 @@ export namespace ConversationsV1ConfigurationApi {
      */
     reachabilityEnabled?: boolean;
   };
+
+  export const updateServiceConfigurationRequestSchema: Schema<UpdateServiceConfigurationRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateServiceConfigurationRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        defaultConversationCreatorRoleSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+        ),
+        defaultConversationRoleSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+        ),
+        defaultChatServiceRoleSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+        ),
+        reachabilityEnabled: s.optional(s.boolean()),
+      }),
+    );
 }

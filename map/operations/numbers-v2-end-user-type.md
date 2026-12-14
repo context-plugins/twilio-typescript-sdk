@@ -8,7 +8,7 @@ Accessor: `client.numbersV2EndUserType` · Source: `src/resources/numbers-v2-end
 
 ### fetchEndUserType
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchEndUserType(request: NumbersV2EndUserType.FetchEndUserTypeRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceEndUserType, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/EndUserTypes/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -28,8 +28,8 @@ Accessor: `client.numbersV2EndUserType` · Source: `src/resources/numbers-v2-end
 
 ### listEndUserType
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listEndUserType(request: NumbersV2EndUserType.ListEndUserTypeRequest, options?: RequestOptions): ApiPromise<ListEndUserTypeResponse, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listEndUserType(request?: NumbersV2EndUserType.ListEndUserTypeRequest, options?: RequestOptions): ApiPromise<ListEndUserTypeResponse, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/EndUserTypes`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listBundleCopyResponseSchema,
+  listBundleCopyResponseInternalSchema,
   type ListBundleCopyResponse,
 } from "../models/list-bundle-copy-response.js";
 import {
-  numbersV2RegulatoryComplianceBundleBundleCopySchema,
+  numbersV2RegulatoryComplianceBundleBundleCopyInternalSchema,
   type NumbersV2RegulatoryComplianceBundleBundleCopy,
 } from "../models/numbers-v2-regulatory-compliance-bundle-bundle-copy.js";
 import type { Servers } from "../servers.js";
@@ -49,7 +50,9 @@ export class NumbersV2BundleCopy {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies"),
+        urlTemplate: this.#servers.defaultTwilioNumbers(
+          "/v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "BundleSid", value: request.bundleSid, schema: s.string() }],
         query: [],
@@ -60,7 +63,7 @@ export class NumbersV2BundleCopy {
         },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleBundleCopySchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleBundleCopyInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -88,7 +91,9 @@ export class NumbersV2BundleCopy {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies"),
+        urlTemplate: this.#servers.defaultTwilioNumbers(
+          "/v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "BundleSid", value: request.bundleSid, schema: s.string() }],
         query: [
@@ -100,7 +105,7 @@ export class NumbersV2BundleCopy {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listBundleCopyResponseSchema },
+        success: { kind: "json", schema: listBundleCopyResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -116,6 +121,13 @@ export namespace NumbersV2BundleCopy {
     friendlyName?: string;
   };
 
+  export const createBundleCopyRequestSchema: Schema<CreateBundleCopyRequest> = s.lazySchema(() =>
+    s.object<CreateBundleCopyRequest>({
+      bundleSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+    }),
+  );
+
   export type ListBundleCopyRequest = {
     /** The unique string that we created to identify the Bundle resource. */
     bundleSid: string;
@@ -128,4 +140,13 @@ export namespace NumbersV2BundleCopy {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listBundleCopyRequestSchema: Schema<ListBundleCopyRequest> = s.lazySchema(() =>
+    s.object<ListBundleCopyRequest>({
+      bundleSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

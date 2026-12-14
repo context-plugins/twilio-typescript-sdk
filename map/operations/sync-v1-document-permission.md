@@ -8,7 +8,7 @@ Accessor: `client.syncV1DocumentPermission` · Source: `src/resources/sync-v1-do
 
 ### deleteDocumentPermission
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteDocumentPermission(request: SyncV1DocumentPermission.DeleteDocumentPermissionRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions/{Identity}`
 - **Auth**: `accountSidAuthToken`
@@ -27,7 +27,7 @@ Accessor: `client.syncV1DocumentPermission` · Source: `src/resources/sync-v1-do
 
 ### fetchDocumentPermission
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchDocumentPermission(request: SyncV1DocumentPermission.FetchDocumentPermissionRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceDocumentDocumentPermission, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions/{Identity}`
 - **Auth**: `accountSidAuthToken`
@@ -49,7 +49,7 @@ Accessor: `client.syncV1DocumentPermission` · Source: `src/resources/sync-v1-do
 
 ### listDocumentPermission
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listDocumentPermission(request: SyncV1DocumentPermission.ListDocumentPermissionRequest, options?: RequestOptions): ApiPromise<ListDocumentPermissionResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions`
 - **Auth**: `accountSidAuthToken`
@@ -73,7 +73,7 @@ Accessor: `client.syncV1DocumentPermission` · Source: `src/resources/sync-v1-do
 
 ### updateDocumentPermission
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateDocumentPermission(request: SyncV1DocumentPermission.UpdateDocumentPermissionRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceDocumentDocumentPermission, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions/{Identity}`
 - **Auth**: `accountSidAuthToken`

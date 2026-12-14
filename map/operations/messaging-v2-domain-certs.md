@@ -8,7 +8,7 @@ Accessor: `client.messagingV2DomainCerts` · Source: `src/resources/messaging-v2
 
 ### fetchDomainCertV42
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchDomainCertV42(request: MessagingV2DomainCerts.FetchDomainCertV42Request, options?: RequestOptions): ApiPromise<MessagingV2DomainCertV4, ApiError>`
 - **Wire**: `GET /v2/LinkShortening/Domains/{DomainSid}/Certificate`
 - **Auth**: `accountSidAuthToken`

@@ -8,7 +8,7 @@ Accessor: `client.videoV1Anonymize` · Source: `src/resources/video-v1-anonymize
 
 ### updateRoomParticipantAnonymize
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateRoomParticipantAnonymize(request: VideoV1Anonymize.UpdateRoomParticipantAnonymizeRequest, options?: RequestOptions): ApiPromise<VideoV1RoomRoomParticipantRoomParticipantAnonymize, ApiError>`
 - **Wire**: `POST /v1/Rooms/{RoomSid}/Participants/{Sid}/Anonymize`
 - **Auth**: `accountSidAuthToken`

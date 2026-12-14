@@ -8,7 +8,7 @@ Accessor: `client.messagingV1LinkshorteningMessagingServiceDomainAssociationApi`
 
 ### fetchLinkshorteningMessagingServiceDomainAssociation
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchLinkshorteningMessagingServiceDomainAssociation(request: MessagingV1LinkshorteningMessagingServiceDomainAssociationApi.FetchLinkshorteningMessagingServiceDomainAssociationRequest, options?: RequestOptions): ApiPromise<MessagingV1LinkshorteningMessagingServiceDomainAssociation, ApiError>`
 - **Wire**: `GET /v1/LinkShortening/MessagingServices/{MessagingServiceSid}/Domain`
 - **Auth**: `accountSidAuthToken`

@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listInboundPhoneNumbersReportsSchema,
+  listInboundPhoneNumbersReportsInternalSchema,
   type ListInboundPhoneNumbersReports,
 } from "../models/list-inbound-phone-numbers-reports.js";
 import type { Servers } from "../servers.js";
@@ -42,7 +43,7 @@ export class InsightsV1GetInboundPhoneNumbersReport {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v2/Voice/Reports/PhoneNumbers/Inbound/{reportId}"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v2/Voice/Reports/PhoneNumbers/Inbound/{reportId}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "reportId", value: request.reportId, schema: s.string() }],
         query: [
@@ -54,7 +55,7 @@ export class InsightsV1GetInboundPhoneNumbersReport {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listInboundPhoneNumbersReportsSchema },
+        success: { kind: "json", schema: listInboundPhoneNumbersReportsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -73,4 +74,14 @@ export namespace InsightsV1GetInboundPhoneNumbersReport {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listInboundPhoneNumbersReportRequestSchema: Schema<ListInboundPhoneNumbersReportRequest> =
+    s.lazySchema(() =>
+      s.object<ListInboundPhoneNumbersReportRequest>({
+        reportId: s.string(),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

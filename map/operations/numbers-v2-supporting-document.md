@@ -8,7 +8,7 @@ Accessor: `client.numbersV2SupportingDocument` · Source: `src/resources/numbers
 
 ### createSupportingDocument
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createSupportingDocument(request: NumbersV2SupportingDocument.CreateSupportingDocumentRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceSupportingDocument, ApiError>`
 - **Wire**: `POST /v2/RegulatoryCompliance/SupportingDocuments`
 - **Auth**: `accountSidAuthToken`
@@ -23,7 +23,7 @@ Accessor: `client.numbersV2SupportingDocument` · Source: `src/resources/numbers
 | --- | --- | --- | --- | --- |
 | `friendlyName` | `form` | `FriendlyName` | `string` | yes |
 | `type` | `form` | `Type` | `string` | yes |
-| `attributes` | `form` | `Attributes` | `Record<string, unknown>` | no |
+| `attributes` | `form` | `Attributes` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Accessor: `client.numbersV2SupportingDocument` · Source: `src/resources/numbers
 
 ### deleteSupportingDocument
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteSupportingDocument(request: NumbersV2SupportingDocument.DeleteSupportingDocumentRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/RegulatoryCompliance/SupportingDocuments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -48,7 +48,7 @@ Accessor: `client.numbersV2SupportingDocument` · Source: `src/resources/numbers
 
 ### fetchSupportingDocument
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchSupportingDocument(request: NumbersV2SupportingDocument.FetchSupportingDocumentRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceSupportingDocument, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/SupportingDocuments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -68,8 +68,8 @@ Accessor: `client.numbersV2SupportingDocument` · Source: `src/resources/numbers
 
 ### listSupportingDocument
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listSupportingDocument(request: NumbersV2SupportingDocument.ListSupportingDocumentRequest, options?: RequestOptions): ApiPromise<ListSupportingDocumentResponse, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listSupportingDocument(request?: NumbersV2SupportingDocument.ListSupportingDocumentRequest, options?: RequestOptions): ApiPromise<ListSupportingDocumentResponse, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/SupportingDocuments`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -90,7 +90,7 @@ Accessor: `client.numbersV2SupportingDocument` · Source: `src/resources/numbers
 
 ### updateSupportingDocument
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateSupportingDocument(request: NumbersV2SupportingDocument.UpdateSupportingDocumentRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceSupportingDocument, ApiError>`
 - **Wire**: `POST /v2/RegulatoryCompliance/SupportingDocuments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -105,7 +105,7 @@ Accessor: `client.numbersV2SupportingDocument` · Source: `src/resources/numbers
 | --- | --- | --- | --- | --- |
 | `sid` | `path` | `Sid` | `string` | yes |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
-| `attributes` | `form` | `Attributes` | `Record<string, unknown>` | no |
+| `attributes` | `form` | `Attributes` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { messageEnumDirectionSchema, type MessageEnumDirection } from "./message-enum-direction.js";
 import { messageEnumStatusSchema, type MessageEnumStatus } from "./message-enum-status.js";
 
@@ -107,9 +107,11 @@ export type ApiV2010AccountMessage = {
   apiVersion?: string | null;
   /** A list of related resources identified by their URIs relative to `https://api.twilio.com` */
   subresourceUris?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountMessageSchema: Schema<ApiV2010AccountMessage> = s.object<ApiV2010AccountMessage>({
+const apiV2010AccountMessageProperties: s.Shape<ApiV2010AccountMessage> = {
   body: s.optionalNullable(s.string()),
   numSegments: s.optionalNullable(s.string()),
   direction: s.optional(s.lazy(() => messageEnumDirectionSchema)),
@@ -144,4 +146,25 @@ export const apiV2010AccountMessageSchema: Schema<ApiV2010AccountMessage> = s.ob
     apiVersion: "api_version",
     subresourceUris: "subresource_uris",
   },
-});
+};
+
+export const apiV2010AccountMessageInternalSchema: Schema<ApiV2010AccountMessage> =
+  s.object<ApiV2010AccountMessage>(apiV2010AccountMessageProperties, { additionalProperties: s.json() });
+
+export const apiV2010AccountMessageSchema: Schema<ApiV2010AccountMessage> = s.lazySchema(() =>
+  s.object<ApiV2010AccountMessage>(
+    {
+      ...apiV2010AccountMessageProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      messagingServiceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^(SM|MM)[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

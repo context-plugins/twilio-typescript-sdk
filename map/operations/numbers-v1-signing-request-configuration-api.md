@@ -8,8 +8,8 @@ Accessor: `client.numbersV1SigningRequestConfigurationApi` · Source: `src/resou
 
 ### createSigningRequestConfiguration
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createSigningRequestConfiguration(request: NumbersV1SigningRequestConfigurationApi.CreateSigningRequestConfigurationRequest, options?: RequestOptions): ApiPromise<NumbersV1SigningRequestConfiguration, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createSigningRequestConfiguration(request?: NumbersV1SigningRequestConfigurationApi.CreateSigningRequestConfigurationRequest, options?: RequestOptions): ApiPromise<NumbersV1SigningRequestConfiguration, ApiError>`
 - **Wire**: `POST /v1/SigningRequest/Configuration`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/json` — the `body` field, a bare top-level JSON map with no fixed keys. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
@@ -29,8 +29,8 @@ Accessor: `client.numbersV1SigningRequestConfigurationApi` · Source: `src/resou
 
 ### listSigningRequestConfiguration
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listSigningRequestConfiguration(request: NumbersV1SigningRequestConfigurationApi.ListSigningRequestConfigurationRequest, options?: RequestOptions): ApiPromise<ListSigningRequestConfigurationResponse, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listSigningRequestConfiguration(request?: NumbersV1SigningRequestConfigurationApi.ListSigningRequestConfigurationRequest, options?: RequestOptions): ApiPromise<ListSigningRequestConfigurationResponse, ApiError>`
 - **Wire**: `GET /v1/SigningRequest/Configuration`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

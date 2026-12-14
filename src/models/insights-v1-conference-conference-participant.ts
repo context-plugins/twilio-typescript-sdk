@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   conferenceParticipantEnumCallDirectionSchema,
   type ConferenceParticipantEnumCallDirection,
@@ -69,20 +69,22 @@ export type InsightsV1ConferenceConferenceParticipant = {
   callType?: ConferenceParticipantEnumCallType;
   processingState?: ConferenceParticipantEnumProcessingState;
   /** Participant properties and metadata. */
-  properties?: Record<string, unknown> | null;
+  properties?: unknown;
   /**
    * Object containing information of actions taken by participants. Contains a dictionary of URL
    * links to nested resources of this Conference Participant.
    */
-  events?: Record<string, unknown> | null;
+  events?: unknown;
   /** Object. Contains participant call quality metrics. */
-  metrics?: Record<string, unknown> | null;
+  metrics?: unknown;
   /** The URL of this resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const insightsV1ConferenceConferenceParticipantSchema: Schema<InsightsV1ConferenceConferenceParticipant> =
-  s.object<InsightsV1ConferenceConferenceParticipant>({
+const insightsV1ConferenceConferenceParticipantProperties: s.Shape<InsightsV1ConferenceConferenceParticipant> =
+  {
     participantSid: s.optionalNullable(s.string()),
     label: s.optionalNullable(s.string()),
     conferenceSid: s.optionalNullable(s.string()),
@@ -106,9 +108,9 @@ export const insightsV1ConferenceConferenceParticipantSchema: Schema<InsightsV1C
     conferenceRegion: s.optional(s.lazy(() => conferenceParticipantEnumRegionSchema)),
     callType: s.optional(s.lazy(() => conferenceParticipantEnumCallTypeSchema)),
     processingState: s.optional(s.lazy(() => conferenceParticipantEnumProcessingStateSchema)),
-    properties: s.optionalNullable(s.record(s.string(), s.unknown())),
-    events: s.optionalNullable(s.record(s.string(), s.unknown())),
-    metrics: s.optionalNullable(s.record(s.string(), s.unknown())),
+    properties: s.optional(s.unknown()),
+    events: s.optional(s.unknown()),
+    metrics: s.optional(s.unknown()),
     url: s.optionalNullable(s.string()),
     _keysMap: {
       participantSid: "participant_sid",
@@ -132,4 +134,32 @@ export const insightsV1ConferenceConferenceParticipantSchema: Schema<InsightsV1C
       callType: "call_type",
       processingState: "processing_state",
     },
+  };
+
+export const insightsV1ConferenceConferenceParticipantInternalSchema: Schema<InsightsV1ConferenceConferenceParticipant> =
+  s.object<InsightsV1ConferenceConferenceParticipant>(insightsV1ConferenceConferenceParticipantProperties, {
+    additionalProperties: s.json(),
   });
+
+export const insightsV1ConferenceConferenceParticipantSchema: Schema<InsightsV1ConferenceConferenceParticipant> =
+  s.lazySchema(() =>
+    s.object<InsightsV1ConferenceConferenceParticipant>(
+      {
+        ...insightsV1ConferenceConferenceParticipantProperties,
+        participantSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CP[0-9a-fA-F]{32}$")),
+        ),
+        conferenceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+        ),
+        callSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

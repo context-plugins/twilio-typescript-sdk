@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   realtimeTranscriptionEnumStatusSchema,
   type RealtimeTranscriptionEnumStatus,
@@ -31,10 +31,12 @@ export type ApiV2010AccountCallRealtimeTranscription = {
    */
   dateUpdated?: string | null;
   uri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountCallRealtimeTranscriptionSchema: Schema<ApiV2010AccountCallRealtimeTranscription> =
-  s.object<ApiV2010AccountCallRealtimeTranscription>({
+const apiV2010AccountCallRealtimeTranscriptionProperties: s.Shape<ApiV2010AccountCallRealtimeTranscription> =
+  {
     sid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
     callSid: s.optionalNullable(s.string()),
@@ -47,4 +49,28 @@ export const apiV2010AccountCallRealtimeTranscriptionSchema: Schema<ApiV2010Acco
       callSid: "call_sid",
       dateUpdated: "date_updated",
     },
+  };
+
+export const apiV2010AccountCallRealtimeTranscriptionInternalSchema: Schema<ApiV2010AccountCallRealtimeTranscription> =
+  s.object<ApiV2010AccountCallRealtimeTranscription>(apiV2010AccountCallRealtimeTranscriptionProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountCallRealtimeTranscriptionSchema: Schema<ApiV2010AccountCallRealtimeTranscription> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountCallRealtimeTranscription>(
+      {
+        ...apiV2010AccountCallRealtimeTranscriptionProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^GT[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        callSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

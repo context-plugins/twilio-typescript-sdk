@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type V3InsightsDomainsConversationsQuery429Error = {
   /** Twilio-specific error code */
@@ -15,13 +15,18 @@ export type V3InsightsDomainsConversationsQuery429Error = {
    * a URL or link to additional information
    */
   params?: Record<string, string>;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const v3InsightsDomainsConversationsQuery429ErrorSchema: Schema<V3InsightsDomainsConversationsQuery429Error> =
-  s.object<V3InsightsDomainsConversationsQuery429Error>({
-    code: s.int(),
-    message: s.string(),
-    httpStatusCode: s.int(),
-    userError: s.optional(s.boolean()),
-    params: s.optional(s.record(s.string(), s.string())),
-  });
+  s.object<V3InsightsDomainsConversationsQuery429Error>(
+    {
+      code: s.int(),
+      message: s.string(),
+      httpStatusCode: s.int(),
+      userError: s.optional(s.boolean()),
+      params: s.optional(s.record(s.string(), s.string())),
+    },
+    { additionalProperties: s.json() },
+  );

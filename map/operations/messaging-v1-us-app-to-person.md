@@ -8,7 +8,7 @@ Accessor: `client.messagingV1UsAppToPerson` · Source: `src/resources/messaging-
 
 ### createUsAppToPerson
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createUsAppToPerson(request: MessagingV1UsAppToPerson.CreateUsAppToPersonRequest, options?: RequestOptions): ApiPromise<MessagingV1ServiceUsAppToPersonResponse, ApiError>`
 - **Wire**: `POST /v1/Services/{MessagingServiceSid}/Compliance/Usa2p`
 - **Auth**: `accountSidAuthToken`
@@ -48,7 +48,7 @@ Accessor: `client.messagingV1UsAppToPerson` · Source: `src/resources/messaging-
 
 ### deleteUsAppToPerson
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteUsAppToPerson(request: MessagingV1UsAppToPerson.DeleteUsAppToPersonRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -66,7 +66,7 @@ Accessor: `client.messagingV1UsAppToPerson` · Source: `src/resources/messaging-
 
 ### fetchUsAppToPerson
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchUsAppToPerson(request: MessagingV1UsAppToPerson.FetchUsAppToPersonRequest, options?: RequestOptions): ApiPromise<MessagingV1ServiceUsAppToPersonResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -88,7 +88,7 @@ Accessor: `client.messagingV1UsAppToPerson` · Source: `src/resources/messaging-
 
 ### listUsAppToPerson
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listUsAppToPerson(request: MessagingV1UsAppToPerson.ListUsAppToPersonRequest, options?: RequestOptions): ApiPromise<ListUsAppToPersonResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{MessagingServiceSid}/Compliance/Usa2p`
 - **Auth**: `accountSidAuthToken`
@@ -112,7 +112,7 @@ Accessor: `client.messagingV1UsAppToPerson` · Source: `src/resources/messaging-
 
 ### updateUsAppToPerson
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateUsAppToPerson(request: MessagingV1UsAppToPerson.UpdateUsAppToPersonRequest, options?: RequestOptions): ApiPromise<MessagingV1ServiceUsAppToPersonResponse, ApiError>`
 - **Wire**: `POST /v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}`
 - **Auth**: `accountSidAuthToken`

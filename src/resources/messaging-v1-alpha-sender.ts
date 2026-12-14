@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listAlphaSenderResponseSchema,
+  listAlphaSenderResponseInternalSchema,
   type ListAlphaSenderResponse,
 } from "../models/list-alpha-sender-response.js";
 import {
-  messagingV1ServiceAlphaSenderSchema,
+  messagingV1ServiceAlphaSenderInternalSchema,
   type MessagingV1ServiceAlphaSender,
 } from "../models/messaging-v1-service-alpha-sender.js";
 import type { Servers } from "../servers.js";
@@ -45,7 +46,7 @@ export class MessagingV1AlphaSender {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/AlphaSenders"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{ServiceSid}/AlphaSenders"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -56,7 +57,7 @@ export class MessagingV1AlphaSender {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1ServiceAlphaSenderSchema },
+        success: { kind: "json", schema: messagingV1ServiceAlphaSenderInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -82,7 +83,7 @@ export class MessagingV1AlphaSender {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/AlphaSenders/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{ServiceSid}/AlphaSenders/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -119,7 +120,7 @@ export class MessagingV1AlphaSender {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/AlphaSenders/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{ServiceSid}/AlphaSenders/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -130,7 +131,7 @@ export class MessagingV1AlphaSender {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1ServiceAlphaSenderSchema },
+        success: { kind: "json", schema: messagingV1ServiceAlphaSenderInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -156,7 +157,7 @@ export class MessagingV1AlphaSender {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/AlphaSenders"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{ServiceSid}/AlphaSenders"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [
@@ -168,7 +169,7 @@ export class MessagingV1AlphaSender {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listAlphaSenderResponseSchema },
+        success: { kind: "json", schema: listAlphaSenderResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -191,6 +192,13 @@ export namespace MessagingV1AlphaSender {
     alphaSender: string;
   };
 
+  export const createAlphaSenderRequestSchema: Schema<CreateAlphaSenderRequest> = s.lazySchema(() =>
+    s.object<CreateAlphaSenderRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      alphaSender: s.string(),
+    }),
+  );
+
   export type DeleteAlphaSenderRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/chat/rest/service-resource) to delete
@@ -201,6 +209,13 @@ export namespace MessagingV1AlphaSender {
     sid: string;
   };
 
+  export const deleteAlphaSenderRequestSchema: Schema<DeleteAlphaSenderRequest> = s.lazySchema(() =>
+    s.object<DeleteAlphaSenderRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+    }),
+  );
+
   export type FetchAlphaSenderRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/chat/rest/service-resource) to fetch the
@@ -210,6 +225,13 @@ export namespace MessagingV1AlphaSender {
     /** The SID of the AlphaSender resource to fetch. */
     sid: string;
   };
+
+  export const fetchAlphaSenderRequestSchema: Schema<FetchAlphaSenderRequest> = s.lazySchema(() =>
+    s.object<FetchAlphaSenderRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+    }),
+  );
 
   export type ListAlphaSenderRequest = {
     /**
@@ -226,4 +248,13 @@ export namespace MessagingV1AlphaSender {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listAlphaSenderRequestSchema: Schema<ListAlphaSenderRequest> = s.lazySchema(() =>
+    s.object<ListAlphaSenderRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

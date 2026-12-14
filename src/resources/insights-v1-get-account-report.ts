@@ -5,7 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
 import {
-  insightsV2AccountReportSchema,
+  insightsV2AccountReportInternalSchema,
   type InsightsV2AccountReport,
 } from "../models/insights-v2-account-report.js";
 import type { Servers } from "../servers.js";
@@ -42,7 +42,7 @@ export class InsightsV1GetAccountReport {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v2/Voice/Reports/{reportId}"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v2/Voice/Reports/{reportId}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "reportId", value: request.reportId, schema: s.string() }],
         query: [],
@@ -50,7 +50,7 @@ export class InsightsV1GetAccountReport {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: insightsV2AccountReportSchema },
+        success: { kind: "json", schema: insightsV2AccountReportInternalSchema },
         errorFactory: ApiError,
       },
       options,

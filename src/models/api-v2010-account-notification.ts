@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { requestMethodSchema, type RequestMethod } from "./request-method.js";
 
 export type ApiV2010AccountNotification = {
@@ -69,35 +69,61 @@ export type ApiV2010AccountNotification = {
   sid?: string | null;
   /** The URI of the resource, relative to `https://api.twilio.com`. */
   uri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountNotificationSchema: Schema<ApiV2010AccountNotification> =
-  s.object<ApiV2010AccountNotification>({
-    accountSid: s.optionalNullable(s.string()),
-    apiVersion: s.optionalNullable(s.string()),
-    callSid: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.string()),
-    dateUpdated: s.optionalNullable(s.string()),
-    errorCode: s.optionalNullable(s.string()),
-    log: s.optionalNullable(s.string()),
-    messageDate: s.optionalNullable(s.string()),
-    messageText: s.optionalNullable(s.string()),
-    moreInfo: s.optionalNullable(s.string()),
-    requestMethod: s.optionalNullable(s.lazy(() => requestMethodSchema)),
-    requestUrl: s.optionalNullable(s.string()),
-    sid: s.optionalNullable(s.string()),
-    uri: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      apiVersion: "api_version",
-      callSid: "call_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      errorCode: "error_code",
-      messageDate: "message_date",
-      messageText: "message_text",
-      moreInfo: "more_info",
-      requestMethod: "request_method",
-      requestUrl: "request_url",
-    },
+const apiV2010AccountNotificationProperties: s.Shape<ApiV2010AccountNotification> = {
+  accountSid: s.optionalNullable(s.string()),
+  apiVersion: s.optionalNullable(s.string()),
+  callSid: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.string()),
+  dateUpdated: s.optionalNullable(s.string()),
+  errorCode: s.optionalNullable(s.string()),
+  log: s.optionalNullable(s.string()),
+  messageDate: s.optionalNullable(s.string()),
+  messageText: s.optionalNullable(s.string()),
+  moreInfo: s.optionalNullable(s.string()),
+  requestMethod: s.optionalNullable(s.lazy(() => requestMethodSchema)),
+  requestUrl: s.optionalNullable(s.string()),
+  sid: s.optionalNullable(s.string()),
+  uri: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    apiVersion: "api_version",
+    callSid: "call_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    errorCode: "error_code",
+    messageDate: "message_date",
+    messageText: "message_text",
+    moreInfo: "more_info",
+    requestMethod: "request_method",
+    requestUrl: "request_url",
+  },
+};
+
+export const apiV2010AccountNotificationInternalSchema: Schema<ApiV2010AccountNotification> =
+  s.object<ApiV2010AccountNotification>(apiV2010AccountNotificationProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountNotificationSchema: Schema<ApiV2010AccountNotification> = s.lazySchema(() =>
+  s.object<ApiV2010AccountNotification>(
+    {
+      ...apiV2010AccountNotificationProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      callSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      ),
+      moreInfo: s.optionalNullable(s.string().check(s.url())),
+      requestUrl: s.optionalNullable(s.string().check(s.url())),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^NO[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

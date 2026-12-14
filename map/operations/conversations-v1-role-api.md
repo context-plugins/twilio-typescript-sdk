@@ -8,7 +8,7 @@ Accessor: `client.conversationsV1RoleApi` · Source: `src/resources/conversation
 
 ### createRole
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createRole(request: ConversationsV1RoleApi.CreateRoleRequest, options?: RequestOptions): ApiPromise<ConversationsV1Role, ApiError>`
 - **Wire**: `POST /v1/Roles`
 - **Auth**: `accountSidAuthToken`
@@ -32,7 +32,7 @@ Accessor: `client.conversationsV1RoleApi` · Source: `src/resources/conversation
 
 ### createServiceRole
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createServiceRole(request: ConversationsV1RoleApi.CreateServiceRoleRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceRole, ApiError>`
 - **Wire**: `POST /v1/Services/{ChatServiceSid}/Roles`
 - **Auth**: `accountSidAuthToken`
@@ -57,7 +57,7 @@ Accessor: `client.conversationsV1RoleApi` · Source: `src/resources/conversation
 
 ### deleteRole
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteRole(request: ConversationsV1RoleApi.DeleteRoleRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Roles/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -74,7 +74,7 @@ Accessor: `client.conversationsV1RoleApi` · Source: `src/resources/conversation
 
 ### deleteServiceRole
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteServiceRole(request: ConversationsV1RoleApi.DeleteServiceRoleRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ChatServiceSid}/Roles/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -92,7 +92,7 @@ Accessor: `client.conversationsV1RoleApi` · Source: `src/resources/conversation
 
 ### fetchRole
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchRole(request: ConversationsV1RoleApi.FetchRoleRequest, options?: RequestOptions): ApiPromise<ConversationsV1Role, ApiError>`
 - **Wire**: `GET /v1/Roles/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -112,7 +112,7 @@ Accessor: `client.conversationsV1RoleApi` · Source: `src/resources/conversation
 
 ### fetchServiceRole
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchServiceRole(request: ConversationsV1RoleApi.FetchServiceRoleRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceRole, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Roles/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -133,8 +133,8 @@ Accessor: `client.conversationsV1RoleApi` · Source: `src/resources/conversation
 
 ### listRole
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listRole(request: ConversationsV1RoleApi.ListRoleRequest, options?: RequestOptions): ApiPromise<ListRoleResponse, ApiError>`
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listRole(request?: ConversationsV1RoleApi.ListRoleRequest, options?: RequestOptions): ApiPromise<ListRoleResponse, ApiError>`
 - **Wire**: `GET /v1/Roles`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -155,7 +155,7 @@ Accessor: `client.conversationsV1RoleApi` · Source: `src/resources/conversation
 
 ### listServiceRole
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listServiceRole(request: ConversationsV1RoleApi.ListServiceRoleRequest, options?: RequestOptions): ApiPromise<ListServiceRoleResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Roles`
 - **Auth**: `accountSidAuthToken`
@@ -178,7 +178,7 @@ Accessor: `client.conversationsV1RoleApi` · Source: `src/resources/conversation
 
 ### updateRole
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateRole(request: ConversationsV1RoleApi.UpdateRoleRequest, options?: RequestOptions): ApiPromise<ConversationsV1Role, ApiError>`
 - **Wire**: `POST /v1/Roles/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -200,7 +200,7 @@ Accessor: `client.conversationsV1RoleApi` · Source: `src/resources/conversation
 
 ### updateServiceRole
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateServiceRole(request: ConversationsV1RoleApi.UpdateServiceRoleRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceRole, ApiError>`
 - **Wire**: `POST /v1/Services/{ChatServiceSid}/Roles/{Sid}`
 - **Auth**: `accountSidAuthToken`

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { twilioCallToActionSchema, type TwilioCallToAction } from "./twilio-call-to-action.js";
 import { twilioCardSchema, type TwilioCard } from "./twilio-card.js";
 import { twilioCarouselSchema, type TwilioCarousel } from "./twilio-carousel.js";
@@ -81,37 +81,42 @@ export type Types = {
    * options
    */
   whatsappFlows?: WhatsappFlows | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const typesSchema: Schema<Types> = s.object<Types>({
-  twilioText: s.optionalNullable(s.lazy(() => twilioTextSchema)),
-  twilioMedia: s.optionalNullable(s.lazy(() => twilioMediaSchema)),
-  twilioLocation: s.optionalNullable(s.lazy(() => twilioLocationSchema)),
-  twilioListPicker: s.optionalNullable(s.lazy(() => twilioListPickerSchema)),
-  twilioCallToAction: s.optionalNullable(s.lazy(() => twilioCallToActionSchema)),
-  twilioQuickReply: s.optionalNullable(s.lazy(() => twilioQuickReplySchema)),
-  twilioCard: s.optionalNullable(s.lazy(() => twilioCardSchema)),
-  twilioCatalog: s.optionalNullable(s.lazy(() => twilioCatalogSchema)),
-  twilioCarousel: s.optionalNullable(s.lazy(() => twilioCarouselSchema)),
-  twilioFlows: s.optionalNullable(s.lazy(() => twilioFlowsSchema)),
-  twilioSchedule: s.optionalNullable(s.lazy(() => twilioScheduleSchema)),
-  whatsappCard: s.optionalNullable(s.lazy(() => whatsappCardSchema)),
-  whatsappAuthentication: s.optionalNullable(s.lazy(() => whatsappAuthenticationSchema)),
-  whatsappFlows: s.optionalNullable(s.lazy(() => whatsappFlowsSchema)),
-  _keysMap: {
-    twilioText: "twilio/text",
-    twilioMedia: "twilio/media",
-    twilioLocation: "twilio/location",
-    twilioListPicker: "twilio/list-picker",
-    twilioCallToAction: "twilio/call-to-action",
-    twilioQuickReply: "twilio/quick-reply",
-    twilioCard: "twilio/card",
-    twilioCatalog: "twilio/catalog",
-    twilioCarousel: "twilio/carousel",
-    twilioFlows: "twilio/flows",
-    twilioSchedule: "twilio/schedule",
-    whatsappCard: "whatsapp/card",
-    whatsappAuthentication: "whatsapp/authentication",
-    whatsappFlows: "whatsapp/flows",
+export const typesSchema: Schema<Types> = s.object<Types>(
+  {
+    twilioText: s.optionalNullable(s.lazy(() => twilioTextSchema)),
+    twilioMedia: s.optionalNullable(s.lazy(() => twilioMediaSchema)),
+    twilioLocation: s.optionalNullable(s.lazy(() => twilioLocationSchema)),
+    twilioListPicker: s.optionalNullable(s.lazy(() => twilioListPickerSchema)),
+    twilioCallToAction: s.optionalNullable(s.lazy(() => twilioCallToActionSchema)),
+    twilioQuickReply: s.optionalNullable(s.lazy(() => twilioQuickReplySchema)),
+    twilioCard: s.optionalNullable(s.lazy(() => twilioCardSchema)),
+    twilioCatalog: s.optionalNullable(s.lazy(() => twilioCatalogSchema)),
+    twilioCarousel: s.optionalNullable(s.lazy(() => twilioCarouselSchema)),
+    twilioFlows: s.optionalNullable(s.lazy(() => twilioFlowsSchema)),
+    twilioSchedule: s.optionalNullable(s.lazy(() => twilioScheduleSchema)),
+    whatsappCard: s.optionalNullable(s.lazy(() => whatsappCardSchema)),
+    whatsappAuthentication: s.optionalNullable(s.lazy(() => whatsappAuthenticationSchema)),
+    whatsappFlows: s.optionalNullable(s.lazy(() => whatsappFlowsSchema)),
+    _keysMap: {
+      twilioText: "twilio/text",
+      twilioMedia: "twilio/media",
+      twilioLocation: "twilio/location",
+      twilioListPicker: "twilio/list-picker",
+      twilioCallToAction: "twilio/call-to-action",
+      twilioQuickReply: "twilio/quick-reply",
+      twilioCard: "twilio/card",
+      twilioCatalog: "twilio/catalog",
+      twilioCarousel: "twilio/carousel",
+      twilioFlows: "twilio/flows",
+      twilioSchedule: "twilio/schedule",
+      whatsappCard: "whatsapp/card",
+      whatsappAuthentication: "whatsapp/authentication",
+      whatsappFlows: "whatsapp/flows",
+    },
   },
-});
+  { additionalProperties: s.json() },
+);

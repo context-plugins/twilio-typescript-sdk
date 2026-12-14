@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   roomTranscriptionsEnumStatusSchema,
   type RoomTranscriptionsEnumStatus,
@@ -53,29 +53,54 @@ export type VideoV1RoomRoomTranscriptions = {
    * for more info.
    */
   configuration?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const videoV1RoomRoomTranscriptionsSchema: Schema<VideoV1RoomRoomTranscriptions> =
-  s.object<VideoV1RoomRoomTranscriptions>({
-    ttid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    roomSid: s.optionalNullable(s.string()),
-    sourceSid: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => roomTranscriptionsEnumStatusSchema)),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    startTime: s.optionalNullable(s.dateTime()),
-    endTime: s.optionalNullable(s.dateTime()),
-    duration: s.optionalNullable(s.int()),
-    url: s.optionalNullable(s.string()),
-    configuration: s.optionalNullable(s.record(s.string(), s.unknown())),
-    _keysMap: {
-      accountSid: "account_sid",
-      roomSid: "room_sid",
-      sourceSid: "source_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      startTime: "start_time",
-      endTime: "end_time",
-    },
+const videoV1RoomRoomTranscriptionsProperties: s.Shape<VideoV1RoomRoomTranscriptions> = {
+  ttid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  roomSid: s.optionalNullable(s.string()),
+  sourceSid: s.optionalNullable(s.string()),
+  status: s.optional(s.lazy(() => roomTranscriptionsEnumStatusSchema)),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  startTime: s.optionalNullable(s.dateTime()),
+  endTime: s.optionalNullable(s.dateTime()),
+  duration: s.optionalNullable(s.int()),
+  url: s.optionalNullable(s.string()),
+  configuration: s.optionalNullable(s.record(s.string(), s.unknown())),
+  _keysMap: {
+    accountSid: "account_sid",
+    roomSid: "room_sid",
+    sourceSid: "source_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    startTime: "start_time",
+    endTime: "end_time",
+  },
+};
+
+export const videoV1RoomRoomTranscriptionsInternalSchema: Schema<VideoV1RoomRoomTranscriptions> =
+  s.object<VideoV1RoomRoomTranscriptions>(videoV1RoomRoomTranscriptionsProperties, {
+    additionalProperties: s.json(),
   });
+
+export const videoV1RoomRoomTranscriptionsSchema: Schema<VideoV1RoomRoomTranscriptions> = s.lazySchema(() =>
+  s.object<VideoV1RoomRoomTranscriptions>(
+    {
+      ...videoV1RoomRoomTranscriptionsProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      roomSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RM[0-9a-fA-F]{32}$")),
+      ),
+      sourceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

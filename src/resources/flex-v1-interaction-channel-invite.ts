@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  flexV1InteractionInteractionChannelInteractionChannelInviteSchema,
+  flexV1InteractionInteractionChannelInteractionChannelInviteInternalSchema,
   type FlexV1InteractionInteractionChannelInteractionChannelInvite,
 } from "../models/flex-v1-interaction-interaction-channel-interaction-channel-invite.js";
 import {
-  listInteractionChannelInviteResponseSchema,
+  listInteractionChannelInviteResponseInternalSchema,
   type ListInteractionChannelInviteResponse,
 } from "../models/list-interaction-channel-invite-response.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class FlexV1InteractionChannelInvite {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13(
+        urlTemplate: this.#servers.defaultTwilioFlex(
           "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Invites",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -59,11 +60,14 @@ export class FlexV1InteractionChannelInvite {
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: {
           kind: "formUrlEncoded",
-          value: [{ name: "Routing", value: request.routing, schema: s.record(s.string(), s.unknown()) }],
+          value: [{ name: "Routing", value: request.routing, schema: s.unknown() }],
         },
       },
       {
-        success: { kind: "json", schema: flexV1InteractionInteractionChannelInteractionChannelInviteSchema },
+        success: {
+          kind: "json",
+          schema: flexV1InteractionInteractionChannelInteractionChannelInviteInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -91,7 +95,7 @@ export class FlexV1InteractionChannelInvite {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13(
+        urlTemplate: this.#servers.defaultTwilioFlex(
           "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Invites",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -108,7 +112,7 @@ export class FlexV1InteractionChannelInvite {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listInteractionChannelInviteResponseSchema },
+        success: { kind: "json", schema: listInteractionChannelInviteResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -123,8 +127,17 @@ export namespace FlexV1InteractionChannelInvite {
     /** The Channel SID for this Invite. */
     channelSid: string;
     /** The Interaction's routing logic. */
-    routing: Record<string, unknown>;
+    routing: unknown;
   };
+
+  export const createInteractionChannelInviteRequestSchema: Schema<CreateInteractionChannelInviteRequest> =
+    s.lazySchema(() =>
+      s.object<CreateInteractionChannelInviteRequest>({
+        interactionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KD[0-9a-fA-F]{32}$")),
+        channelSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UO[0-9a-fA-F]{32}$")),
+        routing: s.unknown(),
+      }),
+    );
 
   export type ListInteractionChannelInviteRequest = {
     /** The Interaction SID for this Channel. */
@@ -140,4 +153,15 @@ export namespace FlexV1InteractionChannelInvite {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listInteractionChannelInviteRequestSchema: Schema<ListInteractionChannelInviteRequest> =
+    s.lazySchema(() =>
+      s.object<ListInteractionChannelInviteRequest>({
+        interactionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KD[0-9a-fA-F]{32}$")),
+        channelSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UO[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

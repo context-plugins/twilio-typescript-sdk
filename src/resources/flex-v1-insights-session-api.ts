@@ -6,7 +6,7 @@ import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
-  flexV1InsightsSessionSchema,
+  flexV1InsightsSessionInternalSchema,
   type FlexV1InsightsSession,
 } from "../models/flex-v1-insights-session.js";
 import type { Servers } from "../servers.js";
@@ -37,13 +37,13 @@ export class FlexV1InsightsSessionApi {
    * could not be obtained
    */
   createInsightsSession(
-    request: FlexV1InsightsSessionApi.CreateInsightsSessionRequest,
+    request: FlexV1InsightsSessionApi.CreateInsightsSessionRequest = {},
     options?: RequestOptions,
   ): ApiPromise<FlexV1InsightsSession, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/Insights/Session"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Insights/Session"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -54,7 +54,7 @@ export class FlexV1InsightsSessionApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1InsightsSessionSchema },
+        success: { kind: "json", schema: flexV1InsightsSessionInternalSchema },
         errorFactory: ApiError,
       },
       options,

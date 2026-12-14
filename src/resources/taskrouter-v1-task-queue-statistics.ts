@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  taskrouterV1WorkspaceTaskQueueTaskQueueStatisticsSchema,
+  taskrouterV1WorkspaceTaskQueueTaskQueueStatisticsInternalSchema,
   type TaskrouterV1WorkspaceTaskQueueTaskQueueStatistics,
 } from "../models/taskrouter-v1-workspace-task-queue-task-queue-statistics.js";
 import type { Servers } from "../servers.js";
@@ -28,7 +29,7 @@ export class TaskrouterV1TaskQueueStatistics {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8(
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
           "/v1/Workspaces/{WorkspaceSid}/TaskQueues/{TaskQueueSid}/Statistics",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -47,7 +48,7 @@ export class TaskrouterV1TaskQueueStatistics {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceTaskQueueTaskQueueStatisticsSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceTaskQueueTaskQueueStatisticsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -85,4 +86,17 @@ export namespace TaskrouterV1TaskQueueStatistics {
      */
     splitByWaitTime?: string;
   };
+
+  export const fetchTaskQueueStatisticsRequestSchema: Schema<FetchTaskQueueStatisticsRequest> = s.lazySchema(
+    () =>
+      s.object<FetchTaskQueueStatisticsRequest>({
+        workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        taskQueueSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WQ[0-9a-fA-F]{32}$")),
+        endDate: s.optional(s.dateTime()),
+        minutes: s.optional(s.int()),
+        startDate: s.optional(s.dateTime()),
+        taskChannel: s.optional(s.string()),
+        splitByWaitTime: s.optional(s.string()),
+      }),
+  );
 }

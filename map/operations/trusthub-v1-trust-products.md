@@ -8,7 +8,7 @@ Accessor: `client.trusthubV1TrustProducts` · Source: `src/resources/trusthub-v1
 
 ### createTrustProduct
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createTrustProduct(request: TrusthubV1TrustProducts.CreateTrustProductRequest, options?: RequestOptions): ApiPromise<TrusthubV1TrustProduct, ApiError>`
 - **Wire**: `POST /v1/TrustProducts`
 - **Auth**: `accountSidAuthToken`
@@ -32,7 +32,7 @@ Accessor: `client.trusthubV1TrustProducts` · Source: `src/resources/trusthub-v1
 
 ### deleteTrustProduct
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteTrustProduct(request: TrusthubV1TrustProducts.DeleteTrustProductRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/TrustProducts/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -49,7 +49,7 @@ Accessor: `client.trusthubV1TrustProducts` · Source: `src/resources/trusthub-v1
 
 ### fetchTrustProduct
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchTrustProduct(request: TrusthubV1TrustProducts.FetchTrustProductRequest, options?: RequestOptions): ApiPromise<TrusthubV1TrustProduct, ApiError>`
 - **Wire**: `GET /v1/TrustProducts/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -69,8 +69,8 @@ Accessor: `client.trusthubV1TrustProducts` · Source: `src/resources/trusthub-v1
 
 ### listTrustProduct
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listTrustProduct(request: TrusthubV1TrustProducts.ListTrustProductRequest, options?: RequestOptions): ApiPromise<ListTrustProductResponse, ApiError>`
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listTrustProduct(request?: TrusthubV1TrustProducts.ListTrustProductRequest, options?: RequestOptions): ApiPromise<ListTrustProductResponse, ApiError>`
 - **Wire**: `GET /v1/TrustProducts`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -95,7 +95,7 @@ Accessor: `client.trusthubV1TrustProducts` · Source: `src/resources/trusthub-v1
 
 ### updateTrustProduct
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateTrustProduct(request: TrusthubV1TrustProducts.UpdateTrustProductRequest, options?: RequestOptions): ApiPromise<TrusthubV1TrustProduct, ApiError>`
 - **Wire**: `POST /v1/TrustProducts/{Sid}`
 - **Auth**: `accountSidAuthToken`

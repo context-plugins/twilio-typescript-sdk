@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   authorizedConnectAppEnumPermissionSchema,
   type AuthorizedConnectAppEnumPermission,
@@ -28,24 +28,47 @@ export type ApiV2010AccountAuthorizedConnectApp = {
   permissions?: AuthorizedConnectAppEnumPermission[] | null;
   /** The URI of the resource, relative to `https://api.twilio.com`. */
   uri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountAuthorizedConnectAppSchema: Schema<ApiV2010AccountAuthorizedConnectApp> =
-  s.object<ApiV2010AccountAuthorizedConnectApp>({
-    accountSid: s.optionalNullable(s.string()),
-    connectAppCompanyName: s.optionalNullable(s.string()),
-    connectAppDescription: s.optionalNullable(s.string()),
-    connectAppFriendlyName: s.optionalNullable(s.string()),
-    connectAppHomepageUrl: s.optionalNullable(s.string()),
-    connectAppSid: s.optionalNullable(s.string()),
-    permissions: s.optionalNullable(s.array(s.lazy(() => authorizedConnectAppEnumPermissionSchema))),
-    uri: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      connectAppCompanyName: "connect_app_company_name",
-      connectAppDescription: "connect_app_description",
-      connectAppFriendlyName: "connect_app_friendly_name",
-      connectAppHomepageUrl: "connect_app_homepage_url",
-      connectAppSid: "connect_app_sid",
-    },
+const apiV2010AccountAuthorizedConnectAppProperties: s.Shape<ApiV2010AccountAuthorizedConnectApp> = {
+  accountSid: s.optionalNullable(s.string()),
+  connectAppCompanyName: s.optionalNullable(s.string()),
+  connectAppDescription: s.optionalNullable(s.string()),
+  connectAppFriendlyName: s.optionalNullable(s.string()),
+  connectAppHomepageUrl: s.optionalNullable(s.string()),
+  connectAppSid: s.optionalNullable(s.string()),
+  permissions: s.optionalNullable(s.array(s.lazy(() => authorizedConnectAppEnumPermissionSchema))),
+  uri: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    connectAppCompanyName: "connect_app_company_name",
+    connectAppDescription: "connect_app_description",
+    connectAppFriendlyName: "connect_app_friendly_name",
+    connectAppHomepageUrl: "connect_app_homepage_url",
+    connectAppSid: "connect_app_sid",
+  },
+};
+
+export const apiV2010AccountAuthorizedConnectAppInternalSchema: Schema<ApiV2010AccountAuthorizedConnectApp> =
+  s.object<ApiV2010AccountAuthorizedConnectApp>(apiV2010AccountAuthorizedConnectAppProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountAuthorizedConnectAppSchema: Schema<ApiV2010AccountAuthorizedConnectApp> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountAuthorizedConnectApp>(
+      {
+        ...apiV2010AccountAuthorizedConnectAppProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        connectAppHomepageUrl: s.optionalNullable(s.string().check(s.url())),
+        connectAppSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CN[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

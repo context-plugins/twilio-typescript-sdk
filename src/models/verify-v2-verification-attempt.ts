@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   verificationAttemptEnumChannelsSchema,
   type VerificationAttemptEnumChannels,
@@ -50,32 +50,60 @@ export type VerifyV2VerificationAttempt = {
    * be immediately available. More information on pricing is available
    * [here](https://www.twilio.com/en-us/verify/pricing).
    */
-  price?: Record<string, unknown> | null;
+  price?: unknown;
   /** An object containing the channel specific information for an attempt. */
-  channelData?: Record<string, unknown> | null;
+  channelData?: unknown;
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const verifyV2VerificationAttemptSchema: Schema<VerifyV2VerificationAttempt> =
-  s.object<VerifyV2VerificationAttempt>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    serviceSid: s.optionalNullable(s.string()),
-    verificationSid: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    conversionStatus: s.optional(s.lazy(() => verificationAttemptEnumConversionStatusSchema)),
-    channel: s.optional(s.lazy(() => verificationAttemptEnumChannelsSchema)),
-    price: s.optionalNullable(s.record(s.string(), s.unknown())),
-    channelData: s.optionalNullable(s.record(s.string(), s.unknown())),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      serviceSid: "service_sid",
-      verificationSid: "verification_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      conversionStatus: "conversion_status",
-      channelData: "channel_data",
-    },
+const verifyV2VerificationAttemptProperties: s.Shape<VerifyV2VerificationAttempt> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  serviceSid: s.optionalNullable(s.string()),
+  verificationSid: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  conversionStatus: s.optional(s.lazy(() => verificationAttemptEnumConversionStatusSchema)),
+  channel: s.optional(s.lazy(() => verificationAttemptEnumChannelsSchema)),
+  price: s.optional(s.unknown()),
+  channelData: s.optional(s.unknown()),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    serviceSid: "service_sid",
+    verificationSid: "verification_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    conversionStatus: "conversion_status",
+    channelData: "channel_data",
+  },
+};
+
+export const verifyV2VerificationAttemptInternalSchema: Schema<VerifyV2VerificationAttempt> =
+  s.object<VerifyV2VerificationAttempt>(verifyV2VerificationAttemptProperties, {
+    additionalProperties: s.json(),
   });
+
+export const verifyV2VerificationAttemptSchema: Schema<VerifyV2VerificationAttempt> = s.lazySchema(() =>
+  s.object<VerifyV2VerificationAttempt>(
+    {
+      ...verifyV2VerificationAttemptProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VL[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      serviceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      ),
+      verificationSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VE[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

@@ -26,7 +26,7 @@ Accessor: `client.api20100401Siprec` · Source: `src/resources/api20100401-sipre
 | `connectorName` | `form` | `ConnectorName` | `string` | no |
 | `track` | `form` | `Track` | `SiprecEnumTrack` | no |
 | `statusCallback` | `form` | `StatusCallback` | `string` | no |
-| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethod17` | no |
+| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethodVariantBxqwwo` | no |
 | `parameter1Name` | `form` | `Parameter1.Name` | `string` | no |
 | `parameter1Value` | `form` | `Parameter1.Value` | `string` | no |
 | `parameter2Name` | `form` | `Parameter2.Name` | `string` | no |
@@ -229,7 +229,7 @@ Accessor: `client.api20100401Siprec` · Source: `src/resources/api20100401-sipre
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `SiprecEnumTrack` | `siprecEnumTrackSchema` | `src/models/siprec-enum-track.ts` |
-| `StatusCallbackMethod17` | `statusCallbackMethod17Schema` | `src/models/status-callback-method17.ts` |
+| `StatusCallbackMethodVariantBxqwwo` | `statusCallbackMethodVariantBxqwwoSchema` | `src/models/status-callback-method-variant-bxqwwo.ts` |
 | `ApiV2010AccountCallSiprec` | `apiV2010AccountCallSiprecSchema` | `src/models/api-v2010-account-call-siprec.ts` |
 
 ### updateSiprec

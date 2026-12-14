@@ -8,7 +8,7 @@ Accessor: `client.messagingV1ExternalCampaignApi` · Source: `src/resources/mess
 
 ### createExternalCampaign
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createExternalCampaign(request: MessagingV1ExternalCampaignApi.CreateExternalCampaignRequest, options?: RequestOptions): ApiPromise<MessagingV1ExternalCampaign, ApiError>`
 - **Wire**: `POST /v1/Services/PreregisteredUsa2p`
 - **Auth**: `accountSidAuthToken`

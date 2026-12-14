@@ -8,7 +8,7 @@ Accessor: `client.numbersV2HostedNumberOrderApi` · Source: `src/resources/numbe
 
 ### createHostedNumberOrder
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createHostedNumberOrder(request: NumbersV2HostedNumberOrderApi.CreateHostedNumberOrderRequest, options?: RequestOptions): ApiPromise<NumbersV2HostedNumberOrder, ApiError>`
 - **Wire**: `POST /v2/HostedNumber/Orders`
 - **Auth**: `accountSidAuthToken`
@@ -29,23 +29,25 @@ Accessor: `client.numbersV2HostedNumberOrderApi` · Source: `src/resources/numbe
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
 | `ccEmails` | `form` | `CcEmails` | `string[]` | no |
 | `smsUrl` | `form` | `SmsUrl` | `string` | no |
-| `smsMethod` | `form` | `SmsMethod` | `AmdStatusCallbackMethod` | no |
+| `smsMethod` | `form` | `SmsMethod` | `SmsMethodTwilioNumbers` | no |
 | `smsFallbackUrl` | `form` | `SmsFallbackUrl` | `string` | no |
 | `smsCapability` | `form` | `SmsCapability` | `boolean` | no |
-| `smsFallbackMethod` | `form` | `SmsFallbackMethod` | `AmdStatusCallbackMethod` | no |
+| `smsFallbackMethod` | `form` | `SmsFallbackMethod` | `SmsFallbackMethodTwilioNumbers` | no |
 | `statusCallbackUrl` | `form` | `StatusCallbackUrl` | `string` | no |
-| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `AmdStatusCallbackMethod` | no |
+| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethodTwilioNumbers` | no |
 | `smsApplicationSid` | `form` | `SmsApplicationSid` | `string` | no |
 | `contactTitle` | `form` | `ContactTitle` | `string` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `AmdStatusCallbackMethod` | `amdStatusCallbackMethodSchema` | `src/models/amd-status-callback-method.ts` |
+| `SmsMethodTwilioNumbers` | `smsMethodTwilioNumbersSchema` | `src/models/sms-method-twilio-numbers.ts` |
+| `SmsFallbackMethodTwilioNumbers` | `smsFallbackMethodTwilioNumbersSchema` | `src/models/sms-fallback-method-twilio-numbers.ts` |
+| `StatusCallbackMethodTwilioNumbers` | `statusCallbackMethodTwilioNumbersSchema` | `src/models/status-callback-method-twilio-numbers.ts` |
 | `NumbersV2HostedNumberOrder` | `numbersV2HostedNumberOrderSchema` | `src/models/numbers-v2-hosted-number-order.ts` |
 
 ### deleteHostedNumberOrder
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteHostedNumberOrder(request: NumbersV2HostedNumberOrderApi.DeleteHostedNumberOrderRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/HostedNumber/Orders/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -62,7 +64,7 @@ Accessor: `client.numbersV2HostedNumberOrderApi` · Source: `src/resources/numbe
 
 ### fetchHostedNumberOrder
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchHostedNumberOrder(request: NumbersV2HostedNumberOrderApi.FetchHostedNumberOrderRequest, options?: RequestOptions): ApiPromise<NumbersV2HostedNumberOrder, ApiError>`
 - **Wire**: `GET /v2/HostedNumber/Orders/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -82,8 +84,8 @@ Accessor: `client.numbersV2HostedNumberOrderApi` · Source: `src/resources/numbe
 
 ### listHostedNumberOrder
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listHostedNumberOrder(request: NumbersV2HostedNumberOrderApi.ListHostedNumberOrderRequest, options?: RequestOptions): ApiPromise<ListHostedNumberOrderResponse, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listHostedNumberOrder(request?: NumbersV2HostedNumberOrderApi.ListHostedNumberOrderRequest, options?: RequestOptions): ApiPromise<ListHostedNumberOrderResponse, ApiError>`
 - **Wire**: `GET /v2/HostedNumber/Orders`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -94,7 +96,7 @@ Accessor: `client.numbersV2HostedNumberOrderApi` · Source: `src/resources/numbe
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `status` | `query` | `Status` | `DependentOrderEnumStatus` | no |
+| `status` | `query` | `Status` | `HostedNumberOrderEnumStatusTwilioNumbers` | no |
 | `smsCapability` | `query` | `SmsCapability` | `boolean` | no |
 | `phoneNumber` | `query` | `PhoneNumber` | `string` | no |
 | `incomingPhoneNumberSid` | `query` | `IncomingPhoneNumberSid` | `string` | no |
@@ -105,12 +107,12 @@ Accessor: `client.numbersV2HostedNumberOrderApi` · Source: `src/resources/numbe
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `DependentOrderEnumStatus` | `dependentOrderEnumStatusSchema` | `src/models/dependent-order-enum-status.ts` |
+| `HostedNumberOrderEnumStatusTwilioNumbers` | `hostedNumberOrderEnumStatusTwilioNumbersSchema` | `src/models/hosted-number-order-enum-status-twilio-numbers.ts` |
 | `ListHostedNumberOrderResponse` | `listHostedNumberOrderResponseSchema` | `src/models/list-hosted-number-order-response.ts` |
 
 ### updateHostedNumberOrder
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateHostedNumberOrder(request: NumbersV2HostedNumberOrderApi.UpdateHostedNumberOrderRequest, options?: RequestOptions): ApiPromise<NumbersV2HostedNumberOrder, ApiError>`
 - **Wire**: `POST /v2/HostedNumber/Orders/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -124,12 +126,12 @@ Accessor: `client.numbersV2HostedNumberOrderApi` · Source: `src/resources/numbe
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `sid` | `path` | `Sid` | `string` | yes |
-| `status` | `form` | `Status` | `DependentOrderEnumStatus` | yes |
+| `status` | `form` | `Status` | `HostedNumberOrderEnumStatusTwilioNumbers` | yes |
 | `verificationCallDelay` | `form` | `VerificationCallDelay` | `number` | no |
 | `verificationCallExtension` | `form` | `VerificationCallExtension` | `string` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `DependentOrderEnumStatus` | `dependentOrderEnumStatusSchema` | `src/models/dependent-order-enum-status.ts` |
+| `HostedNumberOrderEnumStatusTwilioNumbers` | `hostedNumberOrderEnumStatusTwilioNumbersSchema` | `src/models/hosted-number-order-enum-status-twilio-numbers.ts` |
 | `NumbersV2HostedNumberOrder` | `numbersV2HostedNumberOrderSchema` | `src/models/numbers-v2-hosted-number-order.ts` |
 

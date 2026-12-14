@@ -5,16 +5,17 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
+import {
+  complianceTollfreeInquiryEnumBusinessTypeSchema,
+  type ComplianceTollfreeInquiryEnumBusinessType,
+} from "../models/compliance-tollfree-inquiry-enum-business-type.js";
 import {
   complianceTollfreeInquiryEnumOptInTypeSchema,
   type ComplianceTollfreeInquiryEnumOptInType,
 } from "../models/compliance-tollfree-inquiry-enum-opt-in-type.js";
 import {
-  tollfreeVerificationEnumBusinessTypeSchema,
-  type TollfreeVerificationEnumBusinessType,
-} from "../models/tollfree-verification-enum-business-type.js";
-import {
-  trusthubV1ComplianceTollfreeInquirySchema,
+  trusthubV1ComplianceTollfreeInquiryInternalSchema,
   type TrusthubV1ComplianceTollfreeInquiry,
 } from "../models/trusthub-v1-compliance-tollfree-inquiry.js";
 import type { Servers } from "../servers.js";
@@ -53,7 +54,7 @@ export class TrusthubV1ComplianceTollfreeInquiries {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9("/v1/ComplianceInquiries/Tollfree/Initialize"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/ComplianceInquiries/Tollfree/Initialize"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -155,7 +156,7 @@ export class TrusthubV1ComplianceTollfreeInquiries {
             {
               name: "BusinessType",
               value: request.businessType,
-              schema: s.optional(s.lazy(() => tollfreeVerificationEnumBusinessTypeSchema)),
+              schema: s.optional(s.lazy(() => complianceTollfreeInquiryEnumBusinessTypeSchema)),
             },
             { name: "DoingBusinessAs", value: request.doingBusinessAs, schema: s.optional(s.string()) },
             {
@@ -183,7 +184,7 @@ export class TrusthubV1ComplianceTollfreeInquiries {
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1ComplianceTollfreeInquirySchema },
+        success: { kind: "json", schema: trusthubV1ComplianceTollfreeInquiryInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -255,7 +256,7 @@ export namespace TrusthubV1ComplianceTollfreeInquiries {
     /** The Business Registration Country of the business or organization. */
     businessRegistrationCountry?: string;
     /** Type of Business. */
-    businessType?: TollfreeVerificationEnumBusinessType;
+    businessType?: ComplianceTollfreeInquiryEnumBusinessType;
     /**
      * Trade name, sub entity, or downstream business name of business being submitted for
      * verification.
@@ -280,4 +281,50 @@ export namespace TrusthubV1ComplianceTollfreeInquiries {
     /** Name of the vetting provider. */
     vettingProvider?: string;
   };
+
+  export const createComplianceTollfreeInquiryRequestSchema: Schema<CreateComplianceTollfreeInquiryRequest> =
+    s.lazySchema(() =>
+      s.object<CreateComplianceTollfreeInquiryRequest>({
+        tollfreePhoneNumber: s.string(),
+        notificationEmail: s.string(),
+        customerProfileSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        ),
+        businessName: s.optional(s.string()),
+        businessWebsite: s.optional(s.string()),
+        useCaseCategories: s.optional(s.array(s.string())),
+        useCaseSummary: s.optional(s.string()),
+        productionMessageSample: s.optional(s.string()),
+        optInImageUrls: s.optional(s.array(s.string())),
+        optInType: s.optional(s.lazy(() => complianceTollfreeInquiryEnumOptInTypeSchema)),
+        messageVolume: s.optional(s.string()),
+        businessStreetAddress: s.optional(s.string()),
+        businessStreetAddress2: s.optional(s.string()),
+        businessCity: s.optional(s.string()),
+        businessStateProvinceRegion: s.optional(s.string()),
+        businessPostalCode: s.optional(s.string()),
+        businessCountry: s.optional(s.string()),
+        additionalInformation: s.optional(s.string()),
+        businessContactFirstName: s.optional(s.string()),
+        businessContactLastName: s.optional(s.string()),
+        businessContactEmail: s.optional(s.string()),
+        businessContactPhone: s.optional(s.string()),
+        themeSetId: s.optional(s.string()),
+        skipMessagingUseCase: s.optional(s.boolean()),
+        businessRegistrationNumber: s.optional(s.string()),
+        businessRegistrationAuthority: s.optional(s.string()),
+        businessRegistrationCountry: s.optional(s.string()),
+        businessType: s.optional(s.lazy(() => complianceTollfreeInquiryEnumBusinessTypeSchema)),
+        doingBusinessAs: s.optional(s.string()),
+        optInConfirmationMessage: s.optional(s.string()),
+        helpMessageSample: s.optional(s.string()),
+        privacyPolicyUrl: s.optional(s.string()),
+        termsAndConditionsUrl: s.optional(s.string()),
+        ageGatedContent: s.optional(s.boolean()),
+        externalReferenceId: s.optional(s.string()),
+        optInKeywords: s.optional(s.array(s.string())),
+        vettingId: s.optional(s.string()),
+        vettingProvider: s.optional(s.string()),
+      }),
+    );
 }

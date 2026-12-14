@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountSipSipCredentialListSipCredentialSchema,
+  apiV2010AccountSipSipCredentialListSipCredentialInternalSchema,
   type ApiV2010AccountSipSipCredentialListSipCredential,
 } from "../models/api-v2010-account-sip-sip-credential-list-sip-credential.js";
 import {
-  listSipCredentialResponseSchema,
+  listSipCredentialResponseInternalSchema,
   type ListSipCredentialResponse,
 } from "../models/list-sip-credential-response.js";
 import type { Servers } from "../servers.js";
@@ -66,7 +67,7 @@ export class Api20100401Credential {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipCredentialListSipCredentialSchema },
+        success: { kind: "json", schema: apiV2010AccountSipSipCredentialListSipCredentialInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -150,7 +151,7 @@ export class Api20100401Credential {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipCredentialListSipCredentialSchema },
+        success: { kind: "json", schema: apiV2010AccountSipSipCredentialListSipCredentialInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -195,7 +196,7 @@ export class Api20100401Credential {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSipCredentialResponseSchema },
+        success: { kind: "json", schema: listSipCredentialResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -240,7 +241,7 @@ export class Api20100401Credential {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipCredentialListSipCredentialSchema },
+        success: { kind: "json", schema: apiV2010AccountSipSipCredentialListSipCredentialInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -268,6 +269,15 @@ export namespace Api20100401Credential {
     password: string;
   };
 
+  export const createSipCredentialRequestSchema: Schema<CreateSipCredentialRequest> = s.lazySchema(() =>
+    s.object<CreateSipCredentialRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      credentialListSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CL[0-9a-fA-F]{32}$")),
+      username: s.string(),
+      password: s.string(),
+    }),
+  );
+
   export type DeleteSipCredentialRequest = {
     /** The unique id of the Account that is responsible for this resource. */
     accountSid: string;
@@ -277,6 +287,14 @@ export namespace Api20100401Credential {
     sid: string;
   };
 
+  export const deleteSipCredentialRequestSchema: Schema<DeleteSipCredentialRequest> = s.lazySchema(() =>
+    s.object<DeleteSipCredentialRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      credentialListSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CL[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchSipCredentialRequest = {
     /** The unique id of the Account that is responsible for this resource. */
     accountSid: string;
@@ -285,6 +303,14 @@ export namespace Api20100401Credential {
     /** The unique id that identifies the resource to fetch. */
     sid: string;
   };
+
+  export const fetchSipCredentialRequestSchema: Schema<FetchSipCredentialRequest> = s.lazySchema(() =>
+    s.object<FetchSipCredentialRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      credentialListSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CL[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListSipCredentialRequest = {
     /** The unique id of the Account that is responsible for this resource. */
@@ -301,6 +327,16 @@ export namespace Api20100401Credential {
     pageToken?: string;
   };
 
+  export const listSipCredentialRequestSchema: Schema<ListSipCredentialRequest> = s.lazySchema(() =>
+    s.object<ListSipCredentialRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      credentialListSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CL[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateSipCredentialRequest = {
     /** The unique id of the Account that is responsible for this resource. */
     accountSid: string;
@@ -315,4 +351,13 @@ export namespace Api20100401Credential {
      */
     password?: string;
   };
+
+  export const updateSipCredentialRequestSchema: Schema<UpdateSipCredentialRequest> = s.lazySchema(() =>
+    s.object<UpdateSipCredentialRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      credentialListSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CL[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+      password: s.optional(s.string()),
+    }),
+  );
 }

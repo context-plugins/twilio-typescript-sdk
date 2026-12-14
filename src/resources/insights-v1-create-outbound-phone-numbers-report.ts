@@ -6,11 +6,11 @@ import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
-  insightsV2CreatePhoneNumbersReportRequestSchema,
+  insightsV2CreatePhoneNumbersReportRequestInternalSchema,
   type InsightsV2CreatePhoneNumbersReportRequest,
 } from "../models/insights-v2-create-phone-numbers-report-request.js";
 import {
-  insightsV2CreateReportResponseSchema,
+  insightsV2CreateReportResponseInternalSchema,
   type InsightsV2CreateReportResponse,
 } from "../models/insights-v2-create-report-response.js";
 import type { Servers } from "../servers.js";
@@ -41,13 +41,13 @@ export class InsightsV1CreateOutboundPhoneNumbersReport {
    * could not be obtained
    */
   createOutboundPhoneNumbersReport(
-    request: InsightsV1CreateOutboundPhoneNumbersReport.CreateOutboundPhoneNumbersReportRequest,
+    request: InsightsV1CreateOutboundPhoneNumbersReport.CreateOutboundPhoneNumbersReportRequest = {},
     options?: RequestOptions,
   ): ApiPromise<InsightsV2CreateReportResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default14("/v2/Voice/Reports/PhoneNumbers/Outbound"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v2/Voice/Reports/PhoneNumbers/Outbound"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -55,11 +55,11 @@ export class InsightsV1CreateOutboundPhoneNumbersReport {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => insightsV2CreatePhoneNumbersReportRequestSchema)),
+          schema: s.optional(s.lazy(() => insightsV2CreatePhoneNumbersReportRequestInternalSchema)),
         },
       },
       {
-        success: { kind: "json", schema: insightsV2CreateReportResponseSchema },
+        success: { kind: "json", schema: insightsV2CreateReportResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,

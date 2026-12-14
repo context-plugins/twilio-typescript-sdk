@@ -8,7 +8,7 @@ Accessor: `client.messagingV1BrandRegistration` · Source: `src/resources/messag
 
 ### createBrandRegistrations
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createBrandRegistrations(request: MessagingV1BrandRegistration.CreateBrandRegistrationsRequest, options?: RequestOptions): ApiPromise<MessagingV1BrandRegistrations, ApiError>`
 - **Wire**: `POST /v1/a2p/BrandRegistrations`
 - **Auth**: `accountSidAuthToken`
@@ -33,7 +33,7 @@ Accessor: `client.messagingV1BrandRegistration` · Source: `src/resources/messag
 
 ### fetchBrandRegistrations
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchBrandRegistrations(request: MessagingV1BrandRegistration.FetchBrandRegistrationsRequest, options?: RequestOptions): ApiPromise<MessagingV1BrandRegistrations, ApiError>`
 - **Wire**: `GET /v1/a2p/BrandRegistrations/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -53,8 +53,8 @@ Accessor: `client.messagingV1BrandRegistration` · Source: `src/resources/messag
 
 ### listBrandRegistrations
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listBrandRegistrations(request: MessagingV1BrandRegistration.ListBrandRegistrationsRequest, options?: RequestOptions): ApiPromise<ListBrandRegistrationsResponse, ApiError>`
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listBrandRegistrations(request?: MessagingV1BrandRegistration.ListBrandRegistrationsRequest, options?: RequestOptions): ApiPromise<ListBrandRegistrationsResponse, ApiError>`
 - **Wire**: `GET /v1/a2p/BrandRegistrations`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -75,7 +75,7 @@ Accessor: `client.messagingV1BrandRegistration` · Source: `src/resources/messag
 
 ### updateBrandRegistrations
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateBrandRegistrations(request: MessagingV1BrandRegistration.UpdateBrandRegistrationsRequest, options?: RequestOptions): ApiPromise<MessagingV1BrandRegistrations, ApiError>`
 - **Wire**: `POST /v1/a2p/BrandRegistrations/{Sid}`
 - **Auth**: `accountSidAuthToken`

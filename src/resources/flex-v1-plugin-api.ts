@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { flexV1PluginSchema, type FlexV1Plugin } from "../models/flex-v1-plugin.js";
-import { listPluginResponseSchema, type ListPluginResponse } from "../models/list-plugin-response.js";
+import type { Schema } from "../core/validation/schema.js";
+import { flexV1PluginInternalSchema, type FlexV1Plugin } from "../models/flex-v1-plugin.js";
+import { listPluginResponseInternalSchema, type ListPluginResponse } from "../models/list-plugin-response.js";
 import type { Servers } from "../servers.js";
 
 export class FlexV1PluginApi {
@@ -27,7 +28,7 @@ export class FlexV1PluginApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Plugins"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Plugins"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -45,7 +46,7 @@ export class FlexV1PluginApi {
         },
       },
       {
-        success: { kind: "json", schema: flexV1PluginSchema },
+        success: { kind: "json", schema: flexV1PluginInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -59,7 +60,7 @@ export class FlexV1PluginApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Plugins/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Plugins/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -67,7 +68,7 @@ export class FlexV1PluginApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1PluginSchema },
+        success: { kind: "json", schema: flexV1PluginInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -75,13 +76,13 @@ export class FlexV1PluginApi {
   }
 
   listPlugin(
-    request: FlexV1PluginApi.ListPluginRequest,
+    request: FlexV1PluginApi.ListPluginRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListPluginResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Plugins"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Plugins"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -93,7 +94,7 @@ export class FlexV1PluginApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listPluginResponseSchema },
+        success: { kind: "json", schema: listPluginResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -107,7 +108,7 @@ export class FlexV1PluginApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Plugins/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Plugins/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -124,7 +125,7 @@ export class FlexV1PluginApi {
         },
       },
       {
-        success: { kind: "json", schema: flexV1PluginSchema },
+        success: { kind: "json", schema: flexV1PluginInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -166,6 +167,15 @@ export namespace FlexV1PluginApi {
     /** The Flex-Metadata HTTP request header */
     flexMetadata?: string;
   };
+
+  export const listPluginRequestSchema: Schema<ListPluginRequest> = s.lazySchema(() =>
+    s.object<ListPluginRequest>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+      flexMetadata: s.optional(s.string()),
+    }),
+  );
 
   export type UpdatePluginRequest = {
     /** The SID of the Flex Plugin resource to update. */

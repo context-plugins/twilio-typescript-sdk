@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { siprecEnumStatusSchema, type SiprecEnumStatus } from "./siprec-enum-status.js";
 
 export type ApiV2010AccountCallSiprec = {
@@ -29,20 +29,44 @@ export type ApiV2010AccountCallSiprec = {
   dateUpdated?: string | null;
   /** The URI of the resource, relative to `https://api.twilio.com`. */
   uri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountCallSiprecSchema: Schema<ApiV2010AccountCallSiprec> =
-  s.object<ApiV2010AccountCallSiprec>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    callSid: s.optionalNullable(s.string()),
-    name: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => siprecEnumStatusSchema)),
-    dateUpdated: s.optionalNullable(s.string()),
-    uri: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      callSid: "call_sid",
-      dateUpdated: "date_updated",
-    },
+const apiV2010AccountCallSiprecProperties: s.Shape<ApiV2010AccountCallSiprec> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  callSid: s.optionalNullable(s.string()),
+  name: s.optionalNullable(s.string()),
+  status: s.optional(s.lazy(() => siprecEnumStatusSchema)),
+  dateUpdated: s.optionalNullable(s.string()),
+  uri: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    callSid: "call_sid",
+    dateUpdated: "date_updated",
+  },
+};
+
+export const apiV2010AccountCallSiprecInternalSchema: Schema<ApiV2010AccountCallSiprec> =
+  s.object<ApiV2010AccountCallSiprec>(apiV2010AccountCallSiprecProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountCallSiprecSchema: Schema<ApiV2010AccountCallSiprec> = s.lazySchema(() =>
+  s.object<ApiV2010AccountCallSiprec>(
+    {
+      ...apiV2010AccountCallSiprecProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SR[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      callSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

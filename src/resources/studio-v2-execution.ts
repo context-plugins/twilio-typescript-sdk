@@ -5,13 +5,14 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { engagementEnumStatusSchema, type EngagementEnumStatus } from "../models/engagement-enum-status.js";
+import type { Schema } from "../core/validation/schema.js";
+import { executionEnumStatusSchema, type ExecutionEnumStatus } from "../models/execution-enum-status.js";
 import {
-  listExecutionResponse1Schema,
-  type ListExecutionResponse1,
-} from "../models/list-execution-response1.js";
+  listExecutionResponseTwilioStudioInternalSchema,
+  type ListExecutionResponseTwilioStudio,
+} from "../models/list-execution-response-twilio-studio.js";
 import {
-  studioV2FlowExecutionSchema,
+  studioV2FlowExecutionInternalSchema,
   type StudioV2FlowExecution,
 } from "../models/studio-v2-flow-execution.js";
 import type { Servers } from "../servers.js";
@@ -48,7 +49,7 @@ export class StudioV2Execution {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default11("/v2/Flows/{FlowSid}/Executions"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v2/Flows/{FlowSid}/Executions"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "FlowSid", value: request.flowSid, schema: s.string() }],
         query: [],
@@ -58,16 +59,12 @@ export class StudioV2Execution {
           value: [
             { name: "To", value: request.to, schema: s.string() },
             { name: "From", value: request.from, schema: s.string() },
-            {
-              name: "Parameters",
-              value: request.parameters,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Parameters", value: request.parameters, schema: s.optional(s.unknown()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: studioV2FlowExecutionSchema },
+        success: { kind: "json", schema: studioV2FlowExecutionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -95,7 +92,7 @@ export class StudioV2Execution {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default11("/v2/Flows/{FlowSid}/Executions/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v2/Flows/{FlowSid}/Executions/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "FlowSid", value: request.flowSid, schema: s.string() },
@@ -134,7 +131,7 @@ export class StudioV2Execution {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default11("/v2/Flows/{FlowSid}/Executions/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v2/Flows/{FlowSid}/Executions/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "FlowSid", value: request.flowSid, schema: s.string() },
@@ -145,7 +142,7 @@ export class StudioV2Execution {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: studioV2FlowExecutionSchema },
+        success: { kind: "json", schema: studioV2FlowExecutionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -169,18 +166,18 @@ export class StudioV2Execution {
   listExecution2(
     request: StudioV2Execution.ListExecution2Request,
     options?: RequestOptions,
-  ): ApiPromise<ListExecutionResponse1, ApiError> {
+  ): ApiPromise<ListExecutionResponseTwilioStudio, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default11("/v2/Flows/{FlowSid}/Executions"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v2/Flows/{FlowSid}/Executions"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "FlowSid", value: request.flowSid, schema: s.string() }],
         query: [
           {
             name: "status",
             value: request.status,
-            schema: s.optional(s.lazy(() => engagementEnumStatusSchema)),
+            schema: s.optional(s.lazy(() => executionEnumStatusSchema)),
           },
           { name: "DateCreatedFrom", value: request.dateCreatedFrom, schema: s.optional(s.dateTime()) },
           { name: "DateCreatedTo", value: request.dateCreatedTo, schema: s.optional(s.dateTime()) },
@@ -192,7 +189,7 @@ export class StudioV2Execution {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listExecutionResponse1Schema },
+        success: { kind: "json", schema: listExecutionResponseTwilioStudioInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -220,7 +217,7 @@ export class StudioV2Execution {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default11("/v2/Flows/{FlowSid}/Executions/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v2/Flows/{FlowSid}/Executions/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "FlowSid", value: request.flowSid, schema: s.string() },
@@ -230,11 +227,11 @@ export class StudioV2Execution {
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: {
           kind: "formUrlEncoded",
-          value: [{ name: "Status", value: request.status, schema: engagementEnumStatusSchema }],
+          value: [{ name: "Status", value: request.status, schema: executionEnumStatusSchema }],
         },
       },
       {
-        success: { kind: "json", schema: studioV2FlowExecutionSchema },
+        success: { kind: "json", schema: studioV2FlowExecutionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -264,8 +261,17 @@ export namespace StudioV2Execution {
      * value must explicitly be passed as a string, not as a hash object. Depending on your
      * particular HTTP library, you may need to add quotes or URL encode the JSON string.
      */
-    parameters?: Record<string, unknown>;
+    parameters?: unknown;
   };
+
+  export const createExecution2RequestSchema: Schema<CreateExecution2Request> = s.lazySchema(() =>
+    s.object<CreateExecution2Request>({
+      flowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      to: s.string(),
+      from: s.string(),
+      parameters: s.optional(s.unknown()),
+    }),
+  );
 
   export type DeleteExecution2Request = {
     /** The SID of the Flow with the Execution resources to delete. */
@@ -274,6 +280,13 @@ export namespace StudioV2Execution {
     sid: string;
   };
 
+  export const deleteExecution2RequestSchema: Schema<DeleteExecution2Request> = s.lazySchema(() =>
+    s.object<DeleteExecution2Request>({
+      flowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FN[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchExecution2Request = {
     /** The SID of the Flow with the Execution resource to fetch */
     flowSid: string;
@@ -281,11 +294,18 @@ export namespace StudioV2Execution {
     sid: string;
   };
 
+  export const fetchExecution2RequestSchema: Schema<FetchExecution2Request> = s.lazySchema(() =>
+    s.object<FetchExecution2Request>({
+      flowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FN[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type ListExecution2Request = {
     /** The SID of the Flow with the Execution resources to read. */
     flowSid: string;
     /** Only show Execution resources with the given status. Can be: `active` or `ended`. */
-    status?: EngagementEnumStatus;
+    status?: ExecutionEnumStatus;
     /**
      * Only show Execution resources starting on or after this [ISO
      * 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time, given as
@@ -308,12 +328,32 @@ export namespace StudioV2Execution {
     pageToken?: string;
   };
 
+  export const listExecution2RequestSchema: Schema<ListExecution2Request> = s.lazySchema(() =>
+    s.object<ListExecution2Request>({
+      flowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      status: s.optional(s.lazy(() => executionEnumStatusSchema)),
+      dateCreatedFrom: s.optional(s.dateTime()),
+      dateCreatedTo: s.optional(s.dateTime()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateExecution2Request = {
     /** The SID of the Flow with the Execution resources to update. */
     flowSid: string;
     /** The SID of the Execution resource to update. */
     sid: string;
     /** The status of the Execution. Can be: `active` or `ended`. */
-    status: EngagementEnumStatus;
+    status: ExecutionEnumStatus;
   };
+
+  export const updateExecution2RequestSchema: Schema<UpdateExecution2Request> = s.lazySchema(() =>
+    s.object<UpdateExecution2Request>({
+      flowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FN[0-9a-fA-F]{32}$")),
+      status: executionEnumStatusSchema,
+    }),
+  );
 }

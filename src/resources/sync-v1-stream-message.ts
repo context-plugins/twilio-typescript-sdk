@@ -6,7 +6,7 @@ import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
-  syncV1ServiceSyncStreamStreamMessageSchema,
+  syncV1ServiceSyncStreamStreamMessageInternalSchema,
   type SyncV1ServiceSyncStreamStreamMessage,
 } from "../models/sync-v1-service-sync-stream-stream-message.js";
 import type { Servers } from "../servers.js";
@@ -43,7 +43,9 @@ export class SyncV1StreamMessage {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Streams/{StreamSid}/Messages"),
+        urlTemplate: this.#servers.defaultTwilioSync(
+          "/v1/Services/{ServiceSid}/Streams/{StreamSid}/Messages",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -51,13 +53,10 @@ export class SyncV1StreamMessage {
         ],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: {
-          kind: "formUrlEncoded",
-          value: [{ name: "Data", value: request.data, schema: s.record(s.string(), s.unknown()) }],
-        },
+        body: { kind: "formUrlEncoded", value: [{ name: "Data", value: request.data, schema: s.unknown() }] },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSyncStreamStreamMessageSchema },
+        success: { kind: "json", schema: syncV1ServiceSyncStreamStreamMessageInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -78,6 +77,6 @@ export namespace SyncV1StreamMessage {
      * A JSON string that represents an arbitrary, schema-less object that makes up the Stream
      * Message body. Can be up to 4 KiB in length.
      */
-    data: Record<string, unknown>;
+    data: unknown;
   };
 }

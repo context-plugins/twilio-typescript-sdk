@@ -69,13 +69,13 @@ Accessor: `client.api20100401ShortCode` · Source: `src/resources/api20100401-sh
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
 | `apiVersion` | `form` | `ApiVersion` | `string` | no |
 | `smsUrl` | `form` | `SmsUrl` | `string` | no |
-| `smsMethod` | `form` | `SmsMethod` | `SmsMethod14` | no |
+| `smsMethod` | `form` | `SmsMethod` | `SmsMethodUpdateShortCode` | no |
 | `smsFallbackUrl` | `form` | `SmsFallbackUrl` | `string` | no |
-| `smsFallbackMethod` | `form` | `SmsFallbackMethod` | `SmsFallbackMethod14` | no |
+| `smsFallbackMethod` | `form` | `SmsFallbackMethod` | `SmsFallbackMethodUpdateShortCode` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SmsMethod14` | `smsMethod14Schema` | `src/models/sms-method14.ts` |
-| `SmsFallbackMethod14` | `smsFallbackMethod14Schema` | `src/models/sms-fallback-method14.ts` |
+| `SmsMethodUpdateShortCode` | `smsMethodUpdateShortCodeSchema` | `src/models/sms-method-update-short-code.ts` |
+| `SmsFallbackMethodUpdateShortCode` | `smsFallbackMethodUpdateShortCodeSchema` | `src/models/sms-fallback-method-update-short-code.ts` |
 | `ApiV2010AccountShortCode` | `apiV2010AccountShortCodeSchema` | `src/models/api-v2010-account-short-code.ts` |
 

@@ -5,7 +5,10 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { flexV1PluginArchiveSchema, type FlexV1PluginArchive } from "../models/flex-v1-plugin-archive.js";
+import {
+  flexV1PluginArchiveInternalSchema,
+  type FlexV1PluginArchive,
+} from "../models/flex-v1-plugin-archive.js";
 import type { Servers } from "../servers.js";
 
 export class FlexV1PluginArchiveApi {
@@ -26,7 +29,7 @@ export class FlexV1PluginArchiveApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Plugins/{Sid}/Archive"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Plugins/{Sid}/Archive"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -37,7 +40,7 @@ export class FlexV1PluginArchiveApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1PluginArchiveSchema },
+        success: { kind: "json", schema: flexV1PluginArchiveInternalSchema },
         errorFactory: ApiError,
       },
       options,

@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listTaskQueuesStatisticsResponseSchema,
+  listTaskQueuesStatisticsResponseInternalSchema,
   type ListTaskQueuesStatisticsResponse,
 } from "../models/list-task-queues-statistics-response.js";
 import type { Servers } from "../servers.js";
@@ -28,7 +29,9 @@ export class TaskrouterV1TaskQueuesStatistics {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/TaskQueues/Statistics"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
+          "/v1/Workspaces/{WorkspaceSid}/TaskQueues/Statistics",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [
@@ -46,7 +49,7 @@ export class TaskrouterV1TaskQueuesStatistics {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listTaskQueuesStatisticsResponseSchema },
+        success: { kind: "json", schema: listTaskQueuesStatisticsResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -92,4 +95,20 @@ export namespace TaskrouterV1TaskQueuesStatistics {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listTaskQueuesStatisticsRequestSchema: Schema<ListTaskQueuesStatisticsRequest> = s.lazySchema(
+    () =>
+      s.object<ListTaskQueuesStatisticsRequest>({
+        workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        endDate: s.optional(s.dateTime()),
+        friendlyName: s.optional(s.string()),
+        minutes: s.optional(s.int()),
+        startDate: s.optional(s.dateTime()),
+        taskChannel: s.optional(s.string()),
+        splitByWaitTime: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+  );
 }

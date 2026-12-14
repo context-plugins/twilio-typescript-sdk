@@ -8,7 +8,7 @@ Accessor: `client.messagingV1ChannelSender` · Source: `src/resources/messaging-
 
 ### createChannelSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createChannelSender(request: MessagingV1ChannelSender.CreateChannelSenderRequest, options?: RequestOptions): ApiPromise<MessagingV1ServiceChannelSender, ApiError>`
 - **Wire**: `POST /v1/Services/{MessagingServiceSid}/ChannelSenders`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.messagingV1ChannelSender` · Source: `src/resources/messaging-
 
 ### deleteChannelSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteChannelSender(request: MessagingV1ChannelSender.DeleteChannelSenderRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{MessagingServiceSid}/ChannelSenders/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -48,7 +48,7 @@ Accessor: `client.messagingV1ChannelSender` · Source: `src/resources/messaging-
 
 ### fetchChannelSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchChannelSender(request: MessagingV1ChannelSender.FetchChannelSenderRequest, options?: RequestOptions): ApiPromise<MessagingV1ServiceChannelSender, ApiError>`
 - **Wire**: `GET /v1/Services/{MessagingServiceSid}/ChannelSenders/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -69,7 +69,7 @@ Accessor: `client.messagingV1ChannelSender` · Source: `src/resources/messaging-
 
 ### listChannelSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listChannelSender(request: MessagingV1ChannelSender.ListChannelSenderRequest, options?: RequestOptions): ApiPromise<ListChannelSenderResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{MessagingServiceSid}/ChannelSenders`
 - **Auth**: `accountSidAuthToken`

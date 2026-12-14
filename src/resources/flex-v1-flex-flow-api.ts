@@ -5,6 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   flexFlowEnumChannelTypeSchema,
   type FlexFlowEnumChannelType,
@@ -13,8 +14,11 @@ import {
   flexFlowEnumIntegrationTypeSchema,
   type FlexFlowEnumIntegrationType,
 } from "../models/flex-flow-enum-integration-type.js";
-import { flexV1FlexFlowSchema, type FlexV1FlexFlow } from "../models/flex-v1-flex-flow.js";
-import { listFlexFlowResponseSchema, type ListFlexFlowResponse } from "../models/list-flex-flow-response.js";
+import { flexV1FlexFlowInternalSchema, type FlexV1FlexFlow } from "../models/flex-v1-flex-flow.js";
+import {
+  listFlexFlowResponseInternalSchema,
+  type ListFlexFlowResponse,
+} from "../models/list-flex-flow-response.js";
 import type { Servers } from "../servers.js";
 
 export class FlexV1FlexFlowApi {
@@ -46,7 +50,7 @@ export class FlexV1FlexFlowApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/FlexFlows"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/FlexFlows"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -103,7 +107,7 @@ export class FlexV1FlexFlowApi {
         },
       },
       {
-        success: { kind: "json", schema: flexV1FlexFlowSchema },
+        success: { kind: "json", schema: flexV1FlexFlowInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -128,7 +132,7 @@ export class FlexV1FlexFlowApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default13("/v1/FlexFlows/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/FlexFlows/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -161,7 +165,7 @@ export class FlexV1FlexFlowApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/FlexFlows/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/FlexFlows/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -169,7 +173,7 @@ export class FlexV1FlexFlowApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1FlexFlowSchema },
+        success: { kind: "json", schema: flexV1FlexFlowInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -188,13 +192,13 @@ export class FlexV1FlexFlowApi {
    * could not be obtained
    */
   listFlexFlow(
-    request: FlexV1FlexFlowApi.ListFlexFlowRequest,
+    request: FlexV1FlexFlowApi.ListFlexFlowRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListFlexFlowResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/FlexFlows"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/FlexFlows"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -207,7 +211,7 @@ export class FlexV1FlexFlowApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listFlexFlowResponseSchema },
+        success: { kind: "json", schema: listFlexFlowResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -232,7 +236,7 @@ export class FlexV1FlexFlowApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/FlexFlows/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/FlexFlows/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -293,7 +297,7 @@ export class FlexV1FlexFlowApi {
         },
       },
       {
-        success: { kind: "json", schema: flexV1FlexFlowSchema },
+        success: { kind: "json", schema: flexV1FlexFlowInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -375,15 +379,55 @@ export namespace FlexV1FlexFlowApi {
     integrationRetryCount?: number;
   };
 
+  export const createFlexFlowRequestSchema: Schema<CreateFlexFlowRequest> = s.lazySchema(() =>
+    s.object<CreateFlexFlowRequest>({
+      friendlyName: s.string(),
+      chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      channelType: flexFlowEnumChannelTypeSchema,
+      contactIdentity: s.optional(s.string()),
+      enabled: s.optional(s.boolean()),
+      integrationType: s.optional(s.lazy(() => flexFlowEnumIntegrationTypeSchema)),
+      integrationFlowSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      ),
+      integrationUrl: s.optional(s.string().check(s.url())),
+      integrationWorkspaceSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      ),
+      integrationWorkflowSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WW[0-9a-fA-F]{32}$")),
+      ),
+      integrationChannel: s.optional(s.string()),
+      integrationTimeout: s.optional(s.int()),
+      integrationPriority: s.optional(s.int()),
+      integrationCreationOnMessage: s.optional(s.boolean()),
+      longLived: s.optional(s.boolean()),
+      janitorEnabled: s.optional(s.boolean()),
+      integrationRetryCount: s.optional(s.int()),
+    }),
+  );
+
   export type DeleteFlexFlowRequest = {
     /** The SID of the Flex Flow resource to delete. */
     sid: string;
   };
 
+  export const deleteFlexFlowRequestSchema: Schema<DeleteFlexFlowRequest> = s.lazySchema(() =>
+    s.object<DeleteFlexFlowRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FO[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchFlexFlowRequest = {
     /** The SID of the Flex Flow resource to fetch. */
     sid: string;
   };
+
+  export const fetchFlexFlowRequestSchema: Schema<FetchFlexFlowRequest> = s.lazySchema(() =>
+    s.object<FetchFlexFlowRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FO[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListFlexFlowRequest = {
     /** The `friendly_name` of the Flex Flow resources to read. */
@@ -397,6 +441,15 @@ export namespace FlexV1FlexFlowApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listFlexFlowRequestSchema: Schema<ListFlexFlowRequest> = s.lazySchema(() =>
+    s.object<ListFlexFlowRequest>({
+      friendlyName: s.optional(s.string()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateFlexFlowRequest = {
     /** The SID of the Flex Flow resource to update. */
@@ -472,4 +525,35 @@ export namespace FlexV1FlexFlowApi {
      */
     integrationRetryCount?: number;
   };
+
+  export const updateFlexFlowRequestSchema: Schema<UpdateFlexFlowRequest> = s.lazySchema(() =>
+    s.object<UpdateFlexFlowRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FO[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      chatServiceSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      ),
+      channelType: s.optional(s.lazy(() => flexFlowEnumChannelTypeSchema)),
+      contactIdentity: s.optional(s.string()),
+      enabled: s.optional(s.boolean()),
+      integrationType: s.optional(s.lazy(() => flexFlowEnumIntegrationTypeSchema)),
+      integrationFlowSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      ),
+      integrationUrl: s.optional(s.string().check(s.url())),
+      integrationWorkspaceSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      ),
+      integrationWorkflowSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WW[0-9a-fA-F]{32}$")),
+      ),
+      integrationChannel: s.optional(s.string()),
+      integrationTimeout: s.optional(s.int()),
+      integrationPriority: s.optional(s.int()),
+      integrationCreationOnMessage: s.optional(s.boolean()),
+      longLived: s.optional(s.boolean()),
+      janitorEnabled: s.optional(s.boolean()),
+      integrationRetryCount: s.optional(s.int()),
+    }),
+  );
 }

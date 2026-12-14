@@ -8,7 +8,7 @@ Accessor: `client.messagingV1DestinationAlphaSender` · Source: `src/resources/m
 
 ### createDestinationAlphaSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createDestinationAlphaSender(request: MessagingV1DestinationAlphaSender.CreateDestinationAlphaSenderRequest, options?: RequestOptions): ApiPromise<MessagingV1ServiceDestinationAlphaSender, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/DestinationAlphaSenders`
 - **Auth**: `accountSidAuthToken`
@@ -31,7 +31,7 @@ Accessor: `client.messagingV1DestinationAlphaSender` · Source: `src/resources/m
 
 ### deleteDestinationAlphaSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteDestinationAlphaSender(request: MessagingV1DestinationAlphaSender.DeleteDestinationAlphaSenderRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/DestinationAlphaSenders/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -49,7 +49,7 @@ Accessor: `client.messagingV1DestinationAlphaSender` · Source: `src/resources/m
 
 ### fetchDestinationAlphaSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchDestinationAlphaSender(request: MessagingV1DestinationAlphaSender.FetchDestinationAlphaSenderRequest, options?: RequestOptions): ApiPromise<MessagingV1ServiceDestinationAlphaSender, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/DestinationAlphaSenders/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -70,7 +70,7 @@ Accessor: `client.messagingV1DestinationAlphaSender` · Source: `src/resources/m
 
 ### listDestinationAlphaSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listDestinationAlphaSender(request: MessagingV1DestinationAlphaSender.ListDestinationAlphaSenderRequest, options?: RequestOptions): ApiPromise<ListDestinationAlphaSenderResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/DestinationAlphaSenders`
 - **Auth**: `accountSidAuthToken`

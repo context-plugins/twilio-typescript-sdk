@@ -1,10 +1,13 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { amdStatusCallbackMethodSchema, type AmdStatusCallbackMethod } from "./amd-status-callback-method.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   compositionHookEnumFormatSchema,
   type CompositionHookEnumFormat,
 } from "./composition-hook-enum-format.js";
+import {
+  statusCallbackMethodVideoV1CompositionHookSchema,
+  type StatusCallbackMethodVideoV1CompositionHook,
+} from "./status-callback-method-video-v1-composition-hook.js";
 
 export type VideoV1CompositionHook = {
   /**
@@ -60,7 +63,7 @@ export type VideoV1CompositionHook = {
    * for more information. Please, be aware that either video_layout or audio_sources have to be
    * provided to get a valid creation request
    */
-  videoLayout?: Record<string, unknown> | null;
+  videoLayout?: unknown;
   /**
    * The dimensions of the video image in pixels expressed as columns (width) and rows (height). The
    * string's format is `{width}x{height}`, such as `640x480`.
@@ -90,12 +93,14 @@ export type VideoV1CompositionHook = {
    * The HTTP method we should use to call `status_callback`. Can be `POST` or `GET` and defaults to
    * `POST`.
    */
-  statusCallbackMethod?: AmdStatusCallbackMethod | null;
+  statusCallbackMethod?: StatusCallbackMethodVideoV1CompositionHook | null;
   /** The absolute URL of the resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const videoV1CompositionHookSchema: Schema<VideoV1CompositionHook> = s.object<VideoV1CompositionHook>({
+const videoV1CompositionHookProperties: s.Shape<VideoV1CompositionHook> = {
   accountSid: s.optionalNullable(s.string()),
   friendlyName: s.optionalNullable(s.string()),
   enabled: s.optionalNullable(s.boolean()),
@@ -104,12 +109,12 @@ export const videoV1CompositionHookSchema: Schema<VideoV1CompositionHook> = s.ob
   sid: s.optionalNullable(s.string()),
   audioSources: s.optionalNullable(s.array(s.string())),
   audioSourcesExcluded: s.optionalNullable(s.array(s.string())),
-  videoLayout: s.optionalNullable(s.record(s.string(), s.unknown())),
+  videoLayout: s.optional(s.unknown()),
   resolution: s.optionalNullable(s.string()),
   trim: s.optionalNullable(s.boolean()),
   format: s.optional(s.lazy(() => compositionHookEnumFormatSchema)),
   statusCallback: s.optionalNullable(s.string()),
-  statusCallbackMethod: s.optionalNullable(s.lazy(() => amdStatusCallbackMethodSchema)),
+  statusCallbackMethod: s.optionalNullable(s.lazy(() => statusCallbackMethodVideoV1CompositionHookSchema)),
   url: s.optionalNullable(s.string()),
   _keysMap: {
     accountSid: "account_sid",
@@ -122,4 +127,24 @@ export const videoV1CompositionHookSchema: Schema<VideoV1CompositionHook> = s.ob
     statusCallback: "status_callback",
     statusCallbackMethod: "status_callback_method",
   },
-});
+};
+
+export const videoV1CompositionHookInternalSchema: Schema<VideoV1CompositionHook> =
+  s.object<VideoV1CompositionHook>(videoV1CompositionHookProperties, { additionalProperties: s.json() });
+
+export const videoV1CompositionHookSchema: Schema<VideoV1CompositionHook> = s.lazySchema(() =>
+  s.object<VideoV1CompositionHook>(
+    {
+      ...videoV1CompositionHookProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HK[0-9a-fA-F]{32}$")),
+      ),
+      statusCallback: s.optionalNullable(s.string().check(s.url())),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

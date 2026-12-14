@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ApiV2010AccountSipSipIpAccessControlList = {
   /** A 34 character string that uniquely identifies this resource. */
@@ -25,10 +25,12 @@ export type ApiV2010AccountSipSipIpAccessControlList = {
   subresourceUris?: Record<string, unknown> | null;
   /** The URI for this resource, relative to `https://api.twilio.com` */
   uri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountSipSipIpAccessControlListSchema: Schema<ApiV2010AccountSipSipIpAccessControlList> =
-  s.object<ApiV2010AccountSipSipIpAccessControlList>({
+const apiV2010AccountSipSipIpAccessControlListProperties: s.Shape<ApiV2010AccountSipSipIpAccessControlList> =
+  {
     sid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
     friendlyName: s.optionalNullable(s.string()),
@@ -43,4 +45,25 @@ export const apiV2010AccountSipSipIpAccessControlListSchema: Schema<ApiV2010Acco
       dateUpdated: "date_updated",
       subresourceUris: "subresource_uris",
     },
+  };
+
+export const apiV2010AccountSipSipIpAccessControlListInternalSchema: Schema<ApiV2010AccountSipSipIpAccessControlList> =
+  s.object<ApiV2010AccountSipSipIpAccessControlList>(apiV2010AccountSipSipIpAccessControlListProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountSipSipIpAccessControlListSchema: Schema<ApiV2010AccountSipSipIpAccessControlList> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountSipSipIpAccessControlList>(
+      {
+        ...apiV2010AccountSipSipIpAccessControlListProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

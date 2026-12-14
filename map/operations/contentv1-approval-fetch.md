@@ -8,7 +8,7 @@ Accessor: `client.contentv1ApprovalFetch` · Source: `src/resources/contentv1-ap
 
 ### fetchApprovalFetch
 
-- **Server**: `default2` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioContent` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchApprovalFetch(request: Contentv1ApprovalFetch.FetchApprovalFetchRequest, options?: RequestOptions): ApiPromise<ContentV1ContentApprovalFetch, ApiError>`
 - **Wire**: `GET /v1/Content/{Sid}/ApprovalRequests`
 - **Auth**: `accountSidAuthToken`

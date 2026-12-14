@@ -5,9 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { listWebhookResponseSchema, type ListWebhookResponse } from "../models/list-webhook-response.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  verifyV2ServiceWebhookSchema,
+  listWebhookResponseInternalSchema,
+  type ListWebhookResponse,
+} from "../models/list-webhook-response.js";
+import {
+  verifyV2ServiceWebhookInternalSchema,
   type VerifyV2ServiceWebhook,
 } from "../models/verify-v2-service-webhook.js";
 import { webhookEnumStatusSchema, type WebhookEnumStatus } from "../models/webhook-enum-status.js";
@@ -46,7 +50,7 @@ export class VerifyV2Webhook {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Webhooks"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Webhooks"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -71,7 +75,7 @@ export class VerifyV2Webhook {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceWebhookSchema },
+        success: { kind: "json", schema: verifyV2ServiceWebhookInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -99,7 +103,7 @@ export class VerifyV2Webhook {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -138,7 +142,7 @@ export class VerifyV2Webhook {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -149,7 +153,7 @@ export class VerifyV2Webhook {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceWebhookSchema },
+        success: { kind: "json", schema: verifyV2ServiceWebhookInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -177,7 +181,7 @@ export class VerifyV2Webhook {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Webhooks"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Webhooks"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [
@@ -189,7 +193,7 @@ export class VerifyV2Webhook {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listWebhookResponseSchema },
+        success: { kind: "json", schema: listWebhookResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -203,7 +207,7 @@ export class VerifyV2Webhook {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -231,7 +235,7 @@ export class VerifyV2Webhook {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceWebhookSchema },
+        success: { kind: "json", schema: verifyV2ServiceWebhookInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -263,6 +267,17 @@ export namespace VerifyV2Webhook {
     version?: WebhookEnumVersion;
   };
 
+  export const createWebhookRequestSchema: Schema<CreateWebhookRequest> = s.lazySchema(() =>
+    s.object<CreateWebhookRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      friendlyName: s.string(),
+      eventTypes: s.array(s.string()),
+      webhookUrl: s.string(),
+      status: s.optional(s.lazy(() => webhookEnumStatusSchema)),
+      version: s.optional(s.lazy(() => webhookEnumVersionSchema)),
+    }),
+  );
+
   export type DeleteWebhookRequest = {
     /** The unique SID identifier of the Service. */
     serviceSid: string;
@@ -270,12 +285,26 @@ export namespace VerifyV2Webhook {
     sid: string;
   };
 
+  export const deleteWebhookRequestSchema: Schema<DeleteWebhookRequest> = s.lazySchema(() =>
+    s.object<DeleteWebhookRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YW[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchWebhookRequest = {
     /** The unique SID identifier of the Service. */
     serviceSid: string;
     /** The Twilio-provided string that uniquely identifies the Webhook resource to fetch. */
     sid: string;
   };
+
+  export const fetchWebhookRequestSchema: Schema<FetchWebhookRequest> = s.lazySchema(() =>
+    s.object<FetchWebhookRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YW[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListWebhookRequest = {
     /** The unique SID identifier of the Service. */
@@ -289,6 +318,15 @@ export namespace VerifyV2Webhook {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listWebhookRequestSchema: Schema<ListWebhookRequest> = s.lazySchema(() =>
+    s.object<ListWebhookRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateWebhookRequest = {
     /** The unique SID identifier of the Service. */
@@ -314,4 +352,16 @@ export namespace VerifyV2Webhook {
      */
     version?: WebhookEnumVersion;
   };
+
+  export const updateWebhookRequestSchema: Schema<UpdateWebhookRequest> = s.lazySchema(() =>
+    s.object<UpdateWebhookRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YW[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      eventTypes: s.optional(s.array(s.string())),
+      webhookUrl: s.optional(s.string()),
+      status: s.optional(s.lazy(() => webhookEnumStatusSchema)),
+      version: s.optional(s.lazy(() => webhookEnumVersionSchema)),
+    }),
+  );
 }

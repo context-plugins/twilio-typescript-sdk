@@ -8,7 +8,7 @@ Accessor: `client.conversationsV1Webhook` · Source: `src/resources/conversation
 
 ### createConversationScopedWebhook
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createConversationScopedWebhook(request: ConversationsV1Webhook.CreateConversationScopedWebhookRequest, options?: RequestOptions): ApiPromise<ConversationsV1ConversationConversationScopedWebhook, ApiError>`
 - **Wire**: `POST /v1/Conversations/{ConversationSid}/Webhooks`
 - **Auth**: `accountSidAuthToken`
@@ -38,7 +38,7 @@ Accessor: `client.conversationsV1Webhook` · Source: `src/resources/conversation
 
 ### createServiceConversationScopedWebhook
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createServiceConversationScopedWebhook(request: ConversationsV1Webhook.CreateServiceConversationScopedWebhookRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceConversationServiceConversationScopedWebhook, ApiError>`
 - **Wire**: `POST /v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Webhooks`
 - **Auth**: `accountSidAuthToken`
@@ -69,7 +69,7 @@ Accessor: `client.conversationsV1Webhook` · Source: `src/resources/conversation
 
 ### deleteConversationScopedWebhook
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteConversationScopedWebhook(request: ConversationsV1Webhook.DeleteConversationScopedWebhookRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Conversations/{ConversationSid}/Webhooks/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -87,7 +87,7 @@ Accessor: `client.conversationsV1Webhook` · Source: `src/resources/conversation
 
 ### deleteServiceConversationScopedWebhook
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteServiceConversationScopedWebhook(request: ConversationsV1Webhook.DeleteServiceConversationScopedWebhookRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Webhooks/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -106,7 +106,7 @@ Accessor: `client.conversationsV1Webhook` · Source: `src/resources/conversation
 
 ### fetchConfigurationWebhook
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchConfigurationWebhook(options?: RequestOptions): ApiPromise<ConversationsV1ConfigurationConfigurationWebhook, ApiError>`
 - **Wire**: `GET /v1/Configuration/Webhooks`
 - **Auth**: `accountSidAuthToken`
@@ -120,7 +120,7 @@ Accessor: `client.conversationsV1Webhook` · Source: `src/resources/conversation
 
 ### fetchConversationScopedWebhook
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchConversationScopedWebhook(request: ConversationsV1Webhook.FetchConversationScopedWebhookRequest, options?: RequestOptions): ApiPromise<ConversationsV1ConversationConversationScopedWebhook, ApiError>`
 - **Wire**: `GET /v1/Conversations/{ConversationSid}/Webhooks/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -141,7 +141,7 @@ Accessor: `client.conversationsV1Webhook` · Source: `src/resources/conversation
 
 ### fetchServiceConversationScopedWebhook
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchServiceConversationScopedWebhook(request: ConversationsV1Webhook.FetchServiceConversationScopedWebhookRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceConversationServiceConversationScopedWebhook, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Webhooks/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -163,7 +163,7 @@ Accessor: `client.conversationsV1Webhook` · Source: `src/resources/conversation
 
 ### fetchServiceWebhookConfiguration
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchServiceWebhookConfiguration(request: ConversationsV1Webhook.FetchServiceWebhookConfigurationRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceConfigurationServiceWebhookConfiguration, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Configuration/Webhooks`
 - **Auth**: `accountSidAuthToken`
@@ -183,7 +183,7 @@ Accessor: `client.conversationsV1Webhook` · Source: `src/resources/conversation
 
 ### listConversationScopedWebhook
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listConversationScopedWebhook(request: ConversationsV1Webhook.ListConversationScopedWebhookRequest, options?: RequestOptions): ApiPromise<ListConversationScopedWebhookResponse, ApiError>`
 - **Wire**: `GET /v1/Conversations/{ConversationSid}/Webhooks`
 - **Auth**: `accountSidAuthToken`
@@ -206,7 +206,7 @@ Accessor: `client.conversationsV1Webhook` · Source: `src/resources/conversation
 
 ### listServiceConversationScopedWebhook
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listServiceConversationScopedWebhook(request: ConversationsV1Webhook.ListServiceConversationScopedWebhookRequest, options?: RequestOptions): ApiPromise<ListServiceConversationScopedWebhookResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Webhooks`
 - **Auth**: `accountSidAuthToken`
@@ -230,8 +230,8 @@ Accessor: `client.conversationsV1Webhook` · Source: `src/resources/conversation
 
 ### updateConfigurationWebhook
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `updateConfigurationWebhook(request: ConversationsV1Webhook.UpdateConfigurationWebhookRequest, options?: RequestOptions): ApiPromise<ConversationsV1ConfigurationConfigurationWebhook, ApiError>`
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `updateConfigurationWebhook(request?: ConversationsV1Webhook.UpdateConfigurationWebhookRequest, options?: RequestOptions): ApiPromise<ConversationsV1ConfigurationConfigurationWebhook, ApiError>`
 - **Wire**: `POST /v1/Configuration/Webhooks`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/x-www-form-urlencoded;charset=UTF-8` — every field marked `form`
@@ -256,7 +256,7 @@ Accessor: `client.conversationsV1Webhook` · Source: `src/resources/conversation
 
 ### updateConversationScopedWebhook
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateConversationScopedWebhook(request: ConversationsV1Webhook.UpdateConversationScopedWebhookRequest, options?: RequestOptions): ApiPromise<ConversationsV1ConversationConversationScopedWebhook, ApiError>`
 - **Wire**: `POST /v1/Conversations/{ConversationSid}/Webhooks/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -284,7 +284,7 @@ Accessor: `client.conversationsV1Webhook` · Source: `src/resources/conversation
 
 ### updateServiceConversationScopedWebhook
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateServiceConversationScopedWebhook(request: ConversationsV1Webhook.UpdateServiceConversationScopedWebhookRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceConversationServiceConversationScopedWebhook, ApiError>`
 - **Wire**: `POST /v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Webhooks/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -313,7 +313,7 @@ Accessor: `client.conversationsV1Webhook` · Source: `src/resources/conversation
 
 ### updateServiceWebhookConfiguration
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateServiceWebhookConfiguration(request: ConversationsV1Webhook.UpdateServiceWebhookConfigurationRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceConfigurationServiceWebhookConfiguration, ApiError>`
 - **Wire**: `POST /v1/Services/{ChatServiceSid}/Configuration/Webhooks`
 - **Auth**: `accountSidAuthToken`

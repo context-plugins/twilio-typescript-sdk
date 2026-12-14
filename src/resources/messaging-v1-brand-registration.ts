@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listBrandRegistrationsResponseSchema,
+  listBrandRegistrationsResponseInternalSchema,
   type ListBrandRegistrationsResponse,
 } from "../models/list-brand-registrations-response.js";
 import {
-  messagingV1BrandRegistrationsSchema,
+  messagingV1BrandRegistrationsInternalSchema,
   type MessagingV1BrandRegistrations,
 } from "../models/messaging-v1-brand-registrations.js";
 import type { Servers } from "../servers.js";
@@ -44,7 +45,7 @@ export class MessagingV1BrandRegistration {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/a2p/BrandRegistrations"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/a2p/BrandRegistrations"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -65,7 +66,7 @@ export class MessagingV1BrandRegistration {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1BrandRegistrationsSchema },
+        success: { kind: "json", schema: messagingV1BrandRegistrationsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -90,7 +91,7 @@ export class MessagingV1BrandRegistration {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/a2p/BrandRegistrations/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/a2p/BrandRegistrations/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -98,7 +99,7 @@ export class MessagingV1BrandRegistration {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1BrandRegistrationsSchema },
+        success: { kind: "json", schema: messagingV1BrandRegistrationsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -117,13 +118,13 @@ export class MessagingV1BrandRegistration {
    * could not be obtained
    */
   listBrandRegistrations(
-    request: MessagingV1BrandRegistration.ListBrandRegistrationsRequest,
+    request: MessagingV1BrandRegistration.ListBrandRegistrationsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListBrandRegistrationsResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/a2p/BrandRegistrations"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/a2p/BrandRegistrations"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -135,7 +136,7 @@ export class MessagingV1BrandRegistration {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listBrandRegistrationsResponseSchema },
+        success: { kind: "json", schema: listBrandRegistrationsResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -160,7 +161,7 @@ export class MessagingV1BrandRegistration {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/a2p/BrandRegistrations/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/a2p/BrandRegistrations/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -168,7 +169,7 @@ export class MessagingV1BrandRegistration {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1BrandRegistrationsSchema },
+        success: { kind: "json", schema: messagingV1BrandRegistrationsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -198,10 +199,32 @@ export namespace MessagingV1BrandRegistration {
     skipAutomaticSecVet?: boolean;
   };
 
+  export const createBrandRegistrationsRequestSchema: Schema<CreateBrandRegistrationsRequest> = s.lazySchema(
+    () =>
+      s.object<CreateBrandRegistrationsRequest>({
+        customerProfileBundleSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        a2PProfileBundleSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        brandType: s.optional(s.string()),
+        mock: s.optional(s.boolean()),
+        skipAutomaticSecVet: s.optional(s.boolean()),
+      }),
+  );
+
   export type FetchBrandRegistrationsRequest = {
     /** The SID of the Brand Registration resource to fetch. */
     sid: string;
   };
+
+  export const fetchBrandRegistrationsRequestSchema: Schema<FetchBrandRegistrationsRequest> = s.lazySchema(
+    () =>
+      s.object<FetchBrandRegistrationsRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BN[0-9a-fA-F]{32}$")),
+      }),
+  );
 
   export type ListBrandRegistrationsRequest = {
     /**
@@ -214,8 +237,23 @@ export namespace MessagingV1BrandRegistration {
     pageToken?: string;
   };
 
+  export const listBrandRegistrationsRequestSchema: Schema<ListBrandRegistrationsRequest> = s.lazySchema(() =>
+    s.object<ListBrandRegistrationsRequest>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateBrandRegistrationsRequest = {
     /** The SID of the Brand Registration resource to update. */
     sid: string;
   };
+
+  export const updateBrandRegistrationsRequestSchema: Schema<UpdateBrandRegistrationsRequest> = s.lazySchema(
+    () =>
+      s.object<UpdateBrandRegistrationsRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BN[0-9a-fA-F]{32}$")),
+      }),
+  );
 }

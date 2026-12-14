@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ReportFilter = {
   /**
@@ -9,9 +9,14 @@ export type ReportFilter = {
   key?: string;
   /** List of supported filter values for the field name */
   values?: string[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const reportFilterSchema: Schema<ReportFilter> = s.object<ReportFilter>({
-  key: s.optional(s.string()),
-  values: s.optional(s.array(s.string())),
-});
+export const reportFilterSchema: Schema<ReportFilter> = s.object<ReportFilter>(
+  {
+    key: s.optional(s.string()),
+    values: s.optional(s.array(s.string())),
+  },
+  { additionalProperties: s.json() },
+);

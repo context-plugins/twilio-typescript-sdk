@@ -5,8 +5,15 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { listSyncMapResponseSchema, type ListSyncMapResponse } from "../models/list-sync-map-response.js";
-import { syncV1ServiceSyncMapSchema, type SyncV1ServiceSyncMap } from "../models/sync-v1-service-sync-map.js";
+import type { Schema } from "../core/validation/schema.js";
+import {
+  listSyncMapResponseInternalSchema,
+  type ListSyncMapResponse,
+} from "../models/list-sync-map-response.js";
+import {
+  syncV1ServiceSyncMapInternalSchema,
+  type SyncV1ServiceSyncMap,
+} from "../models/sync-v1-service-sync-map.js";
 import type { Servers } from "../servers.js";
 
 export class SyncV1SyncMap {
@@ -38,7 +45,7 @@ export class SyncV1SyncMap {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Maps"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Maps"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -53,7 +60,7 @@ export class SyncV1SyncMap {
         },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSyncMapSchema },
+        success: { kind: "json", schema: syncV1ServiceSyncMapInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -78,7 +85,7 @@ export class SyncV1SyncMap {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Maps/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Maps/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -114,7 +121,7 @@ export class SyncV1SyncMap {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Maps/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Maps/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -125,7 +132,7 @@ export class SyncV1SyncMap {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSyncMapSchema },
+        success: { kind: "json", schema: syncV1ServiceSyncMapInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -150,7 +157,7 @@ export class SyncV1SyncMap {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Maps"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Maps"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [
@@ -162,7 +169,7 @@ export class SyncV1SyncMap {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSyncMapResponseSchema },
+        success: { kind: "json", schema: listSyncMapResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -187,7 +194,7 @@ export class SyncV1SyncMap {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Maps/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Maps/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -204,7 +211,7 @@ export class SyncV1SyncMap {
         },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSyncMapSchema },
+        success: { kind: "json", schema: syncV1ServiceSyncMapInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -272,6 +279,15 @@ export namespace SyncV1SyncMap {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listSyncMapRequestSchema: Schema<ListSyncMapRequest> = s.lazySchema(() =>
+    s.object<ListSyncMapRequest>({
+      serviceSid: s.string(),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(100))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateSyncMapRequest = {
     /**

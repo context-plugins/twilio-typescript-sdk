@@ -1,22 +1,37 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  accountsCallsRecordingsSidJson201041408Error1Schema,
-  type AccountsCallsRecordingsSidJson201041408Error1,
-} from "../models/accounts-calls-recordings-sid-json201041408-error1.js";
-import {
+  numbersV1CreateEmbeddedSessionRequestInternalSchema,
   numbersV1CreateEmbeddedSessionRequestSchema,
   type NumbersV1CreateEmbeddedSessionRequest,
 } from "../models/numbers-v1-create-embedded-session-request.js";
 import {
-  numbersV1CreateEmbeddedSessionResponseSchema,
+  numbersV1CreateEmbeddedSessionResponseInternalSchema,
   type NumbersV1CreateEmbeddedSessionResponse,
 } from "../models/numbers-v1-create-embedded-session-response.js";
+import {
+  v1SenderIdRegistrationsEmbeddedSessions400ErrorCreateSenderIdRegistrationEmbeddedSessionSchema,
+  type V1SenderIdRegistrationsEmbeddedSessions400ErrorCreateSenderIdRegistrationEmbeddedSession,
+} from "../models/v1-sender-id-registrations-embedded-sessions400-error-create-sender-id-registration-embedded-session.js";
+import {
+  v1SenderIdRegistrationsEmbeddedSessions404ErrorCreateSenderIdRegistrationEmbeddedSessionSchema,
+  type V1SenderIdRegistrationsEmbeddedSessions404ErrorCreateSenderIdRegistrationEmbeddedSession,
+} from "../models/v1-sender-id-registrations-embedded-sessions404-error-create-sender-id-registration-embedded-session.js";
+import {
+  v1SenderIdRegistrationsEmbeddedSessions409ErrorCreateSenderIdRegistrationEmbeddedSessionSchema,
+  type V1SenderIdRegistrationsEmbeddedSessions409ErrorCreateSenderIdRegistrationEmbeddedSession,
+} from "../models/v1-sender-id-registrations-embedded-sessions409-error-create-sender-id-registration-embedded-session.js";
+import {
+  v1SenderIdRegistrationsEmbeddedSessions500ErrorCreateSenderIdRegistrationEmbeddedSessionSchema,
+  type V1SenderIdRegistrationsEmbeddedSessions500ErrorCreateSenderIdRegistrationEmbeddedSession,
+} from "../models/v1-sender-id-registrations-embedded-sessions500-error-create-sender-id-registration-embedded-session.js";
 import type { Servers } from "../servers.js";
 
 export class NumbersV1SenderIdRegistrationEmbeddedSession {
@@ -58,15 +73,21 @@ export class NumbersV1SenderIdRegistrationEmbeddedSession {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v1/SenderIdRegistrations/{BundleSid}/EmbeddedSessions"),
+        urlTemplate: this.#servers.defaultTwilioNumbers(
+          "/v1/SenderIdRegistrations/{BundleSid}/EmbeddedSessions",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "BundleSid", value: request.bundleSid, schema: s.string() }],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: numbersV1CreateEmbeddedSessionRequestSchema },
+        body: {
+          kind: "json",
+          value: request.body,
+          schema: numbersV1CreateEmbeddedSessionRequestInternalSchema,
+        },
       },
       {
-        success: { kind: "json", schema: numbersV1CreateEmbeddedSessionResponseSchema },
+        success: { kind: "json", schema: numbersV1CreateEmbeddedSessionResponseInternalSchema },
         errorFactory:
           NumbersV1SenderIdRegistrationEmbeddedSession.CreateSenderIdRegistrationEmbeddedSessionError,
       },
@@ -82,46 +103,70 @@ export namespace NumbersV1SenderIdRegistrationEmbeddedSession {
     body: NumbersV1CreateEmbeddedSessionRequest;
   };
 
+  export const createSenderIdRegistrationEmbeddedSessionRequestSchema: Schema<CreateSenderIdRegistrationEmbeddedSessionRequest> =
+    s.lazySchema(() =>
+      s.object<CreateSenderIdRegistrationEmbeddedSessionRequest>({
+        bundleSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        body: numbersV1CreateEmbeddedSessionRequestSchema,
+      }),
+    );
+
   export class CreateSenderIdRegistrationEmbeddedSessionError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
+          "v1SenderIdRegistrationsEmbeddedSessions400ErrorCreateSenderIdRegistrationEmbeddedSession",
+          V1SenderIdRegistrationsEmbeddedSessions400ErrorCreateSenderIdRegistrationEmbeddedSession
         >
       | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
+          "v1SenderIdRegistrationsEmbeddedSessions404ErrorCreateSenderIdRegistrationEmbeddedSession",
+          V1SenderIdRegistrationsEmbeddedSessions404ErrorCreateSenderIdRegistrationEmbeddedSession
         >
       | Declared<
-          "accountsCallsRecordingsSidJson201041408Error13",
-          AccountsCallsRecordingsSidJson201041408Error1
+          "v1SenderIdRegistrationsEmbeddedSessions409ErrorCreateSenderIdRegistrationEmbeddedSession",
+          V1SenderIdRegistrationsEmbeddedSessions409ErrorCreateSenderIdRegistrationEmbeddedSession
         >
       | Declared<
-          "accountsCallsRecordingsSidJson201041408Error14",
-          AccountsCallsRecordingsSidJson201041408Error1
+          "v1SenderIdRegistrationsEmbeddedSessions500ErrorCreateSenderIdRegistrationEmbeddedSession",
+          V1SenderIdRegistrationsEmbeddedSessions500ErrorCreateSenderIdRegistrationEmbeddedSession
         >
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateSenderIdRegistrationEmbeddedSessionError> = [
       {
         on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v1SenderIdRegistrationsEmbeddedSessions400ErrorCreateSenderIdRegistrationEmbeddedSession",
+        decode: {
+          kind: "json",
+          schema:
+            v1SenderIdRegistrationsEmbeddedSessions400ErrorCreateSenderIdRegistrationEmbeddedSessionSchema,
+        },
       },
       {
         on: 404,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v1SenderIdRegistrationsEmbeddedSessions404ErrorCreateSenderIdRegistrationEmbeddedSession",
+        decode: {
+          kind: "json",
+          schema:
+            v1SenderIdRegistrationsEmbeddedSessions404ErrorCreateSenderIdRegistrationEmbeddedSessionSchema,
+        },
       },
       {
         on: 409,
-        kind: "accountsCallsRecordingsSidJson201041408Error13",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v1SenderIdRegistrationsEmbeddedSessions409ErrorCreateSenderIdRegistrationEmbeddedSession",
+        decode: {
+          kind: "json",
+          schema:
+            v1SenderIdRegistrationsEmbeddedSessions409ErrorCreateSenderIdRegistrationEmbeddedSessionSchema,
+        },
       },
       {
         on: 500,
-        kind: "accountsCallsRecordingsSidJson201041408Error14",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v1SenderIdRegistrationsEmbeddedSessions500ErrorCreateSenderIdRegistrationEmbeddedSession",
+        decode: {
+          kind: "json",
+          schema:
+            v1SenderIdRegistrationsEmbeddedSessions500ErrorCreateSenderIdRegistrationEmbeddedSessionSchema,
+        },
       },
     ];
   }

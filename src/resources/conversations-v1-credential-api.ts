@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  conversationsV1CredentialSchema,
+  conversationsV1CredentialInternalSchema,
   type ConversationsV1Credential,
 } from "../models/conversations-v1-credential.js";
 import {
@@ -14,7 +15,7 @@ import {
   type CredentialEnumPushType,
 } from "../models/credential-enum-push-type.js";
 import {
-  listCredentialResponseSchema,
+  listCredentialResponseInternalSchema,
   type ListCredentialResponse,
 } from "../models/list-credential-response.js";
 import type { Servers } from "../servers.js";
@@ -51,7 +52,7 @@ export class ConversationsV1CredentialApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Credentials"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Credentials"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -70,7 +71,7 @@ export class ConversationsV1CredentialApi {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1CredentialSchema },
+        success: { kind: "json", schema: conversationsV1CredentialInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -98,7 +99,7 @@ export class ConversationsV1CredentialApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default7("/v1/Credentials/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Credentials/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -134,7 +135,7 @@ export class ConversationsV1CredentialApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Credentials/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Credentials/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -142,7 +143,7 @@ export class ConversationsV1CredentialApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: conversationsV1CredentialSchema },
+        success: { kind: "json", schema: conversationsV1CredentialInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -164,13 +165,13 @@ export class ConversationsV1CredentialApi {
    * could not be obtained
    */
   listCredential(
-    request: ConversationsV1CredentialApi.ListCredentialRequest,
+    request: ConversationsV1CredentialApi.ListCredentialRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListCredentialResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Credentials"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Credentials"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -182,7 +183,7 @@ export class ConversationsV1CredentialApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listCredentialResponseSchema },
+        success: { kind: "json", schema: listCredentialResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -210,7 +211,7 @@ export class ConversationsV1CredentialApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Credentials/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Credentials/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -233,7 +234,7 @@ export class ConversationsV1CredentialApi {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1CredentialSchema },
+        success: { kind: "json", schema: conversationsV1CredentialInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -285,10 +286,22 @@ export namespace ConversationsV1CredentialApi {
     sid: string;
   };
 
+  export const deleteCredentialRequestSchema: Schema<DeleteCredentialRequest> = s.lazySchema(() =>
+    s.object<DeleteCredentialRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchCredentialRequest = {
     /** A 34 character string that uniquely identifies this resource. */
     sid: string;
   };
+
+  export const fetchCredentialRequestSchema: Schema<FetchCredentialRequest> = s.lazySchema(() =>
+    s.object<FetchCredentialRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListCredentialRequest = {
     /**
@@ -300,6 +313,14 @@ export namespace ConversationsV1CredentialApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listCredentialRequestSchema: Schema<ListCredentialRequest> = s.lazySchema(() =>
+    s.object<ListCredentialRequest>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(100))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateCredentialRequest = {
     /** A 34 character string that uniquely identifies this resource. */
@@ -340,4 +361,17 @@ export namespace ConversationsV1CredentialApi {
      */
     secret?: string;
   };
+
+  export const updateCredentialRequestSchema: Schema<UpdateCredentialRequest> = s.lazySchema(() =>
+    s.object<UpdateCredentialRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+      type: s.optional(s.lazy(() => credentialEnumPushTypeSchema)),
+      friendlyName: s.optional(s.string()),
+      certificate: s.optional(s.string()),
+      privateKey: s.optional(s.string()),
+      sandbox: s.optional(s.boolean()),
+      apiKey: s.optional(s.string()),
+      secret: s.optional(s.string()),
+    }),
+  );
 }

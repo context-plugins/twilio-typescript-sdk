@@ -8,7 +8,7 @@ Accessor: `client.messagingV2TypingIndicator` · Source: `src/resources/messagin
 
 ### createTypingIndicator
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createTypingIndicator(request: MessagingV2TypingIndicator.CreateTypingIndicatorRequest, options?: RequestOptions): ApiPromise<V2IndicatorsTypingJsonResponse, ApiError>`
 - **Wire**: `POST /v2/Indicators/Typing.json`
 - **Auth**: `accountSidAuthToken`

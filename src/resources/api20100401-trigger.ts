@@ -5,13 +5,17 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountUsageUsageTriggerSchema,
+  apiV2010AccountUsageUsageTriggerInternalSchema,
   type ApiV2010AccountUsageUsageTrigger,
 } from "../models/api-v2010-account-usage-usage-trigger.js";
-import { callbackMethod1Schema, type CallbackMethod1 } from "../models/callback-method1.js";
 import {
-  listUsageTriggerResponseSchema,
+  callbackMethodVariantLspxyoSchema,
+  type CallbackMethodVariantLspxyo,
+} from "../models/callback-method-variant-lspxyo.js";
+import {
+  listUsageTriggerResponseInternalSchema,
   type ListUsageTriggerResponse,
 } from "../models/list-usage-trigger-response.js";
 import {
@@ -70,7 +74,7 @@ export class Api20100401Trigger {
             {
               name: "CallbackMethod",
               value: request.callbackMethod,
-              schema: s.optional(s.lazy(() => callbackMethod1Schema)),
+              schema: s.optional(s.lazy(() => callbackMethodVariantLspxyoSchema)),
             },
             { name: "FriendlyName", value: request.friendlyName, schema: s.optional(s.string()) },
             {
@@ -87,7 +91,7 @@ export class Api20100401Trigger {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountUsageUsageTriggerSchema },
+        success: { kind: "json", schema: apiV2010AccountUsageUsageTriggerInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -162,7 +166,7 @@ export class Api20100401Trigger {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountUsageUsageTriggerSchema },
+        success: { kind: "json", schema: apiV2010AccountUsageUsageTriggerInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -213,7 +217,7 @@ export class Api20100401Trigger {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listUsageTriggerResponseSchema },
+        success: { kind: "json", schema: listUsageTriggerResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -255,7 +259,7 @@ export class Api20100401Trigger {
             {
               name: "CallbackMethod",
               value: request.callbackMethod,
-              schema: s.optional(s.lazy(() => callbackMethod1Schema)),
+              schema: s.optional(s.lazy(() => callbackMethodVariantLspxyoSchema)),
             },
             { name: "CallbackUrl", value: request.callbackUrl, schema: s.optional(s.string()) },
             { name: "FriendlyName", value: request.friendlyName, schema: s.optional(s.string()) },
@@ -263,7 +267,7 @@ export class Api20100401Trigger {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountUsageUsageTriggerSchema },
+        success: { kind: "json", schema: apiV2010AccountUsageUsageTriggerInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -296,7 +300,7 @@ export namespace Api20100401Trigger {
      * The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default
      * is `POST`.
      */
-    callbackMethod?: CallbackMethod1;
+    callbackMethod?: CallbackMethodVariantLspxyo;
     /**
      * A descriptive string that you create to describe the resource. It can be up to 64 characters
      * long.
@@ -317,6 +321,19 @@ export namespace Api20100401Trigger {
     triggerBy?: UsageTriggerEnumTriggerField;
   };
 
+  export const createUsageTriggerRequestSchema: Schema<CreateUsageTriggerRequest> = s.lazySchema(() =>
+    s.object<CreateUsageTriggerRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      callbackUrl: s.string().check(s.url()),
+      triggerValue: s.string(),
+      usageCategory: s.string(),
+      callbackMethod: s.optional(s.lazy(() => callbackMethodVariantLspxyoSchema)),
+      friendlyName: s.optional(s.string()),
+      recurring: s.optional(s.lazy(() => usageTriggerEnumRecurringSchema)),
+      triggerBy: s.optional(s.lazy(() => usageTriggerEnumTriggerFieldSchema)),
+    }),
+  );
+
   export type DeleteUsageTriggerRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -327,6 +344,13 @@ export namespace Api20100401Trigger {
     sid: string;
   };
 
+  export const deleteUsageTriggerRequestSchema: Schema<DeleteUsageTriggerRequest> = s.lazySchema(() =>
+    s.object<DeleteUsageTriggerRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UT[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchUsageTriggerRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -336,6 +360,13 @@ export namespace Api20100401Trigger {
     /** The Twilio-provided string that uniquely identifies the UsageTrigger resource to fetch. */
     sid: string;
   };
+
+  export const fetchUsageTriggerRequestSchema: Schema<FetchUsageTriggerRequest> = s.lazySchema(() =>
+    s.object<FetchUsageTriggerRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UT[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListUsageTriggerRequest = {
     /**
@@ -370,6 +401,18 @@ export namespace Api20100401Trigger {
     pageToken?: string;
   };
 
+  export const listUsageTriggerRequestSchema: Schema<ListUsageTriggerRequest> = s.lazySchema(() =>
+    s.object<ListUsageTriggerRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      recurring: s.optional(s.lazy(() => usageTriggerEnumRecurringSchema)),
+      triggerBy: s.optional(s.lazy(() => usageTriggerEnumTriggerFieldSchema)),
+      usageCategory: s.optional(s.string()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateUsageTriggerRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -382,7 +425,7 @@ export namespace Api20100401Trigger {
      * The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default
      * is `POST`.
      */
-    callbackMethod?: CallbackMethod1;
+    callbackMethod?: CallbackMethodVariantLspxyo;
     /** The URL we should call using `callback_method` when the trigger fires. */
     callbackUrl?: string;
     /**
@@ -391,4 +434,14 @@ export namespace Api20100401Trigger {
      */
     friendlyName?: string;
   };
+
+  export const updateUsageTriggerRequestSchema: Schema<UpdateUsageTriggerRequest> = s.lazySchema(() =>
+    s.object<UpdateUsageTriggerRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UT[0-9a-fA-F]{32}$")),
+      callbackMethod: s.optional(s.lazy(() => callbackMethodVariantLspxyoSchema)),
+      callbackUrl: s.optional(s.string().check(s.url())),
+      friendlyName: s.optional(s.string()),
+    }),
+  );
 }

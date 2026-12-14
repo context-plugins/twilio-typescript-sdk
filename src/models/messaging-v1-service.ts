@@ -1,6 +1,10 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { amdStatusCallbackMethodSchema, type AmdStatusCallbackMethod } from "./amd-status-callback-method.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  fallbackMethodTwilioMessagingSchema,
+  type FallbackMethodTwilioMessaging,
+} from "./fallback-method-twilio-messaging.js";
+import { inboundMethodSchema, type InboundMethod } from "./inbound-method.js";
 import {
   serviceEnumScanMessageContentSchema,
   type ServiceEnumScanMessageContent,
@@ -35,7 +39,7 @@ export type MessagingV1Service = {
    */
   inboundRequestUrl?: string | null;
   /** The HTTP method we use to call `inbound_request_url`. Can be `GET` or `POST`. */
-  inboundMethod?: AmdStatusCallbackMethod | null;
+  inboundMethod?: InboundMethod | null;
   /**
    * The URL that we call using `fallback_method` if an error occurs while retrieving or executing
    * the TwiML from the Inbound Request URL. If the `use_inbound_webhook_on_number` field is enabled
@@ -44,7 +48,7 @@ export type MessagingV1Service = {
    */
   fallbackUrl?: string | null;
   /** The HTTP method we use to call `fallback_url`. Can be: `GET` or `POST`. */
-  fallbackMethod?: AmdStatusCallbackMethod | null;
+  fallbackMethod?: FallbackMethodTwilioMessaging | null;
   /**
    * The URL we call to [pass status
    * updates](https://www.twilio.com/docs/sms/api/message-resource#message-status-values) about
@@ -108,18 +112,20 @@ export type MessagingV1Service = {
    * will override the `inbound_request_url`/`fallback_url` defined for the Messaging Service.
    */
   useInboundWebhookOnNumber?: boolean | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const messagingV1ServiceSchema: Schema<MessagingV1Service> = s.object<MessagingV1Service>({
+const messagingV1ServiceProperties: s.Shape<MessagingV1Service> = {
   sid: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
   friendlyName: s.optionalNullable(s.string()),
   dateCreated: s.optionalNullable(s.dateTime()),
   dateUpdated: s.optionalNullable(s.dateTime()),
   inboundRequestUrl: s.optionalNullable(s.string()),
-  inboundMethod: s.optionalNullable(s.lazy(() => amdStatusCallbackMethodSchema)),
+  inboundMethod: s.optionalNullable(s.lazy(() => inboundMethodSchema)),
   fallbackUrl: s.optionalNullable(s.string()),
-  fallbackMethod: s.optionalNullable(s.lazy(() => amdStatusCallbackMethodSchema)),
+  fallbackMethod: s.optionalNullable(s.lazy(() => fallbackMethodTwilioMessagingSchema)),
   statusCallback: s.optionalNullable(s.string()),
   stickySender: s.optionalNullable(s.boolean()),
   mmsConverter: s.optionalNullable(s.boolean()),
@@ -155,4 +161,28 @@ export const messagingV1ServiceSchema: Schema<MessagingV1Service> = s.object<Mes
     usAppToPersonRegistered: "us_app_to_person_registered",
     useInboundWebhookOnNumber: "use_inbound_webhook_on_number",
   },
-});
+};
+
+export const messagingV1ServiceInternalSchema: Schema<MessagingV1Service> = s.object<MessagingV1Service>(
+  messagingV1ServiceProperties,
+  { additionalProperties: s.json() },
+);
+
+export const messagingV1ServiceSchema: Schema<MessagingV1Service> = s.lazySchema(() =>
+  s.object<MessagingV1Service>(
+    {
+      ...messagingV1ServiceProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      inboundRequestUrl: s.optionalNullable(s.string().check(s.url())),
+      fallbackUrl: s.optionalNullable(s.string().check(s.url())),
+      statusCallback: s.optionalNullable(s.string().check(s.url())),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

@@ -8,7 +8,7 @@ Accessor: `client.taskrouterV1TaskReservation` · Source: `src/resources/taskrou
 
 ### fetchTaskReservation
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchTaskReservation(request: TaskrouterV1TaskReservation.FetchTaskReservationRequest, options?: RequestOptions): ApiPromise<TaskrouterV1WorkspaceTaskTaskReservation, ApiError>`
 - **Wire**: `GET /v1/Workspaces/{WorkspaceSid}/Tasks/{TaskSid}/Reservations/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.taskrouterV1TaskReservation` · Source: `src/resources/taskrou
 
 ### listTaskReservation
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listTaskReservation(request: TaskrouterV1TaskReservation.ListTaskReservationRequest, options?: RequestOptions): ApiPromise<ListTaskReservationResponse, ApiError>`
 - **Wire**: `GET /v1/Workspaces/{WorkspaceSid}/Tasks/{TaskSid}/Reservations`
 - **Auth**: `accountSidAuthToken`
@@ -57,7 +57,7 @@ Accessor: `client.taskrouterV1TaskReservation` · Source: `src/resources/taskrou
 
 ### updateTaskReservation
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateTaskReservation(request: TaskrouterV1TaskReservation.UpdateTaskReservationRequest, options?: RequestOptions): ApiPromise<TaskrouterV1WorkspaceTaskTaskReservation, ApiError>`
 - **Wire**: `POST /v1/Workspaces/{WorkspaceSid}/Tasks/{TaskSid}/Reservations/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -96,8 +96,8 @@ Accessor: `client.taskrouterV1TaskReservation` · Source: `src/resources/taskrou
 | `to` | `form` | `To` | `string` | no |
 | `from` | `form` | `From` | `string` | no |
 | `statusCallback` | `form` | `StatusCallback` | `string` | no |
-| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `AmdStatusCallbackMethod` | no |
-| `statusCallbackEvent` | `form` | `StatusCallbackEvent` | `CallEnumEvent[]` | no |
+| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethodVariantXpqrof` | no |
+| `statusCallbackEvent` | `form` | `StatusCallbackEvent` | `TaskReservationEnumCallStatus[]` | no |
 | `timeout` | `form` | `Timeout` | `number` | no |
 | `record` | `form` | `Record` | `boolean` | no |
 | `muted` | `form` | `Muted` | `boolean` | no |
@@ -105,19 +105,19 @@ Accessor: `client.taskrouterV1TaskReservation` · Source: `src/resources/taskrou
 | `startConferenceOnEnter` | `form` | `StartConferenceOnEnter` | `boolean` | no |
 | `endConferenceOnExit` | `form` | `EndConferenceOnExit` | `boolean` | no |
 | `waitUrl` | `form` | `WaitUrl` | `string` | no |
-| `waitMethod` | `form` | `WaitMethod` | `AmdStatusCallbackMethod` | no |
+| `waitMethod` | `form` | `WaitMethod` | `WaitMethod` | no |
 | `earlyMedia` | `form` | `EarlyMedia` | `boolean` | no |
 | `maxParticipants` | `form` | `MaxParticipants` | `number` | no |
 | `conferenceStatusCallback` | `form` | `ConferenceStatusCallback` | `string` | no |
-| `conferenceStatusCallbackMethod` | `form` | `ConferenceStatusCallbackMethod` | `AmdStatusCallbackMethod` | no |
+| `conferenceStatusCallbackMethod` | `form` | `ConferenceStatusCallbackMethod` | `ConferenceStatusCallbackMethod` | no |
 | `conferenceStatusCallbackEvent` | `form` | `ConferenceStatusCallbackEvent` | `TaskReservationEnumConferenceEvent[]` | no |
 | `conferenceRecord` | `form` | `ConferenceRecord` | `string` | no |
 | `conferenceTrim` | `form` | `ConferenceTrim` | `string` | no |
 | `recordingChannels` | `form` | `RecordingChannels` | `string` | no |
 | `recordingStatusCallback` | `form` | `RecordingStatusCallback` | `string` | no |
-| `recordingStatusCallbackMethod` | `form` | `RecordingStatusCallbackMethod` | `AmdStatusCallbackMethod` | no |
+| `recordingStatusCallbackMethod` | `form` | `RecordingStatusCallbackMethod` | `RecordingStatusCallbackMethodCreateParticipant` | no |
 | `conferenceRecordingStatusCallback` | `form` | `ConferenceRecordingStatusCallback` | `string` | no |
-| `conferenceRecordingStatusCallbackMethod` | `form` | `ConferenceRecordingStatusCallbackMethod` | `AmdStatusCallbackMethod` | no |
+| `conferenceRecordingStatusCallbackMethod` | `form` | `ConferenceRecordingStatusCallbackMethod` | `ConferenceRecordingStatusCallbackMethod` | no |
 | `region` | `form` | `Region` | `string` | no |
 | `sipAuthUsername` | `form` | `SipAuthUsername` | `string` | no |
 | `sipAuthPassword` | `form` | `SipAuthPassword` | `string` | no |
@@ -132,9 +132,13 @@ Accessor: `client.taskrouterV1TaskReservation` · Source: `src/resources/taskrou
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `TaskReservationEnumStatus` | `taskReservationEnumStatusSchema` | `src/models/task-reservation-enum-status.ts` |
-| `AmdStatusCallbackMethod` | `amdStatusCallbackMethodSchema` | `src/models/amd-status-callback-method.ts` |
-| `CallEnumEvent` | `callEnumEventSchema` | `src/models/call-enum-event.ts` |
+| `StatusCallbackMethodVariantXpqrof` | `statusCallbackMethodVariantXpqrofSchema` | `src/models/status-callback-method-variant-xpqrof.ts` |
+| `TaskReservationEnumCallStatus` | `taskReservationEnumCallStatusSchema` | `src/models/task-reservation-enum-call-status.ts` |
+| `WaitMethod` | `waitMethodSchema` | `src/models/wait-method.ts` |
+| `ConferenceStatusCallbackMethod` | `conferenceStatusCallbackMethodSchema` | `src/models/conference-status-callback-method.ts` |
 | `TaskReservationEnumConferenceEvent` | `taskReservationEnumConferenceEventSchema` | `src/models/task-reservation-enum-conference-event.ts` |
+| `RecordingStatusCallbackMethodCreateParticipant` | `recordingStatusCallbackMethodCreateParticipantSchema` | `src/models/recording-status-callback-method-create-participant.ts` |
+| `ConferenceRecordingStatusCallbackMethod` | `conferenceRecordingStatusCallbackMethodSchema` | `src/models/conference-recording-status-callback-method.ts` |
 | `TaskReservationEnumSupervisorMode` | `taskReservationEnumSupervisorModeSchema` | `src/models/task-reservation-enum-supervisor-mode.ts` |
 | `TaskrouterV1WorkspaceTaskTaskReservation` | `taskrouterV1WorkspaceTaskTaskReservationSchema` | `src/models/taskrouter-v1-workspace-task-task-reservation.ts` |
 

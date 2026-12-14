@@ -8,7 +8,7 @@ Accessor: `client.studioV1ExecutionContext` · Source: `src/resources/studio-v1-
 
 ### fetchExecutionContext
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchExecutionContext(request: StudioV1ExecutionContext.FetchExecutionContextRequest, options?: RequestOptions): ApiPromise<StudioV1FlowExecutionExecutionContext, ApiError>`
 - **Wire**: `GET /v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Context`
 - **Auth**: `accountSidAuthToken`

@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  messagingV2DomainCertV4Schema,
+  messagingV2DomainCertV4InternalSchema,
   type MessagingV2DomainCertV4,
 } from "../models/messaging-v2-domain-cert-v4.js";
 import type { Servers } from "../servers.js";
@@ -28,7 +29,9 @@ export class MessagingV2DomainCerts {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v2/LinkShortening/Domains/{DomainSid}/Certificate"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v2/LinkShortening/Domains/{DomainSid}/Certificate",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "DomainSid", value: request.domainSid, schema: s.string() }],
         query: [],
@@ -36,7 +39,7 @@ export class MessagingV2DomainCerts {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV2DomainCertV4Schema },
+        success: { kind: "json", schema: messagingV2DomainCertV4InternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -51,4 +54,10 @@ export namespace MessagingV2DomainCerts {
      */
     domainSid: string;
   };
+
+  export const fetchDomainCertV42RequestSchema: Schema<FetchDomainCertV42Request> = s.lazySchema(() =>
+    s.object<FetchDomainCertV42Request>({
+      domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DN[0-9a-fA-F]{32}$")),
+    }),
+  );
 }

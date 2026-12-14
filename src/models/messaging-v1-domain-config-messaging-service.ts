@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type MessagingV1DomainConfigMessagingService = {
   /** The unique string that we created to identify the Domain resource. */
@@ -29,27 +29,55 @@ export type MessagingV1DomainConfigMessagingService = {
   /** Date that this Domain Config was last updated. */
   dateUpdated?: Date | null;
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const messagingV1DomainConfigMessagingServiceSchema: Schema<MessagingV1DomainConfigMessagingService> =
-  s.object<MessagingV1DomainConfigMessagingService>({
-    domainSid: s.optionalNullable(s.string()),
-    configSid: s.optionalNullable(s.string()),
-    messagingServiceSid: s.optionalNullable(s.string()),
-    fallbackUrl: s.optionalNullable(s.string()),
-    callbackUrl: s.optionalNullable(s.string()),
-    continueOnFailure: s.optionalNullable(s.boolean()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      domainSid: "domain_sid",
-      configSid: "config_sid",
-      messagingServiceSid: "messaging_service_sid",
-      fallbackUrl: "fallback_url",
-      callbackUrl: "callback_url",
-      continueOnFailure: "continue_on_failure",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-    },
+const messagingV1DomainConfigMessagingServiceProperties: s.Shape<MessagingV1DomainConfigMessagingService> = {
+  domainSid: s.optionalNullable(s.string()),
+  configSid: s.optionalNullable(s.string()),
+  messagingServiceSid: s.optionalNullable(s.string()),
+  fallbackUrl: s.optionalNullable(s.string()),
+  callbackUrl: s.optionalNullable(s.string()),
+  continueOnFailure: s.optionalNullable(s.boolean()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    domainSid: "domain_sid",
+    configSid: "config_sid",
+    messagingServiceSid: "messaging_service_sid",
+    fallbackUrl: "fallback_url",
+    callbackUrl: "callback_url",
+    continueOnFailure: "continue_on_failure",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+  },
+};
+
+export const messagingV1DomainConfigMessagingServiceInternalSchema: Schema<MessagingV1DomainConfigMessagingService> =
+  s.object<MessagingV1DomainConfigMessagingService>(messagingV1DomainConfigMessagingServiceProperties, {
+    additionalProperties: s.json(),
   });
+
+export const messagingV1DomainConfigMessagingServiceSchema: Schema<MessagingV1DomainConfigMessagingService> =
+  s.lazySchema(() =>
+    s.object<MessagingV1DomainConfigMessagingService>(
+      {
+        ...messagingV1DomainConfigMessagingServiceProperties,
+        domainSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DN[0-9a-fA-F]{32}$")),
+        ),
+        configSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^ZK[0-9a-fA-F]{32}$")),
+        ),
+        messagingServiceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        ),
+        fallbackUrl: s.optionalNullable(s.string().check(s.url())),
+        callbackUrl: s.optionalNullable(s.string().check(s.url())),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

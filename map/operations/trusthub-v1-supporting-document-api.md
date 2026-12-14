@@ -8,7 +8,7 @@ Accessor: `client.trusthubV1SupportingDocumentApi` · Source: `src/resources/tru
 
 ### createSupportingDocument2
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createSupportingDocument2(request: TrusthubV1SupportingDocumentApi.CreateSupportingDocument2Request, options?: RequestOptions): ApiPromise<TrusthubV1SupportingDocument, ApiError>`
 - **Wire**: `POST /v1/SupportingDocuments`
 - **Auth**: `accountSidAuthToken`
@@ -23,7 +23,7 @@ Accessor: `client.trusthubV1SupportingDocumentApi` · Source: `src/resources/tru
 | --- | --- | --- | --- | --- |
 | `friendlyName` | `form` | `FriendlyName` | `string` | yes |
 | `type` | `form` | `Type` | `string` | yes |
-| `attributes` | `form` | `Attributes` | `Record<string, unknown>` | no |
+| `attributes` | `form` | `Attributes` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Accessor: `client.trusthubV1SupportingDocumentApi` · Source: `src/resources/tru
 
 ### deleteSupportingDocument2
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteSupportingDocument2(request: TrusthubV1SupportingDocumentApi.DeleteSupportingDocument2Request, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/SupportingDocuments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -48,7 +48,7 @@ Accessor: `client.trusthubV1SupportingDocumentApi` · Source: `src/resources/tru
 
 ### fetchSupportingDocument2
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchSupportingDocument2(request: TrusthubV1SupportingDocumentApi.FetchSupportingDocument2Request, options?: RequestOptions): ApiPromise<TrusthubV1SupportingDocument, ApiError>`
 - **Wire**: `GET /v1/SupportingDocuments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -68,12 +68,12 @@ Accessor: `client.trusthubV1SupportingDocumentApi` · Source: `src/resources/tru
 
 ### listSupportingDocument2
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listSupportingDocument2(request: TrusthubV1SupportingDocumentApi.ListSupportingDocument2Request, options?: RequestOptions): ApiPromise<ListSupportingDocumentResponse1, ApiError>`
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listSupportingDocument2(request?: TrusthubV1SupportingDocumentApi.ListSupportingDocument2Request, options?: RequestOptions): ApiPromise<ListSupportingDocumentResponseTwilioTrusthub, ApiError>`
 - **Wire**: `GET /v1/SupportingDocuments`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListSupportingDocumentResponse1`
+- **Returns**: `ListSupportingDocumentResponseTwilioTrusthub`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `TrusthubV1SupportingDocumentApi.ListSupportingDocument2Request` (3):
@@ -86,11 +86,11 @@ Accessor: `client.trusthubV1SupportingDocumentApi` · Source: `src/resources/tru
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ListSupportingDocumentResponse1` | `listSupportingDocumentResponse1Schema` | `src/models/list-supporting-document-response1.ts` |
+| `ListSupportingDocumentResponseTwilioTrusthub` | `listSupportingDocumentResponseTwilioTrusthubSchema` | `src/models/list-supporting-document-response-twilio-trusthub.ts` |
 
 ### updateSupportingDocument2
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateSupportingDocument2(request: TrusthubV1SupportingDocumentApi.UpdateSupportingDocument2Request, options?: RequestOptions): ApiPromise<TrusthubV1SupportingDocument, ApiError>`
 - **Wire**: `POST /v1/SupportingDocuments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -105,7 +105,7 @@ Accessor: `client.trusthubV1SupportingDocumentApi` · Source: `src/resources/tru
 | --- | --- | --- | --- | --- |
 | `sid` | `path` | `Sid` | `string` | yes |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
-| `attributes` | `form` | `Attributes` | `Record<string, unknown>` | no |
+| `attributes` | `form` | `Attributes` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |

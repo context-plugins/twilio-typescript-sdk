@@ -5,9 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { listSessionResponseSchema, type ListSessionResponse } from "../models/list-session-response.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  proxyV1ServiceSessionSchema,
+  listSessionResponseInternalSchema,
+  type ListSessionResponse,
+} from "../models/list-session-response.js";
+import {
+  proxyV1ServiceSessionInternalSchema,
   type ProxyV1ServiceSession,
 } from "../models/proxy-v1-service-session.js";
 import { sessionEnumModeSchema, type SessionEnumMode } from "../models/session-enum-mode.js";
@@ -46,7 +50,7 @@ export class ProxyV1Session {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default10("/v1/Services/{ServiceSid}/Sessions"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services/{ServiceSid}/Sessions"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -63,16 +67,12 @@ export class ProxyV1Session {
               value: request.status,
               schema: s.optional(s.lazy(() => sessionEnumStatusSchema)),
             },
-            {
-              name: "Participants",
-              value: request.participants,
-              schema: s.optional(s.array(s.record(s.string(), s.unknown()))),
-            },
+            { name: "Participants", value: request.participants, schema: s.optional(s.array(s.unknown())) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: proxyV1ServiceSessionSchema },
+        success: { kind: "json", schema: proxyV1ServiceSessionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -100,7 +100,7 @@ export class ProxyV1Session {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default10("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -139,7 +139,7 @@ export class ProxyV1Session {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default10("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -150,7 +150,7 @@ export class ProxyV1Session {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: proxyV1ServiceSessionSchema },
+        success: { kind: "json", schema: proxyV1ServiceSessionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -180,7 +180,7 @@ export class ProxyV1Session {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default10("/v1/Services/{ServiceSid}/Sessions"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services/{ServiceSid}/Sessions"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [
@@ -192,7 +192,7 @@ export class ProxyV1Session {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSessionResponseSchema },
+        success: { kind: "json", schema: listSessionResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -220,7 +220,7 @@ export class ProxyV1Session {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default10("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -242,7 +242,7 @@ export class ProxyV1Session {
         },
       },
       {
-        success: { kind: "json", schema: proxyV1ServiceSessionSchema },
+        success: { kind: "json", schema: proxyV1ServiceSessionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -276,8 +276,20 @@ export namespace ProxyV1Session {
      */
     status?: SessionEnumStatus;
     /** The Participant objects to include in the new session. */
-    participants?: Record<string, unknown>[];
+    participants?: unknown[];
   };
+
+  export const createSessionRequestSchema: Schema<CreateSessionRequest> = s.lazySchema(() =>
+    s.object<CreateSessionRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      uniqueName: s.optional(s.string()),
+      dateExpiry: s.optional(s.dateTime()),
+      ttl: s.optional(s.int()),
+      mode: s.optional(s.lazy(() => sessionEnumModeSchema)),
+      status: s.optional(s.lazy(() => sessionEnumStatusSchema)),
+      participants: s.optional(s.array(s.unknown())),
+    }),
+  );
 
   export type DeleteSessionRequest = {
     /**
@@ -289,6 +301,13 @@ export namespace ProxyV1Session {
     sid: string;
   };
 
+  export const deleteSessionRequestSchema: Schema<DeleteSessionRequest> = s.lazySchema(() =>
+    s.object<DeleteSessionRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KC[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchSessionRequest = {
     /**
      * The SID of the parent [Service](https://www.twilio.com/docs/proxy/api/service) of the
@@ -298,6 +317,13 @@ export namespace ProxyV1Session {
     /** The Twilio-provided string that uniquely identifies the Session resource to fetch. */
     sid: string;
   };
+
+  export const fetchSessionRequestSchema: Schema<FetchSessionRequest> = s.lazySchema(() =>
+    s.object<FetchSessionRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+    }),
+  );
 
   export type ListSessionRequest = {
     /**
@@ -314,6 +340,15 @@ export namespace ProxyV1Session {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listSessionRequestSchema: Schema<ListSessionRequest> = s.lazySchema(() =>
+    s.object<ListSessionRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateSessionRequest = {
     /**
@@ -338,4 +373,14 @@ export namespace ProxyV1Session {
      */
     status?: SessionEnumStatus;
   };
+
+  export const updateSessionRequestSchema: Schema<UpdateSessionRequest> = s.lazySchema(() =>
+    s.object<UpdateSessionRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KC[0-9a-fA-F]{32}$")),
+      dateExpiry: s.optional(s.dateTime()),
+      ttl: s.optional(s.int()),
+      status: s.optional(s.lazy(() => sessionEnumStatusSchema)),
+    }),
+  );
 }

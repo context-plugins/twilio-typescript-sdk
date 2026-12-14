@@ -5,7 +5,11 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { numbersV2BundleCloneSchema, type NumbersV2BundleClone } from "../models/numbers-v2-bundle-clone.js";
+import type { Schema } from "../core/validation/schema.js";
+import {
+  numbersV2BundleCloneInternalSchema,
+  type NumbersV2BundleClone,
+} from "../models/numbers-v2-bundle-clone.js";
 import type { Servers } from "../servers.js";
 
 export class NumbersV2BundleCloneApi {
@@ -42,7 +46,9 @@ export class NumbersV2BundleCloneApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Clones"),
+        urlTemplate: this.#servers.defaultTwilioNumbers(
+          "/v2/RegulatoryCompliance/Bundles/{BundleSid}/Clones",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "BundleSid", value: request.bundleSid, schema: s.string() }],
         query: [],
@@ -57,7 +63,7 @@ export class NumbersV2BundleCloneApi {
         },
       },
       {
-        success: { kind: "json", schema: numbersV2BundleCloneSchema },
+        success: { kind: "json", schema: numbersV2BundleCloneInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -81,4 +87,13 @@ export namespace NumbersV2BundleCloneApi {
     /** The string that you assigned to describe the cloned bundle. */
     friendlyName?: string;
   };
+
+  export const createBundleCloneRequestSchema: Schema<CreateBundleCloneRequest> = s.lazySchema(() =>
+    s.object<CreateBundleCloneRequest>({
+      bundleSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      targetAccountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      moveToDraft: s.optional(s.boolean()),
+      friendlyName: s.optional(s.string()),
+    }),
+  );
 }

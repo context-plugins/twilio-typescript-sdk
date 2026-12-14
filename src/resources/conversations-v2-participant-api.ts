@@ -1,26 +1,36 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import {
-  accountsCallsRecordingsSidJson201041408Error1Schema,
-  type AccountsCallsRecordingsSidJson201041408Error1,
-} from "../models/accounts-calls-recordings-sid-json201041408-error1.js";
+import type { Schema } from "../core/validation/schema.js";
+import { badRequestModelSchema, type BadRequestModel } from "../models/bad-request-model.js";
+import { conflictModelSchema, type ConflictModel } from "../models/conflict-model.js";
 import {
   conversationsV2ParticipantSchema,
   type ConversationsV2Participant,
 } from "../models/conversations-v2-participant.js";
 import {
+  internalServerErrorModelSchema,
+  type InternalServerErrorModel,
+} from "../models/internal-server-error-model.js";
+import { notFoundModelSchema, type NotFoundModel } from "../models/not-found-model.js";
+import {
+  serviceUnavailableModelSchema,
+  type ServiceUnavailableModel,
+} from "../models/service-unavailable-model.js";
+import { tooManyRequestsModelSchema, type TooManyRequestsModel } from "../models/too-many-requests-model.js";
+import {
+  v2ConversationsParticipantsRequestUpdateParticipantInConversationSchema,
+  type V2ConversationsParticipantsRequestUpdateParticipantInConversation,
+} from "../models/v2-conversations-participants-request-update-participant-in-conversation.js";
+import {
   v2ConversationsParticipantsRequestSchema,
   type V2ConversationsParticipantsRequest,
 } from "../models/v2-conversations-participants-request.js";
-import {
-  v2ConversationsParticipantsRequest1Schema,
-  type V2ConversationsParticipantsRequest1,
-} from "../models/v2-conversations-participants-request1.js";
 import {
   v2ConversationsParticipantsResponseSchema,
   type V2ConversationsParticipantsResponse,
@@ -67,7 +77,9 @@ export class ConversationsV2ParticipantApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v2/Conversations/{ConversationSid}/Participants"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v2/Conversations/{ConversationSid}/Participants",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ConversationSid", value: request.conversationSid, schema: s.string() }],
         query: [],
@@ -108,7 +120,9 @@ export class ConversationsV2ParticipantApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v2/Conversations/{ConversationSid}/Participants/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v2/Conversations/{ConversationSid}/Participants/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ConversationSid", value: request.conversationSid, schema: s.string() },
@@ -151,7 +165,9 @@ export class ConversationsV2ParticipantApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v2/Conversations/{ConversationSid}/Participants"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v2/Conversations/{ConversationSid}/Participants",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ConversationSid", value: request.conversationSid, schema: s.string() }],
         query: [
@@ -194,7 +210,9 @@ export class ConversationsV2ParticipantApi {
     return this.#rawClient.execute(
       {
         method: "PUT",
-        urlTemplate: this.#servers.default7("/v2/Conversations/{ConversationSid}/Participants/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v2/Conversations/{ConversationSid}/Participants/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ConversationSid", value: request.conversationSid, schema: s.string() },
@@ -205,7 +223,9 @@ export class ConversationsV2ParticipantApi {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => v2ConversationsParticipantsRequest1Schema)),
+          schema: s.optional(
+            s.lazy(() => v2ConversationsParticipantsRequestUpdateParticipantInConversationSchema),
+          ),
         },
       },
       {
@@ -224,63 +244,29 @@ export namespace ConversationsV2ParticipantApi {
   };
 
   export class CreateParticipantInConversationError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error13",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error14",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error15",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error16",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-    >;
+    declare readonly payload:
+      | Declared<"badRequestModel", BadRequestModel>
+      | Declared<"notFoundModel", NotFoundModel>
+      | Declared<"conflictModel", ConflictModel>
+      | Declared<"tooManyRequestsModel", TooManyRequestsModel>
+      | Declared<"internalServerErrorModel", InternalServerErrorModel>
+      | Declared<"serviceUnavailableModel", ServiceUnavailableModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateParticipantInConversationError> = [
-      {
-        on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 404,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 409,
-        kind: "accountsCallsRecordingsSidJson201041408Error13",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 429,
-        kind: "accountsCallsRecordingsSidJson201041408Error14",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
+      { on: 400, kind: "badRequestModel", decode: { kind: "json", schema: badRequestModelSchema } },
+      { on: 404, kind: "notFoundModel", decode: { kind: "json", schema: notFoundModelSchema } },
+      { on: 409, kind: "conflictModel", decode: { kind: "json", schema: conflictModelSchema } },
+      { on: 429, kind: "tooManyRequestsModel", decode: { kind: "json", schema: tooManyRequestsModelSchema } },
       {
         on: 500,
-        kind: "accountsCallsRecordingsSidJson201041408Error15",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "internalServerErrorModel",
+        decode: { kind: "json", schema: internalServerErrorModelSchema },
       },
       {
         on: 503,
-        kind: "accountsCallsRecordingsSidJson201041408Error16",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "serviceUnavailableModel",
+        decode: { kind: "json", schema: serviceUnavailableModelSchema },
       },
     ];
   }
@@ -291,54 +277,27 @@ export namespace ConversationsV2ParticipantApi {
   };
 
   export class FetchParticipant2Error extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error13",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error14",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error15",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-    >;
+    declare readonly payload:
+      | Declared<"badRequestModel", BadRequestModel>
+      | Declared<"notFoundModel", NotFoundModel>
+      | Declared<"tooManyRequestsModel", TooManyRequestsModel>
+      | Declared<"internalServerErrorModel", InternalServerErrorModel>
+      | Declared<"serviceUnavailableModel", ServiceUnavailableModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<FetchParticipant2Error> = [
-      {
-        on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 404,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 429,
-        kind: "accountsCallsRecordingsSidJson201041408Error13",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
+      { on: 400, kind: "badRequestModel", decode: { kind: "json", schema: badRequestModelSchema } },
+      { on: 404, kind: "notFoundModel", decode: { kind: "json", schema: notFoundModelSchema } },
+      { on: 429, kind: "tooManyRequestsModel", decode: { kind: "json", schema: tooManyRequestsModelSchema } },
       {
         on: 500,
-        kind: "accountsCallsRecordingsSidJson201041408Error14",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "internalServerErrorModel",
+        decode: { kind: "json", schema: internalServerErrorModelSchema },
       },
       {
         on: 503,
-        kind: "accountsCallsRecordingsSidJson201041408Error15",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "serviceUnavailableModel",
+        decode: { kind: "json", schema: serviceUnavailableModelSchema },
       },
     ];
   }
@@ -351,55 +310,37 @@ export namespace ConversationsV2ParticipantApi {
     pageToken?: string;
   };
 
+  export const listParticipantByConversationRequestSchema: Schema<ListParticipantByConversationRequest> =
+    s.lazySchema(() =>
+      s.object<ListParticipantByConversationRequest>({
+        conversationSid: s.string(),
+        pageSize: s.defaulted(s.int().check(s.gte(1), s.lte(1000)), 50),
+        pageToken: s.optional(s.string()),
+      }),
+    );
+
   export class ListParticipantByConversationError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error13",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error14",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error15",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-    >;
+    declare readonly payload:
+      | Declared<"badRequestModel", BadRequestModel>
+      | Declared<"notFoundModel", NotFoundModel>
+      | Declared<"tooManyRequestsModel", TooManyRequestsModel>
+      | Declared<"internalServerErrorModel", InternalServerErrorModel>
+      | Declared<"serviceUnavailableModel", ServiceUnavailableModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<ListParticipantByConversationError> = [
-      {
-        on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 404,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 429,
-        kind: "accountsCallsRecordingsSidJson201041408Error13",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
+      { on: 400, kind: "badRequestModel", decode: { kind: "json", schema: badRequestModelSchema } },
+      { on: 404, kind: "notFoundModel", decode: { kind: "json", schema: notFoundModelSchema } },
+      { on: 429, kind: "tooManyRequestsModel", decode: { kind: "json", schema: tooManyRequestsModelSchema } },
       {
         on: 500,
-        kind: "accountsCallsRecordingsSidJson201041408Error14",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "internalServerErrorModel",
+        decode: { kind: "json", schema: internalServerErrorModelSchema },
       },
       {
         on: 503,
-        kind: "accountsCallsRecordingsSidJson201041408Error15",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "serviceUnavailableModel",
+        decode: { kind: "json", schema: serviceUnavailableModelSchema },
       },
     ];
   }
@@ -407,58 +348,31 @@ export namespace ConversationsV2ParticipantApi {
   export type UpdateParticipantInConversationRequest = {
     conversationSid: string;
     sid: string;
-    body?: V2ConversationsParticipantsRequest1;
+    body?: V2ConversationsParticipantsRequestUpdateParticipantInConversation;
   };
 
   export class UpdateParticipantInConversationError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error13",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error14",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error15",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-    >;
+    declare readonly payload:
+      | Declared<"badRequestModel", BadRequestModel>
+      | Declared<"notFoundModel", NotFoundModel>
+      | Declared<"tooManyRequestsModel", TooManyRequestsModel>
+      | Declared<"internalServerErrorModel", InternalServerErrorModel>
+      | Declared<"serviceUnavailableModel", ServiceUnavailableModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateParticipantInConversationError> = [
-      {
-        on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 404,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 429,
-        kind: "accountsCallsRecordingsSidJson201041408Error13",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
+      { on: 400, kind: "badRequestModel", decode: { kind: "json", schema: badRequestModelSchema } },
+      { on: 404, kind: "notFoundModel", decode: { kind: "json", schema: notFoundModelSchema } },
+      { on: 429, kind: "tooManyRequestsModel", decode: { kind: "json", schema: tooManyRequestsModelSchema } },
       {
         on: 500,
-        kind: "accountsCallsRecordingsSidJson201041408Error14",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "internalServerErrorModel",
+        decode: { kind: "json", schema: internalServerErrorModelSchema },
       },
       {
         on: 503,
-        kind: "accountsCallsRecordingsSidJson201041408Error15",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "serviceUnavailableModel",
+        decode: { kind: "json", schema: serviceUnavailableModelSchema },
       },
     ];
   }

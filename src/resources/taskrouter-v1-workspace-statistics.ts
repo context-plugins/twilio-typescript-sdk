@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  taskrouterV1WorkspaceWorkspaceStatisticsSchema,
+  taskrouterV1WorkspaceWorkspaceStatisticsInternalSchema,
   type TaskrouterV1WorkspaceWorkspaceStatistics,
 } from "../models/taskrouter-v1-workspace-workspace-statistics.js";
 import type { Servers } from "../servers.js";
@@ -28,7 +29,7 @@ export class TaskrouterV1WorkspaceStatistics {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Statistics"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Statistics"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [
@@ -42,7 +43,7 @@ export class TaskrouterV1WorkspaceStatistics {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceWorkspaceStatisticsSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceWorkspaceStatisticsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -85,4 +86,16 @@ export namespace TaskrouterV1WorkspaceStatistics {
      */
     splitByWaitTime?: string;
   };
+
+  export const fetchWorkspaceStatisticsRequestSchema: Schema<FetchWorkspaceStatisticsRequest> = s.lazySchema(
+    () =>
+      s.object<FetchWorkspaceStatisticsRequest>({
+        workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        minutes: s.optional(s.int()),
+        startDate: s.optional(s.dateTime()),
+        endDate: s.optional(s.dateTime()),
+        taskChannel: s.optional(s.string()),
+        splitByWaitTime: s.optional(s.string()),
+      }),
+  );
 }

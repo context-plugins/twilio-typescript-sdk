@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { taskQueueEnumTaskOrderSchema, type TaskQueueEnumTaskOrder } from "./task-queue-enum-task-order.js";
 
 export type TaskrouterV1WorkspaceTaskQueue = {
@@ -56,37 +56,68 @@ export type TaskrouterV1WorkspaceTaskQueue = {
   workspaceSid?: string | null;
   /** The URLs of related resources. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const taskrouterV1WorkspaceTaskQueueSchema: Schema<TaskrouterV1WorkspaceTaskQueue> =
-  s.object<TaskrouterV1WorkspaceTaskQueue>({
-    accountSid: s.optionalNullable(s.string()),
-    assignmentActivitySid: s.optionalNullable(s.string()),
-    assignmentActivityName: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    friendlyName: s.optionalNullable(s.string()),
-    maxReservedWorkers: s.defaulted(s.int(), 0),
-    reservationActivitySid: s.optionalNullable(s.string()),
-    reservationActivityName: s.optionalNullable(s.string()),
-    sid: s.optionalNullable(s.string()),
-    targetWorkers: s.optionalNullable(s.string()),
-    taskOrder: s.optional(s.lazy(() => taskQueueEnumTaskOrderSchema)),
-    url: s.optionalNullable(s.string()),
-    workspaceSid: s.optionalNullable(s.string()),
-    links: s.optionalNullable(s.record(s.string(), s.unknown())),
-    _keysMap: {
-      accountSid: "account_sid",
-      assignmentActivitySid: "assignment_activity_sid",
-      assignmentActivityName: "assignment_activity_name",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      friendlyName: "friendly_name",
-      maxReservedWorkers: "max_reserved_workers",
-      reservationActivitySid: "reservation_activity_sid",
-      reservationActivityName: "reservation_activity_name",
-      targetWorkers: "target_workers",
-      taskOrder: "task_order",
-      workspaceSid: "workspace_sid",
-    },
+const taskrouterV1WorkspaceTaskQueueProperties: s.Shape<TaskrouterV1WorkspaceTaskQueue> = {
+  accountSid: s.optionalNullable(s.string()),
+  assignmentActivitySid: s.optionalNullable(s.string()),
+  assignmentActivityName: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  friendlyName: s.optionalNullable(s.string()),
+  maxReservedWorkers: s.defaulted(s.int(), 0),
+  reservationActivitySid: s.optionalNullable(s.string()),
+  reservationActivityName: s.optionalNullable(s.string()),
+  sid: s.optionalNullable(s.string()),
+  targetWorkers: s.optionalNullable(s.string()),
+  taskOrder: s.optional(s.lazy(() => taskQueueEnumTaskOrderSchema)),
+  url: s.optionalNullable(s.string()),
+  workspaceSid: s.optionalNullable(s.string()),
+  links: s.optionalNullable(s.record(s.string(), s.unknown())),
+  _keysMap: {
+    accountSid: "account_sid",
+    assignmentActivitySid: "assignment_activity_sid",
+    assignmentActivityName: "assignment_activity_name",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    friendlyName: "friendly_name",
+    maxReservedWorkers: "max_reserved_workers",
+    reservationActivitySid: "reservation_activity_sid",
+    reservationActivityName: "reservation_activity_name",
+    targetWorkers: "target_workers",
+    taskOrder: "task_order",
+    workspaceSid: "workspace_sid",
+  },
+};
+
+export const taskrouterV1WorkspaceTaskQueueInternalSchema: Schema<TaskrouterV1WorkspaceTaskQueue> =
+  s.object<TaskrouterV1WorkspaceTaskQueue>(taskrouterV1WorkspaceTaskQueueProperties, {
+    additionalProperties: s.json(),
   });
+
+export const taskrouterV1WorkspaceTaskQueueSchema: Schema<TaskrouterV1WorkspaceTaskQueue> = s.lazySchema(() =>
+  s.object<TaskrouterV1WorkspaceTaskQueue>(
+    {
+      ...taskrouterV1WorkspaceTaskQueueProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      assignmentActivitySid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      reservationActivitySid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WQ[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+      workspaceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

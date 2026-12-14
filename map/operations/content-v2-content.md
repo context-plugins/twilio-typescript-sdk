@@ -8,8 +8,8 @@ Accessor: `client.contentV2Content` · Source: `src/resources/content-v2-content
 
 ### listContent2
 
-- **Server**: `default2` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listContent2(request: ContentV2Content.ListContent2Request, options?: RequestOptions): ApiPromise<ListContentResponse, ApiError>`
+- **Server**: `defaultTwilioContent` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listContent2(request?: ContentV2Content.ListContent2Request, options?: RequestOptions): ApiPromise<ListContentResponse, ApiError>`
 - **Wire**: `GET /v2/Content`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

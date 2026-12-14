@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listChannelsSenderResponseSchema,
+  listChannelsSenderResponseInternalSchema,
   type ListChannelsSenderResponse,
 } from "../models/list-channels-sender-response.js";
 import {
@@ -18,7 +19,7 @@ import {
   type MessagingV2ChannelsSenderRequestsUpdate,
 } from "../models/messaging-v2-channels-sender-requests-update.js";
 import {
-  messagingV2ChannelsSenderResponseSchema,
+  messagingV2ChannelsSenderResponseInternalSchema,
   type MessagingV2ChannelsSenderResponse,
 } from "../models/messaging-v2-channels-sender-response.js";
 import type { Servers } from "../servers.js";
@@ -55,7 +56,7 @@ export class MessagingV2ChannelsSender {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v2/Channels/Senders"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v2/Channels/Senders"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -63,7 +64,7 @@ export class MessagingV2ChannelsSender {
         body: { kind: "json", value: request.body, schema: messagingV2ChannelsSenderRequestsCreateSchema },
       },
       {
-        success: { kind: "json", schema: messagingV2ChannelsSenderResponseSchema },
+        success: { kind: "json", schema: messagingV2ChannelsSenderResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -91,7 +92,7 @@ export class MessagingV2ChannelsSender {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default1("/v2/Channels/Senders/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v2/Channels/Senders/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -127,7 +128,7 @@ export class MessagingV2ChannelsSender {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v2/Channels/Senders/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v2/Channels/Senders/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -135,7 +136,7 @@ export class MessagingV2ChannelsSender {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV2ChannelsSenderResponseSchema },
+        success: { kind: "json", schema: messagingV2ChannelsSenderResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -163,7 +164,7 @@ export class MessagingV2ChannelsSender {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v2/Channels/Senders"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v2/Channels/Senders"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -176,7 +177,7 @@ export class MessagingV2ChannelsSender {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listChannelsSenderResponseSchema },
+        success: { kind: "json", schema: listChannelsSenderResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -206,7 +207,7 @@ export class MessagingV2ChannelsSender {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v2/Channels/Senders/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v2/Channels/Senders/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -218,7 +219,7 @@ export class MessagingV2ChannelsSender {
         },
       },
       {
-        success: { kind: "json", schema: messagingV2ChannelsSenderResponseSchema },
+        success: { kind: "json", schema: messagingV2ChannelsSenderResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -236,10 +237,22 @@ export namespace MessagingV2ChannelsSender {
     sid: string;
   };
 
+  export const deleteChannelsSenderRequestSchema: Schema<DeleteChannelsSenderRequest> = s.lazySchema(() =>
+    s.object<DeleteChannelsSenderRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchChannelsSenderRequest = {
     /** The SID of the sender. */
     sid: string;
   };
+
+  export const fetchChannelsSenderRequestSchema: Schema<FetchChannelsSenderRequest> = s.lazySchema(() =>
+    s.object<FetchChannelsSenderRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListChannelsSenderRequest = {
     channel: string;
@@ -251,9 +264,25 @@ export namespace MessagingV2ChannelsSender {
     pageToken?: string;
   };
 
+  export const listChannelsSenderRequestSchema: Schema<ListChannelsSenderRequest> = s.lazySchema(() =>
+    s.object<ListChannelsSenderRequest>({
+      channel: s.string(),
+      pageSize: s.defaulted(s.int().check(s.gte(1), s.lte(1000)), 50),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateChannelsSenderRequest = {
     /** The SID of the sender. */
     sid: string;
     body?: MessagingV2ChannelsSenderRequestsUpdate;
   };
+
+  export const updateChannelsSenderRequestSchema: Schema<UpdateChannelsSenderRequest> = s.lazySchema(() =>
+    s.object<UpdateChannelsSenderRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+      body: s.optional(s.lazy(() => messagingV2ChannelsSenderRequestsUpdateSchema)),
+    }),
+  );
 }

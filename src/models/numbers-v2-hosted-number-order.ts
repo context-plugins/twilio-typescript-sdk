@@ -1,14 +1,17 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { capabilitiesSchema, type Capabilities } from "./capabilities.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  dependentOrderEnumStatusSchema,
-  type DependentOrderEnumStatus,
-} from "./dependent-order-enum-status.js";
+  capabilitiesNumbersV2HostedNumberOrderSchema,
+  type CapabilitiesNumbersV2HostedNumberOrder,
+} from "./capabilities-numbers-v2-hosted-number-order.js";
 import {
-  hostedNumberOrderEnumVerificationType1Schema,
-  type HostedNumberOrderEnumVerificationType1,
-} from "./hosted-number-order-enum-verification-type1.js";
+  hostedNumberOrderEnumStatusTwilioNumbersSchema,
+  type HostedNumberOrderEnumStatusTwilioNumbers,
+} from "./hosted-number-order-enum-status-twilio-numbers.js";
+import {
+  hostedNumberOrderEnumVerificationTypeTwilioNumbersSchema,
+  type HostedNumberOrderEnumVerificationTypeTwilioNumbers,
+} from "./hosted-number-order-enum-verification-type-twilio-numbers.js";
 
 export type NumbersV2HostedNumberOrder = {
   /** A 34 character string that uniquely identifies this HostedNumberOrder. */
@@ -41,7 +44,7 @@ export type NumbersV2HostedNumberOrder = {
    * Set of booleans describing the capabilities hosted on Twilio's platform. SMS is currently only
    * supported.
    */
-  capabilities?: Capabilities | null;
+  capabilities?: CapabilitiesNumbersV2HostedNumberOrder | null;
   /** A 128 character string that is a human-readable text that describes this resource. */
   friendlyName?: string | null;
   /**
@@ -51,7 +54,7 @@ export type NumbersV2HostedNumberOrder = {
    * Values](https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/hosted-number-order-resource#status-values)
    * section for more information on each of these statuses.
    */
-  status?: DependentOrderEnumStatus;
+  status?: HostedNumberOrderEnumStatusTwilioNumbers;
   /** A message that explains why a hosted_number_order went to status "action-required" */
   failureReason?: string | null;
   /**
@@ -108,56 +111,90 @@ export type NumbersV2HostedNumberOrder = {
    * The method used to verify ownership of the number to be hosted. Can be: `phone-call` or
    * `phone-bill` and the default is `phone-call`.
    */
-  verificationType?: HostedNumberOrderEnumVerificationType1;
+  verificationType?: HostedNumberOrderEnumVerificationTypeTwilioNumbers;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV2HostedNumberOrderSchema: Schema<NumbersV2HostedNumberOrder> =
-  s.object<NumbersV2HostedNumberOrder>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    incomingPhoneNumberSid: s.optionalNullable(s.string()),
-    addressSid: s.optionalNullable(s.string()),
-    signingDocumentSid: s.optionalNullable(s.string()),
-    phoneNumber: s.optionalNullable(s.string()),
-    capabilities: s.optionalNullable(s.lazy(() => capabilitiesSchema)),
-    friendlyName: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => dependentOrderEnumStatusSchema)),
-    failureReason: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    email: s.optionalNullable(s.string()),
-    ccEmails: s.optionalNullable(s.array(s.string())),
-    url: s.optionalNullable(s.string()),
-    contactTitle: s.optionalNullable(s.string()),
-    contactPhoneNumber: s.optionalNullable(s.string()),
-    bulkHostingRequestSid: s.optionalNullable(s.string()),
-    nextStep: s.optionalNullable(s.string()),
-    verificationAttempts: s.defaulted(s.int(), 0),
-    verificationCallSids: s.optionalNullable(s.array(s.string())),
-    verificationCallDelay: s.defaulted(s.int(), 0),
-    verificationCallExtension: s.optionalNullable(s.string()),
-    verificationCode: s.optionalNullable(s.string()),
-    verificationType: s.optional(s.lazy(() => hostedNumberOrderEnumVerificationType1Schema)),
-    _keysMap: {
-      accountSid: "account_sid",
-      incomingPhoneNumberSid: "incoming_phone_number_sid",
-      addressSid: "address_sid",
-      signingDocumentSid: "signing_document_sid",
-      phoneNumber: "phone_number",
-      friendlyName: "friendly_name",
-      failureReason: "failure_reason",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      ccEmails: "cc_emails",
-      contactTitle: "contact_title",
-      contactPhoneNumber: "contact_phone_number",
-      bulkHostingRequestSid: "bulk_hosting_request_sid",
-      nextStep: "next_step",
-      verificationAttempts: "verification_attempts",
-      verificationCallSids: "verification_call_sids",
-      verificationCallDelay: "verification_call_delay",
-      verificationCallExtension: "verification_call_extension",
-      verificationCode: "verification_code",
-      verificationType: "verification_type",
-    },
+const numbersV2HostedNumberOrderProperties: s.Shape<NumbersV2HostedNumberOrder> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  incomingPhoneNumberSid: s.optionalNullable(s.string()),
+  addressSid: s.optionalNullable(s.string()),
+  signingDocumentSid: s.optionalNullable(s.string()),
+  phoneNumber: s.optionalNullable(s.string()),
+  capabilities: s.optionalNullable(s.lazy(() => capabilitiesNumbersV2HostedNumberOrderSchema)),
+  friendlyName: s.optionalNullable(s.string()),
+  status: s.optional(s.lazy(() => hostedNumberOrderEnumStatusTwilioNumbersSchema)),
+  failureReason: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  email: s.optionalNullable(s.string()),
+  ccEmails: s.optionalNullable(s.array(s.string())),
+  url: s.optionalNullable(s.string()),
+  contactTitle: s.optionalNullable(s.string()),
+  contactPhoneNumber: s.optionalNullable(s.string()),
+  bulkHostingRequestSid: s.optionalNullable(s.string()),
+  nextStep: s.optionalNullable(s.string()),
+  verificationAttempts: s.defaulted(s.int(), 0),
+  verificationCallSids: s.optionalNullable(s.array(s.string())),
+  verificationCallDelay: s.defaulted(s.int(), 0),
+  verificationCallExtension: s.optionalNullable(s.string()),
+  verificationCode: s.optionalNullable(s.string()),
+  verificationType: s.optional(s.lazy(() => hostedNumberOrderEnumVerificationTypeTwilioNumbersSchema)),
+  _keysMap: {
+    accountSid: "account_sid",
+    incomingPhoneNumberSid: "incoming_phone_number_sid",
+    addressSid: "address_sid",
+    signingDocumentSid: "signing_document_sid",
+    phoneNumber: "phone_number",
+    friendlyName: "friendly_name",
+    failureReason: "failure_reason",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    ccEmails: "cc_emails",
+    contactTitle: "contact_title",
+    contactPhoneNumber: "contact_phone_number",
+    bulkHostingRequestSid: "bulk_hosting_request_sid",
+    nextStep: "next_step",
+    verificationAttempts: "verification_attempts",
+    verificationCallSids: "verification_call_sids",
+    verificationCallDelay: "verification_call_delay",
+    verificationCallExtension: "verification_call_extension",
+    verificationCode: "verification_code",
+    verificationType: "verification_type",
+  },
+};
+
+export const numbersV2HostedNumberOrderInternalSchema: Schema<NumbersV2HostedNumberOrder> =
+  s.object<NumbersV2HostedNumberOrder>(numbersV2HostedNumberOrderProperties, {
+    additionalProperties: s.json(),
   });
+
+export const numbersV2HostedNumberOrderSchema: Schema<NumbersV2HostedNumberOrder> = s.lazySchema(() =>
+  s.object<NumbersV2HostedNumberOrder>(
+    {
+      ...numbersV2HostedNumberOrderProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HR[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      incomingPhoneNumberSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+      ),
+      addressSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+      ),
+      signingDocumentSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PX[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+      bulkHostingRequestSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BH[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

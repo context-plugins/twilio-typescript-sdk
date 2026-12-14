@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountQueueMemberSchema,
+  apiV2010AccountQueueMemberInternalSchema,
   type ApiV2010AccountQueueMember,
 } from "../models/api-v2010-account-queue-member.js";
-import { listMemberResponseSchema, type ListMemberResponse } from "../models/list-member-response.js";
-import { method2Schema, type Method2 } from "../models/method2.js";
+import { listMemberResponseInternalSchema, type ListMemberResponse } from "../models/list-member-response.js";
+import { methodUpdateMemberSchema, type MethodUpdateMember } from "../models/method-update-member.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401Member {
@@ -59,7 +60,7 @@ export class Api20100401Member {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountQueueMemberSchema },
+        success: { kind: "json", schema: apiV2010AccountQueueMemberInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -104,7 +105,7 @@ export class Api20100401Member {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listMemberResponseSchema },
+        success: { kind: "json", schema: listMemberResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -149,12 +150,16 @@ export class Api20100401Member {
           kind: "formUrlEncoded",
           value: [
             { name: "Url", value: request.url, schema: s.string() },
-            { name: "Method", value: request.method, schema: s.optional(s.lazy(() => method2Schema)) },
+            {
+              name: "Method",
+              value: request.method,
+              schema: s.optional(s.lazy(() => methodUpdateMemberSchema)),
+            },
           ],
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountQueueMemberSchema },
+        success: { kind: "json", schema: apiV2010AccountQueueMemberInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -178,6 +183,14 @@ export namespace Api20100401Member {
     callSid: string;
   };
 
+  export const fetchMemberRequestSchema: Schema<FetchMemberRequest> = s.lazySchema(() =>
+    s.object<FetchMemberRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      queueSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QU[0-9a-fA-F]{32}$")),
+      callSid: s.string(),
+    }),
+  );
+
   export type ListMemberRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Member
@@ -195,6 +208,16 @@ export namespace Api20100401Member {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listMemberRequestSchema: Schema<ListMemberRequest> = s.lazySchema(() =>
+    s.object<ListMemberRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      queueSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QU[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateMemberRequest = {
     /**
@@ -215,6 +238,16 @@ export namespace Api20100401Member {
      * How to pass the update request data. Can be `GET` or `POST` and the default is `POST`. `POST`
      * sends the data as encoded form data and `GET` sends the data as query parameters.
      */
-    method?: Method2;
+    method?: MethodUpdateMember;
   };
+
+  export const updateMemberRequestSchema: Schema<UpdateMemberRequest> = s.lazySchema(() =>
+    s.object<UpdateMemberRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      queueSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QU[0-9a-fA-F]{32}$")),
+      callSid: s.string(),
+      url: s.string().check(s.url()),
+      method: s.optional(s.lazy(() => methodUpdateMemberSchema)),
+    }),
+  );
 }

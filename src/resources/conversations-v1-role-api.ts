@@ -5,14 +5,18 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { conversationsV1RoleSchema, type ConversationsV1Role } from "../models/conversations-v1-role.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  conversationsV1ServiceServiceRoleSchema,
+  conversationsV1RoleInternalSchema,
+  type ConversationsV1Role,
+} from "../models/conversations-v1-role.js";
+import {
+  conversationsV1ServiceServiceRoleInternalSchema,
   type ConversationsV1ServiceServiceRole,
 } from "../models/conversations-v1-service-service-role.js";
-import { listRoleResponseSchema, type ListRoleResponse } from "../models/list-role-response.js";
+import { listRoleResponseInternalSchema, type ListRoleResponse } from "../models/list-role-response.js";
 import {
-  listServiceRoleResponseSchema,
+  listServiceRoleResponseInternalSchema,
   type ListServiceRoleResponse,
 } from "../models/list-service-role-response.js";
 import { roleEnumRoleTypeSchema, type RoleEnumRoleType } from "../models/role-enum-role-type.js";
@@ -54,7 +58,7 @@ export class ConversationsV1RoleApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Roles"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Roles"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -69,7 +73,7 @@ export class ConversationsV1RoleApi {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1RoleSchema },
+        success: { kind: "json", schema: conversationsV1RoleInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -97,7 +101,7 @@ export class ConversationsV1RoleApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Services/{ChatServiceSid}/Roles"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Services/{ChatServiceSid}/Roles"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ChatServiceSid", value: request.chatServiceSid, schema: s.string() }],
         query: [],
@@ -112,7 +116,7 @@ export class ConversationsV1RoleApi {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ServiceServiceRoleSchema },
+        success: { kind: "json", schema: conversationsV1ServiceServiceRoleInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -140,7 +144,7 @@ export class ConversationsV1RoleApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default7("/v1/Roles/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Roles/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -176,7 +180,7 @@ export class ConversationsV1RoleApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default7("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ChatServiceSid", value: request.chatServiceSid, schema: s.string() },
@@ -215,7 +219,7 @@ export class ConversationsV1RoleApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Roles/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Roles/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -223,7 +227,7 @@ export class ConversationsV1RoleApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: conversationsV1RoleSchema },
+        success: { kind: "json", schema: conversationsV1RoleInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -251,7 +255,7 @@ export class ConversationsV1RoleApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ChatServiceSid", value: request.chatServiceSid, schema: s.string() },
@@ -262,7 +266,7 @@ export class ConversationsV1RoleApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: conversationsV1ServiceServiceRoleSchema },
+        success: { kind: "json", schema: conversationsV1ServiceServiceRoleInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -284,13 +288,13 @@ export class ConversationsV1RoleApi {
    * could not be obtained
    */
   listRole(
-    request: ConversationsV1RoleApi.ListRoleRequest,
+    request: ConversationsV1RoleApi.ListRoleRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListRoleResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Roles"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Roles"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -302,7 +306,7 @@ export class ConversationsV1RoleApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listRoleResponseSchema },
+        success: { kind: "json", schema: listRoleResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -330,7 +334,7 @@ export class ConversationsV1RoleApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Services/{ChatServiceSid}/Roles"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Services/{ChatServiceSid}/Roles"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ChatServiceSid", value: request.chatServiceSid, schema: s.string() }],
         query: [
@@ -342,7 +346,7 @@ export class ConversationsV1RoleApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listServiceRoleResponseSchema },
+        success: { kind: "json", schema: listServiceRoleResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -370,7 +374,7 @@ export class ConversationsV1RoleApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Roles/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Roles/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -381,7 +385,7 @@ export class ConversationsV1RoleApi {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1RoleSchema },
+        success: { kind: "json", schema: conversationsV1RoleInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -409,7 +413,7 @@ export class ConversationsV1RoleApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ChatServiceSid", value: request.chatServiceSid, schema: s.string() },
@@ -423,7 +427,7 @@ export class ConversationsV1RoleApi {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ServiceServiceRoleSchema },
+        success: { kind: "json", schema: conversationsV1ServiceServiceRoleInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -480,10 +484,25 @@ export namespace ConversationsV1RoleApi {
     permission: string[];
   };
 
+  export const createServiceRoleRequestSchema: Schema<CreateServiceRoleRequest> = s.lazySchema(() =>
+    s.object<CreateServiceRoleRequest>({
+      chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      friendlyName: s.string(),
+      type: serviceRoleEnumRoleTypeSchema,
+      permission: s.array(s.string()),
+    }),
+  );
+
   export type DeleteRoleRequest = {
     /** The SID of the Role resource to delete. */
     sid: string;
   };
+
+  export const deleteRoleRequestSchema: Schema<DeleteRoleRequest> = s.lazySchema(() =>
+    s.object<DeleteRoleRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type DeleteServiceRoleRequest = {
     /**
@@ -496,10 +515,23 @@ export namespace ConversationsV1RoleApi {
     sid: string;
   };
 
+  export const deleteServiceRoleRequestSchema: Schema<DeleteServiceRoleRequest> = s.lazySchema(() =>
+    s.object<DeleteServiceRoleRequest>({
+      chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchRoleRequest = {
     /** The SID of the Role resource to fetch. */
     sid: string;
   };
+
+  export const fetchRoleRequestSchema: Schema<FetchRoleRequest> = s.lazySchema(() =>
+    s.object<FetchRoleRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type FetchServiceRoleRequest = {
     /**
@@ -512,6 +544,13 @@ export namespace ConversationsV1RoleApi {
     sid: string;
   };
 
+  export const fetchServiceRoleRequestSchema: Schema<FetchServiceRoleRequest> = s.lazySchema(() =>
+    s.object<FetchServiceRoleRequest>({
+      chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type ListRoleRequest = {
     /** How many resources to return in each list page. The default is 50, and the maximum is 50. */
     pageSize?: number;
@@ -520,6 +559,14 @@ export namespace ConversationsV1RoleApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listRoleRequestSchema: Schema<ListRoleRequest> = s.lazySchema(() =>
+    s.object<ListRoleRequest>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(50))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type ListServiceRoleRequest = {
     /**
@@ -536,6 +583,15 @@ export namespace ConversationsV1RoleApi {
     pageToken?: string;
   };
 
+  export const listServiceRoleRequestSchema: Schema<ListServiceRoleRequest> = s.lazySchema(() =>
+    s.object<ListServiceRoleRequest>({
+      chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(50))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateRoleRequest = {
     /** The SID of the Role resource to update. */
     sid: string;
@@ -548,6 +604,13 @@ export namespace ConversationsV1RoleApi {
      */
     permission: string[];
   };
+
+  export const updateRoleRequestSchema: Schema<UpdateRoleRequest> = s.lazySchema(() =>
+    s.object<UpdateRoleRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+      permission: s.array(s.string()),
+    }),
+  );
 
   export type UpdateServiceRoleRequest = {
     /**
@@ -567,4 +630,12 @@ export namespace ConversationsV1RoleApi {
      */
     permission: string[];
   };
+
+  export const updateServiceRoleRequestSchema: Schema<UpdateServiceRoleRequest> = s.lazySchema(() =>
+    s.object<UpdateServiceRoleRequest>({
+      chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+      permission: s.array(s.string()),
+    }),
+  );
 }

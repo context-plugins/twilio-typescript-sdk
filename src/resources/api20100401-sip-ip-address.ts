@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountSipSipIpAccessControlListSipIpAddressSchema,
+  apiV2010AccountSipSipIpAccessControlListSipIpAddressInternalSchema,
   type ApiV2010AccountSipSipIpAccessControlListSipIpAddress,
 } from "../models/api-v2010-account-sip-sip-ip-access-control-list-sip-ip-address.js";
 import {
-  listSipIpAddressResponseSchema,
+  listSipIpAddressResponseInternalSchema,
   type ListSipIpAddressResponse,
 } from "../models/list-sip-ip-address-response.js";
 import type { Servers } from "../servers.js";
@@ -67,7 +68,7 @@ export class Api20100401SipIpAddress {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipIpAccessControlListSipIpAddressSchema },
+        success: { kind: "json", schema: apiV2010AccountSipSipIpAccessControlListSipIpAddressInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -151,7 +152,7 @@ export class Api20100401SipIpAddress {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipIpAccessControlListSipIpAddressSchema },
+        success: { kind: "json", schema: apiV2010AccountSipSipIpAccessControlListSipIpAddressInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -196,7 +197,7 @@ export class Api20100401SipIpAddress {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSipIpAddressResponseSchema },
+        success: { kind: "json", schema: listSipIpAddressResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -245,7 +246,7 @@ export class Api20100401SipIpAddress {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipIpAccessControlListSipIpAddressSchema },
+        success: { kind: "json", schema: apiV2010AccountSipSipIpAccessControlListSipIpAddressInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -276,6 +277,18 @@ export namespace Api20100401SipIpAddress {
     cidrPrefixLength?: number;
   };
 
+  export const createSipIpAddressRequestSchema: Schema<CreateSipIpAddressRequest> = s.lazySchema(() =>
+    s.object<CreateSipIpAddressRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ipAccessControlListSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+      friendlyName: s.string(),
+      ipAddress: s.string(),
+      cidrPrefixLength: s.optional(s.int()),
+    }),
+  );
+
   export type DeleteSipIpAddressRequest = {
     /**
      * The unique id of the [Account](https://www.twilio.com/docs/iam/api/account) responsible for
@@ -288,6 +301,16 @@ export namespace Api20100401SipIpAddress {
     sid: string;
   };
 
+  export const deleteSipIpAddressRequestSchema: Schema<DeleteSipIpAddressRequest> = s.lazySchema(() =>
+    s.object<DeleteSipIpAddressRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ipAccessControlListSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IP[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchSipIpAddressRequest = {
     /**
      * The unique id of the [Account](https://www.twilio.com/docs/iam/api/account) responsible for
@@ -299,6 +322,16 @@ export namespace Api20100401SipIpAddress {
     /** A 34 character string that uniquely identifies the IpAddress resource to fetch. */
     sid: string;
   };
+
+  export const fetchSipIpAddressRequestSchema: Schema<FetchSipIpAddressRequest> = s.lazySchema(() =>
+    s.object<FetchSipIpAddressRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ipAccessControlListSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IP[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListSipIpAddressRequest = {
     /**
@@ -317,6 +350,18 @@ export namespace Api20100401SipIpAddress {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listSipIpAddressRequestSchema: Schema<ListSipIpAddressRequest> = s.lazySchema(() =>
+    s.object<ListSipIpAddressRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ipAccessControlListSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateSipIpAddressRequest = {
     /**
@@ -341,4 +386,17 @@ export namespace Api20100401SipIpAddress {
      */
     cidrPrefixLength?: number;
   };
+
+  export const updateSipIpAddressRequestSchema: Schema<UpdateSipIpAddressRequest> = s.lazySchema(() =>
+    s.object<UpdateSipIpAddressRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ipAccessControlListSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IP[0-9a-fA-F]{32}$")),
+      ipAddress: s.optional(s.string()),
+      friendlyName: s.optional(s.string()),
+      cidrPrefixLength: s.optional(s.int()),
+    }),
+  );
 }

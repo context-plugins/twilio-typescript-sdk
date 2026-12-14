@@ -4,11 +4,7 @@ import type { EnumSchema } from "../core/validation/schema.js";
 /**
  * The status of the hosted number order. Can be: `twilio-processing`, `received`,
  * `pending-verification`, `verified`, `pending-loa`, `carrier-processing`, `testing`, `completed`,
- * `failed`, or `action-required`., Status of this resource. It can hold one of the values: 1.
- * Twilio Processing 2. Received, 3. Pending LOA, 4. Carrier Processing, 5. Completed, 6. Action
- * Required, 7. Failed. See the [HostedNumberOrders Status
- * Values](https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/hosted-number-order-resource#status-values)
- * section for more information on each of these statuses.
+ * `failed`, or `action-required`.
  */
 export const DependentOrderEnumStatus = {
   TwilioProcessing: "twilio-processing",

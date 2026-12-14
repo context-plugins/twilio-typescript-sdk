@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { channel11Schema, type Channel11 } from "./channel11.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { channelVariantTyikiuSchema, type ChannelVariantTyikiu } from "./channel-variant-tyikiu.js";
 import { deliveryStatusSchema, type DeliveryStatus } from "./delivery-status.js";
 
 export type Recipient = {
@@ -14,16 +14,21 @@ export type Recipient = {
    */
   address: string;
   /** Channel type for the Participant address. */
-  channel: Channel11;
+  channel: ChannelVariantTyikiu;
   /** Participant ID associated with this address. */
   participantId?: string;
   /** Delivery status of the Communication to this recipient. */
   deliveryStatus?: DeliveryStatus;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const recipientSchema: Schema<Recipient> = s.object<Recipient>({
-  address: s.string(),
-  channel: channel11Schema,
-  participantId: s.optional(s.string()),
-  deliveryStatus: s.optional(s.lazy(() => deliveryStatusSchema)),
-});
+export const recipientSchema: Schema<Recipient> = s.object<Recipient>(
+  {
+    address: s.string(),
+    channel: channelVariantTyikiuSchema,
+    participantId: s.optional(s.string()),
+    deliveryStatus: s.optional(s.lazy(() => deliveryStatusSchema)),
+  },
+  { additionalProperties: s.json() },
+);

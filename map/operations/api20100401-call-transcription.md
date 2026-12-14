@@ -25,7 +25,7 @@ Accessor: `client.api20100401CallTranscription` · Source: `src/resources/api201
 | `name` | `form` | `Name` | `string` | no |
 | `track` | `form` | `Track` | `RealtimeTranscriptionEnumTrack` | no |
 | `statusCallbackUrl` | `form` | `StatusCallbackUrl` | `string` | no |
-| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethod17` | no |
+| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethodVariantBxqwwo` | no |
 | `inboundTrackLabel` | `form` | `InboundTrackLabel` | `string` | no |
 | `outboundTrackLabel` | `form` | `OutboundTrackLabel` | `string` | no |
 | `partialResults` | `form` | `PartialResults` | `boolean` | no |
@@ -44,7 +44,7 @@ Accessor: `client.api20100401CallTranscription` · Source: `src/resources/api201
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `RealtimeTranscriptionEnumTrack` | `realtimeTranscriptionEnumTrackSchema` | `src/models/realtime-transcription-enum-track.ts` |
-| `StatusCallbackMethod17` | `statusCallbackMethod17Schema` | `src/models/status-callback-method17.ts` |
+| `StatusCallbackMethodVariantBxqwwo` | `statusCallbackMethodVariantBxqwwoSchema` | `src/models/status-callback-method-variant-bxqwwo.ts` |
 | `ApiV2010AccountCallRealtimeTranscription` | `apiV2010AccountCallRealtimeTranscriptionSchema` | `src/models/api-v2010-account-call-realtime-transcription.ts` |
 
 ### updateRealtimeTranscription

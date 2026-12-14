@@ -1,15 +1,20 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { channel6Schema, type Channel6 } from "./channel6.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { channelVariantYwwvstSchema, type ChannelVariantYwwvst } from "./channel-variant-ywwvst.js";
 
 export type Author = {
   address: string;
-  channel: Channel6;
+  channel: ChannelVariantYwwvst;
   participantId?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const authorSchema: Schema<Author> = s.object<Author>({
-  address: s.string(),
-  channel: channel6Schema,
-  participantId: s.optional(s.string()),
-});
+export const authorSchema: Schema<Author> = s.object<Author>(
+  {
+    address: s.string(),
+    channel: channelVariantYwwvstSchema,
+    participantId: s.optional(s.string()),
+  },
+  { additionalProperties: s.json() },
+);

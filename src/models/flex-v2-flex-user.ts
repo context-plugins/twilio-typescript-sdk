@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type FlexV2FlexUser = {
   /** The unique SID of the account that created the resource. */
@@ -31,9 +31,11 @@ export type FlexV2FlexUser = {
   /** The current version of the user. @default 0 */
   version?: number;
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const flexV2FlexUserSchema: Schema<FlexV2FlexUser> = s.object<FlexV2FlexUser>({
+const flexV2FlexUserProperties: s.Shape<FlexV2FlexUser> = {
   accountSid: s.optionalNullable(s.string()),
   instanceSid: s.optionalNullable(s.string()),
   userSid: s.optionalNullable(s.string()),
@@ -60,4 +62,40 @@ export const flexV2FlexUserSchema: Schema<FlexV2FlexUser> = s.object<FlexV2FlexU
     createdDate: "created_date",
     updatedDate: "updated_date",
   },
-});
+};
+
+export const flexV2FlexUserInternalSchema: Schema<FlexV2FlexUser> = s.object<FlexV2FlexUser>(
+  flexV2FlexUserProperties,
+  { additionalProperties: s.json() },
+);
+
+export const flexV2FlexUserSchema: Schema<FlexV2FlexUser> = s.lazySchema(() =>
+  s.object<FlexV2FlexUser>(
+    {
+      ...flexV2FlexUserProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      instanceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^GO[0-9a-fA-F]{32}$")),
+      ),
+      userSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^US[0-9a-fA-F]{32}$")),
+      ),
+      flexUserSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FU[0-9a-fA-F]{32}$")),
+      ),
+      workerSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WK[0-9a-fA-F]{32}$")),
+      ),
+      workspaceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      ),
+      flexTeamSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QO[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

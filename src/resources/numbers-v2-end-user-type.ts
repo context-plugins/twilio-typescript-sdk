@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listEndUserTypeResponseSchema,
+  listEndUserTypeResponseInternalSchema,
   type ListEndUserTypeResponse,
 } from "../models/list-end-user-type-response.js";
 import {
-  numbersV2RegulatoryComplianceEndUserTypeSchema,
+  numbersV2RegulatoryComplianceEndUserTypeInternalSchema,
   type NumbersV2RegulatoryComplianceEndUserType,
 } from "../models/numbers-v2-regulatory-compliance-end-user-type.js";
 import type { Servers } from "../servers.js";
@@ -46,7 +47,7 @@ export class NumbersV2EndUserType {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/EndUserTypes/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/EndUserTypes/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -54,7 +55,7 @@ export class NumbersV2EndUserType {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceEndUserTypeSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceEndUserTypeInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -76,13 +77,13 @@ export class NumbersV2EndUserType {
    * could not be obtained
    */
   listEndUserType(
-    request: NumbersV2EndUserType.ListEndUserTypeRequest,
+    request: NumbersV2EndUserType.ListEndUserTypeRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListEndUserTypeResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/EndUserTypes"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/EndUserTypes"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -94,7 +95,7 @@ export class NumbersV2EndUserType {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listEndUserTypeResponseSchema },
+        success: { kind: "json", schema: listEndUserTypeResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -118,4 +119,12 @@ export namespace NumbersV2EndUserType {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listEndUserTypeRequestSchema: Schema<ListEndUserTypeRequest> = s.lazySchema(() =>
+    s.object<ListEndUserTypeRequest>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

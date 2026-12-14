@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  flexV1PluginConfigurationSchema,
+  flexV1PluginConfigurationInternalSchema,
   type FlexV1PluginConfiguration,
 } from "../models/flex-v1-plugin-configuration.js";
 import {
-  listPluginConfigurationResponseSchema,
+  listPluginConfigurationResponseInternalSchema,
   type ListPluginConfigurationResponse,
 } from "../models/list-plugin-configuration-response.js";
 import type { Servers } from "../servers.js";
@@ -33,7 +34,7 @@ export class FlexV1PluginConfigurationApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Configurations"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Configurations"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -45,17 +46,13 @@ export class FlexV1PluginConfigurationApi {
           kind: "formUrlEncoded",
           value: [
             { name: "Name", value: request.name, schema: s.string() },
-            {
-              name: "Plugins",
-              value: request.plugins,
-              schema: s.optional(s.array(s.record(s.string(), s.unknown()))),
-            },
+            { name: "Plugins", value: request.plugins, schema: s.optional(s.array(s.unknown())) },
             { name: "Description", value: request.description, schema: s.optional(s.string()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: flexV1PluginConfigurationSchema },
+        success: { kind: "json", schema: flexV1PluginConfigurationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -69,7 +66,7 @@ export class FlexV1PluginConfigurationApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Configurations/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Configurations/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -77,7 +74,7 @@ export class FlexV1PluginConfigurationApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1PluginConfigurationSchema },
+        success: { kind: "json", schema: flexV1PluginConfigurationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -85,13 +82,13 @@ export class FlexV1PluginConfigurationApi {
   }
 
   listPluginConfiguration(
-    request: FlexV1PluginConfigurationApi.ListPluginConfigurationRequest,
+    request: FlexV1PluginConfigurationApi.ListPluginConfigurationRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListPluginConfigurationResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Configurations"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Configurations"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -103,7 +100,7 @@ export class FlexV1PluginConfigurationApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listPluginConfigurationResponseSchema },
+        success: { kind: "json", schema: listPluginConfigurationResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -121,7 +118,7 @@ export namespace FlexV1PluginConfigurationApi {
      * A list of objects that describe the plugin versions included in the configuration. Each
      * object contains the sid of the plugin version.
      */
-    plugins?: Record<string, unknown>[];
+    plugins?: unknown[];
     /** The Flex Plugin Configuration's description. */
     description?: string;
   };
@@ -132,6 +129,14 @@ export namespace FlexV1PluginConfigurationApi {
     /** The Flex-Metadata HTTP request header */
     flexMetadata?: string;
   };
+
+  export const fetchPluginConfigurationRequestSchema: Schema<FetchPluginConfigurationRequest> = s.lazySchema(
+    () =>
+      s.object<FetchPluginConfigurationRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FJ[0-9a-fA-F]{32}$")),
+        flexMetadata: s.optional(s.string()),
+      }),
+  );
 
   export type ListPluginConfigurationRequest = {
     /**
@@ -145,4 +150,14 @@ export namespace FlexV1PluginConfigurationApi {
     /** The Flex-Metadata HTTP request header */
     flexMetadata?: string;
   };
+
+  export const listPluginConfigurationRequestSchema: Schema<ListPluginConfigurationRequest> = s.lazySchema(
+    () =>
+      s.object<ListPluginConfigurationRequest>({
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+        flexMetadata: s.optional(s.string()),
+      }),
+  );
 }

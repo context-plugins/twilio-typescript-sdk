@@ -8,7 +8,7 @@ Accessor: `client.numbersV1PortingPortInPhoneNumberApi` · Source: `src/resource
 
 ### deletePortingPortInPhoneNumber
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deletePortingPortInPhoneNumber(request: NumbersV1PortingPortInPhoneNumberApi.DeletePortingPortInPhoneNumberRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Porting/PortIn/{PortInRequestSid}/PhoneNumber/{PhoneNumberSid}`
 - **Auth**: `accountSidAuthToken`
@@ -26,7 +26,7 @@ Accessor: `client.numbersV1PortingPortInPhoneNumberApi` · Source: `src/resource
 
 ### fetchPortingPortInPhoneNumber
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchPortingPortInPhoneNumber(request: NumbersV1PortingPortInPhoneNumberApi.FetchPortingPortInPhoneNumberRequest, options?: RequestOptions): ApiPromise<NumbersV1PortingPortInPhoneNumber, ApiError>`
 - **Wire**: `GET /v1/Porting/PortIn/{PortInRequestSid}/PhoneNumber/{PhoneNumberSid}`
 - **Auth**: `accountSidAuthToken`

@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   accessTokenEnumFactorTypesSchema,
   type AccessTokenEnumFactorTypes,
 } from "../models/access-token-enum-factor-types.js";
 import {
-  verifyV2ServiceAccessTokenSchema,
+  verifyV2ServiceAccessTokenInternalSchema,
   type VerifyV2ServiceAccessToken,
 } from "../models/verify-v2-service-access-token.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class VerifyV2AccessToken {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/AccessTokens"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/AccessTokens"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -63,7 +64,7 @@ export class VerifyV2AccessToken {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceAccessTokenSchema },
+        success: { kind: "json", schema: verifyV2ServiceAccessTokenInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -91,7 +92,7 @@ export class VerifyV2AccessToken {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/AccessTokens/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/AccessTokens/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -102,7 +103,7 @@ export class VerifyV2AccessToken {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceAccessTokenSchema },
+        success: { kind: "json", schema: verifyV2ServiceAccessTokenInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -131,10 +132,27 @@ export namespace VerifyV2AccessToken {
     ttl?: number;
   };
 
+  export const createAccessTokenRequestSchema: Schema<CreateAccessTokenRequest> = s.lazySchema(() =>
+    s.object<CreateAccessTokenRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+      factorType: accessTokenEnumFactorTypesSchema,
+      factorFriendlyName: s.optional(s.string()),
+      ttl: s.optional(s.int()),
+    }),
+  );
+
   export type FetchAccessTokenRequest = {
     /** The unique SID identifier of the Service. */
     serviceSid: string;
     /** A 34 character string that uniquely identifies this Access Token. */
     sid: string;
   };
+
+  export const fetchAccessTokenRequestSchema: Schema<FetchAccessTokenRequest> = s.lazySchema(() =>
+    s.object<FetchAccessTokenRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YK[0-9a-fA-F]{32}$")),
+    }),
+  );
 }

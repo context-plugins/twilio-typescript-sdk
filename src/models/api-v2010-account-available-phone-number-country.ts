@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ApiV2010AccountAvailablePhoneNumberCountry = {
   /**
@@ -20,10 +20,12 @@ export type ApiV2010AccountAvailablePhoneNumberCountry = {
    * `https://api.twilio.com`.
    */
   subresourceUris?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountAvailablePhoneNumberCountrySchema: Schema<ApiV2010AccountAvailablePhoneNumberCountry> =
-  s.object<ApiV2010AccountAvailablePhoneNumberCountry>({
+const apiV2010AccountAvailablePhoneNumberCountryProperties: s.Shape<ApiV2010AccountAvailablePhoneNumberCountry> =
+  {
     countryCode: s.optionalNullable(s.string()),
     country: s.optionalNullable(s.string()),
     uri: s.optionalNullable(s.string()),
@@ -33,4 +35,20 @@ export const apiV2010AccountAvailablePhoneNumberCountrySchema: Schema<ApiV2010Ac
       countryCode: "country_code",
       subresourceUris: "subresource_uris",
     },
+  };
+
+export const apiV2010AccountAvailablePhoneNumberCountryInternalSchema: Schema<ApiV2010AccountAvailablePhoneNumberCountry> =
+  s.object<ApiV2010AccountAvailablePhoneNumberCountry>(apiV2010AccountAvailablePhoneNumberCountryProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountAvailablePhoneNumberCountrySchema: Schema<ApiV2010AccountAvailablePhoneNumberCountry> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountAvailablePhoneNumberCountry>(
+      {
+        ...apiV2010AccountAvailablePhoneNumberCountryProperties,
+        uri: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listVerificationTemplateResponseSchema,
+  listVerificationTemplateResponseInternalSchema,
   type ListVerificationTemplateResponse,
 } from "../models/list-verification-template-response.js";
 import type { Servers } from "../servers.js";
@@ -36,13 +37,13 @@ export class VerifyV2Template {
    * could not be obtained
    */
   listVerificationTemplate(
-    request: VerifyV2Template.ListVerificationTemplateRequest,
+    request: VerifyV2Template.ListVerificationTemplateRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListVerificationTemplateResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Templates"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Templates"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -55,7 +56,7 @@ export class VerifyV2Template {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listVerificationTemplateResponseSchema },
+        success: { kind: "json", schema: listVerificationTemplateResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -76,4 +77,14 @@ export namespace VerifyV2Template {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listVerificationTemplateRequestSchema: Schema<ListVerificationTemplateRequest> = s.lazySchema(
+    () =>
+      s.object<ListVerificationTemplateRequest>({
+        friendlyName: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+  );
 }

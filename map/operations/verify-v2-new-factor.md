@@ -8,7 +8,7 @@ Accessor: `client.verifyV2NewFactor` · Source: `src/resources/verify-v2-new-fac
 
 ### createNewFactor
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createNewFactor(request: VerifyV2NewFactor.CreateNewFactorRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceEntityNewFactor, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/Entities/{Identity}/Factors`
 - **Auth**: `accountSidAuthToken`
@@ -36,7 +36,7 @@ Accessor: `client.verifyV2NewFactor` · Source: `src/resources/verify-v2-new-fac
 | `configSkew` | `form` | `Config.Skew` | `number` | no |
 | `configCodeLength` | `form` | `Config.CodeLength` | `number` | no |
 | `configAlg` | `form` | `Config.Alg` | `NewFactorEnumTotpAlgorithms` | no |
-| `metadata` | `form` | `Metadata` | `Record<string, unknown>` | no |
+| `metadata` | `form` | `Metadata` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Accessor: `client.verifyV2NewFactor` · Source: `src/resources/verify-v2-new-fac
 
 ### createNewFactorPasskey
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createNewFactorPasskey(request: VerifyV2NewFactor.CreateNewFactorPasskeyRequest, options?: RequestOptions): ApiPromise<V2ServicesPasskeysFactorsResponse, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/Passkeys/Factors`
 - **Auth**: `accountSidAuthToken`

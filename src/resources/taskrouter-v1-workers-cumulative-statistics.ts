@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  taskrouterV1WorkspaceWorkerWorkersCumulativeStatisticsSchema,
+  taskrouterV1WorkspaceWorkerWorkersCumulativeStatisticsInternalSchema,
   type TaskrouterV1WorkspaceWorkerWorkersCumulativeStatistics,
 } from "../models/taskrouter-v1-workspace-worker-workers-cumulative-statistics.js";
 import type { Servers } from "../servers.js";
@@ -28,7 +29,9 @@ export class TaskrouterV1WorkersCumulativeStatistics {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Workers/CumulativeStatistics"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
+          "/v1/Workspaces/{WorkspaceSid}/Workers/CumulativeStatistics",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [
@@ -41,7 +44,10 @@ export class TaskrouterV1WorkersCumulativeStatistics {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceWorkerWorkersCumulativeStatisticsSchema },
+        success: {
+          kind: "json",
+          schema: taskrouterV1WorkspaceWorkerWorkersCumulativeStatisticsInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -75,4 +81,15 @@ export namespace TaskrouterV1WorkersCumulativeStatistics {
      */
     taskChannel?: string;
   };
+
+  export const fetchWorkersCumulativeStatisticsRequestSchema: Schema<FetchWorkersCumulativeStatisticsRequest> =
+    s.lazySchema(() =>
+      s.object<FetchWorkersCumulativeStatisticsRequest>({
+        workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        endDate: s.optional(s.dateTime()),
+        minutes: s.optional(s.int()),
+        startDate: s.optional(s.dateTime()),
+        taskChannel: s.optional(s.string()),
+      }),
+    );
 }

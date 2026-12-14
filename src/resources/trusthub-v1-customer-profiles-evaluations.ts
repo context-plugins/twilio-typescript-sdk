@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listCustomerProfileEvaluationResponseSchema,
+  listCustomerProfileEvaluationResponseInternalSchema,
   type ListCustomerProfileEvaluationResponse,
 } from "../models/list-customer-profile-evaluation-response.js";
 import {
-  trusthubV1CustomerProfileCustomerProfileEvaluationSchema,
+  trusthubV1CustomerProfileCustomerProfileEvaluationInternalSchema,
   type TrusthubV1CustomerProfileCustomerProfileEvaluation,
 } from "../models/trusthub-v1-customer-profile-customer-profile-evaluation.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,9 @@ export class TrusthubV1CustomerProfilesEvaluations {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
+          "/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "CustomerProfileSid", value: request.customerProfileSid, schema: s.string() }],
         query: [],
@@ -58,7 +61,7 @@ export class TrusthubV1CustomerProfilesEvaluations {
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1CustomerProfileCustomerProfileEvaluationSchema },
+        success: { kind: "json", schema: trusthubV1CustomerProfileCustomerProfileEvaluationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -86,7 +89,9 @@ export class TrusthubV1CustomerProfilesEvaluations {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
+          "/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "CustomerProfileSid", value: request.customerProfileSid, schema: s.string() },
@@ -97,7 +102,7 @@ export class TrusthubV1CustomerProfilesEvaluations {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: trusthubV1CustomerProfileCustomerProfileEvaluationSchema },
+        success: { kind: "json", schema: trusthubV1CustomerProfileCustomerProfileEvaluationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -125,7 +130,9 @@ export class TrusthubV1CustomerProfilesEvaluations {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
+          "/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "CustomerProfileSid", value: request.customerProfileSid, schema: s.string() }],
         query: [
@@ -137,7 +144,7 @@ export class TrusthubV1CustomerProfilesEvaluations {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listCustomerProfileEvaluationResponseSchema },
+        success: { kind: "json", schema: listCustomerProfileEvaluationResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -153,12 +160,32 @@ export namespace TrusthubV1CustomerProfilesEvaluations {
     policySid: string;
   };
 
+  export const createCustomerProfileEvaluationRequestSchema: Schema<CreateCustomerProfileEvaluationRequest> =
+    s.lazySchema(() =>
+      s.object<CreateCustomerProfileEvaluationRequest>({
+        customerProfileSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        policySid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RN[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchCustomerProfileEvaluationRequest = {
     /** The unique string that we created to identify the customer_profile resource. */
     customerProfileSid: string;
     /** The unique string that identifies the Evaluation resource. */
     sid: string;
   };
+
+  export const fetchCustomerProfileEvaluationRequestSchema: Schema<FetchCustomerProfileEvaluationRequest> =
+    s.lazySchema(() =>
+      s.object<FetchCustomerProfileEvaluationRequest>({
+        customerProfileSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^EL[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type ListCustomerProfileEvaluationRequest = {
     /** The unique string that we created to identify the CustomerProfile resource. */
@@ -172,4 +199,16 @@ export namespace TrusthubV1CustomerProfilesEvaluations {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listCustomerProfileEvaluationRequestSchema: Schema<ListCustomerProfileEvaluationRequest> =
+    s.lazySchema(() =>
+      s.object<ListCustomerProfileEvaluationRequest>({
+        customerProfileSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

@@ -8,7 +8,7 @@ Accessor: `client.flexV1PluginConfigurationApi` · Source: `src/resources/flex-v
 
 ### createPluginConfiguration
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createPluginConfiguration(request: FlexV1PluginConfigurationApi.CreatePluginConfigurationRequest, options?: RequestOptions): ApiPromise<FlexV1PluginConfiguration, ApiError>`
 - **Wire**: `POST /v1/PluginService/Configurations`
 - **Auth**: `accountSidAuthToken`
@@ -23,7 +23,7 @@ Accessor: `client.flexV1PluginConfigurationApi` · Source: `src/resources/flex-v
 | --- | --- | --- | --- | --- |
 | `flexMetadata` | `header` | `Flex-Metadata` | `string` | no |
 | `name` | `form` | `Name` | `string` | yes |
-| `plugins` | `form` | `Plugins` | `Record<string, unknown>[]` | no |
+| `plugins` | `form` | `Plugins` | `unknown[]` | no |
 | `description` | `form` | `Description` | `string` | no |
 
 | Type | Schema value | Source |
@@ -32,7 +32,7 @@ Accessor: `client.flexV1PluginConfigurationApi` · Source: `src/resources/flex-v
 
 ### fetchPluginConfiguration
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchPluginConfiguration(request: FlexV1PluginConfigurationApi.FetchPluginConfigurationRequest, options?: RequestOptions): ApiPromise<FlexV1PluginConfiguration, ApiError>`
 - **Wire**: `GET /v1/PluginService/Configurations/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -53,8 +53,8 @@ Accessor: `client.flexV1PluginConfigurationApi` · Source: `src/resources/flex-v
 
 ### listPluginConfiguration
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listPluginConfiguration(request: FlexV1PluginConfigurationApi.ListPluginConfigurationRequest, options?: RequestOptions): ApiPromise<ListPluginConfigurationResponse, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listPluginConfiguration(request?: FlexV1PluginConfigurationApi.ListPluginConfigurationRequest, options?: RequestOptions): ApiPromise<ListPluginConfigurationResponse, ApiError>`
 - **Wire**: `GET /v1/PluginService/Configurations`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

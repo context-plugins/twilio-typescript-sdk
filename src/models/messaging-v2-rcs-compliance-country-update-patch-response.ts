@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   messagingV2RcsCountryStatusSchema,
   type MessagingV2RcsCountryStatus,
@@ -15,14 +15,19 @@ export type MessagingV2RcsComplianceCountryUpdatePatchResponse = {
   registrationSid?: string;
   /** The country-level status. Based on the aggregation of the carrier-level status. */
   status?: MessagingV2RcsCountryStatus;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const messagingV2RcsComplianceCountryUpdatePatchResponseSchema: Schema<MessagingV2RcsComplianceCountryUpdatePatchResponse> =
-  s.object<MessagingV2RcsComplianceCountryUpdatePatchResponse>({
-    country: s.string(),
-    registrationSid: s.optional(s.string()),
-    status: s.optional(s.lazy(() => messagingV2RcsCountryStatusSchema)),
-    _keysMap: {
-      registrationSid: "registration_sid",
+  s.object<MessagingV2RcsComplianceCountryUpdatePatchResponse>(
+    {
+      country: s.string(),
+      registrationSid: s.optional(s.string()),
+      status: s.optional(s.lazy(() => messagingV2RcsCountryStatusSchema)),
+      _keysMap: {
+        registrationSid: "registration_sid",
+      },
     },
-  });
+    { additionalProperties: s.json() },
+  );

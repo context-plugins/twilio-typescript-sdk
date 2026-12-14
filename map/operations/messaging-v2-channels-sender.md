@@ -8,7 +8,7 @@ Accessor: `client.messagingV2ChannelsSender` · Source: `src/resources/messaging
 
 ### createChannelsSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createChannelsSender(request: MessagingV2ChannelsSender.CreateChannelsSenderRequest, options?: RequestOptions): ApiPromise<MessagingV2ChannelsSenderResponse, ApiError>`
 - **Wire**: `POST /v2/Channels/Senders`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.messagingV2ChannelsSender` · Source: `src/resources/messaging
 
 ### deleteChannelsSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteChannelsSender(request: MessagingV2ChannelsSender.DeleteChannelsSenderRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/Channels/Senders/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -47,7 +47,7 @@ Accessor: `client.messagingV2ChannelsSender` · Source: `src/resources/messaging
 
 ### fetchChannelsSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchChannelsSender(request: MessagingV2ChannelsSender.FetchChannelsSenderRequest, options?: RequestOptions): ApiPromise<MessagingV2ChannelsSenderResponse, ApiError>`
 - **Wire**: `GET /v2/Channels/Senders/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -67,7 +67,7 @@ Accessor: `client.messagingV2ChannelsSender` · Source: `src/resources/messaging
 
 ### listChannelsSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listChannelsSender(request: MessagingV2ChannelsSender.ListChannelsSenderRequest, options?: RequestOptions): ApiPromise<ListChannelsSenderResponse, ApiError>`
 - **Wire**: `GET /v2/Channels/Senders`
 - **Auth**: `accountSidAuthToken`
@@ -90,7 +90,7 @@ Accessor: `client.messagingV2ChannelsSender` · Source: `src/resources/messaging
 
 ### updateChannelsSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateChannelsSender(request: MessagingV2ChannelsSender.UpdateChannelsSenderRequest, options?: RequestOptions): ApiPromise<MessagingV2ChannelsSenderResponse, ApiError>`
 - **Wire**: `POST /v2/Channels/Senders/{Sid}`
 - **Auth**: `accountSidAuthToken`

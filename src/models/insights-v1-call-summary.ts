@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { summaryEnumAnsweredBySchema, type SummaryEnumAnsweredBy } from "./summary-enum-answered-by.js";
 import { summaryEnumCallStateSchema, type SummaryEnumCallState } from "./summary-enum-call-state.js";
 import { summaryEnumCallTypeSchema, type SummaryEnumCallType } from "./summary-enum-call-type.js";
@@ -35,41 +35,41 @@ export type InsightsV1CallSummary = {
    * Summary](https://www.twilio.com/docs/voice/voice-insights/api/call/details-call-summary#tofrom-object)
    * for the object properties.
    */
-  from?: Record<string, unknown> | null;
+  from?: unknown;
   /**
    * `object` The called party. See [Details: Call
    * Summary](https://www.twilio.com/docs/voice/voice-insights/api/call/details-call-summary#tofrom-object)
    * for the object properties.
    */
-  to?: Record<string, unknown> | null;
+  to?: unknown;
   /**
    * `object` Contains metrics and properties for the Twilio media gateway of a PSTN call. See
    * [Details: Call
    * Summary](https://www.twilio.com/docs/voice/voice-insights/api/call/details-call-summary#edges-and-their-properties)
    * for the object properties.
    */
-  carrierEdge?: Record<string, unknown> | null;
+  carrierEdge?: unknown;
   /**
    * `object` Contains metrics and properties for the Twilio media gateway of a Client call. See
    * [Details: Call
    * Summary](https://www.twilio.com/docs/voice/voice-insights/api/call/details-call-summary#edges-and-their-properties)
    * for the object properties.
    */
-  clientEdge?: Record<string, unknown> | null;
+  clientEdge?: unknown;
   /**
    * `object` Contains metrics and properties for the SDK sensor library for Client calls. See
    * [Details: Call
    * Summary](https://www.twilio.com/docs/voice/voice-insights/api/call/details-call-summary#edges-and-their-properties)
    * for the object properties.
    */
-  sdkEdge?: Record<string, unknown> | null;
+  sdkEdge?: unknown;
   /**
    * `object` Contains metrics and properties for the Twilio media gateway of a SIP Interface or
    * Trunking call. See [Details: Call
    * Summary](https://www.twilio.com/docs/voice/voice-insights/api/call/details-call-summary#edges-and-their-properties)
    * for the object properties.
    */
-  sipEdge?: Record<string, unknown> | null;
+  sipEdge?: unknown;
   /**
    * Tags applied to calls by Voice Insights analysis indicating a condition that could result in
    * subjective degradation of the call quality.
@@ -82,20 +82,20 @@ export type InsightsV1CallSummary = {
    * Summary](https://www.twilio.com/docs/voice/voice-insights/api/call/details-call-summary#attributes-object)
    * for the object properties.
    */
-  attributes?: Record<string, unknown> | null;
+  attributes?: unknown;
   /**
    * `object` Contains edge-agnostic call-level details. See [Details: Call
    * Summary](https://www.twilio.com/docs/voice/voice-insights/api/call/details-call-summary#properties-object)
    * for the object properties.
    */
-  properties?: Record<string, unknown> | null;
+  properties?: unknown;
   /**
    * `object` Contains trusted communications details including Branded Call and verified caller ID.
    * See [Details: Call
    * Summary](https://www.twilio.com/docs/voice/voice-insights/api/call/details-call-summary#trust-object)
    * for the object properties.
    */
-  trust?: Record<string, unknown> | null;
+  trust?: unknown;
   /**
    * `object` Programmatically labeled annotations for the Call. Developers can update the Call
    * Summary records with Annotation during or after a Call. Annotations can be updated as long as
@@ -103,10 +103,12 @@ export type InsightsV1CallSummary = {
    * Summary](https://www.twilio.com/docs/voice/voice-insights/api/call/details-call-summary#annotation-object)
    * for the object properties.
    */
-  annotation?: Record<string, unknown> | null;
+  annotation?: unknown;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const insightsV1CallSummarySchema: Schema<InsightsV1CallSummary> = s.object<InsightsV1CallSummary>({
+const insightsV1CallSummaryProperties: s.Shape<InsightsV1CallSummary> = {
   accountSid: s.optionalNullable(s.string()),
   callSid: s.optionalNullable(s.string()),
   callType: s.optional(s.lazy(() => summaryEnumCallTypeSchema)),
@@ -118,18 +120,18 @@ export const insightsV1CallSummarySchema: Schema<InsightsV1CallSummary> = s.obje
   endTime: s.optionalNullable(s.dateTime()),
   duration: s.optionalNullable(s.int()),
   connectDuration: s.optionalNullable(s.int()),
-  from: s.optionalNullable(s.record(s.string(), s.unknown())),
-  to: s.optionalNullable(s.record(s.string(), s.unknown())),
-  carrierEdge: s.optionalNullable(s.record(s.string(), s.unknown())),
-  clientEdge: s.optionalNullable(s.record(s.string(), s.unknown())),
-  sdkEdge: s.optionalNullable(s.record(s.string(), s.unknown())),
-  sipEdge: s.optionalNullable(s.record(s.string(), s.unknown())),
+  from: s.optional(s.unknown()),
+  to: s.optional(s.unknown()),
+  carrierEdge: s.optional(s.unknown()),
+  clientEdge: s.optional(s.unknown()),
+  sdkEdge: s.optional(s.unknown()),
+  sipEdge: s.optional(s.unknown()),
   tags: s.optionalNullable(s.array(s.string())),
   url: s.optionalNullable(s.string()),
-  attributes: s.optionalNullable(s.record(s.string(), s.unknown())),
-  properties: s.optionalNullable(s.record(s.string(), s.unknown())),
-  trust: s.optionalNullable(s.record(s.string(), s.unknown())),
-  annotation: s.optionalNullable(s.record(s.string(), s.unknown())),
+  attributes: s.optional(s.unknown()),
+  properties: s.optional(s.unknown()),
+  trust: s.optional(s.unknown()),
+  annotation: s.optional(s.unknown()),
   _keysMap: {
     accountSid: "account_sid",
     callSid: "call_sid",
@@ -146,4 +148,23 @@ export const insightsV1CallSummarySchema: Schema<InsightsV1CallSummary> = s.obje
     sdkEdge: "sdk_edge",
     sipEdge: "sip_edge",
   },
-});
+};
+
+export const insightsV1CallSummaryInternalSchema: Schema<InsightsV1CallSummary> =
+  s.object<InsightsV1CallSummary>(insightsV1CallSummaryProperties, { additionalProperties: s.json() });
+
+export const insightsV1CallSummarySchema: Schema<InsightsV1CallSummary> = s.lazySchema(() =>
+  s.object<InsightsV1CallSummary>(
+    {
+      ...insightsV1CallSummaryProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      callSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

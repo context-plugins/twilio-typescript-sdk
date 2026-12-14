@@ -230,10 +230,10 @@ export { TrusthubV1CustomerProfilesChannelEndpointAssignment } from "./resources
 export { TrusthubV1CustomerProfilesEntityAssignments } from "./resources/trusthub-v1-customer-profiles-entity-assignments.js";
 export { TrusthubV1CustomerProfilesEvaluations } from "./resources/trusthub-v1-customer-profiles-evaluations.js";
 export { TrusthubV1EndUserApi } from "./resources/trusthub-v1-end-user-api.js";
-export { TrusthubV1EndUserType } from "./resources/trusthub-v1-end-user-type.js";
+export { TrusthubV1EndUserTypeApi } from "./resources/trusthub-v1-end-user-type-api.js";
 export { TrusthubV1PoliciesApi } from "./resources/trusthub-v1-policies-api.js";
 export { TrusthubV1SupportingDocumentApi } from "./resources/trusthub-v1-supporting-document-api.js";
-export { TrusthubV1SupportingDocumentType } from "./resources/trusthub-v1-supporting-document-type.js";
+export { TrusthubV1SupportingDocumentTypeApi } from "./resources/trusthub-v1-supporting-document-type-api.js";
 export { TrusthubV1TrustProducts } from "./resources/trusthub-v1-trust-products.js";
 export { TrusthubV1TrustProductsChannelEndpointAssignment } from "./resources/trusthub-v1-trust-products-channel-endpoint-assignment.js";
 export { TrusthubV1TrustProductsEntityAssignments } from "./resources/trusthub-v1-trust-products-entity-assignments.js";
@@ -328,27 +328,36 @@ export {
   type AccountsCallsRecordingsSidJson201041408Error,
 } from "./models/accounts-calls-recordings-sid-json201041408-error.js";
 export {
-  accountsCallsRecordingsSidJson201041408Error1Schema,
-  type AccountsCallsRecordingsSidJson201041408Error1,
-} from "./models/accounts-calls-recordings-sid-json201041408-error1.js";
+  accountsCallsRecordingsSidJson201041408ErrorUpdateCallRecordingSchema,
+  type AccountsCallsRecordingsSidJson201041408ErrorUpdateCallRecording,
+} from "./models/accounts-calls-recordings-sid-json201041408-error-update-call-recording.js";
 export { addressSchema, type Address } from "./models/address.js";
-export { address1Schema, type Address1 } from "./models/address1.js";
-export { address11Schema, type Address11 } from "./models/address11.js";
+export {
+  addressConversationOrchestratorSchema,
+  type AddressConversationOrchestrator,
+} from "./models/address-conversation-orchestrator.js";
+export {
+  addressV2ConversationsParticipantsRequestSchema,
+  type AddressV2ConversationsParticipantsRequest,
+} from "./models/address-v2-conversations-participants-request.js";
 export {
   AmdStatusCallbackMethod,
   amdStatusCallbackMethodSchema,
 } from "./models/amd-status-callback-method.js";
 export { AnnounceMethod, announceMethodSchema } from "./models/announce-method.js";
-export { AnnounceMethod1, announceMethod1Schema } from "./models/announce-method1.js";
+export {
+  AnnounceMethodUpdateParticipant,
+  announceMethodUpdateParticipantSchema,
+} from "./models/announce-method-update-participant.js";
 export { answerRateSchema, type AnswerRate } from "./models/answer-rate.js";
 export {
   answeringMachineDetectionSchema,
   type AnsweringMachineDetection,
 } from "./models/answering-machine-detection.js";
 export {
-  answeringMachineDetection1Schema,
-  type AnsweringMachineDetection1,
-} from "./models/answering-machine-detection1.js";
+  answeringMachineDetectionInsightsV2OutboundPhoneNumberReportSchema,
+  type AnsweringMachineDetectionInsightsV2OutboundPhoneNumberReport,
+} from "./models/answering-machine-detection-insights-v2-outbound-phone-number-report.js";
 export {
   appleTypingIndicatorRequestSchema,
   type AppleTypingIndicatorRequest,
@@ -363,47 +372,100 @@ export {
 } from "./models/async-amd-status-callback-method.js";
 export { AuthenticatorAttachment, authenticatorAttachmentSchema } from "./models/authenticator-attachment.js";
 export {
-  AuthenticatorAttachment1,
-  authenticatorAttachment1Schema,
-} from "./models/authenticator-attachment1.js";
+  AuthenticatorAttachmentApprovePasskeysChallengeRequest,
+  authenticatorAttachmentApprovePasskeysChallengeRequestSchema,
+} from "./models/authenticator-attachment-approve-passkeys-challenge-request.js";
 export {
-  AuthenticatorAttachment2,
-  authenticatorAttachment2Schema,
-} from "./models/authenticator-attachment2.js";
+  AuthenticatorAttachmentConfig,
+  authenticatorAttachmentConfigSchema,
+} from "./models/authenticator-attachment-config.js";
 export { authorSchema, type Author } from "./models/author.js";
+export { badRequestSchema, type BadRequest } from "./models/bad-request.js";
+export { badRequestModelSchema, type BadRequestModel } from "./models/bad-request-model.js";
 export { billingSchema, type Billing } from "./models/billing.js";
 export { BusinessIdentity, businessIdentitySchema } from "./models/business-identity.js";
 export { businessInformationSchema, type BusinessInformation } from "./models/business-information.js";
-export { businessInformation1Schema, type BusinessInformation1 } from "./models/business-information1.js";
+export {
+  businessInformationWithManagingCompanyProfileSchema,
+  type BusinessInformationWithManagingCompanyProfile,
+} from "./models/business-information-with-managing-company-profile.js";
 export { callCountSchema, type CallCount } from "./models/call-count.js";
 export { callDirectionSchema, type CallDirection } from "./models/call-direction.js";
 export { callForwardingInfoSchema, type CallForwardingInfo } from "./models/call-forwarding-info.js";
 export { callStateSchema, type CallState } from "./models/call-state.js";
 export { callStatePercentageSchema, type CallStatePercentage } from "./models/call-state-percentage.js";
-export { callStatePercentage1Schema, type CallStatePercentage1 } from "./models/call-state-percentage1.js";
+export {
+  callStatePercentageInsightsV2OutboundPhoneNumberReportSchema,
+  type CallStatePercentageInsightsV2OutboundPhoneNumberReport,
+} from "./models/call-state-percentage-insights-v2-outbound-phone-number-report.js";
 export { callTypeSchema, type CallType } from "./models/call-type.js";
 export { CallbackMethod, callbackMethodSchema } from "./models/callback-method.js";
-export { CallbackMethod1, callbackMethod1Schema } from "./models/callback-method1.js";
-export { CallbackMethod2, callbackMethod2Schema } from "./models/callback-method2.js";
+export {
+  CallbackMethodTwilioMessaging,
+  callbackMethodTwilioMessagingSchema,
+} from "./models/callback-method-twilio-messaging.js";
+export {
+  CallbackMethodVariantLspxyo,
+  callbackMethodVariantLspxyoSchema,
+} from "./models/callback-method-variant-lspxyo.js";
 export { callerNameInfoSchema, type CallerNameInfo } from "./models/caller-name-info.js";
 export { CampaignFrequency, campaignFrequencySchema } from "./models/campaign-frequency.js";
 export { capabilitiesSchema, type Capabilities } from "./models/capabilities.js";
-export { capabilities1Schema, type Capabilities1 } from "./models/capabilities1.js";
-export { capabilities2Schema, type Capabilities2 } from "./models/capabilities2.js";
-export { capabilities7Schema, type Capabilities7 } from "./models/capabilities7.js";
+export {
+  capabilitiesTwilioNumbersSchema,
+  type CapabilitiesTwilioNumbers,
+} from "./models/capabilities-twilio-numbers.js";
+export {
+  capabilitiesTwilioNumbersWithoutRestrictedVoiceSchema,
+  type CapabilitiesTwilioNumbersWithoutRestrictedVoice,
+} from "./models/capabilities-twilio-numbers-without-restricted-voice.js";
+export {
+  capabilitiesTwilioNumbersWithoutRestrictedVoiceWithoutFaxSchema,
+  type CapabilitiesTwilioNumbersWithoutRestrictedVoiceWithoutFax,
+} from "./models/capabilities-twilio-numbers-without-restricted-voice-without-fax.js";
+export {
+  capabilitiesTwilioProxySchema,
+  type CapabilitiesTwilioProxy,
+} from "./models/capabilities-twilio-proxy.js";
+export {
+  capabilitiesVariantPbfouhSchema,
+  type CapabilitiesVariantPbfouh,
+} from "./models/capabilities-variant-pbfouh.js";
+export {
+  capabilitiesNumbersV2HostedNumberOrderSchema,
+  type CapabilitiesNumbersV2HostedNumberOrder,
+} from "./models/capabilities-numbers-v2-hosted-number-order.js";
 export { captureRuleSchema, type CaptureRule } from "./models/capture-rule.js";
-export { captureRule1Schema, type CaptureRule1 } from "./models/capture-rule1.js";
+export {
+  captureRuleChannelSettingsSchema,
+  type CaptureRuleChannelSettings,
+} from "./models/capture-rule-channel-settings.js";
 export { carrierSchema, type Carrier } from "./models/carrier.js";
 export { certificationsSchema, type Certifications } from "./models/certifications.js";
-export { Channel1, channel1Schema } from "./models/channel1.js";
-export { Channel11, channel11Schema } from "./models/channel11.js";
-export { Channel2, channel2Schema } from "./models/channel2.js";
-export { Channel3, channel3Schema } from "./models/channel3.js";
-export { Channel4, channel4Schema } from "./models/channel4.js";
-export { Channel5, channel5Schema } from "./models/channel5.js";
-export { Channel6, channel6Schema } from "./models/channel6.js";
 export { channelSettingsSchema, type ChannelSettings } from "./models/channel-settings.js";
-export { channelSettings1Schema, type ChannelSettings1 } from "./models/channel-settings1.js";
+export {
+  channelSettingsV2ControlPlaneConfigurationsRequestSchema,
+  type ChannelSettingsV2ControlPlaneConfigurationsRequest,
+} from "./models/channel-settings-v2-control-plane-configurations-request.js";
+export { ChannelAddress, channelAddressSchema } from "./models/channel-address.js";
+export {
+  ChannelConversationOrchestrator,
+  channelConversationOrchestratorSchema,
+} from "./models/channel-conversation-orchestrator.js";
+export { ChannelVariantTyikiu, channelVariantTyikiuSchema } from "./models/channel-variant-tyikiu.js";
+export { ChannelVariantYwwvst, channelVariantYwwvstSchema } from "./models/channel-variant-ywwvst.js";
+export {
+  ChannelConversationsV2CommunicationEndpoint,
+  channelConversationsV2CommunicationEndpointSchema,
+} from "./models/channel-conversations-v2-communication-endpoint.js";
+export {
+  ChannelConversationsV2SendAddress,
+  channelConversationsV2SendAddressSchema,
+} from "./models/channel-conversations-v2-send-address.js";
+export {
+  ChannelConversationsV2SendMessageParticipant,
+  channelConversationsV2SendMessageParticipantSchema,
+} from "./models/channel-conversations-v2-send-message-participant.js";
 export { complianceKeywordsSchema, type ComplianceKeywords } from "./models/compliance-keywords.js";
 export {
   ConferenceRecordingStatusCallbackMethod,
@@ -415,10 +477,14 @@ export {
 } from "./models/conference-status-callback-method.js";
 export { configSchema, type Config } from "./models/config.js";
 export { configurationSchema, type Configuration } from "./models/configuration.js";
-export { configuration3Schema, type Configuration3 } from "./models/configuration3.js";
+export {
+  configurationV2ConversationsRequestSchema,
+  type ConfigurationV2ConversationsRequest,
+} from "./models/configuration-v2-conversations-request.js";
 export { Confirmation, confirmationSchema } from "./models/confirmation.js";
+export { conflictSchema, type Conflict } from "./models/conflict.js";
+export { conflictModelSchema, type ConflictModel } from "./models/conflict-model.js";
 export { contentSchema, type Content } from "./models/unions/content.js";
-export { content2Schema, type Content2 } from "./models/unions/content2.js";
 export {
   contentApprovalRequestSchema,
   type ContentApprovalRequest,
@@ -426,18 +492,28 @@ export {
 export { contentCreateRequestSchema, type ContentCreateRequest } from "./models/content-create-request.js";
 export { contentExamplesSchema, type ContentExamples } from "./models/content-examples.js";
 export { contentTextSchema, type ContentText } from "./models/content-text.js";
-export { contentText1Schema, type ContentText1 } from "./models/content-text1.js";
+export {
+  contentTextV2ConversationsCommunicationsRequestSchema,
+  type ContentTextV2ConversationsCommunicationsRequest,
+} from "./models/content-text-v2-conversations-communications-request.js";
 export { contentTranscriptionSchema, type ContentTranscription } from "./models/content-transcription.js";
-export { contentTranscription1Schema, type ContentTranscription1 } from "./models/content-transcription1.js";
+export {
+  contentTranscriptionV2ConversationsCommunicationsRequestSchema,
+  type ContentTranscriptionV2ConversationsCommunicationsRequest,
+} from "./models/content-transcription-v2-conversations-communications-request.js";
 export { contentUpdateRequestSchema, type ContentUpdateRequest } from "./models/content-update-request.js";
+export {
+  contentV2ConversationsCommunicationsRequestSchema,
+  type ContentV2ConversationsCommunicationsRequest,
+} from "./models/unions/content-v2-conversations-communications-request.js";
 export {
   ConversationGroupingType,
   conversationGroupingTypeSchema,
 } from "./models/conversation-grouping-type.js";
 export {
-  ConversationGroupingType3,
-  conversationGroupingType3Schema,
-} from "./models/conversation-grouping-type3.js";
+  ConversationGroupingTypeV2ControlPlaneConfigurationsRequest,
+  conversationGroupingTypeV2ControlPlaneConfigurationsRequestSchema,
+} from "./models/conversation-grouping-type-v2-control-plane-configurations-request.js";
 export { countryRequirementSchema, type CountryRequirement } from "./models/country-requirement.js";
 export {
   createHostedNumbersHostedNumberOrderRequestSchema,
@@ -491,12 +567,13 @@ export {
   deauthorizeCallbackMethodSchema,
 } from "./models/deauthorize-callback-method.js";
 export {
-  DeauthorizeCallbackMethod1,
-  deauthorizeCallbackMethod1Schema,
-} from "./models/deauthorize-callback-method1.js";
+  DeauthorizeCallbackMethodUpdateConnectApp,
+  deauthorizeCallbackMethodUpdateConnectAppSchema,
+} from "./models/deauthorize-callback-method-update-connect-app.js";
 export { defaultKeywordSchema, type DefaultKeyword } from "./models/default-keyword.js";
 export { DeliveryStatus, deliveryStatusSchema } from "./models/delivery-status.js";
 export { dimensionSchema, type Dimension } from "./models/dimension.js";
+export { Direction, directionSchema } from "./models/direction.js";
 export { DiscoverableCredentials, discoverableCredentialsSchema } from "./models/discoverable-credentials.js";
 export { DocumentType, documentTypeSchema } from "./models/document-type.js";
 export { emailSchema, type Email } from "./models/email.js";
@@ -505,7 +582,18 @@ export { errorSchema, type Error } from "./models/error.js";
 export { Event, eventSchema } from "./models/event.js";
 export { expressionSchema, type Expression } from "./models/expression.js";
 export { FallbackMethod, fallbackMethodSchema } from "./models/fallback-method.js";
-export { FallbackMethod1, fallbackMethod1Schema } from "./models/fallback-method1.js";
+export {
+  FallbackMethodTwilioMessaging,
+  fallbackMethodTwilioMessagingSchema,
+} from "./models/fallback-method-twilio-messaging.js";
+export {
+  FallbackMethodTwilioMessagingPut,
+  fallbackMethodTwilioMessagingPutSchema,
+} from "./models/fallback-method-twilio-messaging-put.js";
+export {
+  FallbackMethodVariantOpplbm,
+  fallbackMethodVariantOpplbmSchema,
+} from "./models/fallback-method-variant-opplbm.js";
 export { Field, fieldSchema } from "./models/field.js";
 export { filterSchema, type Filter } from "./models/filter.js";
 export { flagsSchema, type Flags } from "./models/flags.js";
@@ -517,12 +605,22 @@ export {
   identityMatchParametersSchema,
   type IdentityMatchParameters,
 } from "./models/identity-match-parameters.js";
+export { InboundMethod, inboundMethodSchema } from "./models/inbound-method.js";
+export {
+  InboundMethodVariantZzbjka,
+  inboundMethodVariantZzbjkaSchema,
+} from "./models/inbound-method-variant-zzbjka.js";
 export {
   insightsMetadataResponseSchema,
   type InsightsMetadataResponse,
 } from "./models/insights-metadata-response.js";
 export { insightsQueryRequestSchema, type InsightsQueryRequest } from "./models/insights-query-request.js";
 export { insightsQueryResponseSchema, type InsightsQueryResponse } from "./models/insights-query-response.js";
+export { internalServerErrorSchema, type InternalServerError } from "./models/internal-server-error.js";
+export {
+  internalServerErrorModelSchema,
+  type InternalServerErrorModel,
+} from "./models/internal-server-error-model.js";
 export { jobResultSchema, type JobResult } from "./models/job-result.js";
 export { JobStatus, jobStatusSchema } from "./models/job-status.js";
 export { jobThresholdsSchema, type JobThresholds } from "./models/job-thresholds.js";
@@ -655,9 +753,9 @@ export {
   type ListConferenceResponse,
 } from "./models/list-conference-response.js";
 export {
-  listConferenceResponse1Schema,
-  type ListConferenceResponse1,
-} from "./models/list-conference-response1.js";
+  listConferenceResponseTwilioInsightsSchema,
+  type ListConferenceResponseTwilioInsights,
+} from "./models/list-conference-response-twilio-insights.js";
 export {
   listConfigurationAddressResponseSchema,
   type ListConfigurationAddressResponse,
@@ -733,11 +831,18 @@ export {
 } from "./models/list-document-permission-response.js";
 export { listDocumentResponseSchema, type ListDocumentResponse } from "./models/list-document-response.js";
 export { listEndUserResponseSchema, type ListEndUserResponse } from "./models/list-end-user-response.js";
-export { listEndUserResponse1Schema, type ListEndUserResponse1 } from "./models/list-end-user-response1.js";
+export {
+  listEndUserResponseTwilioTrusthubSchema,
+  type ListEndUserResponseTwilioTrusthub,
+} from "./models/list-end-user-response-twilio-trusthub.js";
 export {
   listEndUserTypeResponseSchema,
   type ListEndUserTypeResponse,
 } from "./models/list-end-user-type-response.js";
+export {
+  listEndUserTypeResponseTwilioTrusthubSchema,
+  type ListEndUserTypeResponseTwilioTrusthub,
+} from "./models/list-end-user-type-response-twilio-trusthub.js";
 export {
   listEngagementResponseSchema,
   type ListEngagementResponse,
@@ -748,20 +853,30 @@ export {
   type ListEvaluationResponse,
 } from "./models/list-evaluation-response.js";
 export { listEventResponseSchema, type ListEventResponse } from "./models/list-event-response.js";
-export { listEventResponse1Schema, type ListEventResponse1 } from "./models/list-event-response1.js";
+export {
+  listEventResponseTwilioInsightsSchema,
+  type ListEventResponseTwilioInsights,
+} from "./models/list-event-response-twilio-insights.js";
 export { listExecutionResponseSchema, type ListExecutionResponse } from "./models/list-execution-response.js";
 export {
-  listExecutionResponse1Schema,
-  type ListExecutionResponse1,
-} from "./models/list-execution-response1.js";
+  listExecutionResponseTwilioStudioSchema,
+  type ListExecutionResponseTwilioStudio,
+} from "./models/list-execution-response-twilio-studio.js";
 export {
   listExecutionStepResponseSchema,
   type ListExecutionStepResponse,
 } from "./models/list-execution-step-response.js";
+export {
+  listExecutionStepResponseTwilioStudioSchema,
+  type ListExecutionStepResponseTwilioStudio,
+} from "./models/list-execution-step-response-twilio-studio.js";
 export { listFactorResponseSchema, type ListFactorResponse } from "./models/list-factor-response.js";
 export { listFlexFlowResponseSchema, type ListFlexFlowResponse } from "./models/list-flex-flow-response.js";
 export { listFlowResponseSchema, type ListFlowResponse } from "./models/list-flow-response.js";
-export { listFlowResponse1Schema, type ListFlowResponse1 } from "./models/list-flow-response1.js";
+export {
+  listFlowResponseTwilioStudioSchema,
+  type ListFlowResponseTwilioStudio,
+} from "./models/list-flow-response-twilio-studio.js";
 export {
   listFlowRevisionResponseSchema,
   type ListFlowRevisionResponse,
@@ -884,17 +999,17 @@ export {
   type ListParticipantResponse,
 } from "./models/list-participant-response.js";
 export {
-  listParticipantResponse1Schema,
-  type ListParticipantResponse1,
-} from "./models/list-participant-response1.js";
+  listParticipantResponseTwilioProxySchema,
+  type ListParticipantResponseTwilioProxy,
+} from "./models/list-participant-response-twilio-proxy.js";
 export {
   listPhoneNumberResponseSchema,
   type ListPhoneNumberResponse,
 } from "./models/list-phone-number-response.js";
 export {
-  listPhoneNumberResponse1Schema,
-  type ListPhoneNumberResponse1,
-} from "./models/list-phone-number-response1.js";
+  listPhoneNumberResponseTwilioProxySchema,
+  type ListPhoneNumberResponseTwilioProxy,
+} from "./models/list-phone-number-response-twilio-proxy.js";
 export {
   listPluginConfigurationResponseSchema,
   type ListPluginConfigurationResponse,
@@ -928,9 +1043,9 @@ export {
 } from "./models/list-recording-add-on-result-response.js";
 export { listRecordingResponseSchema, type ListRecordingResponse } from "./models/list-recording-response.js";
 export {
-  listRecordingResponse1Schema,
-  type ListRecordingResponse1,
-} from "./models/list-recording-response1.js";
+  listRecordingResponseTwilioVideoSchema,
+  type ListRecordingResponseTwilioVideo,
+} from "./models/list-recording-response-twilio-video.js";
 export {
   listRecordingTranscriptionResponseSchema,
   type ListRecordingTranscriptionResponse,
@@ -990,10 +1105,22 @@ export {
   type ListServiceParticipantConversationResponse,
 } from "./models/list-service-participant-conversation-response.js";
 export { listServiceResponseSchema, type ListServiceResponse } from "./models/list-service-response.js";
-export { listServiceResponse1Schema, type ListServiceResponse1 } from "./models/list-service-response1.js";
-export { listServiceResponse2Schema, type ListServiceResponse2 } from "./models/list-service-response2.js";
-export { listServiceResponse3Schema, type ListServiceResponse3 } from "./models/list-service-response3.js";
-export { listServiceResponse4Schema, type ListServiceResponse4 } from "./models/list-service-response4.js";
+export {
+  listServiceResponseTwilioConversationsSchema,
+  type ListServiceResponseTwilioConversations,
+} from "./models/list-service-response-twilio-conversations.js";
+export {
+  listServiceResponseTwilioProxySchema,
+  type ListServiceResponseTwilioProxy,
+} from "./models/list-service-response-twilio-proxy.js";
+export {
+  listServiceResponseTwilioSyncSchema,
+  type ListServiceResponseTwilioSync,
+} from "./models/list-service-response-twilio-sync.js";
+export {
+  listServiceResponseTwilioVerifySchema,
+  type ListServiceResponseTwilioVerify,
+} from "./models/list-service-response-twilio-verify.js";
 export {
   listServiceRoleResponseSchema,
   type ListServiceRoleResponse,
@@ -1012,9 +1139,9 @@ export {
   type ListShortCodeResponse,
 } from "./models/list-short-code-response.js";
 export {
-  listShortCodeResponse1Schema,
-  type ListShortCodeResponse1,
-} from "./models/list-short-code-response1.js";
+  listShortCodeResponseTwilioMessagingSchema,
+  type ListShortCodeResponseTwilioMessaging,
+} from "./models/list-short-code-response-twilio-messaging.js";
 export {
   listSigningKeyResponseSchema,
   type ListSigningKeyResponse,
@@ -1069,17 +1196,17 @@ export {
   type ListSupportingDocumentResponse,
 } from "./models/list-supporting-document-response.js";
 export {
-  listSupportingDocumentResponse1Schema,
-  type ListSupportingDocumentResponse1,
-} from "./models/list-supporting-document-response1.js";
+  listSupportingDocumentResponseTwilioTrusthubSchema,
+  type ListSupportingDocumentResponseTwilioTrusthub,
+} from "./models/list-supporting-document-response-twilio-trusthub.js";
 export {
   listSupportingDocumentTypeResponseSchema,
   type ListSupportingDocumentTypeResponse,
 } from "./models/list-supporting-document-type-response.js";
 export {
-  listSupportingDocumentTypeResponse1Schema,
-  type ListSupportingDocumentTypeResponse1,
-} from "./models/list-supporting-document-type-response1.js";
+  listSupportingDocumentTypeResponseTwilioTrusthubSchema,
+  type ListSupportingDocumentTypeResponseTwilioTrusthub,
+} from "./models/list-supporting-document-type-response-twilio-trusthub.js";
 export {
   listSyncListItemResponseSchema,
   type ListSyncListItemResponse,
@@ -1234,7 +1361,10 @@ export {
   type LookupRequestWithCorId,
 } from "./models/lookup-request-with-cor-id.js";
 export { lookupResponseSchema, type LookupResponse } from "./models/lookup-response.js";
-export { lookupResponse1Schema, type LookupResponse1 } from "./models/lookup-response1.js";
+export {
+  lookupResponseCreateBulkLookupSchema,
+  type LookupResponseCreateBulkLookup,
+} from "./models/lookup-response-create-bulk-lookup.js";
 export {
   losingCarrierInformationSchema,
   type LosingCarrierInformation,
@@ -1246,16 +1376,31 @@ export { messageTypeConfigSchema, type MessageTypeConfig } from "./models/messag
 export { messageTypesResponseSchema, type MessageTypesResponse } from "./models/message-types-response.js";
 export { messagesResponseSchema, type MessagesResponse } from "./models/messages-response.js";
 export { metaSchema, type Meta } from "./models/meta.js";
-export { meta1Schema, type Meta1 } from "./models/meta1.js";
-export { meta2Schema, type Meta2 } from "./models/meta2.js";
+export {
+  metaConversationOrchestratorSchema,
+  type MetaConversationOrchestrator,
+} from "./models/meta-conversation-orchestrator.js";
+export { metaWithOptionalKeySchema, type MetaWithOptionalKey } from "./models/meta-with-optional-key.js";
 export { Method, methodSchema } from "./models/method.js";
-export { Method1, method1Schema } from "./models/method1.js";
-export { Method11, method11Schema } from "./models/method11.js";
-export { Method2, method2Schema } from "./models/method2.js";
-export { Method21, method21Schema } from "./models/method21.js";
-export { Method3, method3Schema } from "./models/method3.js";
+export {
+  MethodConversationOrchestrator,
+  methodConversationOrchestratorSchema,
+} from "./models/method-conversation-orchestrator.js";
+export {
+  MethodCreateUserDefinedMessageSubscription,
+  methodCreateUserDefinedMessageSubscriptionSchema,
+} from "./models/method-create-user-defined-message-subscription.js";
+export { MethodStatusCallback, methodStatusCallbackSchema } from "./models/method-status-callback.js";
+export {
+  MethodStatusCallbackV2ControlPlaneConfigurationsRequest,
+  methodStatusCallbackV2ControlPlaneConfigurationsRequestSchema,
+} from "./models/method-status-callback-v2-control-plane-configurations-request.js";
+export { MethodUpdateCall, methodUpdateCallSchema } from "./models/method-update-call.js";
+export { MethodUpdateMember, methodUpdateMemberSchema } from "./models/method-update-member.js";
 export { networkIssuesSchema, type NetworkIssues } from "./models/network-issues.js";
 export { NewStatus, newStatusSchema } from "./models/new-status.js";
+export { notFoundSchema, type NotFound } from "./models/not-found.js";
+export { notFoundModelSchema, type NotFoundModel } from "./models/not-found-model.js";
 export { Op, opSchema } from "./models/op.js";
 export { optOutConfigSchema, type OptOutConfig } from "./models/opt-out-config.js";
 export {
@@ -1274,14 +1419,20 @@ export { OverriddenLineType, overriddenLineTypeSchema } from "./models/overridde
 export { overridesRequestSchema, type OverridesRequest } from "./models/overrides-request.js";
 export { overridesResponseSchema, type OverridesResponse } from "./models/overrides-response.js";
 export { paginationMetaSchema, type PaginationMeta } from "./models/pagination-meta.js";
-export { paginationMeta1Schema, type PaginationMeta1 } from "./models/pagination-meta1.js";
+export {
+  paginationMetaTwilioInsightsSchema,
+  type PaginationMetaTwilioInsights,
+} from "./models/pagination-meta-twilio-insights.js";
 export { pagingSchema, type Paging } from "./models/paging.js";
 export { participantSchema, type Participant } from "./models/participant.js";
 export { PaymentFrequency, paymentFrequencySchema } from "./models/payment-frequency.js";
 export { percentageSchema, type Percentage } from "./models/percentage.js";
 export { phoneNumberResultSchema, type PhoneNumberResult } from "./models/phone-number-result.js";
 export { phoneNumberSchema, type PhoneNumber } from "./models/phone-number.js";
-export { phoneNumber1Schema, type PhoneNumber1 } from "./models/phone-number1.js";
+export {
+  phoneNumberTwilioNumbersSchema,
+  type PhoneNumberTwilioNumbers,
+} from "./models/phone-number-twilio-numbers.js";
 export { portInRequestSchema, type PortInRequest } from "./models/port-in-request.js";
 export {
   portInPhoneNumberRequestSchema,
@@ -1300,29 +1451,39 @@ export {
   type ReassignedNumberParameters,
 } from "./models/reassigned-number-parameters.js";
 export { recipientSchema, type Recipient } from "./models/recipient.js";
-export { recipient2Schema, type Recipient2 } from "./models/recipient2.js";
+export {
+  recipientV2ConversationsCommunicationsRequestSchema,
+  type RecipientV2ConversationsCommunicationsRequest,
+} from "./models/recipient-v2-conversations-communications-request.js";
 export {
   RecordingStatusCallbackMethod,
   recordingStatusCallbackMethodSchema,
 } from "./models/recording-status-callback-method.js";
 export {
-  RecordingStatusCallbackMethod1,
-  recordingStatusCallbackMethod1Schema,
-} from "./models/recording-status-callback-method1.js";
+  RecordingStatusCallbackMethodCreateCallRecording,
+  recordingStatusCallbackMethodCreateCallRecordingSchema,
+} from "./models/recording-status-callback-method-create-call-recording.js";
 export {
-  RecordingStatusCallbackMethod2,
-  recordingStatusCallbackMethod2Schema,
-} from "./models/recording-status-callback-method2.js";
+  RecordingStatusCallbackMethodCreateParticipant,
+  recordingStatusCallbackMethodCreateParticipantSchema,
+} from "./models/recording-status-callback-method-create-participant.js";
 export { RejectionReason, rejectionReasonSchema } from "./models/rejection-reason.js";
 export { relyingPartySchema, type RelyingParty } from "./models/relying-party.js";
 export { RequestMethod, requestMethodSchema } from "./models/request-method.js";
 export { RequestType, requestTypeSchema } from "./models/request-type.js";
 export { responseSchema, type Response } from "./models/response.js";
-export { response1Schema, type Response1 } from "./models/response1.js";
+export {
+  responseApprovePasskeysChallengeRequestSchema,
+  type ResponseApprovePasskeysChallengeRequest,
+} from "./models/response-approve-passkeys-challenge-request.js";
 export { resumeInquiryResponseSchema, type ResumeInquiryResponse } from "./models/resume-inquiry-response.js";
 export { riskParametersSchema, type RiskParameters } from "./models/risk-parameters.js";
 export { ruleSchema, type Rule } from "./models/rule.js";
-export { rule1Schema, type Rule1 } from "./models/rule1.js";
+export {
+  ruleVideoV1RoomRoomRecordingRuleSchema,
+  type RuleVideoV1RoomRoomRecordingRule,
+} from "./models/rule-video-v1-room-room-recording-rule.js";
+export { ScUseCaseCategory, scUseCaseCategorySchema } from "./models/sc-use-case-category.js";
 export { sdkSchema, type Sdk } from "./models/sdk.js";
 export { senderIdSchema, type SenderId } from "./models/sender-id.js";
 export {
@@ -1341,8 +1502,13 @@ export {
   senderIdValidationResultSchema,
   type SenderIdValidationResult,
 } from "./models/sender-id-validation-result.js";
+export { serviceUnavailableSchema, type ServiceUnavailable } from "./models/service-unavailable.js";
+export {
+  serviceUnavailableModelSchema,
+  type ServiceUnavailableModel,
+} from "./models/service-unavailable-model.js";
 export { setupSchema, type Setup } from "./models/setup.js";
-export { setup1Schema, type Setup1 } from "./models/setup1.js";
+export { setupWithRequestTypeSchema, type SetupWithRequestType } from "./models/setup-with-request-type.js";
 export { shortCodeApplicationSchema, type ShortCodeApplication } from "./models/short-code-application.js";
 export {
   shortCodeApplicationDocumentSchema,
@@ -1356,53 +1522,169 @@ export { SignUpOption, signUpOptionSchema } from "./models/sign-up-option.js";
 export { simSwapInfoSchema, type SimSwapInfo } from "./models/sim-swap-info.js";
 export { smsCampaignDetailsSchema, type SmsCampaignDetails } from "./models/sms-campaign-details.js";
 export { SmsFallbackMethod, smsFallbackMethodSchema } from "./models/sms-fallback-method.js";
-export { SmsFallbackMethod14, smsFallbackMethod14Schema } from "./models/sms-fallback-method14.js";
-export { SmsFallbackMethod6, smsFallbackMethod6Schema } from "./models/sms-fallback-method6.js";
-export { SmsFallbackMethod7, smsFallbackMethod7Schema } from "./models/sms-fallback-method7.js";
-export { SmsFallbackMethod9, smsFallbackMethod9Schema } from "./models/sms-fallback-method9.js";
+export {
+  SmsFallbackMethodTwilioNumbers,
+  smsFallbackMethodTwilioNumbersSchema,
+} from "./models/sms-fallback-method-twilio-numbers.js";
+export {
+  SmsFallbackMethodUpdateShortCode,
+  smsFallbackMethodUpdateShortCodeSchema,
+} from "./models/sms-fallback-method-update-short-code.js";
+export {
+  SmsFallbackMethodVariantNwcssz,
+  smsFallbackMethodVariantNwcsszSchema,
+} from "./models/sms-fallback-method-variant-nwcssz.js";
+export {
+  SmsFallbackMethodVariantUfzvvc,
+  smsFallbackMethodVariantUfzvvcSchema,
+} from "./models/sms-fallback-method-variant-ufzvvc.js";
+export {
+  SmsFallbackMethodApiV2010AccountShortCode,
+  smsFallbackMethodApiV2010AccountShortCodeSchema,
+} from "./models/sms-fallback-method-api-v2010-account-short-code.js";
 export { SmsMethod, smsMethodSchema } from "./models/sms-method.js";
-export { SmsMethod14, smsMethod14Schema } from "./models/sms-method14.js";
-export { SmsMethod6, smsMethod6Schema } from "./models/sms-method6.js";
-export { SmsMethod7, smsMethod7Schema } from "./models/sms-method7.js";
-export { SmsMethod9, smsMethod9Schema } from "./models/sms-method9.js";
+export { SmsMethodTwilioNumbers, smsMethodTwilioNumbersSchema } from "./models/sms-method-twilio-numbers.js";
+export {
+  SmsMethodUpdateShortCode,
+  smsMethodUpdateShortCodeSchema,
+} from "./models/sms-method-update-short-code.js";
+export { SmsMethodVariantEemfnw, smsMethodVariantEemfnwSchema } from "./models/sms-method-variant-eemfnw.js";
+export { SmsMethodVariantHmqdym, smsMethodVariantHmqdymSchema } from "./models/sms-method-variant-hmqdym.js";
+export {
+  SmsMethodApiV2010AccountShortCode,
+  smsMethodApiV2010AccountShortCodeSchema,
+} from "./models/sms-method-api-v2010-account-short-code.js";
 export { smsPumpingRiskInfoSchema, type SmsPumpingRiskInfo } from "./models/sms-pumping-risk-info.js";
 export { State, stateSchema } from "./models/state.js";
 export { Status, statusSchema } from "./models/status.js";
-export { Status1, status1Schema } from "./models/status1.js";
-export { Status11, status11Schema } from "./models/status11.js";
-export { Status2, status2Schema } from "./models/status2.js";
-export { Status21, status21Schema } from "./models/status21.js";
-export { Status3, status3Schema } from "./models/status3.js";
-export { Status4, status4Schema } from "./models/status4.js";
-export { Status7, status7Schema } from "./models/status7.js";
 export { statusCallbackSchema, type StatusCallback } from "./models/status-callback.js";
-export { statusCallback1Schema, type StatusCallback1 } from "./models/status-callback1.js";
 export { StatusCallbackMethod, statusCallbackMethodSchema } from "./models/status-callback-method.js";
-export { StatusCallbackMethod10, statusCallbackMethod10Schema } from "./models/status-callback-method10.js";
-export { StatusCallbackMethod15, statusCallbackMethod15Schema } from "./models/status-callback-method15.js";
-export { StatusCallbackMethod16, statusCallbackMethod16Schema } from "./models/status-callback-method16.js";
-export { StatusCallbackMethod17, statusCallbackMethod17Schema } from "./models/status-callback-method17.js";
-export { StatusCallbackMethod19, statusCallbackMethod19Schema } from "./models/status-callback-method19.js";
-export { StatusCallbackMethod6, statusCallbackMethod6Schema } from "./models/status-callback-method6.js";
-export { StatusCallbackMethod8, statusCallbackMethod8Schema } from "./models/status-callback-method8.js";
-export { StatusCallbackMethod9, statusCallbackMethod9Schema } from "./models/status-callback-method9.js";
+export {
+  StatusCallbackMethodCreateCall,
+  statusCallbackMethodCreateCallSchema,
+} from "./models/status-callback-method-create-call.js";
+export {
+  StatusCallbackMethodCreateParticipant,
+  statusCallbackMethodCreateParticipantSchema,
+} from "./models/status-callback-method-create-participant.js";
+export {
+  StatusCallbackMethodCreateRoom,
+  statusCallbackMethodCreateRoomSchema,
+} from "./models/status-callback-method-create-room.js";
+export {
+  StatusCallbackMethodCreateStream,
+  statusCallbackMethodCreateStreamSchema,
+} from "./models/status-callback-method-create-stream.js";
+export {
+  StatusCallbackMethodCreateValidationRequest,
+  statusCallbackMethodCreateValidationRequestSchema,
+} from "./models/status-callback-method-create-validation-request.js";
+export {
+  StatusCallbackMethodTwilioInsights,
+  statusCallbackMethodTwilioInsightsSchema,
+} from "./models/status-callback-method-twilio-insights.js";
+export {
+  StatusCallbackMethodTwilioNumbers,
+  statusCallbackMethodTwilioNumbersSchema,
+} from "./models/status-callback-method-twilio-numbers.js";
+export {
+  StatusCallbackMethodTwilioVideo,
+  statusCallbackMethodTwilioVideoSchema,
+} from "./models/status-callback-method-twilio-video.js";
+export {
+  StatusCallbackMethodUpdateCall,
+  statusCallbackMethodUpdateCallSchema,
+} from "./models/status-callback-method-update-call.js";
+export {
+  StatusCallbackMethodVariantBxqwwo,
+  statusCallbackMethodVariantBxqwwoSchema,
+} from "./models/status-callback-method-variant-bxqwwo.js";
+export {
+  StatusCallbackMethodVariantHhlcbj,
+  statusCallbackMethodVariantHhlcbjSchema,
+} from "./models/status-callback-method-variant-hhlcbj.js";
+export {
+  StatusCallbackMethodVariantSsrqoe,
+  statusCallbackMethodVariantSsrqoeSchema,
+} from "./models/status-callback-method-variant-ssrqoe.js";
+export {
+  StatusCallbackMethodVariantXpqrof,
+  statusCallbackMethodVariantXpqrofSchema,
+} from "./models/status-callback-method-variant-xpqrof.js";
+export {
+  StatusCallbackMethodVideoV1CompositionHook,
+  statusCallbackMethodVideoV1CompositionHookSchema,
+} from "./models/status-callback-method-video-v1-composition-hook.js";
+export {
+  StatusCallbackMethodVideoV1Room,
+  statusCallbackMethodVideoV1RoomSchema,
+} from "./models/status-callback-method-video-v1-room.js";
+export {
+  statusCallbackV2ControlPlaneConfigurationsRequestSchema,
+  type StatusCallbackV2ControlPlaneConfigurationsRequest,
+} from "./models/status-callback-v2-control-plane-configurations-request.js";
 export { statusOverrideInfoSchema, type StatusOverrideInfo } from "./models/status-override-info.js";
 export { statusTimeoutsSchema, type StatusTimeouts } from "./models/status-timeouts.js";
-export { statusTimeouts1Schema, type StatusTimeouts1 } from "./models/status-timeouts1.js";
+export {
+  statusTimeoutsChannelSettingsSchema,
+  type StatusTimeoutsChannelSettings,
+} from "./models/status-timeouts-channel-settings.js";
+export {
+  StatusConversationOrchestrator,
+  statusConversationOrchestratorSchema,
+} from "./models/status-conversation-orchestrator.js";
+export {
+  StatusSenderIdRegistration,
+  statusSenderIdRegistrationSchema,
+} from "./models/status-sender-id-registration.js";
+export {
+  StatusStatusOverrideInfo,
+  statusStatusOverrideInfoSchema,
+} from "./models/status-status-override-info.js";
+export { StatusTwilioFlex, statusTwilioFlexSchema } from "./models/status-twilio-flex.js";
+export {
+  StatusV2ConversationsRequest,
+  statusV2ConversationsRequestSchema,
+} from "./models/status-v2-conversations-request.js";
+export {
+  StatusConversationsV2Action,
+  statusConversationsV2ActionSchema,
+} from "./models/status-conversations-v2-action.js";
+export {
+  StatusConversationsV2OperationStatus,
+  statusConversationsV2OperationStatusSchema,
+} from "./models/status-conversations-v2-operation-status.js";
 export { supportedMessageTypesSchema, type SupportedMessageTypes } from "./models/supported-message-types.js";
 export { timeRangeSchema, type TimeRange } from "./models/time-range.js";
-export { timeRange1Schema, type TimeRange1 } from "./models/time-range1.js";
+export {
+  timeRangeInsightsV2CreatePhoneNumbersReportRequestSchema,
+  type TimeRangeInsightsV2CreatePhoneNumbersReportRequest,
+} from "./models/time-range-insights-v2-create-phone-numbers-report-request.js";
+export { tooManyRequestsSchema, type TooManyRequests } from "./models/too-many-requests.js";
+export { tooManyRequestsModelSchema, type TooManyRequestsModel } from "./models/too-many-requests-model.js";
 export { TrafficType, trafficTypeSchema } from "./models/traffic-type.js";
 export { transcriptionSchema, type Transcription } from "./models/transcription.js";
-export { transcription1Schema, type Transcription1 } from "./models/transcription1.js";
+export {
+  transcriptionContentTranscriptionSchema,
+  type TranscriptionContentTranscription,
+} from "./models/transcription-content-transcription.js";
 export { Transport, transportSchema } from "./models/transport.js";
 export { twilioGatewaySchema, type TwilioGateway } from "./models/twilio-gateway.js";
 export { Type, typeSchema } from "./models/type.js";
-export { Type1, type1Schema } from "./models/type1.js";
-export { Type11, type11Schema } from "./models/type11.js";
-export { Type2, type2Schema } from "./models/type2.js";
-export { Type3, type3Schema } from "./models/type3.js";
-export { Type4, type4Schema } from "./models/type4.js";
+export {
+  TypeApprovePasskeysChallengeRequest,
+  typeApprovePasskeysChallengeRequestSchema,
+} from "./models/type-approve-passkeys-challenge-request.js";
+export {
+  TypeConversationOrchestrator,
+  typeConversationOrchestratorSchema,
+} from "./models/type-conversation-orchestrator.js";
+export { TypeParticipant, typeParticipantSchema } from "./models/type-participant.js";
+export { TypeTwilioInsights, typeTwilioInsightsSchema } from "./models/type-twilio-insights.js";
+export {
+  TypeV2ConversationsParticipantsRequest,
+  typeV2ConversationsParticipantsRequestSchema,
+} from "./models/type-v2-conversations-participants-request.js";
 export {
   typingIndicatorRequestSchema,
   type TypingIndicatorRequest,
@@ -1415,13 +1697,61 @@ export { UseCase, useCaseSchema } from "./models/use-case.js";
 export { userSignUpSchema, type UserSignUp } from "./models/user-sign-up.js";
 export { UserVerification, userVerificationSchema } from "./models/user-verification.js";
 export {
+  v1SenderIdRegistrations400ErrorSchema,
+  type V1SenderIdRegistrations400Error,
+} from "./models/v1-sender-id-registrations400-error.js";
+export {
+  v1SenderIdRegistrations400ErrorCreateSenderIdRegistrationSchema,
+  type V1SenderIdRegistrations400ErrorCreateSenderIdRegistration,
+} from "./models/v1-sender-id-registrations400-error-create-sender-id-registration.js";
+export {
+  v1SenderIdRegistrations500ErrorSchema,
+  type V1SenderIdRegistrations500Error,
+} from "./models/v1-sender-id-registrations500-error.js";
+export {
+  v1SenderIdRegistrations500ErrorCreateSenderIdRegistrationSchema,
+  type V1SenderIdRegistrations500ErrorCreateSenderIdRegistration,
+} from "./models/v1-sender-id-registrations500-error-create-sender-id-registration.js";
+export {
+  v1SenderIdRegistrationsEmbeddedSessions400ErrorSchema,
+  type V1SenderIdRegistrationsEmbeddedSessions400Error,
+} from "./models/v1-sender-id-registrations-embedded-sessions400-error.js";
+export {
+  v1SenderIdRegistrationsEmbeddedSessions400ErrorCreateSenderIdRegistrationEmbeddedSessionSchema,
+  type V1SenderIdRegistrationsEmbeddedSessions400ErrorCreateSenderIdRegistrationEmbeddedSession,
+} from "./models/v1-sender-id-registrations-embedded-sessions400-error-create-sender-id-registration-embedded-session.js";
+export {
+  v1SenderIdRegistrationsEmbeddedSessions404ErrorSchema,
+  type V1SenderIdRegistrationsEmbeddedSessions404Error,
+} from "./models/v1-sender-id-registrations-embedded-sessions404-error.js";
+export {
+  v1SenderIdRegistrationsEmbeddedSessions404ErrorCreateSenderIdRegistrationEmbeddedSessionSchema,
+  type V1SenderIdRegistrationsEmbeddedSessions404ErrorCreateSenderIdRegistrationEmbeddedSession,
+} from "./models/v1-sender-id-registrations-embedded-sessions404-error-create-sender-id-registration-embedded-session.js";
+export {
+  v1SenderIdRegistrationsEmbeddedSessions409ErrorSchema,
+  type V1SenderIdRegistrationsEmbeddedSessions409Error,
+} from "./models/v1-sender-id-registrations-embedded-sessions409-error.js";
+export {
+  v1SenderIdRegistrationsEmbeddedSessions409ErrorCreateSenderIdRegistrationEmbeddedSessionSchema,
+  type V1SenderIdRegistrationsEmbeddedSessions409ErrorCreateSenderIdRegistrationEmbeddedSession,
+} from "./models/v1-sender-id-registrations-embedded-sessions409-error-create-sender-id-registration-embedded-session.js";
+export {
+  v1SenderIdRegistrationsEmbeddedSessions500ErrorSchema,
+  type V1SenderIdRegistrationsEmbeddedSessions500Error,
+} from "./models/v1-sender-id-registrations-embedded-sessions500-error.js";
+export {
+  v1SenderIdRegistrationsEmbeddedSessions500ErrorCreateSenderIdRegistrationEmbeddedSessionSchema,
+  type V1SenderIdRegistrationsEmbeddedSessions500ErrorCreateSenderIdRegistrationEmbeddedSession,
+} from "./models/v1-sender-id-registrations-embedded-sessions500-error-create-sender-id-registration-embedded-session.js";
+export {
   v2ControlPlaneConfigurationsRequestSchema,
   type V2ControlPlaneConfigurationsRequest,
 } from "./models/v2-control-plane-configurations-request.js";
 export {
-  v2ControlPlaneConfigurationsRequest1Schema,
-  type V2ControlPlaneConfigurationsRequest1,
-} from "./models/v2-control-plane-configurations-request1.js";
+  v2ControlPlaneConfigurationsRequestUpdateConfigurationSchema,
+  type V2ControlPlaneConfigurationsRequestUpdateConfiguration,
+} from "./models/v2-control-plane-configurations-request-update-configuration.js";
 export {
   v2ControlPlaneConfigurationsResponseSchema,
   type V2ControlPlaneConfigurationsResponse,
@@ -1439,9 +1769,9 @@ export {
   type V2ConversationsParticipantsRequest,
 } from "./models/v2-conversations-participants-request.js";
 export {
-  v2ConversationsParticipantsRequest1Schema,
-  type V2ConversationsParticipantsRequest1,
-} from "./models/v2-conversations-participants-request1.js";
+  v2ConversationsParticipantsRequestUpdateParticipantInConversationSchema,
+  type V2ConversationsParticipantsRequestUpdateParticipantInConversation,
+} from "./models/v2-conversations-participants-request-update-participant-in-conversation.js";
 export {
   v2ConversationsParticipantsResponseSchema,
   type V2ConversationsParticipantsResponse,
@@ -1451,13 +1781,13 @@ export {
   type V2ConversationsRequest,
 } from "./models/v2-conversations-request.js";
 export {
-  v2ConversationsRequest1Schema,
-  type V2ConversationsRequest1,
-} from "./models/v2-conversations-request1.js";
+  v2ConversationsRequestPatchConversationByIdSchema,
+  type V2ConversationsRequestPatchConversationById,
+} from "./models/v2-conversations-request-patch-conversation-by-id.js";
 export {
-  v2ConversationsRequest2Schema,
-  type V2ConversationsRequest2,
-} from "./models/v2-conversations-request2.js";
+  v2ConversationsRequestUpdateConversationByIdSchema,
+  type V2ConversationsRequestUpdateConversationById,
+} from "./models/v2-conversations-request-update-conversation-by-id.js";
 export {
   v2ConversationsResponseSchema,
   type V2ConversationsResponse,
@@ -1466,6 +1796,43 @@ export {
   v2IndicatorsTypingJsonResponseSchema,
   type V2IndicatorsTypingJsonResponse,
 } from "./models/v2-indicators-typing-json-response.js";
+export {
+  v2PhoneNumbersOverrides400ErrorSchema,
+  type V2PhoneNumbersOverrides400Error,
+} from "./models/v2-phone-numbers-overrides400-error.js";
+export {
+  v2PhoneNumbersOverrides400ErrorModelSchema,
+  type V2PhoneNumbersOverrides400ErrorModel,
+} from "./models/v2-phone-numbers-overrides400-error-model.js";
+export {
+  v2PhoneNumbersOverrides404ErrorSchema,
+  type V2PhoneNumbersOverrides404Error,
+} from "./models/v2-phone-numbers-overrides404-error.js";
+export {
+  v2PhoneNumbersOverrides404ErrorModelSchema,
+  type V2PhoneNumbersOverrides404ErrorModel,
+} from "./models/v2-phone-numbers-overrides404-error-model.js";
+export { v2RateLimits400ErrorSchema, type V2RateLimits400Error } from "./models/v2-rate-limits400-error.js";
+export {
+  v2RateLimits400ErrorFetchLookupAccountRateLimitsSchema,
+  type V2RateLimits400ErrorFetchLookupAccountRateLimits,
+} from "./models/v2-rate-limits400-error-fetch-lookup-account-rate-limits.js";
+export {
+  v2RateLimitsFieldsBucket400ErrorSchema,
+  type V2RateLimitsFieldsBucket400Error,
+} from "./models/v2-rate-limits-fields-bucket400-error.js";
+export {
+  v2RateLimitsFieldsBucket400ErrorModelSchema,
+  type V2RateLimitsFieldsBucket400ErrorModel,
+} from "./models/v2-rate-limits-fields-bucket400-error-model.js";
+export {
+  v2RateLimitsFieldsBucket404ErrorSchema,
+  type V2RateLimitsFieldsBucket404Error,
+} from "./models/v2-rate-limits-fields-bucket404-error.js";
+export {
+  v2RateLimitsFieldsBucket404ErrorFetchLookupRateLimitSchema,
+  type V2RateLimitsFieldsBucket404ErrorFetchLookupRateLimit,
+} from "./models/v2-rate-limits-fields-bucket404-error-fetch-lookup-rate-limit.js";
 export {
   v2ServicesPasskeysApproveChallengeResponseSchema,
   type V2ServicesPasskeysApproveChallengeResponse,
@@ -1483,53 +1850,89 @@ export {
   type V2ServicesPasskeysVerifyFactorResponse,
 } from "./models/v2-services-passkeys-verify-factor-response.js";
 export {
+  v2ServicesVerifications429ErrorSchema,
+  type V2ServicesVerifications429Error,
+} from "./models/v2-services-verifications429-error.js";
+export {
+  v2ServicesVerifications429ErrorCreateVerificationSchema,
+  type V2ServicesVerifications429ErrorCreateVerification,
+} from "./models/v2-services-verifications429-error-create-verification.js";
+export {
+  v3IndicatorsTypingJson400ErrorSchema,
+  type V3IndicatorsTypingJson400Error,
+} from "./models/v3-indicators-typing-json400-error.js";
+export {
+  v3IndicatorsTypingJson400ErrorCreateV3TypingIndicatorSchema,
+  type V3IndicatorsTypingJson400ErrorCreateV3TypingIndicator,
+} from "./models/v3-indicators-typing-json400-error-create-v3-typing-indicator.js";
+export {
+  v3IndicatorsTypingJson401ErrorSchema,
+  type V3IndicatorsTypingJson401Error,
+} from "./models/v3-indicators-typing-json401-error.js";
+export {
+  v3IndicatorsTypingJson401ErrorCreateV3TypingIndicatorSchema,
+  type V3IndicatorsTypingJson401ErrorCreateV3TypingIndicator,
+} from "./models/v3-indicators-typing-json401-error-create-v3-typing-indicator.js";
+export {
+  v3IndicatorsTypingJson403ErrorSchema,
+  type V3IndicatorsTypingJson403Error,
+} from "./models/v3-indicators-typing-json403-error.js";
+export {
+  v3IndicatorsTypingJson403ErrorCreateV3TypingIndicatorSchema,
+  type V3IndicatorsTypingJson403ErrorCreateV3TypingIndicator,
+} from "./models/v3-indicators-typing-json403-error-create-v3-typing-indicator.js";
+export {
+  v3IndicatorsTypingJsonResponseSchema,
+  type V3IndicatorsTypingJsonResponse,
+} from "./models/v3-indicators-typing-json-response.js";
+export {
   v3InsightsDomainsConversationsMetadata400ErrorSchema,
   type V3InsightsDomainsConversationsMetadata400Error,
 } from "./models/v3-insights-domains-conversations-metadata400-error.js";
 export {
-  v3InsightsDomainsConversationsMetadata400Error1Schema,
-  type V3InsightsDomainsConversationsMetadata400Error1,
-} from "./models/v3-insights-domains-conversations-metadata400-error1.js";
+  v3InsightsDomainsConversationsMetadata400ErrorFetchMetadataSchema,
+  type V3InsightsDomainsConversationsMetadata400ErrorFetchMetadata,
+} from "./models/v3-insights-domains-conversations-metadata400-error-fetch-metadata.js";
 export {
   v3InsightsDomainsConversationsMetadata429ErrorSchema,
   type V3InsightsDomainsConversationsMetadata429Error,
 } from "./models/v3-insights-domains-conversations-metadata429-error.js";
 export {
-  v3InsightsDomainsConversationsMetadata429Error1Schema,
-  type V3InsightsDomainsConversationsMetadata429Error1,
-} from "./models/v3-insights-domains-conversations-metadata429-error1.js";
+  v3InsightsDomainsConversationsMetadata429ErrorFetchMetadataSchema,
+  type V3InsightsDomainsConversationsMetadata429ErrorFetchMetadata,
+} from "./models/v3-insights-domains-conversations-metadata429-error-fetch-metadata.js";
 export {
   v3InsightsDomainsConversationsMetadata500ErrorSchema,
   type V3InsightsDomainsConversationsMetadata500Error,
 } from "./models/v3-insights-domains-conversations-metadata500-error.js";
 export {
-  v3InsightsDomainsConversationsMetadata500Error1Schema,
-  type V3InsightsDomainsConversationsMetadata500Error1,
-} from "./models/v3-insights-domains-conversations-metadata500-error1.js";
+  v3InsightsDomainsConversationsMetadata500ErrorFetchMetadataSchema,
+  type V3InsightsDomainsConversationsMetadata500ErrorFetchMetadata,
+} from "./models/v3-insights-domains-conversations-metadata500-error-fetch-metadata.js";
 export {
   v3InsightsDomainsConversationsQuery400ErrorSchema,
   type V3InsightsDomainsConversationsQuery400Error,
 } from "./models/v3-insights-domains-conversations-query400-error.js";
 export {
-  v3InsightsDomainsConversationsQuery400Error1Schema,
-  type V3InsightsDomainsConversationsQuery400Error1,
-} from "./models/v3-insights-domains-conversations-query400-error1.js";
+  v3InsightsDomainsConversationsQuery400ErrorModelSchema,
+  type V3InsightsDomainsConversationsQuery400ErrorModel,
+} from "./models/v3-insights-domains-conversations-query400-error-model.js";
 export {
   v3InsightsDomainsConversationsQuery429ErrorSchema,
   type V3InsightsDomainsConversationsQuery429Error,
 } from "./models/v3-insights-domains-conversations-query429-error.js";
 export {
-  v3InsightsDomainsConversationsQuery429Error1Schema,
-  type V3InsightsDomainsConversationsQuery429Error1,
-} from "./models/v3-insights-domains-conversations-query429-error1.js";
+  v3InsightsDomainsConversationsQuery429ErrorModelSchema,
+  type V3InsightsDomainsConversationsQuery429ErrorModel,
+} from "./models/v3-insights-domains-conversations-query429-error-model.js";
 export {
   v3InsightsDomainsConversationsQuery500ErrorSchema,
   type V3InsightsDomainsConversationsQuery500Error,
 } from "./models/v3-insights-domains-conversations-query500-error.js";
 export {
-  v3InsightsDomainsConversationsQuery500Error1Schema,
-  type V3InsightsDomainsConversationsQuery500Error1,
-} from "./models/v3-insights-domains-conversations-query500-error1.js";
+  v3InsightsDomainsConversationsQuery500ErrorModelSchema,
+  type V3InsightsDomainsConversationsQuery500ErrorModel,
+} from "./models/v3-insights-domains-conversations-query500-error-model.js";
 export { validateSenderIdSchema, type ValidateSenderId } from "./models/validate-sender-id.js";
 export { ValidationError, validationErrorSchema } from "./models/validation-error.js";
 export { VerificationMethod, verificationMethodSchema } from "./models/verification-method.js";
@@ -1538,22 +1941,41 @@ export {
   type VerifyPasskeysFactorRequest,
 } from "./models/verify-passkeys-factor-request.js";
 export { VoiceFallbackMethod, voiceFallbackMethodSchema } from "./models/voice-fallback-method.js";
-export { VoiceFallbackMethod7, voiceFallbackMethod7Schema } from "./models/voice-fallback-method7.js";
-export { VoiceFallbackMethod9, voiceFallbackMethod9Schema } from "./models/voice-fallback-method9.js";
+export {
+  VoiceFallbackMethodVariantSsuqwc,
+  voiceFallbackMethodVariantSsuqwcSchema,
+} from "./models/voice-fallback-method-variant-ssuqwc.js";
+export {
+  VoiceFallbackMethodVariantVdnibm,
+  voiceFallbackMethodVariantVdnibmSchema,
+} from "./models/voice-fallback-method-variant-vdnibm.js";
 export { VoiceMethod, voiceMethodSchema } from "./models/voice-method.js";
-export { VoiceMethod15, voiceMethod15Schema } from "./models/voice-method15.js";
-export { VoiceMethod7, voiceMethod7Schema } from "./models/voice-method7.js";
-export { VoiceMethod9, voiceMethod9Schema } from "./models/voice-method9.js";
+export {
+  VoiceMethodUpdateSipDomain,
+  voiceMethodUpdateSipDomainSchema,
+} from "./models/voice-method-update-sip-domain.js";
+export {
+  VoiceMethodVariantUymmjm,
+  voiceMethodVariantUymmjmSchema,
+} from "./models/voice-method-variant-uymmjm.js";
+export {
+  VoiceMethodVariantVtdubx,
+  voiceMethodVariantVtdubxSchema,
+} from "./models/voice-method-variant-vtdubx.js";
 export {
   VoiceStatusCallbackMethod,
   voiceStatusCallbackMethodSchema,
 } from "./models/voice-status-callback-method.js";
 export {
-  VoiceStatusCallbackMethod1,
-  voiceStatusCallbackMethod1Schema,
-} from "./models/voice-status-callback-method1.js";
+  VoiceStatusCallbackMethodVariantQqkszq,
+  voiceStatusCallbackMethodVariantQqkszqSchema,
+} from "./models/voice-status-callback-method-variant-qqkszq.js";
 export { WaitMethod, waitMethodSchema } from "./models/wait-method.js";
 export { websiteSchema, type Website } from "./models/website.js";
+export {
+  whatsAppTypingIndicatorRequestSchema,
+  type WhatsAppTypingIndicatorRequest,
+} from "./models/whats-app-typing-indicator-request.js";
 export { wordSchema, type Word } from "./models/word.js";
 export {
   AccessTokenEnumFactorTypes,
@@ -1858,6 +2280,10 @@ export {
   authorizationDocumentEnumStatusSchema,
 } from "./models/authorization-document-enum-status.js";
 export {
+  AuthorizationDocumentEnumStatusTwilioNumbers,
+  authorizationDocumentEnumStatusTwilioNumbersSchema,
+} from "./models/authorization-document-enum-status-twilio-numbers.js";
+export {
   AuthorizedConnectAppEnumPermission,
   authorizedConnectAppEnumPermissionSchema,
 } from "./models/authorized-connect-app-enum-permission.js";
@@ -2008,13 +2434,25 @@ export {
   complianceRegistrationEnumBusinessRegistrationAuthoritySchema,
 } from "./models/compliance-registration-enum-business-registration-authority.js";
 export {
+  ComplianceRegistrationEnumEndUserType,
+  complianceRegistrationEnumEndUserTypeSchema,
+} from "./models/compliance-registration-enum-end-user-type.js";
+export {
   ComplianceRegistrationEnumPhoneNumberType,
   complianceRegistrationEnumPhoneNumberTypeSchema,
 } from "./models/compliance-registration-enum-phone-number-type.js";
 export {
+  ComplianceTollfreeInquiryEnumBusinessType,
+  complianceTollfreeInquiryEnumBusinessTypeSchema,
+} from "./models/compliance-tollfree-inquiry-enum-business-type.js";
+export {
   ComplianceTollfreeInquiryEnumOptInType,
   complianceTollfreeInquiryEnumOptInTypeSchema,
 } from "./models/compliance-tollfree-inquiry-enum-opt-in-type.js";
+export {
+  ComplianceTollfreeInquiryEnumStatus,
+  complianceTollfreeInquiryEnumStatusSchema,
+} from "./models/compliance-tollfree-inquiry-enum-status.js";
 export { CompositionEnumFormat, compositionEnumFormatSchema } from "./models/composition-enum-format.js";
 export { CompositionEnumStatus, compositionEnumStatusSchema } from "./models/composition-enum-status.js";
 export {
@@ -2094,6 +2532,10 @@ export {
 } from "./models/configuration-enum-status.js";
 export { configurationEventSchema, type ConfigurationEvent } from "./models/configuration-event.js";
 export {
+  ConfigurationWebhookEnumMethod,
+  configurationWebhookEnumMethodSchema,
+} from "./models/configuration-webhook-enum-method.js";
+export {
   ConfigurationWebhookEnumTarget,
   configurationWebhookEnumTargetSchema,
 } from "./models/configuration-webhook-enum-target.js";
@@ -2115,26 +2557,50 @@ export {
   type ContentV1ContentApprovalFetch,
 } from "./models/content-v1-content-approval-fetch.js";
 export {
-  contentV1ContentApprovalFetch1Schema,
-  type ContentV1ContentApprovalFetch1,
-} from "./models/content-v1-content-approval-fetch1.js";
+  contentV1ContentApprovalFetchTwilioContentSchema,
+  type ContentV1ContentApprovalFetchTwilioContent,
+} from "./models/content-v1-content-approval-fetch-twilio-content.js";
+export {
+  contentV1ContentTwilioContentSchema,
+  type ContentV1ContentTwilioContent,
+} from "./models/content-v1-content-twilio-content.js";
 export {
   contentV1ContentAndApprovalsSchema,
   type ContentV1ContentAndApprovals,
 } from "./models/content-v1-content-and-approvals.js";
 export {
+  contentV1ContentAndApprovalsTwilioContentSchema,
+  type ContentV1ContentAndApprovalsTwilioContent,
+} from "./models/content-v1-content-and-approvals-twilio-content.js";
+export {
   contentV1LegacyContentSchema,
   type ContentV1LegacyContent,
 } from "./models/content-v1-legacy-content.js";
 export {
-  contentV1LegacyContent1Schema,
-  type ContentV1LegacyContent1,
-} from "./models/content-v1-legacy-content1.js";
+  contentV1LegacyContentTwilioContentSchema,
+  type ContentV1LegacyContentTwilioContent,
+} from "./models/content-v1-legacy-content-twilio-content.js";
 export { ConversationEnumState, conversationEnumStateSchema } from "./models/conversation-enum-state.js";
+export {
+  ConversationEnumWebhookEnabledType,
+  conversationEnumWebhookEnabledTypeSchema,
+} from "./models/conversation-enum-webhook-enabled-type.js";
+export {
+  ConversationMessageEnumOrderType,
+  conversationMessageEnumOrderTypeSchema,
+} from "./models/conversation-message-enum-order-type.js";
+export {
+  ConversationMessageEnumWebhookEnabledType,
+  conversationMessageEnumWebhookEnabledTypeSchema,
+} from "./models/conversation-message-enum-webhook-enabled-type.js";
 export {
   ConversationMessageReceiptEnumDeliveryStatus,
   conversationMessageReceiptEnumDeliveryStatusSchema,
 } from "./models/conversation-message-receipt-enum-delivery-status.js";
+export {
+  ConversationParticipantEnumWebhookEnabledType,
+  conversationParticipantEnumWebhookEnabledTypeSchema,
+} from "./models/conversation-participant-enum-webhook-enabled-type.js";
 export {
   ConversationScopedWebhookEnumMethod,
   conversationScopedWebhookEnumMethodSchema,
@@ -2144,6 +2610,10 @@ export {
   conversationScopedWebhookEnumTargetSchema,
 } from "./models/conversation-scoped-webhook-enum-target.js";
 export {
+  ConversationWebhookEnumMethod,
+  conversationWebhookEnumMethodSchema,
+} from "./models/conversation-webhook-enum-method.js";
+export {
   ConversationWebhookEnumTarget,
   conversationWebhookEnumTargetSchema,
 } from "./models/conversation-webhook-enum-target.js";
@@ -2151,6 +2621,10 @@ export {
   ConversationWithParticipantsEnumState,
   conversationWithParticipantsEnumStateSchema,
 } from "./models/conversation-with-participants-enum-state.js";
+export {
+  ConversationWithParticipantsEnumWebhookEnabledType,
+  conversationWithParticipantsEnumWebhookEnabledTypeSchema,
+} from "./models/conversation-with-participants-enum-webhook-enabled-type.js";
 export {
   conversationsV1ConfigurationSchema,
   type ConversationsV1Configuration,
@@ -2345,9 +2819,17 @@ export {
 export { countyCarrierValueSchema, type CountyCarrierValue } from "./models/county-carrier-value.js";
 export { CredentialEnumPushType, credentialEnumPushTypeSchema } from "./models/credential-enum-push-type.js";
 export {
+  CustomerProfileEnumEndUserType,
+  customerProfileEnumEndUserTypeSchema,
+} from "./models/customer-profile-enum-end-user-type.js";
+export {
   CustomerProfileEnumStatus,
   customerProfileEnumStatusSchema,
 } from "./models/customer-profile-enum-status.js";
+export {
+  CustomerProfileEvaluationEnumStatus,
+  customerProfileEvaluationEnumStatusSchema,
+} from "./models/customer-profile-evaluation-enum-status.js";
 export {
   DependentHostedNumberOrderEnumStatus,
   dependentHostedNumberOrderEnumStatusSchema,
@@ -2520,25 +3002,43 @@ export {
   flexInsightsRulesEnumNotifySeveritySchema,
 } from "./models/flex-insights-rules-enum-notify-severity.js";
 export {
+  FlexMeetingCallbackEventsEnumWebhookMethod,
+  flexMeetingCallbackEventsEnumWebhookMethodSchema,
+} from "./models/flex-meeting-callback-events-enum-webhook-method.js";
+export {
   FlexMeetingCallbackEventsEnumWebhookType,
   flexMeetingCallbackEventsEnumWebhookTypeSchema,
 } from "./models/flex-meeting-callback-events-enum-webhook-type.js";
 export { FlowEnumStatus, flowEnumStatusSchema } from "./models/flow-enum-status.js";
+export { FlowRevisionEnumStatus, flowRevisionEnumStatusSchema } from "./models/flow-revision-enum-status.js";
+export { FlowValidateEnumStatus, flowValidateEnumStatusSchema } from "./models/flow-validate-enum-status.js";
 export { flowsPageSchema, type FlowsPage } from "./models/flows-page.js";
 export { flowsPageComponentSchema, type FlowsPageComponent } from "./models/flows-page-component.js";
 export { FormEnumFormTypes, formEnumFormTypesSchema } from "./models/form-enum-form-types.js";
+export {
+  HostedNumberOrderEnumStatusTwilioNumbersVariantYmbswd,
+  hostedNumberOrderEnumStatusTwilioNumbersVariantYmbswdSchema,
+} from "./models/hosted-number-order-enum-status-twilio-numbers-variant-ymbswd.js";
+export {
+  HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebill,
+  hostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillSchema,
+} from "./models/hosted-number-order-enum-verification-type-twilio-numbers-phonebill.js";
 export {
   HostedNumberOrderEnumStatus,
   hostedNumberOrderEnumStatusSchema,
 } from "./models/hosted-number-order-enum-status.js";
 export {
+  HostedNumberOrderEnumStatusTwilioNumbers,
+  hostedNumberOrderEnumStatusTwilioNumbersSchema,
+} from "./models/hosted-number-order-enum-status-twilio-numbers.js";
+export {
   HostedNumberOrderEnumVerificationType,
   hostedNumberOrderEnumVerificationTypeSchema,
 } from "./models/hosted-number-order-enum-verification-type.js";
 export {
-  HostedNumberOrderEnumVerificationType1,
-  hostedNumberOrderEnumVerificationType1Schema,
-} from "./models/hosted-number-order-enum-verification-type1.js";
+  HostedNumberOrderEnumVerificationTypeTwilioNumbers,
+  hostedNumberOrderEnumVerificationTypeTwilioNumbersSchema,
+} from "./models/hosted-number-order-enum-verification-type-twilio-numbers.js";
 export {
   incomingPhoneNumberAssignedAddOnExtensionSchema,
   type IncomingPhoneNumberAssignedAddOnExtension,
@@ -2680,6 +3180,10 @@ export {
   insightsConversationalAiEnumSortBySchema,
 } from "./models/insights-conversational-ai-enum-sort-by.js";
 export {
+  InsightsConversationalAiEnumSortDirection,
+  insightsConversationalAiEnumSortDirectionSchema,
+} from "./models/insights-conversational-ai-enum-sort-direction.js";
+export {
   InsightsConversationalAiEnumTier,
   insightsConversationalAiEnumTierSchema,
 } from "./models/insights-conversational-ai-enum-tier.js";
@@ -2802,6 +3306,10 @@ export {
   messagingV1BrandRegistrationsBrandVettingSchema,
   type MessagingV1BrandRegistrationsBrandVetting,
 } from "./models/messaging-v1-brand-registrations-brand-vetting.js";
+export {
+  messagingV1DeactivationSchema,
+  type MessagingV1Deactivation,
+} from "./models/messaging-v1-deactivation.js";
 export {
   messagingV1DomainCertV4Schema,
   type MessagingV1DomainCertV4,
@@ -3091,6 +3599,10 @@ export {
   type NumbersV2A2PBrandSids,
 } from "./models/numbers-v2-a2-pbrand-sids.js";
 export {
+  numbersV2A2PRegistrationDetailsSchema,
+  type NumbersV2A2PRegistrationDetails,
+} from "./models/numbers-v2-a2-pregistration-details.js";
+export {
   numbersV2A2PRegistrationDetailsFetchSchema,
   type NumbersV2A2PRegistrationDetailsFetch,
 } from "./models/numbers-v2-a2-pregistration-details-fetch.js";
@@ -3183,6 +3695,10 @@ export {
   type PhoneNumberReportFilter,
 } from "./models/phone-number-report-filter.js";
 export {
+  PoliciesEnumEndUserType,
+  policiesEnumEndUserTypeSchema,
+} from "./models/policies-enum-end-user-type.js";
+export {
   PortingPortabilityEnumNumberType,
   portingPortabilityEnumNumberTypeSchema,
 } from "./models/porting-portability-enum-number-type.js";
@@ -3241,7 +3757,10 @@ export { RecordingEnumCodec, recordingEnumCodecSchema } from "./models/recording
 export { RecordingEnumFormat, recordingEnumFormatSchema } from "./models/recording-enum-format.js";
 export { RecordingEnumSource, recordingEnumSourceSchema } from "./models/recording-enum-source.js";
 export { RecordingEnumStatus, recordingEnumStatusSchema } from "./models/recording-enum-status.js";
-export { RecordingEnumStatus1, recordingEnumStatus1Schema } from "./models/recording-enum-status1.js";
+export {
+  RecordingEnumStatusTwilioVideo,
+  recordingEnumStatusTwilioVideoSchema,
+} from "./models/recording-enum-status-twilio-video.js";
 export { RecordingEnumType, recordingEnumTypeSchema } from "./models/recording-enum-type.js";
 export {
   RecordingTranscriptionEnumStatus,
@@ -3260,6 +3779,7 @@ export { reportFilterSchema, type ReportFilter } from "./models/report-filter.js
 export { reportMetadataSchema, type ReportMetadata } from "./models/report-metadata.js";
 export { ReportStatus, reportStatusSchema } from "./models/report-status.js";
 export { RoleEnumRoleType, roleEnumRoleTypeSchema } from "./models/role-enum-role-type.js";
+export { RoomEnumRoomStatus, roomEnumRoomStatusSchema } from "./models/room-enum-room-status.js";
 export { RoomEnumRoomType, roomEnumRoomTypeSchema } from "./models/room-enum-room-type.js";
 export { RoomEnumVideoCodec, roomEnumVideoCodecSchema } from "./models/room-enum-video-codec.js";
 export {
@@ -3301,6 +3821,18 @@ export {
   serviceConversationEnumStateSchema,
 } from "./models/service-conversation-enum-state.js";
 export {
+  ServiceConversationEnumWebhookEnabledType,
+  serviceConversationEnumWebhookEnabledTypeSchema,
+} from "./models/service-conversation-enum-webhook-enabled-type.js";
+export {
+  ServiceConversationMessageEnumOrderType,
+  serviceConversationMessageEnumOrderTypeSchema,
+} from "./models/service-conversation-message-enum-order-type.js";
+export {
+  ServiceConversationMessageEnumWebhookEnabledType,
+  serviceConversationMessageEnumWebhookEnabledTypeSchema,
+} from "./models/service-conversation-message-enum-webhook-enabled-type.js";
+export {
   serviceConversationMessageReceiptSchema,
   type ServiceConversationMessageReceipt,
 } from "./models/service-conversation-message-receipt.js";
@@ -3308,6 +3840,10 @@ export {
   ServiceConversationMessageReceiptEnumDeliveryStatus,
   serviceConversationMessageReceiptEnumDeliveryStatusSchema,
 } from "./models/service-conversation-message-receipt-enum-delivery-status.js";
+export {
+  ServiceConversationParticipantEnumWebhookEnabledType,
+  serviceConversationParticipantEnumWebhookEnabledTypeSchema,
+} from "./models/service-conversation-participant-enum-webhook-enabled-type.js";
 export {
   ServiceConversationScopedWebhookEnumMethod,
   serviceConversationScopedWebhookEnumMethodSchema,
@@ -3320,6 +3856,10 @@ export {
   ServiceConversationWithParticipantsEnumState,
   serviceConversationWithParticipantsEnumStateSchema,
 } from "./models/service-conversation-with-participants-enum-state.js";
+export {
+  ServiceConversationWithParticipantsEnumWebhookEnabledType,
+  serviceConversationWithParticipantsEnumWebhookEnabledTypeSchema,
+} from "./models/service-conversation-with-participants-enum-webhook-enabled-type.js";
 export {
   ServiceEnumGeoMatchLevel,
   serviceEnumGeoMatchLevelSchema,
@@ -3352,6 +3892,14 @@ export {
   ServiceUserConversationEnumState,
   serviceUserConversationEnumStateSchema,
 } from "./models/service-user-conversation-enum-state.js";
+export {
+  ServiceUserEnumWebhookEnabledType,
+  serviceUserEnumWebhookEnabledTypeSchema,
+} from "./models/service-user-enum-webhook-enabled-type.js";
+export {
+  ServiceWebhookConfigurationEnumMethod,
+  serviceWebhookConfigurationEnumMethodSchema,
+} from "./models/service-webhook-configuration-enum-method.js";
 export { SessionEnumMode, sessionEnumModeSchema } from "./models/session-enum-mode.js";
 export { SessionEnumStatus, sessionEnumStatusSchema } from "./models/session-enum-status.js";
 export {
@@ -3379,7 +3927,10 @@ export {
   StatsTwilsockRatelimitingerrorsEnumSource,
   statsTwilsockRatelimitingerrorsEnumSourceSchema,
 } from "./models/stats-twilsock-ratelimitingerrors-enum-source.js";
-export { Status31, status31Schema } from "./models/status31.js";
+export {
+  StatusListConversationByAccount,
+  statusListConversationByAccountSchema,
+} from "./models/status-list-conversation-by-account.js";
 export { stirShakenSchema, type StirShaken } from "./models/stir-shaken.js";
 export { StreamEnumStatus, streamEnumStatusSchema } from "./models/stream-enum-status.js";
 export { StreamEnumTrack, streamEnumTrackSchema } from "./models/stream-enum-track.js";
@@ -3424,6 +3975,18 @@ export {
   type StudioV2FlowExecution,
 } from "./models/studio-v2-flow-execution.js";
 export {
+  studioV2FlowExecutionExecutionContextSchema,
+  type StudioV2FlowExecutionExecutionContext,
+} from "./models/studio-v2-flow-execution-execution-context.js";
+export {
+  studioV2FlowExecutionExecutionStepSchema,
+  type StudioV2FlowExecutionExecutionStep,
+} from "./models/studio-v2-flow-execution-execution-step.js";
+export {
+  studioV2FlowExecutionExecutionStepExecutionStepContextSchema,
+  type StudioV2FlowExecutionExecutionStepExecutionStepContext,
+} from "./models/studio-v2-flow-execution-execution-step-execution-step-context.js";
+export {
   studioV2FlowFlowRevisionSchema,
   type StudioV2FlowFlowRevision,
 } from "./models/studio-v2-flow-flow-revision.js";
@@ -3441,9 +4004,9 @@ export {
   supportingDocumentEnumStatusSchema,
 } from "./models/supporting-document-enum-status.js";
 export {
-  SupportingDocumentEnumStatus1,
-  supportingDocumentEnumStatus1Schema,
-} from "./models/supporting-document-enum-status1.js";
+  SupportingDocumentEnumStatusTwilioTrusthub,
+  supportingDocumentEnumStatusTwilioTrusthubSchema,
+} from "./models/supporting-document-enum-status-twilio-trusthub.js";
 export { syncV1ServiceSchema, type SyncV1Service } from "./models/sync-v1-service.js";
 export {
   syncV1ServiceDocumentSchema,
@@ -3487,11 +4050,23 @@ export {
   syncListItemEnumQueryFromBoundTypeSchema,
 } from "./models/sync-list-item-enum-query-from-bound-type.js";
 export {
+  SyncListItemEnumQueryResultOrder,
+  syncListItemEnumQueryResultOrderSchema,
+} from "./models/sync-list-item-enum-query-result-order.js";
+export {
   SyncMapItemEnumQueryFromBoundType,
   syncMapItemEnumQueryFromBoundTypeSchema,
 } from "./models/sync-map-item-enum-query-from-bound-type.js";
+export {
+  SyncMapItemEnumQueryResultOrder,
+  syncMapItemEnumQueryResultOrderSchema,
+} from "./models/sync-map-item-enum-query-result-order.js";
 export { TaskEnumStatus, taskEnumStatusSchema } from "./models/task-enum-status.js";
 export { TaskQueueEnumTaskOrder, taskQueueEnumTaskOrderSchema } from "./models/task-queue-enum-task-order.js";
+export {
+  TaskReservationEnumCallStatus,
+  taskReservationEnumCallStatusSchema,
+} from "./models/task-reservation-enum-call-status.js";
 export {
   TaskReservationEnumConferenceEvent,
   taskReservationEnumConferenceEventSchema,
@@ -3641,7 +4216,15 @@ export {
   TransferEnumTransferType,
   transferEnumTransferTypeSchema,
 } from "./models/transfer-enum-transfer-type.js";
+export {
+  TrustProductEnumEndUserType,
+  trustProductEnumEndUserTypeSchema,
+} from "./models/trust-product-enum-end-user-type.js";
 export { TrustProductEnumStatus, trustProductEnumStatusSchema } from "./models/trust-product-enum-status.js";
+export {
+  TrustProductEvaluationEnumStatus,
+  trustProductEvaluationEnumStatusSchema,
+} from "./models/trust-product-evaluation-enum-status.js";
 export {
   trusthubV1ComplianceInquirySchema,
   type TrusthubV1ComplianceInquiry,
@@ -3671,11 +4254,19 @@ export {
   type TrusthubV1CustomerProfileCustomerProfileEvaluation,
 } from "./models/trusthub-v1-customer-profile-customer-profile-evaluation.js";
 export { trusthubV1EndUserSchema, type TrusthubV1EndUser } from "./models/trusthub-v1-end-user.js";
+export {
+  trusthubV1EndUserTypeSchema,
+  type TrusthubV1EndUserType,
+} from "./models/trusthub-v1-end-user-type.js";
 export { trusthubV1PoliciesSchema, type TrusthubV1Policies } from "./models/trusthub-v1-policies.js";
 export {
   trusthubV1SupportingDocumentSchema,
   type TrusthubV1SupportingDocument,
 } from "./models/trusthub-v1-supporting-document.js";
+export {
+  trusthubV1SupportingDocumentTypeSchema,
+  type TrusthubV1SupportingDocumentType,
+} from "./models/trusthub-v1-supporting-document-type.js";
 export {
   trusthubV1TrustProductSchema,
   type TrusthubV1TrustProduct,
@@ -3722,9 +4313,17 @@ export {
   userConversationEnumStateSchema,
 } from "./models/user-conversation-enum-state.js";
 export {
+  UserEnumWebhookEnabledType,
+  userEnumWebhookEnabledTypeSchema,
+} from "./models/user-enum-webhook-enabled-type.js";
+export {
   VerificationAttemptEnumAttemptStatus,
   verificationAttemptEnumAttemptStatusSchema,
 } from "./models/verification-attempt-enum-attempt-status.js";
+export {
+  VerificationAttemptEnumCallStatus,
+  verificationAttemptEnumCallStatusSchema,
+} from "./models/verification-attempt-enum-call-status.js";
 export {
   VerificationAttemptEnumChannels,
   verificationAttemptEnumChannelsSchema,
@@ -3733,6 +4332,10 @@ export {
   VerificationAttemptEnumConversionStatus,
   verificationAttemptEnumConversionStatusSchema,
 } from "./models/verification-attempt-enum-conversion-status.js";
+export {
+  VerificationAttemptEnumMessageStatus,
+  verificationAttemptEnumMessageStatusSchema,
+} from "./models/verification-attempt-enum-message-status.js";
 export {
   VerificationAttemptsSummaryEnumChannels,
   verificationAttemptsSummaryEnumChannelsSchema,
@@ -3745,6 +4348,10 @@ export {
   VerificationEnumChannel,
   verificationEnumChannelSchema,
 } from "./models/verification-enum-channel.js";
+export {
+  VerificationEnumRiskCheck,
+  verificationEnumRiskCheckSchema,
+} from "./models/verification-enum-risk-check.js";
 export { VerificationEnumStatus, verificationEnumStatusSchema } from "./models/verification-enum-status.js";
 export { verifyV2FormSchema, type VerifyV2Form } from "./models/verify-v2-form.js";
 export { verifyV2SafelistSchema, type VerifyV2Safelist } from "./models/verify-v2-safelist.js";
@@ -3913,6 +4520,7 @@ export {
   WebChannelEnumChatStatus,
   webChannelEnumChatStatusSchema,
 } from "./models/web-channel-enum-chat-status.js";
+export { WebhookEnumMethods, webhookEnumMethodsSchema } from "./models/webhook-enum-methods.js";
 export { WebhookEnumStatus, webhookEnumStatusSchema } from "./models/webhook-enum-status.js";
 export { WebhookEnumVersion, webhookEnumVersionSchema } from "./models/webhook-enum-version.js";
 export { WebviewSizeType, webviewSizeTypeSchema } from "./models/webview-size-type.js";
@@ -3930,6 +4538,10 @@ export {
   WhatsappTemplateEnumCategory,
   whatsappTemplateEnumCategorySchema,
 } from "./models/whatsapp-template-enum-category.js";
+export {
+  WorkerReservationEnumCallStatus,
+  workerReservationEnumCallStatusSchema,
+} from "./models/worker-reservation-enum-call-status.js";
 export {
   WorkerReservationEnumConferenceEvent,
   workerReservationEnumConferenceEventSchema,
@@ -3951,6 +4563,7 @@ export {
   ConnectionError,
   TimeoutError,
   AuthError,
+  PaginationError,
   ConfigurationError,
 } from "./core/errors.js";
 export { ApiError } from "./core/api-error.js";
@@ -3971,9 +4584,11 @@ export {
   type LogLevel,
 } from "./core/logging.js";
 export type { ApiPromise, ApiResult } from "./core/api-promise.js";
+export type { Pageable, PageableApiResult } from "./core/pagination/pageable.js";
 export type { HttpMethod, RequestOptions } from "./core/api-request.js";
 export type { RetryOptions, RequestRetryOptions, RetryAttempt, RetryReason } from "./core/retry.js";
+export type { HookOptions, BeforeRequestHook, AfterResponseHook, HookContext } from "./core/hooks.js";
 export type { BinaryContent, BinaryData, BinaryErrorContent, FileData, FileInput } from "./core/binary.js";
 export type { ErrorKind } from "./core/errors.js";
-export type { ErrorPayload, Declared, Undeclared } from "./core/api-error.js";
-export type { Schema, EnumSchema, Encoded } from "./core/validation/schema.js";
+export type { Declared, Undeclared } from "./core/api-error.js";
+export type { Schema, EnumSchema, Encoded, ValidationResult, JsonValue } from "./core/validation/schema.js";

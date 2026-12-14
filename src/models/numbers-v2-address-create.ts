@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type NumbersV2AddressCreate = {
   /** A human-readable description of this resource, up to 64 characters. */
@@ -28,9 +28,11 @@ export type NumbersV2AddressCreate = {
   autoCorrectAddress?: boolean | null;
   /** Whether this address is enabled for emergency services. */
   emergencyEnabled?: boolean | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV2AddressCreateSchema: Schema<NumbersV2AddressCreate> = s.object<NumbersV2AddressCreate>({
+const numbersV2AddressCreateProperties: s.Shape<NumbersV2AddressCreate> = {
   friendlyName: s.optionalNullable(s.string()),
   customerName: s.optionalNullable(s.string()),
   street: s.string(),
@@ -55,4 +57,17 @@ export const numbersV2AddressCreateSchema: Schema<NumbersV2AddressCreate> = s.ob
     autoCorrectAddress: "auto_correct_address",
     emergencyEnabled: "emergency_enabled",
   },
-});
+};
+
+export const numbersV2AddressCreateInternalSchema: Schema<NumbersV2AddressCreate> =
+  s.object<NumbersV2AddressCreate>(numbersV2AddressCreateProperties, { additionalProperties: s.json() });
+
+export const numbersV2AddressCreateSchema: Schema<NumbersV2AddressCreate> = s.lazySchema(() =>
+  s.object<NumbersV2AddressCreate>(
+    {
+      ...numbersV2AddressCreateProperties,
+      isoCountry: s.string().check(s.minLength(2), s.maxLength(2)),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

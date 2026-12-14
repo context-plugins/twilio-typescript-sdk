@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listMessageInteractionResponseSchema,
+  listMessageInteractionResponseInternalSchema,
   type ListMessageInteractionResponse,
 } from "../models/list-message-interaction-response.js";
 import {
-  proxyV1ServiceSessionParticipantMessageInteractionSchema,
+  proxyV1ServiceSessionParticipantMessageInteractionInternalSchema,
   type ProxyV1ServiceSessionParticipantMessageInteraction,
 } from "../models/proxy-v1-service-session-participant-message-interaction.js";
 import type { Servers } from "../servers.js";
@@ -51,7 +52,7 @@ export class ProxyV1MessageInteraction {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default10(
+        urlTemplate: this.#servers.defaultTwilioProxy(
           "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{ParticipantSid}/MessageInteractions",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -71,7 +72,7 @@ export class ProxyV1MessageInteraction {
         },
       },
       {
-        success: { kind: "json", schema: proxyV1ServiceSessionParticipantMessageInteractionSchema },
+        success: { kind: "json", schema: proxyV1ServiceSessionParticipantMessageInteractionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -85,7 +86,7 @@ export class ProxyV1MessageInteraction {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default10(
+        urlTemplate: this.#servers.defaultTwilioProxy(
           "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{ParticipantSid}/MessageInteractions/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -100,7 +101,7 @@ export class ProxyV1MessageInteraction {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: proxyV1ServiceSessionParticipantMessageInteractionSchema },
+        success: { kind: "json", schema: proxyV1ServiceSessionParticipantMessageInteractionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -114,7 +115,7 @@ export class ProxyV1MessageInteraction {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default10(
+        urlTemplate: this.#servers.defaultTwilioProxy(
           "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{ParticipantSid}/MessageInteractions",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -132,7 +133,7 @@ export class ProxyV1MessageInteraction {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listMessageInteractionResponseSchema },
+        success: { kind: "json", schema: listMessageInteractionResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -154,6 +155,17 @@ export namespace ProxyV1MessageInteraction {
     mediaUrl?: string[];
   };
 
+  export const createMessageInteractionRequestSchema: Schema<CreateMessageInteractionRequest> = s.lazySchema(
+    () =>
+      s.object<CreateMessageInteractionRequest>({
+        serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+        sessionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KC[0-9a-fA-F]{32}$")),
+        participantSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KP[0-9a-fA-F]{32}$")),
+        body2: s.optional(s.string()),
+        mediaUrl: s.optional(s.array(s.string().check(s.url()))),
+      }),
+  );
+
   export type FetchMessageInteractionRequest = {
     /**
      * The SID of the parent [Service](https://www.twilio.com/docs/proxy/api/service) of the
@@ -172,6 +184,16 @@ export namespace ProxyV1MessageInteraction {
      */
     sid: string;
   };
+
+  export const fetchMessageInteractionRequestSchema: Schema<FetchMessageInteractionRequest> = s.lazySchema(
+    () =>
+      s.object<FetchMessageInteractionRequest>({
+        serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+        sessionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KC[0-9a-fA-F]{32}$")),
+        participantSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KP[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KI[0-9a-fA-F]{32}$")),
+      }),
+  );
 
   export type ListMessageInteractionRequest = {
     /**
@@ -198,4 +220,15 @@ export namespace ProxyV1MessageInteraction {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listMessageInteractionRequestSchema: Schema<ListMessageInteractionRequest> = s.lazySchema(() =>
+    s.object<ListMessageInteractionRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sessionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KC[0-9a-fA-F]{32}$")),
+      participantSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KP[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

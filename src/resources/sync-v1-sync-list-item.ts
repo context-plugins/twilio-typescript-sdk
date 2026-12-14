@@ -5,12 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  challengeEnumListOrdersSchema,
-  type ChallengeEnumListOrders,
-} from "../models/challenge-enum-list-orders.js";
-import {
-  listSyncListItemResponseSchema,
+  listSyncListItemResponseInternalSchema,
   type ListSyncListItemResponse,
 } from "../models/list-sync-list-item-response.js";
 import {
@@ -18,7 +15,11 @@ import {
   type SyncListItemEnumQueryFromBoundType,
 } from "../models/sync-list-item-enum-query-from-bound-type.js";
 import {
-  syncV1ServiceSyncListSyncListItemSchema,
+  syncListItemEnumQueryResultOrderSchema,
+  type SyncListItemEnumQueryResultOrder,
+} from "../models/sync-list-item-enum-query-result-order.js";
+import {
+  syncV1ServiceSyncListSyncListItemInternalSchema,
   type SyncV1ServiceSyncListSyncListItem,
 } from "../models/sync-v1-service-sync-list-sync-list-item.js";
 import type { Servers } from "../servers.js";
@@ -52,7 +53,7 @@ export class SyncV1SyncListItem {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -63,7 +64,7 @@ export class SyncV1SyncListItem {
         body: {
           kind: "formUrlEncoded",
           value: [
-            { name: "Data", value: request.data, schema: s.record(s.string(), s.unknown()) },
+            { name: "Data", value: request.data, schema: s.unknown() },
             { name: "Ttl", value: request.ttl, schema: s.optional(s.int()) },
             { name: "ItemTtl", value: request.itemTtl, schema: s.optional(s.int()) },
             { name: "CollectionTtl", value: request.collectionTtl, schema: s.optional(s.int()) },
@@ -71,7 +72,7 @@ export class SyncV1SyncListItem {
         },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSyncListSyncListItemSchema },
+        success: { kind: "json", schema: syncV1ServiceSyncListSyncListItemInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -96,7 +97,9 @@ export class SyncV1SyncListItem {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
+        urlTemplate: this.#servers.defaultTwilioSync(
+          "/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -136,7 +139,9 @@ export class SyncV1SyncListItem {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
+        urlTemplate: this.#servers.defaultTwilioSync(
+          "/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -148,7 +153,7 @@ export class SyncV1SyncListItem {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSyncListSyncListItemSchema },
+        success: { kind: "json", schema: syncV1ServiceSyncListSyncListItemInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -173,7 +178,7 @@ export class SyncV1SyncListItem {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -183,7 +188,7 @@ export class SyncV1SyncListItem {
           {
             name: "Order",
             value: request.order,
-            schema: s.optional(s.lazy(() => challengeEnumListOrdersSchema)),
+            schema: s.optional(s.lazy(() => syncListItemEnumQueryResultOrderSchema)),
           },
           { name: "From", value: request.from, schema: s.optional(s.string()) },
           {
@@ -199,7 +204,7 @@ export class SyncV1SyncListItem {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSyncListItemResponseSchema },
+        success: { kind: "json", schema: listSyncListItemResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -224,7 +229,9 @@ export class SyncV1SyncListItem {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
+        urlTemplate: this.#servers.defaultTwilioSync(
+          "/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -239,7 +246,7 @@ export class SyncV1SyncListItem {
         body: {
           kind: "formUrlEncoded",
           value: [
-            { name: "Data", value: request.data, schema: s.optional(s.record(s.string(), s.unknown())) },
+            { name: "Data", value: request.data, schema: s.optional(s.unknown()) },
             { name: "Ttl", value: request.ttl, schema: s.optional(s.int()) },
             { name: "ItemTtl", value: request.itemTtl, schema: s.optional(s.int()) },
             { name: "CollectionTtl", value: request.collectionTtl, schema: s.optional(s.int()) },
@@ -247,7 +254,7 @@ export class SyncV1SyncListItem {
         },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSyncListSyncListItemSchema },
+        success: { kind: "json", schema: syncV1ServiceSyncListSyncListItemInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -271,7 +278,7 @@ export namespace SyncV1SyncListItem {
      * A JSON string that represents an arbitrary, schema-less object that the List Item stores. Can
      * be up to 16 KiB in length.
      */
-    data: Record<string, unknown>;
+    data: unknown;
     /** An alias for `item_ttl`. If both parameters are provided, this value is ignored. */
     ttl?: number;
     /**
@@ -337,7 +344,7 @@ export namespace SyncV1SyncListItem {
      * How to order the List Items returned by their `index` value. Can be: `asc` (ascending) or
      * `desc` (descending) and the default is ascending.
      */
-    order?: ChallengeEnumListOrders;
+    order?: SyncListItemEnumQueryResultOrder;
     /** The `index` of the first Sync List Item resource to read. See also `bounds`. */
     from?: string;
     /**
@@ -355,6 +362,19 @@ export namespace SyncV1SyncListItem {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listSyncListItemRequestSchema: Schema<ListSyncListItemRequest> = s.lazySchema(() =>
+    s.object<ListSyncListItemRequest>({
+      serviceSid: s.string(),
+      listSid: s.string(),
+      order: s.optional(s.lazy(() => syncListItemEnumQueryResultOrderSchema)),
+      from: s.optional(s.string()),
+      bounds: s.optional(s.lazy(() => syncListItemEnumQueryFromBoundTypeSchema)),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(100))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateSyncListItemRequest = {
     /**
@@ -379,7 +399,7 @@ export namespace SyncV1SyncListItem {
      * A JSON string that represents an arbitrary, schema-less object that the List Item stores. Can
      * be up to 16 KiB in length.
      */
-    data?: Record<string, unknown>;
+    data?: unknown;
     /** An alias for `item_ttl`. If both parameters are provided, this value is ignored. */
     ttl?: number;
     /**

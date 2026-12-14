@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { engagementEnumStatusSchema, type EngagementEnumStatus } from "./engagement-enum-status.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { executionEnumStatusSchema, type ExecutionEnumStatus } from "./execution-enum-status.js";
 
 export type StudioV2FlowExecution = {
   /** The unique string that we created to identify the Execution resource. */
@@ -27,9 +27,9 @@ export type StudioV2FlowExecution = {
    * context. We save data that your widgets can access as variables in configuration fields or in
    * text areas as variable substitution.
    */
-  context?: Record<string, unknown> | null;
+  context?: unknown;
   /** The status of the Execution. Can be: `active` or `ended`. */
-  status?: EngagementEnumStatus;
+  status?: ExecutionEnumStatus;
   /**
    * The date and time in GMT when the resource was created specified in [ISO
    * 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -50,17 +50,19 @@ export type StudioV2FlowExecution = {
   url?: string | null;
   /** The URLs of nested resources. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const studioV2FlowExecutionSchema: Schema<StudioV2FlowExecution> = s.object<StudioV2FlowExecution>({
+const studioV2FlowExecutionProperties: s.Shape<StudioV2FlowExecution> = {
   sid: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
   flowSid: s.optionalNullable(s.string()),
   contactChannelAddress: s.optionalNullable(s.string()),
   contactSid: s.optionalNullable(s.string()),
   flowVersion: s.optionalNullable(s.int()),
-  context: s.optionalNullable(s.record(s.string(), s.unknown())),
-  status: s.optional(s.lazy(() => engagementEnumStatusSchema)),
+  context: s.optional(s.unknown()),
+  status: s.optional(s.lazy(() => executionEnumStatusSchema)),
   dateCreated: s.optionalNullable(s.dateTime()),
   dateUpdated: s.optionalNullable(s.dateTime()),
   initiatedBy: s.optionalNullable(s.string()),
@@ -76,4 +78,29 @@ export const studioV2FlowExecutionSchema: Schema<StudioV2FlowExecution> = s.obje
     dateUpdated: "date_updated",
     initiatedBy: "initiated_by",
   },
-});
+};
+
+export const studioV2FlowExecutionInternalSchema: Schema<StudioV2FlowExecution> =
+  s.object<StudioV2FlowExecution>(studioV2FlowExecutionProperties, { additionalProperties: s.json() });
+
+export const studioV2FlowExecutionSchema: Schema<StudioV2FlowExecution> = s.lazySchema(() =>
+  s.object<StudioV2FlowExecution>(
+    {
+      ...studioV2FlowExecutionProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FN[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      flowSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      ),
+      contactSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FC[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

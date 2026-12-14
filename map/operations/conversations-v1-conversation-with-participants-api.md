@@ -8,8 +8,8 @@ Accessor: `client.conversationsV1ConversationWithParticipantsApi` · Source: `sr
 
 ### createConversationWithParticipants
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createConversationWithParticipants(request: ConversationsV1ConversationWithParticipantsApi.CreateConversationWithParticipantsRequest, options?: RequestOptions): ApiPromise<ConversationsV1ConversationWithParticipants, ApiError>`
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createConversationWithParticipants(request?: ConversationsV1ConversationWithParticipantsApi.CreateConversationWithParticipantsRequest, options?: RequestOptions): ApiPromise<ConversationsV1ConversationWithParticipants, ApiError>`
 - **Wire**: `POST /v1/ConversationWithParticipants`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/x-www-form-urlencoded;charset=UTF-8` — every field marked `form`
@@ -21,7 +21,7 @@ Accessor: `client.conversationsV1ConversationWithParticipantsApi` · Source: `sr
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `Confirmation` | no |
+| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `ConversationWithParticipantsEnumWebhookEnabledType` | no |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
 | `uniqueName` | `form` | `UniqueName` | `string` | no |
 | `dateCreated` | `form` | `DateCreated` | `Date` (date-time) | no |
@@ -37,13 +37,13 @@ Accessor: `client.conversationsV1ConversationWithParticipantsApi` · Source: `sr
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Confirmation` | `confirmationSchema` | `src/models/confirmation.ts` |
+| `ConversationWithParticipantsEnumWebhookEnabledType` | `conversationWithParticipantsEnumWebhookEnabledTypeSchema` | `src/models/conversation-with-participants-enum-webhook-enabled-type.ts` |
 | `ConversationWithParticipantsEnumState` | `conversationWithParticipantsEnumStateSchema` | `src/models/conversation-with-participants-enum-state.ts` |
 | `ConversationsV1ConversationWithParticipants` | `conversationsV1ConversationWithParticipantsSchema` | `src/models/conversations-v1-conversation-with-participants.ts` |
 
 ### createServiceConversationWithParticipants
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createServiceConversationWithParticipants(request: ConversationsV1ConversationWithParticipantsApi.CreateServiceConversationWithParticipantsRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceConversationWithParticipants, ApiError>`
 - **Wire**: `POST /v1/Services/{ChatServiceSid}/ConversationWithParticipants`
 - **Auth**: `accountSidAuthToken`
@@ -57,7 +57,7 @@ Accessor: `client.conversationsV1ConversationWithParticipantsApi` · Source: `sr
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `chatServiceSid` | `path` | `ChatServiceSid` | `string` | yes |
-| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `Confirmation` | no |
+| `xTwilioWebhookEnabled` | `header` | `X-Twilio-Webhook-Enabled` | `ServiceConversationWithParticipantsEnumWebhookEnabledType` | no |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
 | `uniqueName` | `form` | `UniqueName` | `string` | no |
 | `dateCreated` | `form` | `DateCreated` | `Date` (date-time) | no |
@@ -73,7 +73,7 @@ Accessor: `client.conversationsV1ConversationWithParticipantsApi` · Source: `sr
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Confirmation` | `confirmationSchema` | `src/models/confirmation.ts` |
+| `ServiceConversationWithParticipantsEnumWebhookEnabledType` | `serviceConversationWithParticipantsEnumWebhookEnabledTypeSchema` | `src/models/service-conversation-with-participants-enum-webhook-enabled-type.ts` |
 | `ServiceConversationWithParticipantsEnumState` | `serviceConversationWithParticipantsEnumStateSchema` | `src/models/service-conversation-with-participants-enum-state.ts` |
 | `ConversationsV1ServiceServiceConversationWithParticipants` | `conversationsV1ServiceServiceConversationWithParticipantsSchema` | `src/models/conversations-v1-service-service-conversation-with-participants.ts` |
 

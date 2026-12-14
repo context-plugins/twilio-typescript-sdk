@@ -8,8 +8,8 @@ Accessor: `client.trusthubV1ComplianceInquiries` · Source: `src/resources/trust
 
 ### createComplianceInquiry
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createComplianceInquiry(request: TrusthubV1ComplianceInquiries.CreateComplianceInquiryRequest, options?: RequestOptions): ApiPromise<TrusthubV1ComplianceInquiry, ApiError>`
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createComplianceInquiry(request?: TrusthubV1ComplianceInquiries.CreateComplianceInquiryRequest, options?: RequestOptions): ApiPromise<TrusthubV1ComplianceInquiry, ApiError>`
 - **Wire**: `POST /v1/ComplianceInquiries/Customers/Initialize`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/x-www-form-urlencoded;charset=UTF-8` — every field marked `form`
@@ -31,7 +31,7 @@ Accessor: `client.trusthubV1ComplianceInquiries` · Source: `src/resources/trust
 
 ### updateComplianceInquiry
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateComplianceInquiry(request: TrusthubV1ComplianceInquiries.UpdateComplianceInquiryRequest, options?: RequestOptions): ApiPromise<TrusthubV1ComplianceInquiry, ApiError>`
 - **Wire**: `POST /v1/ComplianceInquiries/Customers/{CustomerId}/Initialize`
 - **Auth**: `accountSidAuthToken`

@@ -5,6 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   contentApprovalRequestSchema,
   type ContentApprovalRequest,
@@ -47,7 +48,7 @@ export class Contentv1ApprovalCreate {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default2("/v1/Content/{ContentSid}/ApprovalRequests/whatsapp"),
+        urlTemplate: this.#servers.defaultTwilioContent("/v1/Content/{ContentSid}/ApprovalRequests/whatsapp"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ContentSid", value: request.contentSid, schema: s.string() }],
         query: [],
@@ -68,4 +69,11 @@ export namespace Contentv1ApprovalCreate {
     contentSid: string;
     body: ContentApprovalRequest;
   };
+
+  export const createApprovalCreateRequestSchema: Schema<CreateApprovalCreateRequest> = s.lazySchema(() =>
+    s.object<CreateApprovalCreateRequest>({
+      contentSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HX[0-9a-fA-F]{32}$")),
+      body: contentApprovalRequestSchema,
+    }),
+  );
 }

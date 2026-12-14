@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   dependentHostedNumberOrderEnumStatusSchema,
   type DependentHostedNumberOrderEnumStatus,
 } from "../models/dependent-hosted-number-order-enum-status.js";
 import {
-  listDependentHostedNumberOrderResponseSchema,
+  listDependentHostedNumberOrderResponseInternalSchema,
   type ListDependentHostedNumberOrderResponse,
 } from "../models/list-dependent-hosted-number-order-response.js";
 import type { Servers } from "../servers.js";
@@ -46,7 +47,7 @@ export class NumbersV2DependentHostedNumberOrder {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5(
+        urlTemplate: this.#servers.defaultTwilioNumbers(
           "/v2/HostedNumber/AuthorizationDocuments/{SigningDocumentSid}/DependentHostedNumberOrders",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -72,7 +73,7 @@ export class NumbersV2DependentHostedNumberOrder {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listDependentHostedNumberOrderResponseSchema },
+        success: { kind: "json", schema: listDependentHostedNumberOrderResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -112,4 +113,22 @@ export namespace NumbersV2DependentHostedNumberOrder {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listDependentHostedNumberOrderRequestSchema: Schema<ListDependentHostedNumberOrderRequest> =
+    s.lazySchema(() =>
+      s.object<ListDependentHostedNumberOrderRequest>({
+        signingDocumentSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^PX[0-9a-fA-F]{32}$")),
+        status: s.optional(s.lazy(() => dependentHostedNumberOrderEnumStatusSchema)),
+        phoneNumber: s.optional(s.string()),
+        incomingPhoneNumberSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        ),
+        friendlyName: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

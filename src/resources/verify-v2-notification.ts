@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  verifyV2ServiceEntityChallengeNotificationSchema,
+  verifyV2ServiceEntityChallengeNotificationInternalSchema,
   type VerifyV2ServiceEntityChallengeNotification,
 } from "../models/verify-v2-service-entity-challenge-notification.js";
 import type { Servers } from "../servers.js";
@@ -43,7 +44,7 @@ export class VerifyV2Notification {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3(
+        urlTemplate: this.#servers.defaultTwilioVerify(
           "/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{ChallengeSid}/Notifications",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -60,7 +61,7 @@ export class VerifyV2Notification {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceEntityChallengeNotificationSchema },
+        success: { kind: "json", schema: verifyV2ServiceEntityChallengeNotificationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -89,4 +90,13 @@ export namespace VerifyV2Notification {
      */
     ttl?: number;
   };
+
+  export const createNotificationRequestSchema: Schema<CreateNotificationRequest> = s.lazySchema(() =>
+    s.object<CreateNotificationRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+      challengeSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YC[0-9a-fA-F]{32}$")),
+      ttl: s.optional(s.int()),
+    }),
+  );
 }

@@ -8,8 +8,8 @@ Accessor: `client.contentv1ContentAndApprovalsApi` · Source: `src/resources/con
 
 ### listContentAndApprovals
 
-- **Server**: `default2` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listContentAndApprovals(request: Contentv1ContentAndApprovalsApi.ListContentAndApprovalsRequest, options?: RequestOptions): ApiPromise<ListContentAndApprovalsResponse, ApiError>`
+- **Server**: `defaultTwilioContent` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listContentAndApprovals(request?: Contentv1ContentAndApprovalsApi.ListContentAndApprovalsRequest, options?: RequestOptions): ApiPromise<ListContentAndApprovalsResponse, ApiError>`
 - **Wire**: `GET /v1/ContentAndApprovals`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

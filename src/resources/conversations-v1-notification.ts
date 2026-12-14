@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  conversationsV1ServiceServiceConfigurationServiceNotificationSchema,
+  conversationsV1ServiceServiceConfigurationServiceNotificationInternalSchema,
   type ConversationsV1ServiceServiceConfigurationServiceNotification,
 } from "../models/conversations-v1-service-service-configuration-service-notification.js";
 import type { Servers } from "../servers.js";
@@ -43,7 +44,9 @@ export class ConversationsV1Notification {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Services/{ChatServiceSid}/Configuration/Notifications"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Services/{ChatServiceSid}/Configuration/Notifications",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ChatServiceSid", value: request.chatServiceSid, schema: s.string() }],
         query: [],
@@ -53,7 +56,7 @@ export class ConversationsV1Notification {
       {
         success: {
           kind: "json",
-          schema: conversationsV1ServiceServiceConfigurationServiceNotificationSchema,
+          schema: conversationsV1ServiceServiceConfigurationServiceNotificationInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -82,7 +85,9 @@ export class ConversationsV1Notification {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Services/{ChatServiceSid}/Configuration/Notifications"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Services/{ChatServiceSid}/Configuration/Notifications",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ChatServiceSid", value: request.chatServiceSid, schema: s.string() }],
         query: [],
@@ -149,7 +154,7 @@ export class ConversationsV1Notification {
       {
         success: {
           kind: "json",
-          schema: conversationsV1ServiceServiceConfigurationServiceNotificationSchema,
+          schema: conversationsV1ServiceServiceConfigurationServiceNotificationInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -167,6 +172,13 @@ export namespace ConversationsV1Notification {
      */
     chatServiceSid: string;
   };
+
+  export const fetchServiceNotificationRequestSchema: Schema<FetchServiceNotificationRequest> = s.lazySchema(
+    () =>
+      s.object<FetchServiceNotificationRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      }),
+  );
 
   export type UpdateServiceNotificationRequest = {
     /**
@@ -236,4 +248,24 @@ export namespace ConversationsV1Notification {
      */
     newMessageWithMediaTemplate?: string;
   };
+
+  export const updateServiceNotificationRequestSchema: Schema<UpdateServiceNotificationRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateServiceNotificationRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        logEnabled: s.optional(s.boolean()),
+        newMessageEnabled: s.optional(s.boolean()),
+        newMessageTemplate: s.optional(s.string()),
+        newMessageSound: s.optional(s.string()),
+        newMessageBadgeCountEnabled: s.optional(s.boolean()),
+        addedToConversationEnabled: s.optional(s.boolean()),
+        addedToConversationTemplate: s.optional(s.string()),
+        addedToConversationSound: s.optional(s.string()),
+        removedFromConversationEnabled: s.optional(s.boolean()),
+        removedFromConversationTemplate: s.optional(s.string()),
+        removedFromConversationSound: s.optional(s.string()),
+        newMessageWithMediaEnabled: s.optional(s.boolean()),
+        newMessageWithMediaTemplate: s.optional(s.string()),
+      }),
+    );
 }

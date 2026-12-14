@@ -1,6 +1,7 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
+  conversationsV2SendMessageContentInternalSchema,
   conversationsV2SendMessageContentSchema,
   type ConversationsV2SendMessageContent,
 } from "./conversations-v2-send-message-content.js";
@@ -26,12 +27,30 @@ export type ConversationsV2SendMessagePayload = {
    * backend-specific fields without requiring API changes.
    */
   channelSettings?: Record<string, unknown>;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const conversationsV2SendMessagePayloadSchema: Schema<ConversationsV2SendMessagePayload> =
-  s.object<ConversationsV2SendMessagePayload>({
-    from: conversationsV2SendMessageParticipantSchema,
-    to: s.array(s.lazy(() => conversationsV2SendMessageParticipantSchema)),
-    content: conversationsV2SendMessageContentSchema,
-    channelSettings: s.optional(s.record(s.string(), s.unknown())),
+const conversationsV2SendMessagePayloadProperties: s.Shape<ConversationsV2SendMessagePayload> = {
+  from: conversationsV2SendMessageParticipantSchema,
+  to: s.array(s.lazy(() => conversationsV2SendMessageParticipantSchema)),
+  content: conversationsV2SendMessageContentInternalSchema,
+  channelSettings: s.optional(s.record(s.string(), s.unknown())),
+};
+
+export const conversationsV2SendMessagePayloadInternalSchema: Schema<ConversationsV2SendMessagePayload> =
+  s.object<ConversationsV2SendMessagePayload>(conversationsV2SendMessagePayloadProperties, {
+    additionalProperties: s.json(),
   });
+
+export const conversationsV2SendMessagePayloadSchema: Schema<ConversationsV2SendMessagePayload> =
+  s.lazySchema(() =>
+    s.object<ConversationsV2SendMessagePayload>(
+      {
+        ...conversationsV2SendMessagePayloadProperties,
+        to: s.array(s.lazy(() => conversationsV2SendMessageParticipantSchema)).check(s.minLength(1)),
+        content: conversationsV2SendMessageContentSchema,
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

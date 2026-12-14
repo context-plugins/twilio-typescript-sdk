@@ -8,7 +8,7 @@ Accessor: `client.insightsV1CallApi` · Source: `src/resources/insights-v1-call-
 
 ### fetchCall2
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchCall2(request: InsightsV1CallApi.FetchCall2Request, options?: RequestOptions): ApiPromise<InsightsV1Call, ApiError>`
 - **Wire**: `GET /v1/Voice/{Sid}`
 - **Auth**: `accountSidAuthToken`

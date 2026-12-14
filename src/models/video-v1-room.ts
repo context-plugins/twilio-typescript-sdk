@@ -1,17 +1,17 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { amdStatusCallbackMethodSchema, type AmdStatusCallbackMethod } from "./amd-status-callback-method.js";
-import {
-  recordingTranscriptionEnumStatusSchema,
-  type RecordingTranscriptionEnumStatus,
-} from "./recording-transcription-enum-status.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { roomEnumRoomStatusSchema, type RoomEnumRoomStatus } from "./room-enum-room-status.js";
 import { roomEnumRoomTypeSchema, type RoomEnumRoomType } from "./room-enum-room-type.js";
 import { roomEnumVideoCodecSchema, type RoomEnumVideoCodec } from "./room-enum-video-codec.js";
+import {
+  statusCallbackMethodVideoV1RoomSchema,
+  type StatusCallbackMethodVideoV1Room,
+} from "./status-callback-method-video-v1-room.js";
 
 export type VideoV1Room = {
   /** The unique string that Twilio created to identify the Room resource. */
   sid?: string | null;
-  status?: RecordingTranscriptionEnumStatus;
+  status?: RoomEnumRoomStatus;
   /**
    * The date and time in GMT when the resource was created specified in [ISO
    * 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -48,7 +48,7 @@ export type VideoV1Room = {
    * The HTTP method Twilio uses to call `status_callback`. Can be `POST` or `GET` and defaults to
    * `POST`.
    */
-  statusCallbackMethod?: AmdStatusCallbackMethod | null;
+  statusCallbackMethod?: StatusCallbackMethodVideoV1Room | null;
   /**
    * The UTC end time of the room in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#UTC) format.
    */
@@ -113,18 +113,20 @@ export type VideoV1Room = {
   url?: string | null;
   /** The URLs of related resources. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const videoV1RoomSchema: Schema<VideoV1Room> = s.object<VideoV1Room>({
+const videoV1RoomProperties: s.Shape<VideoV1Room> = {
   sid: s.optionalNullable(s.string()),
-  status: s.optional(s.lazy(() => recordingTranscriptionEnumStatusSchema)),
+  status: s.optional(s.lazy(() => roomEnumRoomStatusSchema)),
   dateCreated: s.optionalNullable(s.dateTime()),
   dateUpdated: s.optionalNullable(s.dateTime()),
   accountSid: s.optionalNullable(s.string()),
   enableTurn: s.optionalNullable(s.boolean()),
   uniqueName: s.optionalNullable(s.string()),
   statusCallback: s.optionalNullable(s.string()),
-  statusCallbackMethod: s.optionalNullable(s.lazy(() => amdStatusCallbackMethodSchema)),
+  statusCallbackMethod: s.optionalNullable(s.lazy(() => statusCallbackMethodVideoV1RoomSchema)),
   endTime: s.optionalNullable(s.dateTime()),
   duration: s.optionalNullable(s.int()),
   type: s.optional(s.lazy(() => roomEnumRoomTypeSchema)),
@@ -160,4 +162,25 @@ export const videoV1RoomSchema: Schema<VideoV1Room> = s.object<VideoV1Room>({
     unusedRoomTimeout: "unused_room_timeout",
     largeRoom: "large_room",
   },
+};
+
+export const videoV1RoomInternalSchema: Schema<VideoV1Room> = s.object<VideoV1Room>(videoV1RoomProperties, {
+  additionalProperties: s.json(),
 });
+
+export const videoV1RoomSchema: Schema<VideoV1Room> = s.lazySchema(() =>
+  s.object<VideoV1Room>(
+    {
+      ...videoV1RoomProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RM[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      statusCallback: s.optionalNullable(s.string().check(s.url())),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

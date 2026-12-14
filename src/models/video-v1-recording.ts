@@ -1,10 +1,16 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { amdStatusCallbackMethodSchema, type AmdStatusCallbackMethod } from "./amd-status-callback-method.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { recordingEnumCodecSchema, type RecordingEnumCodec } from "./recording-enum-codec.js";
 import { recordingEnumFormatSchema, type RecordingEnumFormat } from "./recording-enum-format.js";
-import { recordingEnumStatus1Schema, type RecordingEnumStatus1 } from "./recording-enum-status1.js";
+import {
+  recordingEnumStatusTwilioVideoSchema,
+  type RecordingEnumStatusTwilioVideo,
+} from "./recording-enum-status-twilio-video.js";
 import { recordingEnumTypeSchema, type RecordingEnumType } from "./recording-enum-type.js";
+import {
+  statusCallbackMethodTwilioVideoSchema,
+  type StatusCallbackMethodTwilioVideo,
+} from "./status-callback-method-twilio-video.js";
 
 export type VideoV1Recording = {
   /**
@@ -18,7 +24,7 @@ export type VideoV1Recording = {
    * captured and is now available for download. `deleted` means the recording media has been
    * deleted from the system, but its metadata is still available.
    */
-  status?: RecordingEnumStatus1;
+  status?: RecordingEnumStatusTwilioVideo;
   /**
    * The date and time in GMT when the resource was created specified in [ISO
    * 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -43,7 +49,7 @@ export type VideoV1Recording = {
   /** The codec used to encode the track. Can be: `VP8`, `H264`, `OPUS`, and `PCMU`. */
   codec?: RecordingEnumCodec;
   /** A list of SIDs related to the recording. Includes the `room_sid` and `participant_sid`. */
-  groupingSids?: Record<string, unknown> | null;
+  groupingSids?: unknown;
   /**
    * The name that was given to the source track of the recording. If no name is given, the
    * `source_sid` is used.
@@ -68,14 +74,16 @@ export type VideoV1Recording = {
   /**
    * The HTTP method used to call `status_callback`. Can be: `POST` or `GET`, defaults to `POST`.
    */
-  statusCallbackMethod?: AmdStatusCallbackMethod | null;
+  statusCallbackMethod?: StatusCallbackMethodTwilioVideo | null;
   /** The URLs of related resources. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const videoV1RecordingSchema: Schema<VideoV1Recording> = s.object<VideoV1Recording>({
+const videoV1RecordingProperties: s.Shape<VideoV1Recording> = {
   accountSid: s.optionalNullable(s.string()),
-  status: s.optional(s.lazy(() => recordingEnumStatus1Schema)),
+  status: s.optional(s.lazy(() => recordingEnumStatusTwilioVideoSchema)),
   dateCreated: s.optionalNullable(s.dateTime()),
   sid: s.optionalNullable(s.string()),
   sourceSid: s.optionalNullable(s.string()),
@@ -85,12 +93,12 @@ export const videoV1RecordingSchema: Schema<VideoV1Recording> = s.object<VideoV1
   duration: s.optionalNullable(s.int()),
   containerFormat: s.optional(s.lazy(() => recordingEnumFormatSchema)),
   codec: s.optional(s.lazy(() => recordingEnumCodecSchema)),
-  groupingSids: s.optionalNullable(s.record(s.string(), s.unknown())),
+  groupingSids: s.optional(s.unknown()),
   trackName: s.optionalNullable(s.string()),
   offset: s.optionalNullable(s.int()),
   mediaExternalLocation: s.optionalNullable(s.string()),
   statusCallback: s.optionalNullable(s.string()),
-  statusCallbackMethod: s.optionalNullable(s.lazy(() => amdStatusCallbackMethodSchema)),
+  statusCallbackMethod: s.optionalNullable(s.lazy(() => statusCallbackMethodTwilioVideoSchema)),
   links: s.optionalNullable(s.record(s.string(), s.unknown())),
   _keysMap: {
     accountSid: "account_sid",
@@ -103,4 +111,30 @@ export const videoV1RecordingSchema: Schema<VideoV1Recording> = s.object<VideoV1
     statusCallback: "status_callback",
     statusCallbackMethod: "status_callback_method",
   },
-});
+};
+
+export const videoV1RecordingInternalSchema: Schema<VideoV1Recording> = s.object<VideoV1Recording>(
+  videoV1RecordingProperties,
+  { additionalProperties: s.json() },
+);
+
+export const videoV1RecordingSchema: Schema<VideoV1Recording> = s.lazySchema(() =>
+  s.object<VideoV1Recording>(
+    {
+      ...videoV1RecordingProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RT[0-9a-fA-F]{32}$")),
+      ),
+      sourceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+      mediaExternalLocation: s.optionalNullable(s.string().check(s.url())),
+      statusCallback: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

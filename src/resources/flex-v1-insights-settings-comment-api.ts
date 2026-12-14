@@ -5,7 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
 import {
-  flexV1InsightsSettingsCommentSchema,
+  flexV1InsightsSettingsCommentInternalSchema,
   type FlexV1InsightsSettingsComment,
 } from "../models/flex-v1-insights-settings-comment.js";
 import type { Servers } from "../servers.js";
@@ -36,13 +36,13 @@ export class FlexV1InsightsSettingsCommentApi {
    * could not be obtained
    */
   fetchInsightsSettingsComment(
-    request: FlexV1InsightsSettingsCommentApi.FetchInsightsSettingsCommentRequest,
+    request: FlexV1InsightsSettingsCommentApi.FetchInsightsSettingsCommentRequest = {},
     options?: RequestOptions,
   ): ApiPromise<FlexV1InsightsSettingsComment, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Settings/CommentTags"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Insights/QualityManagement/Settings/CommentTags"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -50,7 +50,7 @@ export class FlexV1InsightsSettingsCommentApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1InsightsSettingsCommentSchema },
+        success: { kind: "json", schema: flexV1InsightsSettingsCommentInternalSchema },
         errorFactory: ApiError,
       },
       options,

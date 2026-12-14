@@ -4,7 +4,8 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
-import { listMetricResponseSchema, type ListMetricResponse } from "../models/list-metric-response.js";
+import type { Schema } from "../core/validation/schema.js";
+import { listMetricResponseInternalSchema, type ListMetricResponse } from "../models/list-metric-response.js";
 import {
   metricEnumStreamDirectionSchema,
   type MetricEnumStreamDirection,
@@ -44,7 +45,7 @@ export class InsightsV1Metric {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v1/Voice/{CallSid}/Metrics"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v1/Voice/{CallSid}/Metrics"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "CallSid", value: request.callSid, schema: s.string() }],
         query: [
@@ -62,7 +63,7 @@ export class InsightsV1Metric {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listMetricResponseSchema },
+        success: { kind: "json", schema: listMetricResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -90,4 +91,15 @@ export namespace InsightsV1Metric {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listMetricRequestSchema: Schema<ListMetricRequest> = s.lazySchema(() =>
+    s.object<ListMetricRequest>({
+      callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      edge: s.optional(s.lazy(() => metricEnumTwilioEdgeSchema)),
+      direction: s.optional(s.lazy(() => metricEnumStreamDirectionSchema)),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

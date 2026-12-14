@@ -10,7 +10,7 @@ import {
   type InsightsV2CreateAccountReportRequest,
 } from "../models/insights-v2-create-account-report-request.js";
 import {
-  insightsV2CreateReportResponseSchema,
+  insightsV2CreateReportResponseInternalSchema,
   type InsightsV2CreateReportResponse,
 } from "../models/insights-v2-create-report-response.js";
 import type { Servers } from "../servers.js";
@@ -41,13 +41,13 @@ export class InsightsV1CreateAccountReport {
    * could not be obtained
    */
   createAccountReport(
-    request: InsightsV1CreateAccountReport.CreateAccountReportRequest,
+    request: InsightsV1CreateAccountReport.CreateAccountReportRequest = {},
     options?: RequestOptions,
   ): ApiPromise<InsightsV2CreateReportResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default14("/v2/Voice/Reports"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v2/Voice/Reports"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -59,7 +59,7 @@ export class InsightsV1CreateAccountReport {
         },
       },
       {
-        success: { kind: "json", schema: insightsV2CreateReportResponseSchema },
+        success: { kind: "json", schema: insightsV2CreateReportResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,

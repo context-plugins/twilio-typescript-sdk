@@ -5,11 +5,15 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  conversationsV1ServiceSchema,
+  conversationsV1ServiceInternalSchema,
   type ConversationsV1Service,
 } from "../models/conversations-v1-service.js";
-import { listServiceResponse2Schema, type ListServiceResponse2 } from "../models/list-service-response2.js";
+import {
+  listServiceResponseTwilioConversationsInternalSchema,
+  type ListServiceResponseTwilioConversations,
+} from "../models/list-service-response-twilio-conversations.js";
 import type { Servers } from "../servers.js";
 
 export class ConversationsV1ServiceApi {
@@ -44,7 +48,7 @@ export class ConversationsV1ServiceApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Services"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Services"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -55,7 +59,7 @@ export class ConversationsV1ServiceApi {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ServiceSchema },
+        success: { kind: "json", schema: conversationsV1ServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -83,7 +87,7 @@ export class ConversationsV1ServiceApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default7("/v1/Services/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Services/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -119,7 +123,7 @@ export class ConversationsV1ServiceApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Services/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Services/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -127,7 +131,7 @@ export class ConversationsV1ServiceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: conversationsV1ServiceSchema },
+        success: { kind: "json", schema: conversationsV1ServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -149,13 +153,13 @@ export class ConversationsV1ServiceApi {
    * could not be obtained
    */
   listService3(
-    request: ConversationsV1ServiceApi.ListService3Request,
+    request: ConversationsV1ServiceApi.ListService3Request = {},
     options?: RequestOptions,
-  ): ApiPromise<ListServiceResponse2, ApiError> {
+  ): ApiPromise<ListServiceResponseTwilioConversations, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Services"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Services"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -167,7 +171,7 @@ export class ConversationsV1ServiceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listServiceResponse2Schema },
+        success: { kind: "json", schema: listServiceResponseTwilioConversationsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -186,10 +190,22 @@ export namespace ConversationsV1ServiceApi {
     sid: string;
   };
 
+  export const deleteService3RequestSchema: Schema<DeleteService3Request> = s.lazySchema(() =>
+    s.object<DeleteService3Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchService3Request = {
     /** A 34 character string that uniquely identifies this resource. */
     sid: string;
   };
+
+  export const fetchService3RequestSchema: Schema<FetchService3Request> = s.lazySchema(() =>
+    s.object<FetchService3Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListService3Request = {
     /**
@@ -201,4 +217,12 @@ export namespace ConversationsV1ServiceApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listService3RequestSchema: Schema<ListService3Request> = s.lazySchema(() =>
+    s.object<ListService3Request>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(100))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

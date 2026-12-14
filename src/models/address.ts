@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type Address = {
   /** The street address, ex: 101 Spear St */
@@ -17,16 +17,21 @@ export type Address = {
   zip: string;
   /** The country, ex: USA. */
   country: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const addressSchema: Schema<Address> = s.object<Address>({
-  street: s.string(),
-  street2: s.optional(s.string()),
-  city: s.string(),
-  state: s.string(),
-  zip: s.string(),
-  country: s.string(),
-  _keysMap: {
-    street2: "street_2",
+export const addressSchema: Schema<Address> = s.object<Address>(
+  {
+    street: s.string(),
+    street2: s.optional(s.string()),
+    city: s.string(),
+    state: s.string(),
+    zip: s.string(),
+    country: s.string(),
+    _keysMap: {
+      street2: "street_2",
+    },
   },
-});
+  { additionalProperties: s.json() },
+);

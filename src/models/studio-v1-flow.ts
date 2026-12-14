@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { flowEnumStatusSchema, type FlowEnumStatus } from "./flow-enum-status.js";
 
 export type StudioV1Flow = {
@@ -30,9 +30,11 @@ export type StudioV1Flow = {
   url?: string | null;
   /** The URLs of the Flow's nested resources. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const studioV1FlowSchema: Schema<StudioV1Flow> = s.object<StudioV1Flow>({
+const studioV1FlowProperties: s.Shape<StudioV1Flow> = {
   sid: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
   friendlyName: s.optionalNullable(s.string()),
@@ -48,4 +50,25 @@ export const studioV1FlowSchema: Schema<StudioV1Flow> = s.object<StudioV1Flow>({
     dateCreated: "date_created",
     dateUpdated: "date_updated",
   },
-});
+};
+
+export const studioV1FlowInternalSchema: Schema<StudioV1Flow> = s.object<StudioV1Flow>(
+  studioV1FlowProperties,
+  { additionalProperties: s.json() },
+);
+
+export const studioV1FlowSchema: Schema<StudioV1Flow> = s.lazySchema(() =>
+  s.object<StudioV1Flow>(
+    {
+      ...studioV1FlowProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

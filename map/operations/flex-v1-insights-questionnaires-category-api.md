@@ -8,7 +8,7 @@ Accessor: `client.flexV1InsightsQuestionnairesCategoryApi` · Source: `src/resou
 
 ### createInsightsQuestionnairesCategory
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createInsightsQuestionnairesCategory(request: FlexV1InsightsQuestionnairesCategoryApi.CreateInsightsQuestionnairesCategoryRequest, options?: RequestOptions): ApiPromise<FlexV1InsightsQuestionnairesCategory, ApiError>`
 - **Wire**: `POST /v1/Insights/QualityManagement/Categories`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.flexV1InsightsQuestionnairesCategoryApi` · Source: `src/resou
 
 ### deleteInsightsQuestionnairesCategory
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteInsightsQuestionnairesCategory(request: FlexV1InsightsQuestionnairesCategoryApi.DeleteInsightsQuestionnairesCategoryRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Insights/QualityManagement/Categories/{CategorySid}`
 - **Auth**: `accountSidAuthToken`
@@ -48,8 +48,8 @@ Accessor: `client.flexV1InsightsQuestionnairesCategoryApi` · Source: `src/resou
 
 ### listInsightsQuestionnairesCategory
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listInsightsQuestionnairesCategory(request: FlexV1InsightsQuestionnairesCategoryApi.ListInsightsQuestionnairesCategoryRequest, options?: RequestOptions): ApiPromise<ListInsightsQuestionnairesCategoryResponse, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listInsightsQuestionnairesCategory(request?: FlexV1InsightsQuestionnairesCategoryApi.ListInsightsQuestionnairesCategoryRequest, options?: RequestOptions): ApiPromise<ListInsightsQuestionnairesCategoryResponse, ApiError>`
 - **Wire**: `GET /v1/Insights/QualityManagement/Categories`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -71,7 +71,7 @@ Accessor: `client.flexV1InsightsQuestionnairesCategoryApi` · Source: `src/resou
 
 ### updateInsightsQuestionnairesCategory
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateInsightsQuestionnairesCategory(request: FlexV1InsightsQuestionnairesCategoryApi.UpdateInsightsQuestionnairesCategoryRequest, options?: RequestOptions): ApiPromise<FlexV1InsightsQuestionnairesCategory, ApiError>`
 - **Wire**: `POST /v1/Insights/QualityManagement/Categories/{CategorySid}`
 - **Auth**: `accountSidAuthToken`

@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { transcriptionSchema, type Transcription } from "./transcription.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { transcriptionInternalSchema, transcriptionSchema, type Transcription } from "./transcription.js";
 
 export type ContentTranscription = {
   /** Content type discriminator. @default "TRANSCRIPTION" */
@@ -9,10 +9,25 @@ export type ContentTranscription = {
   text: string;
   /** Transcription metadata. */
   transcription?: Transcription;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const contentTranscriptionSchema: Schema<ContentTranscription> = s.object<ContentTranscription>({
+const contentTranscriptionProperties: s.Shape<ContentTranscription> = {
   type: s.defaulted(s.literal("TRANSCRIPTION"), "TRANSCRIPTION"),
   text: s.string(),
-  transcription: s.optional(s.lazy(() => transcriptionSchema)),
-});
+  transcription: s.optional(s.lazy(() => transcriptionInternalSchema)),
+};
+
+export const contentTranscriptionInternalSchema: Schema<ContentTranscription> =
+  s.object<ContentTranscription>(contentTranscriptionProperties, { additionalProperties: s.json() });
+
+export const contentTranscriptionSchema: Schema<ContentTranscription> = s.lazySchema(() =>
+  s.object<ContentTranscription>(
+    {
+      ...contentTranscriptionProperties,
+      transcription: s.optional(s.lazy(() => transcriptionSchema)),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

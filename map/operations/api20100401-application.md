@@ -23,16 +23,16 @@ Accessor: `client.api20100401Application` · Source: `src/resources/api20100401-
 | `accountSid` | `path` | `AccountSid` | `string` | yes |
 | `apiVersion` | `form` | `ApiVersion` | `string` | no |
 | `voiceUrl` | `form` | `VoiceUrl` | `string` | no |
-| `voiceMethod` | `form` | `VoiceMethod` | `VoiceMethod7` | no |
+| `voiceMethod` | `form` | `VoiceMethod` | `VoiceMethodVariantVtdubx` | no |
 | `voiceFallbackUrl` | `form` | `VoiceFallbackUrl` | `string` | no |
-| `voiceFallbackMethod` | `form` | `VoiceFallbackMethod` | `VoiceFallbackMethod7` | no |
+| `voiceFallbackMethod` | `form` | `VoiceFallbackMethod` | `VoiceFallbackMethodVariantSsuqwc` | no |
 | `statusCallback` | `form` | `StatusCallback` | `string` | no |
-| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethod6` | no |
+| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethodVariantHhlcbj` | no |
 | `voiceCallerIdLookup` | `form` | `VoiceCallerIdLookup` | `boolean` | no |
 | `smsUrl` | `form` | `SmsUrl` | `string` | no |
-| `smsMethod` | `form` | `SmsMethod` | `SmsMethod7` | no |
+| `smsMethod` | `form` | `SmsMethod` | `SmsMethodVariantHmqdym` | no |
 | `smsFallbackUrl` | `form` | `SmsFallbackUrl` | `string` | no |
-| `smsFallbackMethod` | `form` | `SmsFallbackMethod` | `SmsFallbackMethod7` | no |
+| `smsFallbackMethod` | `form` | `SmsFallbackMethod` | `SmsFallbackMethodVariantNwcssz` | no |
 | `smsStatusCallback` | `form` | `SmsStatusCallback` | `string` | no |
 | `messageStatusCallback` | `form` | `MessageStatusCallback` | `string` | no |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
@@ -40,11 +40,11 @@ Accessor: `client.api20100401Application` · Source: `src/resources/api20100401-
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `VoiceMethod7` | `voiceMethod7Schema` | `src/models/voice-method7.ts` |
-| `VoiceFallbackMethod7` | `voiceFallbackMethod7Schema` | `src/models/voice-fallback-method7.ts` |
-| `StatusCallbackMethod6` | `statusCallbackMethod6Schema` | `src/models/status-callback-method6.ts` |
-| `SmsMethod7` | `smsMethod7Schema` | `src/models/sms-method7.ts` |
-| `SmsFallbackMethod7` | `smsFallbackMethod7Schema` | `src/models/sms-fallback-method7.ts` |
+| `VoiceMethodVariantVtdubx` | `voiceMethodVariantVtdubxSchema` | `src/models/voice-method-variant-vtdubx.ts` |
+| `VoiceFallbackMethodVariantSsuqwc` | `voiceFallbackMethodVariantSsuqwcSchema` | `src/models/voice-fallback-method-variant-ssuqwc.ts` |
+| `StatusCallbackMethodVariantHhlcbj` | `statusCallbackMethodVariantHhlcbjSchema` | `src/models/status-callback-method-variant-hhlcbj.ts` |
+| `SmsMethodVariantHmqdym` | `smsMethodVariantHmqdymSchema` | `src/models/sms-method-variant-hmqdym.ts` |
+| `SmsFallbackMethodVariantNwcssz` | `smsFallbackMethodVariantNwcsszSchema` | `src/models/sms-fallback-method-variant-nwcssz.ts` |
 | `ApiV2010AccountApplication` | `apiV2010AccountApplicationSchema` | `src/models/api-v2010-account-application.ts` |
 
 ### deleteApplication
@@ -126,26 +126,26 @@ Accessor: `client.api20100401Application` · Source: `src/resources/api20100401-
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
 | `apiVersion` | `form` | `ApiVersion` | `string` | no |
 | `voiceUrl` | `form` | `VoiceUrl` | `string` | no |
-| `voiceMethod` | `form` | `VoiceMethod` | `VoiceMethod7` | no |
+| `voiceMethod` | `form` | `VoiceMethod` | `VoiceMethodVariantVtdubx` | no |
 | `voiceFallbackUrl` | `form` | `VoiceFallbackUrl` | `string` | no |
-| `voiceFallbackMethod` | `form` | `VoiceFallbackMethod` | `VoiceFallbackMethod7` | no |
+| `voiceFallbackMethod` | `form` | `VoiceFallbackMethod` | `VoiceFallbackMethodVariantSsuqwc` | no |
 | `statusCallback` | `form` | `StatusCallback` | `string` | no |
-| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethod6` | no |
+| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethodVariantHhlcbj` | no |
 | `voiceCallerIdLookup` | `form` | `VoiceCallerIdLookup` | `boolean` | no |
 | `smsUrl` | `form` | `SmsUrl` | `string` | no |
-| `smsMethod` | `form` | `SmsMethod` | `SmsMethod7` | no |
+| `smsMethod` | `form` | `SmsMethod` | `SmsMethodVariantHmqdym` | no |
 | `smsFallbackUrl` | `form` | `SmsFallbackUrl` | `string` | no |
-| `smsFallbackMethod` | `form` | `SmsFallbackMethod` | `SmsFallbackMethod7` | no |
+| `smsFallbackMethod` | `form` | `SmsFallbackMethod` | `SmsFallbackMethodVariantNwcssz` | no |
 | `smsStatusCallback` | `form` | `SmsStatusCallback` | `string` | no |
 | `messageStatusCallback` | `form` | `MessageStatusCallback` | `string` | no |
 | `publicApplicationConnectEnabled` | `form` | `PublicApplicationConnectEnabled` | `boolean` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `VoiceMethod7` | `voiceMethod7Schema` | `src/models/voice-method7.ts` |
-| `VoiceFallbackMethod7` | `voiceFallbackMethod7Schema` | `src/models/voice-fallback-method7.ts` |
-| `StatusCallbackMethod6` | `statusCallbackMethod6Schema` | `src/models/status-callback-method6.ts` |
-| `SmsMethod7` | `smsMethod7Schema` | `src/models/sms-method7.ts` |
-| `SmsFallbackMethod7` | `smsFallbackMethod7Schema` | `src/models/sms-fallback-method7.ts` |
+| `VoiceMethodVariantVtdubx` | `voiceMethodVariantVtdubxSchema` | `src/models/voice-method-variant-vtdubx.ts` |
+| `VoiceFallbackMethodVariantSsuqwc` | `voiceFallbackMethodVariantSsuqwcSchema` | `src/models/voice-fallback-method-variant-ssuqwc.ts` |
+| `StatusCallbackMethodVariantHhlcbj` | `statusCallbackMethodVariantHhlcbjSchema` | `src/models/status-callback-method-variant-hhlcbj.ts` |
+| `SmsMethodVariantHmqdym` | `smsMethodVariantHmqdymSchema` | `src/models/sms-method-variant-hmqdym.ts` |
+| `SmsFallbackMethodVariantNwcssz` | `smsFallbackMethodVariantNwcsszSchema` | `src/models/sms-fallback-method-variant-nwcssz.ts` |
 | `ApiV2010AccountApplication` | `apiV2010AccountApplicationSchema` | `src/models/api-v2010-account-application.ts` |
 

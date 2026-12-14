@@ -5,12 +5,20 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  amdStatusCallbackMethodSchema,
-  type AmdStatusCallbackMethod,
-} from "../models/amd-status-callback-method.js";
-import { listServiceResponseSchema, type ListServiceResponse } from "../models/list-service-response.js";
-import { messagingV1ServiceSchema, type MessagingV1Service } from "../models/messaging-v1-service.js";
+  fallbackMethodVariantOpplbmSchema,
+  type FallbackMethodVariantOpplbm,
+} from "../models/fallback-method-variant-opplbm.js";
+import {
+  inboundMethodVariantZzbjkaSchema,
+  type InboundMethodVariantZzbjka,
+} from "../models/inbound-method-variant-zzbjka.js";
+import {
+  listServiceResponseInternalSchema,
+  type ListServiceResponse,
+} from "../models/list-service-response.js";
+import { messagingV1ServiceInternalSchema, type MessagingV1Service } from "../models/messaging-v1-service.js";
 import {
   serviceEnumScanMessageContentSchema,
   type ServiceEnumScanMessageContent,
@@ -47,7 +55,7 @@ export class MessagingV1ServiceApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/Services"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -60,13 +68,13 @@ export class MessagingV1ServiceApi {
             {
               name: "InboundMethod",
               value: request.inboundMethod,
-              schema: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+              schema: s.optional(s.lazy(() => inboundMethodVariantZzbjkaSchema)),
             },
             { name: "FallbackUrl", value: request.fallbackUrl, schema: s.optional(s.string()) },
             {
               name: "FallbackMethod",
               value: request.fallbackMethod,
-              schema: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+              schema: s.optional(s.lazy(() => fallbackMethodVariantOpplbmSchema)),
             },
             { name: "StatusCallback", value: request.statusCallback, schema: s.optional(s.string()) },
             { name: "StickySender", value: request.stickySender, schema: s.optional(s.boolean()) },
@@ -99,7 +107,7 @@ export class MessagingV1ServiceApi {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1ServiceSchema },
+        success: { kind: "json", schema: messagingV1ServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -125,7 +133,7 @@ export class MessagingV1ServiceApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default1("/v1/Services/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -159,7 +167,7 @@ export class MessagingV1ServiceApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -167,7 +175,7 @@ export class MessagingV1ServiceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1ServiceSchema },
+        success: { kind: "json", schema: messagingV1ServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -187,13 +195,13 @@ export class MessagingV1ServiceApi {
    * could not be obtained
    */
   listService(
-    request: MessagingV1ServiceApi.ListServiceRequest,
+    request: MessagingV1ServiceApi.ListServiceRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListServiceResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -205,7 +213,7 @@ export class MessagingV1ServiceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listServiceResponseSchema },
+        success: { kind: "json", schema: listServiceResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -231,7 +239,7 @@ export class MessagingV1ServiceApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/Services/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -244,13 +252,13 @@ export class MessagingV1ServiceApi {
             {
               name: "InboundMethod",
               value: request.inboundMethod,
-              schema: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+              schema: s.optional(s.lazy(() => inboundMethodVariantZzbjkaSchema)),
             },
             { name: "FallbackUrl", value: request.fallbackUrl, schema: s.optional(s.string()) },
             {
               name: "FallbackMethod",
               value: request.fallbackMethod,
-              schema: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+              schema: s.optional(s.lazy(() => fallbackMethodVariantOpplbmSchema)),
             },
             { name: "StatusCallback", value: request.statusCallback, schema: s.optional(s.string()) },
             { name: "StickySender", value: request.stickySender, schema: s.optional(s.boolean()) },
@@ -283,7 +291,7 @@ export class MessagingV1ServiceApi {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1ServiceSchema },
+        success: { kind: "json", schema: messagingV1ServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -311,7 +319,7 @@ export namespace MessagingV1ServiceApi {
      * The HTTP method we should use to call `inbound_request_url`. Can be `GET` or `POST` and the
      * default is `POST`.
      */
-    inboundMethod?: AmdStatusCallbackMethod;
+    inboundMethod?: InboundMethodVariantZzbjka;
     /**
      * The URL that we call using `fallback_method` if an error occurs while retrieving or executing
      * the TwiML from the Inbound Request URL. If the `use_inbound_webhook_on_number` field is
@@ -320,7 +328,7 @@ export namespace MessagingV1ServiceApi {
      */
     fallbackUrl?: string;
     /** The HTTP method we should use to call `fallback_url`. Can be: `GET` or `POST`. */
-    fallbackMethod?: AmdStatusCallbackMethod;
+    fallbackMethod?: FallbackMethodVariantOpplbm;
     /**
      * The URL we should call to [pass status
      * updates](https://www.twilio.com/docs/sms/api/message-resource#message-status-values) about
@@ -380,15 +388,48 @@ export namespace MessagingV1ServiceApi {
     useInboundWebhookOnNumber?: boolean;
   };
 
+  export const createServiceRequestSchema: Schema<CreateServiceRequest> = s.lazySchema(() =>
+    s.object<CreateServiceRequest>({
+      friendlyName: s.string(),
+      inboundRequestUrl: s.optional(s.string().check(s.url())),
+      inboundMethod: s.optional(s.lazy(() => inboundMethodVariantZzbjkaSchema)),
+      fallbackUrl: s.optional(s.string().check(s.url())),
+      fallbackMethod: s.optional(s.lazy(() => fallbackMethodVariantOpplbmSchema)),
+      statusCallback: s.optional(s.string().check(s.url())),
+      stickySender: s.optional(s.boolean()),
+      mmsConverter: s.optional(s.boolean()),
+      smartEncoding: s.optional(s.boolean()),
+      scanMessageContent: s.optional(s.lazy(() => serviceEnumScanMessageContentSchema)),
+      fallbackToLongCode: s.optional(s.boolean()),
+      areaCodeGeomatch: s.optional(s.boolean()),
+      validityPeriod: s.optional(s.int()),
+      synchronousValidation: s.optional(s.boolean()),
+      usecase: s.optional(s.string()),
+      useInboundWebhookOnNumber: s.optional(s.boolean()),
+    }),
+  );
+
   export type DeleteServiceRequest = {
     /** The SID of the Service resource to delete. */
     sid: string;
   };
 
+  export const deleteServiceRequestSchema: Schema<DeleteServiceRequest> = s.lazySchema(() =>
+    s.object<DeleteServiceRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchServiceRequest = {
     /** The SID of the Service resource to fetch. */
     sid: string;
   };
+
+  export const fetchServiceRequestSchema: Schema<FetchServiceRequest> = s.lazySchema(() =>
+    s.object<FetchServiceRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListServiceRequest = {
     /**
@@ -400,6 +441,14 @@ export namespace MessagingV1ServiceApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listServiceRequestSchema: Schema<ListServiceRequest> = s.lazySchema(() =>
+    s.object<ListServiceRequest>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateServiceRequest = {
     /** The SID of the Service resource to update. */
@@ -422,7 +471,7 @@ export namespace MessagingV1ServiceApi {
      * The HTTP method we should use to call `inbound_request_url`. Can be `GET` or `POST` and the
      * default is `POST`.
      */
-    inboundMethod?: AmdStatusCallbackMethod;
+    inboundMethod?: InboundMethodVariantZzbjka;
     /**
      * The URL that we call using `fallback_method` if an error occurs while retrieving or executing
      * the TwiML from the Inbound Request URL. If the `use_inbound_webhook_on_number` field is
@@ -431,7 +480,7 @@ export namespace MessagingV1ServiceApi {
      */
     fallbackUrl?: string;
     /** The HTTP method we should use to call `fallback_url`. Can be: `GET` or `POST`. */
-    fallbackMethod?: AmdStatusCallbackMethod;
+    fallbackMethod?: FallbackMethodVariantOpplbm;
     /**
      * The URL we should call to [pass status
      * updates](https://www.twilio.com/docs/sms/api/message-resource#message-status-values) about
@@ -490,4 +539,26 @@ export namespace MessagingV1ServiceApi {
      */
     useInboundWebhookOnNumber?: boolean;
   };
+
+  export const updateServiceRequestSchema: Schema<UpdateServiceRequest> = s.lazySchema(() =>
+    s.object<UpdateServiceRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      inboundRequestUrl: s.optional(s.string().check(s.url())),
+      inboundMethod: s.optional(s.lazy(() => inboundMethodVariantZzbjkaSchema)),
+      fallbackUrl: s.optional(s.string().check(s.url())),
+      fallbackMethod: s.optional(s.lazy(() => fallbackMethodVariantOpplbmSchema)),
+      statusCallback: s.optional(s.string().check(s.url())),
+      stickySender: s.optional(s.boolean()),
+      mmsConverter: s.optional(s.boolean()),
+      smartEncoding: s.optional(s.boolean()),
+      scanMessageContent: s.optional(s.lazy(() => serviceEnumScanMessageContentSchema)),
+      fallbackToLongCode: s.optional(s.boolean()),
+      areaCodeGeomatch: s.optional(s.boolean()),
+      validityPeriod: s.optional(s.int()),
+      synchronousValidation: s.optional(s.boolean()),
+      usecase: s.optional(s.string()),
+      useInboundWebhookOnNumber: s.optional(s.boolean()),
+    }),
+  );
 }

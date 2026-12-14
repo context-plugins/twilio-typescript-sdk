@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type SyncV1Service = {
   /** The unique string that we created to identify the Service resource. */
@@ -66,9 +66,11 @@ export type SyncV1Service = {
   reachabilityDebouncingWindow?: number;
   /** The URLs of related resources. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const syncV1ServiceSchema: Schema<SyncV1Service> = s.object<SyncV1Service>({
+const syncV1ServiceProperties: s.Shape<SyncV1Service> = {
   sid: s.optionalNullable(s.string()),
   uniqueName: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
@@ -96,4 +98,26 @@ export const syncV1ServiceSchema: Schema<SyncV1Service> = s.object<SyncV1Service
     reachabilityDebouncingEnabled: "reachability_debouncing_enabled",
     reachabilityDebouncingWindow: "reachability_debouncing_window",
   },
-});
+};
+
+export const syncV1ServiceInternalSchema: Schema<SyncV1Service> = s.object<SyncV1Service>(
+  syncV1ServiceProperties,
+  { additionalProperties: s.json() },
+);
+
+export const syncV1ServiceSchema: Schema<SyncV1Service> = s.lazySchema(() =>
+  s.object<SyncV1Service>(
+    {
+      ...syncV1ServiceProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+      webhookUrl: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

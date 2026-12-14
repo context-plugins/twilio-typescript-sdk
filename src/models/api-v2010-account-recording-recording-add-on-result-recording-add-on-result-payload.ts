@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload = {
   /**
@@ -37,10 +37,12 @@ export type ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayl
   referenceSid?: string | null;
   /** A list of related resources identified by their relative URIs. */
   subresourceUris?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadSchema: Schema<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload> =
-  s.object<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>({
+const apiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadProperties: s.Shape<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload> =
+  {
     sid: s.optionalNullable(s.string()),
     addOnResultSid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
@@ -63,4 +65,38 @@ export const apiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPay
       referenceSid: "reference_sid",
       subresourceUris: "subresource_uris",
     },
-  });
+  };
+
+export const apiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadInternalSchema: Schema<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload> =
+  s.object<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>(
+    apiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const apiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadSchema: Schema<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>(
+      {
+        ...apiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XH[0-9a-fA-F]{32}$")),
+        ),
+        addOnResultSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XR[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        addOnSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XB[0-9a-fA-F]{32}$")),
+        ),
+        addOnConfigurationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+        ),
+        referenceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

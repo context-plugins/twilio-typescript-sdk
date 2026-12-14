@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  insightsV1ConferenceConferenceParticipantSchema,
+  insightsV1ConferenceConferenceParticipantInternalSchema,
   type InsightsV1ConferenceConferenceParticipant,
 } from "../models/insights-v1-conference-conference-participant.js";
 import {
-  listConferenceParticipantResponseSchema,
+  listConferenceParticipantResponseInternalSchema,
   type ListConferenceParticipantResponse,
 } from "../models/list-conference-participant-response.js";
 import type { Servers } from "../servers.js";
@@ -46,7 +47,9 @@ export class InsightsV1ConferenceParticipant {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v1/Conferences/{ConferenceSid}/Participants/{ParticipantSid}"),
+        urlTemplate: this.#servers.defaultTwilioInsights(
+          "/v1/Conferences/{ConferenceSid}/Participants/{ParticipantSid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ConferenceSid", value: request.conferenceSid, schema: s.string() },
@@ -60,7 +63,7 @@ export class InsightsV1ConferenceParticipant {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: insightsV1ConferenceConferenceParticipantSchema },
+        success: { kind: "json", schema: insightsV1ConferenceConferenceParticipantInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -88,7 +91,7 @@ export class InsightsV1ConferenceParticipant {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v1/Conferences/{ConferenceSid}/Participants"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v1/Conferences/{ConferenceSid}/Participants"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ConferenceSid", value: request.conferenceSid, schema: s.string() }],
         query: [
@@ -103,7 +106,7 @@ export class InsightsV1ConferenceParticipant {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listConferenceParticipantResponseSchema },
+        success: { kind: "json", schema: listConferenceParticipantResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -125,6 +128,16 @@ export namespace InsightsV1ConferenceParticipant {
     metrics?: string;
   };
 
+  export const fetchConferenceParticipantRequestSchema: Schema<FetchConferenceParticipantRequest> =
+    s.lazySchema(() =>
+      s.object<FetchConferenceParticipantRequest>({
+        conferenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+        participantSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CP[0-9a-fA-F]{32}$")),
+        events: s.optional(s.string()),
+        metrics: s.optional(s.string()),
+      }),
+    );
+
   export type ListConferenceParticipantRequest = {
     /** The unique SID identifier of the Conference. */
     conferenceSid: string;
@@ -145,4 +158,17 @@ export namespace InsightsV1ConferenceParticipant {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listConferenceParticipantRequestSchema: Schema<ListConferenceParticipantRequest> =
+    s.lazySchema(() =>
+      s.object<ListConferenceParticipantRequest>({
+        conferenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+        participantSid: s.optional(s.string()),
+        label: s.optional(s.string()),
+        events: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

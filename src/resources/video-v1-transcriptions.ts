@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listRoomTranscriptionsResponseSchema,
+  listRoomTranscriptionsResponseInternalSchema,
   type ListRoomTranscriptionsResponse,
 } from "../models/list-room-transcriptions-response.js";
 import {
@@ -14,7 +15,7 @@ import {
   type RoomTranscriptionsEnumStatus,
 } from "../models/room-transcriptions-enum-status.js";
 import {
-  videoV1RoomRoomTranscriptionsSchema,
+  videoV1RoomRoomTranscriptionsInternalSchema,
   type VideoV1RoomRoomTranscriptions,
 } from "../models/video-v1-room-room-transcriptions.js";
 import type { Servers } from "../servers.js";
@@ -48,7 +49,7 @@ export class VideoV1Transcriptions {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default6("/v1/Rooms/{RoomSid}/Transcriptions"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Rooms/{RoomSid}/Transcriptions"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "RoomSid", value: request.roomSid, schema: s.string() }],
         query: [],
@@ -65,7 +66,7 @@ export class VideoV1Transcriptions {
         },
       },
       {
-        success: { kind: "json", schema: videoV1RoomRoomTranscriptionsSchema },
+        success: { kind: "json", schema: videoV1RoomRoomTranscriptionsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -90,7 +91,7 @@ export class VideoV1Transcriptions {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6("/v1/Rooms/{RoomSid}/Transcriptions/{Ttid}"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Rooms/{RoomSid}/Transcriptions/{Ttid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "RoomSid", value: request.roomSid, schema: s.string() },
@@ -101,7 +102,7 @@ export class VideoV1Transcriptions {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: videoV1RoomRoomTranscriptionsSchema },
+        success: { kind: "json", schema: videoV1RoomRoomTranscriptionsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -126,7 +127,7 @@ export class VideoV1Transcriptions {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6("/v1/Rooms/{RoomSid}/Transcriptions"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Rooms/{RoomSid}/Transcriptions"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "RoomSid", value: request.roomSid, schema: s.string() }],
         query: [
@@ -138,7 +139,7 @@ export class VideoV1Transcriptions {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listRoomTranscriptionsResponseSchema },
+        success: { kind: "json", schema: listRoomTranscriptionsResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -163,7 +164,7 @@ export class VideoV1Transcriptions {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default6("/v1/Rooms/{RoomSid}/Transcriptions/{Ttid}"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Rooms/{RoomSid}/Transcriptions/{Ttid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "RoomSid", value: request.roomSid, schema: s.string() },
@@ -188,7 +189,7 @@ export class VideoV1Transcriptions {
         },
       },
       {
-        success: { kind: "json", schema: videoV1RoomRoomTranscriptionsSchema },
+        success: { kind: "json", schema: videoV1RoomRoomTranscriptionsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -223,6 +224,15 @@ export namespace VideoV1Transcriptions {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listRoomTranscriptionsRequestSchema: Schema<ListRoomTranscriptionsRequest> = s.lazySchema(() =>
+    s.object<ListRoomTranscriptionsRequest>({
+      roomSid: s.string(),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateRoomTranscriptionsRequest = {
     /** The SID of the room with the transcriptions resource to update. */

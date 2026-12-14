@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountBalanceSchema,
+  apiV2010AccountBalanceInternalSchema,
   type ApiV2010AccountBalance,
 } from "../models/api-v2010-account-balance.js";
 import type { Servers } from "../servers.js";
@@ -52,7 +53,7 @@ export class Api20100401Balance {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountBalanceSchema },
+        success: { kind: "json", schema: apiV2010AccountBalanceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -65,4 +66,10 @@ export namespace Api20100401Balance {
     /** The unique SID identifier of the Account. */
     accountSid: string;
   };
+
+  export const fetchBalanceRequestSchema: Schema<FetchBalanceRequest> = s.lazySchema(() =>
+    s.object<FetchBalanceRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+    }),
+  );
 }

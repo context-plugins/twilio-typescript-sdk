@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type TaskrouterV1WorkspaceActivity = {
   /**
@@ -32,24 +32,49 @@ export type TaskrouterV1WorkspaceActivity = {
   /** The absolute URL of the Activity resource. */
   url?: string | null;
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const taskrouterV1WorkspaceActivitySchema: Schema<TaskrouterV1WorkspaceActivity> =
-  s.object<TaskrouterV1WorkspaceActivity>({
-    accountSid: s.optionalNullable(s.string()),
-    available: s.optionalNullable(s.boolean()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    friendlyName: s.optionalNullable(s.string()),
-    sid: s.optionalNullable(s.string()),
-    workspaceSid: s.optionalNullable(s.string()),
-    url: s.optionalNullable(s.string()),
-    links: s.optionalNullable(s.record(s.string(), s.unknown())),
-    _keysMap: {
-      accountSid: "account_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      friendlyName: "friendly_name",
-      workspaceSid: "workspace_sid",
-    },
+const taskrouterV1WorkspaceActivityProperties: s.Shape<TaskrouterV1WorkspaceActivity> = {
+  accountSid: s.optionalNullable(s.string()),
+  available: s.optionalNullable(s.boolean()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  friendlyName: s.optionalNullable(s.string()),
+  sid: s.optionalNullable(s.string()),
+  workspaceSid: s.optionalNullable(s.string()),
+  url: s.optionalNullable(s.string()),
+  links: s.optionalNullable(s.record(s.string(), s.unknown())),
+  _keysMap: {
+    accountSid: "account_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    friendlyName: "friendly_name",
+    workspaceSid: "workspace_sid",
+  },
+};
+
+export const taskrouterV1WorkspaceActivityInternalSchema: Schema<TaskrouterV1WorkspaceActivity> =
+  s.object<TaskrouterV1WorkspaceActivity>(taskrouterV1WorkspaceActivityProperties, {
+    additionalProperties: s.json(),
   });
+
+export const taskrouterV1WorkspaceActivitySchema: Schema<TaskrouterV1WorkspaceActivity> = s.lazySchema(() =>
+  s.object<TaskrouterV1WorkspaceActivity>(
+    {
+      ...taskrouterV1WorkspaceActivityProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      workspaceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

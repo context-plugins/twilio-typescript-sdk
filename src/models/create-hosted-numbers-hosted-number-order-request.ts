@@ -1,10 +1,18 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { amdStatusCallbackMethodSchema, type AmdStatusCallbackMethod } from "./amd-status-callback-method.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  dependentOrderEnumVerificationTypeSchema,
-  type DependentOrderEnumVerificationType,
-} from "./dependent-order-enum-verification-type.js";
+  hostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillSchema,
+  type HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebill,
+} from "./hosted-number-order-enum-verification-type-twilio-numbers-phonebill.js";
+import {
+  smsFallbackMethodTwilioNumbersSchema,
+  type SmsFallbackMethodTwilioNumbers,
+} from "./sms-fallback-method-twilio-numbers.js";
+import { smsMethodTwilioNumbersSchema, type SmsMethodTwilioNumbers } from "./sms-method-twilio-numbers.js";
+import {
+  statusCallbackMethodTwilioNumbersSchema,
+  type StatusCallbackMethodTwilioNumbers,
+} from "./status-callback-method-twilio-numbers.js";
 
 export type CreateHostedNumbersHostedNumberOrderRequest = {
   /** The number to host in [+E.164](https://en.wikipedia.org/wiki/E.164) format */
@@ -37,7 +45,7 @@ export type CreateHostedNumbersHostedNumberOrderRequest = {
    * The HTTP method that should be used to request the SmsUrl. Must be either `GET` or `POST`. This
    * will be copied onto the IncomingPhoneNumber resource.
    */
-  smsMethod?: AmdStatusCallbackMethod;
+  smsMethod?: SmsMethodTwilioNumbers;
   /**
    * A URL that Twilio will request if an error occurs requesting or executing the TwiML defined by
    * SmsUrl. This will be copied onto the IncomingPhoneNumber resource.
@@ -47,11 +55,11 @@ export type CreateHostedNumbersHostedNumberOrderRequest = {
    * The HTTP method that should be used to request the SmsFallbackUrl. Must be either `GET` or
    * `POST`. This will be copied onto the IncomingPhoneNumber resource.
    */
-  smsFallbackMethod?: AmdStatusCallbackMethod;
+  smsFallbackMethod?: SmsFallbackMethodTwilioNumbers;
   /** Optional. The Status Callback URL attached to the IncomingPhoneNumber resource. */
   statusCallbackUrl?: string;
   /** Optional. The Status Callback Method attached to the IncomingPhoneNumber resource. */
-  statusCallbackMethod?: AmdStatusCallbackMethod;
+  statusCallbackMethod?: StatusCallbackMethodTwilioNumbers;
   /**
    * Optional. The 34 character sid of the application Twilio should use to handle SMS messages sent
    * to this number. If a `SmsApplicationSid` is present, Twilio will ignore all of the SMS urls
@@ -65,16 +73,18 @@ export type CreateHostedNumbersHostedNumberOrderRequest = {
   addressSid?: string;
   /** Optional. Email of the owner of this phone number that is being hosted. */
   email?: string;
-  verificationType?: DependentOrderEnumVerificationType;
+  verificationType?: HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebill;
   /**
    * Optional. The unique sid identifier of the Identity Document that represents the document for
    * verifying ownership of the number to be hosted. Required when VerificationType is phone-bill.
    */
   verificationDocumentSid?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const createHostedNumbersHostedNumberOrderRequestSchema: Schema<CreateHostedNumbersHostedNumberOrderRequest> =
-  s.object<CreateHostedNumbersHostedNumberOrderRequest>({
+const createHostedNumbersHostedNumberOrderRequestProperties: s.Shape<CreateHostedNumbersHostedNumberOrderRequest> =
+  {
     phoneNumber: s.string(),
     smsCapability: s.boolean(),
     accountSid: s.optional(s.string()),
@@ -82,14 +92,47 @@ export const createHostedNumbersHostedNumberOrderRequestSchema: Schema<CreateHos
     uniqueName: s.optional(s.string()),
     ccEmails: s.optional(s.array(s.string())),
     smsUrl: s.optional(s.string()),
-    smsMethod: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+    smsMethod: s.optional(s.lazy(() => smsMethodTwilioNumbersSchema)),
     smsFallbackUrl: s.optional(s.string()),
-    smsFallbackMethod: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+    smsFallbackMethod: s.optional(s.lazy(() => smsFallbackMethodTwilioNumbersSchema)),
     statusCallbackUrl: s.optional(s.string()),
-    statusCallbackMethod: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+    statusCallbackMethod: s.optional(s.lazy(() => statusCallbackMethodTwilioNumbersSchema)),
     smsApplicationSid: s.optional(s.string()),
     addressSid: s.optional(s.string()),
     email: s.optional(s.string()),
-    verificationType: s.optional(s.lazy(() => dependentOrderEnumVerificationTypeSchema)),
+    verificationType: s.optional(
+      s.lazy(() => hostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillSchema),
+    ),
     verificationDocumentSid: s.optional(s.string()),
-  });
+  };
+
+export const createHostedNumbersHostedNumberOrderRequestInternalSchema: Schema<CreateHostedNumbersHostedNumberOrderRequest> =
+  s.object<CreateHostedNumbersHostedNumberOrderRequest>(
+    createHostedNumbersHostedNumberOrderRequestProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const createHostedNumbersHostedNumberOrderRequestSchema: Schema<CreateHostedNumbersHostedNumberOrderRequest> =
+  s.lazySchema(() =>
+    s.object<CreateHostedNumbersHostedNumberOrderRequest>(
+      {
+        ...createHostedNumbersHostedNumberOrderRequestProperties,
+        accountSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        smsUrl: s.optional(s.string().check(s.url())),
+        smsFallbackUrl: s.optional(s.string().check(s.url())),
+        statusCallbackUrl: s.optional(s.string().check(s.url())),
+        smsApplicationSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+        ),
+        addressSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+        ),
+        verificationDocumentSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RI[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

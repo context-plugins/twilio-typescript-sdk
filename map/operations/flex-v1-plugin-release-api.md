@@ -8,7 +8,7 @@ Accessor: `client.flexV1PluginReleaseApi` · Source: `src/resources/flex-v1-plug
 
 ### createPluginRelease
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createPluginRelease(request: FlexV1PluginReleaseApi.CreatePluginReleaseRequest, options?: RequestOptions): ApiPromise<FlexV1PluginRelease, ApiError>`
 - **Wire**: `POST /v1/PluginService/Releases`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.flexV1PluginReleaseApi` · Source: `src/resources/flex-v1-plug
 
 ### fetchPluginRelease
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchPluginRelease(request: FlexV1PluginReleaseApi.FetchPluginReleaseRequest, options?: RequestOptions): ApiPromise<FlexV1PluginRelease, ApiError>`
 - **Wire**: `GET /v1/PluginService/Releases/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -51,8 +51,8 @@ Accessor: `client.flexV1PluginReleaseApi` · Source: `src/resources/flex-v1-plug
 
 ### listPluginRelease
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listPluginRelease(request: FlexV1PluginReleaseApi.ListPluginReleaseRequest, options?: RequestOptions): ApiPromise<ListPluginReleaseResponse, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listPluginRelease(request?: FlexV1PluginReleaseApi.ListPluginReleaseRequest, options?: RequestOptions): ApiPromise<ListPluginReleaseResponse, ApiError>`
 - **Wire**: `GET /v1/PluginService/Releases`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

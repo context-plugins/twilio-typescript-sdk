@@ -1,21 +1,26 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  accountsCallsRecordingsSidJson201041408Error1Schema,
-  type AccountsCallsRecordingsSidJson201041408Error1,
-} from "../models/accounts-calls-recordings-sid-json201041408-error1.js";
-import { messageEnumRiskCheckSchema, type MessageEnumRiskCheck } from "../models/message-enum-risk-check.js";
+  v2ServicesVerifications429ErrorCreateVerificationSchema,
+  type V2ServicesVerifications429ErrorCreateVerification,
+} from "../models/v2-services-verifications429-error-create-verification.js";
+import {
+  verificationEnumRiskCheckSchema,
+  type VerificationEnumRiskCheck,
+} from "../models/verification-enum-risk-check.js";
 import {
   verificationEnumStatusSchema,
   type VerificationEnumStatus,
 } from "../models/verification-enum-status.js";
 import {
-  verifyV2ServiceVerificationSchema,
+  verifyV2ServiceVerificationInternalSchema,
   type VerifyV2ServiceVerification,
 } from "../models/verify-v2-service-verification.js";
 import type { Servers } from "../servers.js";
@@ -53,7 +58,7 @@ export class VerifyV2Verification {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Verifications"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Verifications"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -70,15 +75,11 @@ export class VerifyV2Verification {
             { name: "CustomCode", value: request.customCode, schema: s.optional(s.string()) },
             { name: "Amount", value: request.amount, schema: s.optional(s.string()) },
             { name: "Payee", value: request.payee, schema: s.optional(s.string()) },
-            {
-              name: "RateLimits",
-              value: request.rateLimits,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "RateLimits", value: request.rateLimits, schema: s.optional(s.unknown()) },
             {
               name: "ChannelConfiguration",
               value: request.channelConfiguration,
-              schema: s.optional(s.record(s.string(), s.unknown())),
+              schema: s.optional(s.unknown()),
             },
             { name: "AppHash", value: request.appHash, schema: s.optional(s.string()) },
             { name: "TemplateSid", value: request.templateSid, schema: s.optional(s.string()) },
@@ -96,14 +97,14 @@ export class VerifyV2Verification {
             {
               name: "RiskCheck",
               value: request.riskCheck,
-              schema: s.optional(s.lazy(() => messageEnumRiskCheckSchema)),
+              schema: s.optional(s.lazy(() => verificationEnumRiskCheckSchema)),
             },
             { name: "Tags", value: request.tags, schema: s.optional(s.string()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceVerificationSchema },
+        success: { kind: "json", schema: verifyV2ServiceVerificationInternalSchema },
         errorFactory: VerifyV2Verification.CreateVerificationError,
       },
       options,
@@ -131,7 +132,7 @@ export class VerifyV2Verification {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -142,7 +143,7 @@ export class VerifyV2Verification {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceVerificationSchema },
+        success: { kind: "json", schema: verifyV2ServiceVerificationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -170,7 +171,7 @@ export class VerifyV2Verification {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -184,7 +185,7 @@ export class VerifyV2Verification {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceVerificationSchema },
+        success: { kind: "json", schema: verifyV2ServiceVerificationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -252,13 +253,13 @@ export namespace VerifyV2Verification {
      * represent values in the request that you are rate limiting on. You may include multiple Rate
      * Limit values in each request.
      */
-    rateLimits?: Record<string, unknown>;
+    rateLimits?: unknown;
     /**
      * [`email`](https://www.twilio.com/docs/verify/email) channel configuration in json format. The
      * fields 'from' and 'from_name' are optional but if included the 'from' field must have a valid
      * email address.
      */
-    channelConfiguration?: Record<string, unknown>;
+    channelConfiguration?: unknown;
     /**
      * Your [App
      * Hash](https://developers.google.com/identity/sms-retriever/verify#computing_your_apps_hash_string)
@@ -293,7 +294,7 @@ export namespace VerifyV2Verification {
      * or bypass active protections if disabled. Can be: `enable`(default) or `disable`. For SMS
      * channel only.
      */
-    riskCheck?: MessageEnumRiskCheck;
+    riskCheck?: VerificationEnumRiskCheck;
     /**
      * A string containing a JSON map of key value pairs of tags to be recorded as metadata for the
      * message. The tags will also be included as part of the verification and message status event
@@ -303,16 +304,45 @@ export namespace VerifyV2Verification {
     tags?: string;
   };
 
+  export const createVerificationRequestSchema: Schema<CreateVerificationRequest> = s.lazySchema(() =>
+    s.object<CreateVerificationRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      to: s.string(),
+      channel: s.string(),
+      customFriendlyName: s.optional(s.string()),
+      customMessage: s.optional(s.string()),
+      sendDigits: s.optional(s.string()),
+      locale: s.optional(s.string()),
+      customCode: s.optional(s.string()),
+      amount: s.optional(s.string()),
+      payee: s.optional(s.string()),
+      rateLimits: s.optional(s.unknown()),
+      channelConfiguration: s.optional(s.unknown()),
+      appHash: s.optional(s.string()),
+      templateSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HJ[0-9a-fA-F]{32}$")),
+      ),
+      templateCustomSubstitutions: s.optional(s.string()),
+      deviceIp: s.optional(s.string()),
+      enableSnaClientToken: s.optional(s.boolean()),
+      riskCheck: s.optional(s.lazy(() => verificationEnumRiskCheckSchema)),
+      tags: s.optional(s.string()),
+    }),
+  );
+
   export class CreateVerificationError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"accountsCallsRecordingsSidJson201041408Error1", AccountsCallsRecordingsSidJson201041408Error1>
-    >;
+    declare readonly payload:
+      | Declared<
+          "v2ServicesVerifications429ErrorCreateVerification",
+          V2ServicesVerifications429ErrorCreateVerification
+        >
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateVerificationError> = [
       {
         on: 429,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v2ServicesVerifications429ErrorCreateVerification",
+        decode: { kind: "json", schema: v2ServicesVerifications429ErrorCreateVerificationSchema },
       },
     ];
   }
@@ -326,6 +356,13 @@ export namespace VerifyV2Verification {
     /** The Twilio-provided string that uniquely identifies the Verification resource to fetch. */
     sid: string;
   };
+
+  export const fetchVerificationRequestSchema: Schema<FetchVerificationRequest> = s.lazySchema(() =>
+    s.object<FetchVerificationRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+    }),
+  );
 
   export type UpdateVerificationRequest = {
     /**
@@ -341,4 +378,12 @@ export namespace VerifyV2Verification {
      */
     status: VerificationEnumStatus;
   };
+
+  export const updateVerificationRequestSchema: Schema<UpdateVerificationRequest> = s.lazySchema(() =>
+    s.object<UpdateVerificationRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+      status: verificationEnumStatusSchema,
+    }),
+  );
 }

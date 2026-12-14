@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listTaskQueueResponseSchema,
+  listTaskQueueResponseInternalSchema,
   type ListTaskQueueResponse,
 } from "../models/list-task-queue-response.js";
 import {
@@ -14,7 +15,7 @@ import {
   type TaskQueueEnumTaskOrder,
 } from "../models/task-queue-enum-task-order.js";
 import {
-  taskrouterV1WorkspaceTaskQueueSchema,
+  taskrouterV1WorkspaceTaskQueueInternalSchema,
   type TaskrouterV1WorkspaceTaskQueue,
 } from "../models/taskrouter-v1-workspace-task-queue.js";
 import type { Servers } from "../servers.js";
@@ -37,7 +38,7 @@ export class TaskrouterV1TaskQueue {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/TaskQueues"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/TaskQueues"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [],
@@ -67,7 +68,7 @@ export class TaskrouterV1TaskQueue {
         },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceTaskQueueSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceTaskQueueInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -81,7 +82,7 @@ export class TaskrouterV1TaskQueue {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/TaskQueues/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/TaskQueues/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -106,7 +107,7 @@ export class TaskrouterV1TaskQueue {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/TaskQueues/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/TaskQueues/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -117,7 +118,7 @@ export class TaskrouterV1TaskQueue {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceTaskQueueSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceTaskQueueInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -131,7 +132,7 @@ export class TaskrouterV1TaskQueue {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/TaskQueues"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/TaskQueues"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [
@@ -151,7 +152,7 @@ export class TaskrouterV1TaskQueue {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listTaskQueueResponseSchema },
+        success: { kind: "json", schema: listTaskQueueResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -165,7 +166,7 @@ export class TaskrouterV1TaskQueue {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/TaskQueues/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/TaskQueues/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -198,7 +199,7 @@ export class TaskrouterV1TaskQueue {
         },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceTaskQueueSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceTaskQueueInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -241,6 +242,22 @@ export namespace TaskrouterV1TaskQueue {
     assignmentActivitySid?: string;
   };
 
+  export const createTaskQueueRequestSchema: Schema<CreateTaskQueueRequest> = s.lazySchema(() =>
+    s.object<CreateTaskQueueRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      friendlyName: s.string(),
+      targetWorkers: s.optional(s.string()),
+      maxReservedWorkers: s.optional(s.int()),
+      taskOrder: s.optional(s.lazy(() => taskQueueEnumTaskOrderSchema)),
+      reservationActivitySid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      assignmentActivitySid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+    }),
+  );
+
   export type DeleteTaskQueueRequest = {
     /** The SID of the Workspace with the TaskQueue to delete. */
     workspaceSid: string;
@@ -248,12 +265,26 @@ export namespace TaskrouterV1TaskQueue {
     sid: string;
   };
 
+  export const deleteTaskQueueRequestSchema: Schema<DeleteTaskQueueRequest> = s.lazySchema(() =>
+    s.object<DeleteTaskQueueRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WQ[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchTaskQueueRequest = {
     /** The SID of the Workspace with the TaskQueue to fetch. */
     workspaceSid: string;
     /** The SID of the TaskQueue resource to fetch. */
     sid: string;
   };
+
+  export const fetchTaskQueueRequestSchema: Schema<FetchTaskQueueRequest> = s.lazySchema(() =>
+    s.object<FetchTaskQueueRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WQ[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListTaskQueueRequest = {
     /** The SID of the Workspace with the TaskQueue to read. */
@@ -278,6 +309,21 @@ export namespace TaskrouterV1TaskQueue {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listTaskQueueRequestSchema: Schema<ListTaskQueueRequest> = s.lazySchema(() =>
+    s.object<ListTaskQueueRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      evaluateWorkerAttributes: s.optional(s.string()),
+      workerSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WK[0-9a-fA-F]{32}$")),
+      ),
+      ordering: s.optional(s.string()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateTaskQueueRequest = {
     /** The SID of the Workspace with the TaskQueue to update. */
@@ -313,4 +359,21 @@ export namespace TaskrouterV1TaskQueue {
      */
     taskOrder?: TaskQueueEnumTaskOrder;
   };
+
+  export const updateTaskQueueRequestSchema: Schema<UpdateTaskQueueRequest> = s.lazySchema(() =>
+    s.object<UpdateTaskQueueRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WQ[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      targetWorkers: s.optional(s.string()),
+      reservationActivitySid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      assignmentActivitySid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      maxReservedWorkers: s.optional(s.int()),
+      taskOrder: s.optional(s.lazy(() => taskQueueEnumTaskOrderSchema)),
+    }),
+  );
 }

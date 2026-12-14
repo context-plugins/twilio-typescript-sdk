@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   serviceConversationEnumStateSchema,
   type ServiceConversationEnumState,
@@ -48,7 +48,7 @@ export type ConversationsV1ServiceServiceConversation = {
   /** The date that this resource was last updated. */
   dateUpdated?: Date | null;
   /** Timer date values representing state update for this conversation. */
-  timers?: Record<string, unknown> | null;
+  timers?: unknown;
   /** An absolute API resource URL for this conversation. */
   url?: string | null;
   /**
@@ -59,11 +59,13 @@ export type ConversationsV1ServiceServiceConversation = {
    * of this conversation.
    */
   links?: Record<string, unknown> | null;
-  bindings?: Record<string, unknown> | null;
+  bindings?: unknown;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const conversationsV1ServiceServiceConversationSchema: Schema<ConversationsV1ServiceServiceConversation> =
-  s.object<ConversationsV1ServiceServiceConversation>({
+const conversationsV1ServiceServiceConversationProperties: s.Shape<ConversationsV1ServiceServiceConversation> =
+  {
     accountSid: s.optionalNullable(s.string()),
     chatServiceSid: s.optionalNullable(s.string()),
     messagingServiceSid: s.optionalNullable(s.string()),
@@ -74,10 +76,10 @@ export const conversationsV1ServiceServiceConversationSchema: Schema<Conversatio
     state: s.optional(s.lazy(() => serviceConversationEnumStateSchema)),
     dateCreated: s.optionalNullable(s.dateTime()),
     dateUpdated: s.optionalNullable(s.dateTime()),
-    timers: s.optionalNullable(s.record(s.string(), s.unknown())),
+    timers: s.optional(s.unknown()),
     url: s.optionalNullable(s.string()),
     links: s.optionalNullable(s.record(s.string(), s.unknown())),
-    bindings: s.optionalNullable(s.record(s.string(), s.unknown())),
+    bindings: s.optional(s.unknown()),
     _keysMap: {
       accountSid: "account_sid",
       chatServiceSid: "chat_service_sid",
@@ -87,4 +89,32 @@ export const conversationsV1ServiceServiceConversationSchema: Schema<Conversatio
       dateCreated: "date_created",
       dateUpdated: "date_updated",
     },
+  };
+
+export const conversationsV1ServiceServiceConversationInternalSchema: Schema<ConversationsV1ServiceServiceConversation> =
+  s.object<ConversationsV1ServiceServiceConversation>(conversationsV1ServiceServiceConversationProperties, {
+    additionalProperties: s.json(),
   });
+
+export const conversationsV1ServiceServiceConversationSchema: Schema<ConversationsV1ServiceServiceConversation> =
+  s.lazySchema(() =>
+    s.object<ConversationsV1ServiceServiceConversation>(
+      {
+        ...conversationsV1ServiceServiceConversationProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        chatServiceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        ),
+        messagingServiceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        ),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CH[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

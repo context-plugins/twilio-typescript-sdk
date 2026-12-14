@@ -4,9 +4,10 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
-import { listEventResponseSchema, type ListEventResponse } from "../models/list-event-response.js";
+import type { Schema } from "../core/validation/schema.js";
+import { listEventResponseInternalSchema, type ListEventResponse } from "../models/list-event-response.js";
 import {
-  taskrouterV1WorkspaceEventSchema,
+  taskrouterV1WorkspaceEventInternalSchema,
   type TaskrouterV1WorkspaceEvent,
 } from "../models/taskrouter-v1-workspace-event.js";
 import type { Servers } from "../servers.js";
@@ -29,7 +30,7 @@ export class TaskrouterV1Event {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Events/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Events/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -40,7 +41,7 @@ export class TaskrouterV1Event {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceEventSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceEventInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -54,7 +55,7 @@ export class TaskrouterV1Event {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Events"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Events"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [
@@ -77,7 +78,7 @@ export class TaskrouterV1Event {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listEventResponseSchema },
+        success: { kind: "json", schema: listEventResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -92,6 +93,13 @@ export namespace TaskrouterV1Event {
     /** The SID of the Event resource to fetch. */
     sid: string;
   };
+
+  export const fetchEventRequestSchema: Schema<FetchEventRequest> = s.lazySchema(() =>
+    s.object<FetchEventRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^EV[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListEventRequest = {
     /**
@@ -159,4 +167,34 @@ export namespace TaskrouterV1Event {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listEventRequestSchema: Schema<ListEventRequest> = s.lazySchema(() =>
+    s.object<ListEventRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      endDate: s.optional(s.dateTime()),
+      eventType: s.optional(s.string()),
+      minutes: s.optional(s.int()),
+      reservationSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WR[0-9a-fA-F]{32}$")),
+      ),
+      startDate: s.optional(s.dateTime()),
+      taskQueueSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WQ[0-9a-fA-F]{32}$")),
+      ),
+      taskSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WT[0-9a-fA-F]{32}$")),
+      ),
+      workerSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WK[0-9a-fA-F]{32}$")),
+      ),
+      workflowSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WW[0-9a-fA-F]{32}$")),
+      ),
+      taskChannel: s.optional(s.string()),
+      sid: s.optional(s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^EV[0-9a-fA-F]{32}$"))),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

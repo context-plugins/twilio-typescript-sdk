@@ -5,8 +5,12 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { apiV2010AccountQueueSchema, type ApiV2010AccountQueue } from "../models/api-v2010-account-queue.js";
-import { listQueueResponseSchema, type ListQueueResponse } from "../models/list-queue-response.js";
+import type { Schema } from "../core/validation/schema.js";
+import {
+  apiV2010AccountQueueInternalSchema,
+  type ApiV2010AccountQueue,
+} from "../models/api-v2010-account-queue.js";
+import { listQueueResponseInternalSchema, type ListQueueResponse } from "../models/list-queue-response.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401Queue {
@@ -55,7 +59,7 @@ export class Api20100401Queue {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountQueueSchema },
+        success: { kind: "json", schema: apiV2010AccountQueueInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -133,7 +137,7 @@ export class Api20100401Queue {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountQueueSchema },
+        success: { kind: "json", schema: apiV2010AccountQueueInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -173,7 +177,7 @@ export class Api20100401Queue {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listQueueResponseSchema },
+        success: { kind: "json", schema: listQueueResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -218,7 +222,7 @@ export class Api20100401Queue {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountQueueSchema },
+        success: { kind: "json", schema: apiV2010AccountQueueInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -245,6 +249,14 @@ export namespace Api20100401Queue {
     maxSize?: number;
   };
 
+  export const createQueueRequestSchema: Schema<CreateQueueRequest> = s.lazySchema(() =>
+    s.object<CreateQueueRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      friendlyName: s.string(),
+      maxSize: s.optional(s.int()),
+    }),
+  );
+
   export type DeleteQueueRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Queue
@@ -255,6 +267,13 @@ export namespace Api20100401Queue {
     sid: string;
   };
 
+  export const deleteQueueRequestSchema: Schema<DeleteQueueRequest> = s.lazySchema(() =>
+    s.object<DeleteQueueRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QU[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchQueueRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Queue
@@ -264,6 +283,13 @@ export namespace Api20100401Queue {
     /** The Twilio-provided string that uniquely identifies the Queue resource to fetch */
     sid: string;
   };
+
+  export const fetchQueueRequestSchema: Schema<FetchQueueRequest> = s.lazySchema(() =>
+    s.object<FetchQueueRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QU[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListQueueRequest = {
     /**
@@ -280,6 +306,15 @@ export namespace Api20100401Queue {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listQueueRequestSchema: Schema<ListQueueRequest> = s.lazySchema(() =>
+    s.object<ListQueueRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateQueueRequest = {
     /**
@@ -300,4 +335,13 @@ export namespace Api20100401Queue {
      */
     maxSize?: number;
   };
+
+  export const updateQueueRequestSchema: Schema<UpdateQueueRequest> = s.lazySchema(() =>
+    s.object<UpdateQueueRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QU[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      maxSize: s.optional(s.int()),
+    }),
+  );
 }

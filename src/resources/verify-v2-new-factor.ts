@@ -5,6 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   createNewPasskeysFactorRequestSchema,
   type CreateNewPasskeysFactorRequest,
@@ -22,11 +23,11 @@ import {
   type NewFactorEnumTotpAlgorithms,
 } from "../models/new-factor-enum-totp-algorithms.js";
 import {
-  v2ServicesPasskeysFactorsResponseSchema,
+  v2ServicesPasskeysFactorsResponseInternalSchema,
   type V2ServicesPasskeysFactorsResponse,
 } from "../models/v2-services-passkeys-factors-response.js";
 import {
-  verifyV2ServiceEntityNewFactorSchema,
+  verifyV2ServiceEntityNewFactorInternalSchema,
   type VerifyV2ServiceEntityNewFactor,
 } from "../models/verify-v2-service-entity-new-factor.js";
 import type { Servers } from "../servers.js";
@@ -63,7 +64,9 @@ export class VerifyV2NewFactor {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Factors"),
+        urlTemplate: this.#servers.defaultTwilioVerify(
+          "/v2/Services/{ServiceSid}/Entities/{Identity}/Factors",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -99,16 +102,12 @@ export class VerifyV2NewFactor {
               value: request.configAlg,
               schema: s.optional(s.lazy(() => newFactorEnumTotpAlgorithmsSchema)),
             },
-            {
-              name: "Metadata",
-              value: request.metadata,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Metadata", value: request.metadata, schema: s.optional(s.unknown()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceEntityNewFactorSchema },
+        success: { kind: "json", schema: verifyV2ServiceEntityNewFactorInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -136,7 +135,7 @@ export class VerifyV2NewFactor {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Passkeys/Factors"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Passkeys/Factors"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -144,7 +143,7 @@ export class VerifyV2NewFactor {
         body: { kind: "json", value: request.body, schema: createNewPasskeysFactorRequestSchema },
       },
       {
-        success: { kind: "json", schema: v2ServicesPasskeysFactorsResponseSchema },
+        success: { kind: "json", schema: v2ServicesPasskeysFactorsResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -239,12 +238,40 @@ export namespace VerifyV2NewFactor {
      * for the inclusion of device information. It must be a stringified JSON with only strings
      * values eg. `{"os": "Android"}`. Can be up to 1024 characters in length.
      */
-    metadata?: Record<string, unknown>;
+    metadata?: unknown;
   };
+
+  export const createNewFactorRequestSchema: Schema<CreateNewFactorRequest> = s.lazySchema(() =>
+    s.object<CreateNewFactorRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      identity: s.string(),
+      friendlyName: s.string(),
+      factorType: newFactorEnumFactorTypesSchema,
+      bindingAlg: s.optional(s.string()),
+      bindingPublicKey: s.optional(s.string()),
+      configAppId: s.optional(s.string()),
+      configNotificationPlatform: s.optional(s.lazy(() => newFactorEnumNotificationPlatformsSchema)),
+      configNotificationToken: s.optional(s.string()),
+      configSdkVersion: s.optional(s.string()),
+      bindingSecret: s.optional(s.string()),
+      configTimeStep: s.optional(s.int()),
+      configSkew: s.optional(s.int()),
+      configCodeLength: s.optional(s.int()),
+      configAlg: s.optional(s.lazy(() => newFactorEnumTotpAlgorithmsSchema)),
+      metadata: s.optional(s.unknown()),
+    }),
+  );
 
   export type CreateNewFactorPasskeyRequest = {
     /** The unique SID identifier of the Service. */
     serviceSid: string;
     body: CreateNewPasskeysFactorRequest;
   };
+
+  export const createNewFactorPasskeyRequestSchema: Schema<CreateNewFactorPasskeyRequest> = s.lazySchema(() =>
+    s.object<CreateNewFactorPasskeyRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      body: createNewPasskeysFactorRequestSchema,
+    }),
+  );
 }

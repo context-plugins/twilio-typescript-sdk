@@ -83,7 +83,7 @@ Accessor: `client.api20100401ConnectApp` · Source: `src/resources/api20100401-c
 | `sid` | `path` | `Sid` | `string` | yes |
 | `authorizeRedirectUrl` | `form` | `AuthorizeRedirectUrl` | `string` | no |
 | `companyName` | `form` | `CompanyName` | `string` | no |
-| `deauthorizeCallbackMethod` | `form` | `DeauthorizeCallbackMethod` | `DeauthorizeCallbackMethod1` | no |
+| `deauthorizeCallbackMethod` | `form` | `DeauthorizeCallbackMethod` | `DeauthorizeCallbackMethodUpdateConnectApp` | no |
 | `deauthorizeCallbackUrl` | `form` | `DeauthorizeCallbackUrl` | `string` | no |
 | `description` | `form` | `Description` | `string` | no |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
@@ -92,7 +92,7 @@ Accessor: `client.api20100401ConnectApp` · Source: `src/resources/api20100401-c
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `DeauthorizeCallbackMethod1` | `deauthorizeCallbackMethod1Schema` | `src/models/deauthorize-callback-method1.ts` |
+| `DeauthorizeCallbackMethodUpdateConnectApp` | `deauthorizeCallbackMethodUpdateConnectAppSchema` | `src/models/deauthorize-callback-method-update-connect-app.ts` |
 | `ConnectAppEnumPermission` | `connectAppEnumPermissionSchema` | `src/models/connect-app-enum-permission.ts` |
 | `ApiV2010AccountConnectApp` | `apiV2010AccountConnectAppSchema` | `src/models/api-v2010-account-connect-app.ts` |
 

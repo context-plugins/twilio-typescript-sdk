@@ -8,7 +8,7 @@ Accessor: `client.messagingV1TollfreeVerificationApi` · Source: `src/resources/
 
 ### createTollfreeVerification
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createTollfreeVerification(request: MessagingV1TollfreeVerificationApi.CreateTollfreeVerificationRequest, options?: RequestOptions): ApiPromise<MessagingV1TollfreeVerification, ApiError>`
 - **Wire**: `POST /v1/Tollfree/Verifications`
 - **Auth**: `accountSidAuthToken`
@@ -70,7 +70,7 @@ Accessor: `client.messagingV1TollfreeVerificationApi` · Source: `src/resources/
 
 ### deleteTollfreeVerification
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteTollfreeVerification(request: MessagingV1TollfreeVerificationApi.DeleteTollfreeVerificationRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Tollfree/Verifications/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -87,7 +87,7 @@ Accessor: `client.messagingV1TollfreeVerificationApi` · Source: `src/resources/
 
 ### fetchTollfreeVerification
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchTollfreeVerification(request: MessagingV1TollfreeVerificationApi.FetchTollfreeVerificationRequest, options?: RequestOptions): ApiPromise<MessagingV1TollfreeVerification, ApiError>`
 - **Wire**: `GET /v1/Tollfree/Verifications/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -107,8 +107,8 @@ Accessor: `client.messagingV1TollfreeVerificationApi` · Source: `src/resources/
 
 ### listTollfreeVerification
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listTollfreeVerification(request: MessagingV1TollfreeVerificationApi.ListTollfreeVerificationRequest, options?: RequestOptions): ApiPromise<ListTollfreeVerificationResponse, ApiError>`
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listTollfreeVerification(request?: MessagingV1TollfreeVerificationApi.ListTollfreeVerificationRequest, options?: RequestOptions): ApiPromise<ListTollfreeVerificationResponse, ApiError>`
 - **Wire**: `GET /v1/Tollfree/Verifications`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -135,7 +135,7 @@ Accessor: `client.messagingV1TollfreeVerificationApi` · Source: `src/resources/
 
 ### updateTollfreeVerification
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateTollfreeVerification(request: MessagingV1TollfreeVerificationApi.UpdateTollfreeVerificationRequest, options?: RequestOptions): ApiPromise<MessagingV1TollfreeVerification, ApiError>`
 - **Wire**: `POST /v1/Tollfree/Verifications/{Sid}`
 - **Auth**: `accountSidAuthToken`

@@ -8,7 +8,7 @@ Accessor: `client.flexV1InteractionChannel` · Source: `src/resources/flex-v1-in
 
 ### fetchInteractionChannel
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchInteractionChannel(request: FlexV1InteractionChannel.FetchInteractionChannelRequest, options?: RequestOptions): ApiPromise<FlexV1InteractionInteractionChannel, ApiError>`
 - **Wire**: `GET /v1/Interactions/{InteractionSid}/Channels/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -29,7 +29,7 @@ Accessor: `client.flexV1InteractionChannel` · Source: `src/resources/flex-v1-in
 
 ### listInteractionChannel
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listInteractionChannel(request: FlexV1InteractionChannel.ListInteractionChannelRequest, options?: RequestOptions): ApiPromise<ListInteractionChannelResponse, ApiError>`
 - **Wire**: `GET /v1/Interactions/{InteractionSid}/Channels`
 - **Auth**: `accountSidAuthToken`
@@ -52,7 +52,7 @@ Accessor: `client.flexV1InteractionChannel` · Source: `src/resources/flex-v1-in
 
 ### updateInteractionChannel
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateInteractionChannel(request: FlexV1InteractionChannel.UpdateInteractionChannelRequest, options?: RequestOptions): ApiPromise<FlexV1InteractionInteractionChannel, ApiError>`
 - **Wire**: `POST /v1/Interactions/{InteractionSid}/Channels/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -68,7 +68,7 @@ Accessor: `client.flexV1InteractionChannel` · Source: `src/resources/flex-v1-in
 | `interactionSid` | `path` | `InteractionSid` | `string` | yes |
 | `sid` | `path` | `Sid` | `string` | yes |
 | `status` | `form` | `Status` | `InteractionChannelEnumUpdateChannelStatus` | yes |
-| `routing` | `form` | `Routing` | `Record<string, unknown>` | no |
+| `routing` | `form` | `Routing` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |

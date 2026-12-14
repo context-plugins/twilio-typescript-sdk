@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { ruleSchema, type Rule } from "./rule.js";
 
 export type VideoV1RoomRoomParticipantRoomParticipantSubscribeRule = {
@@ -24,10 +24,12 @@ export type VideoV1RoomRoomParticipantRoomParticipantSubscribeRule = {
    * 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
    */
   dateUpdated?: Date | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const videoV1RoomRoomParticipantRoomParticipantSubscribeRuleSchema: Schema<VideoV1RoomRoomParticipantRoomParticipantSubscribeRule> =
-  s.object<VideoV1RoomRoomParticipantRoomParticipantSubscribeRule>({
+const videoV1RoomRoomParticipantRoomParticipantSubscribeRuleProperties: s.Shape<VideoV1RoomRoomParticipantRoomParticipantSubscribeRule> =
+  {
     participantSid: s.optionalNullable(s.string()),
     roomSid: s.optionalNullable(s.string()),
     rules: s.optionalNullable(s.array(s.lazy(() => ruleSchema))),
@@ -39,4 +41,26 @@ export const videoV1RoomRoomParticipantRoomParticipantSubscribeRuleSchema: Schem
       dateCreated: "date_created",
       dateUpdated: "date_updated",
     },
-  });
+  };
+
+export const videoV1RoomRoomParticipantRoomParticipantSubscribeRuleInternalSchema: Schema<VideoV1RoomRoomParticipantRoomParticipantSubscribeRule> =
+  s.object<VideoV1RoomRoomParticipantRoomParticipantSubscribeRule>(
+    videoV1RoomRoomParticipantRoomParticipantSubscribeRuleProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const videoV1RoomRoomParticipantRoomParticipantSubscribeRuleSchema: Schema<VideoV1RoomRoomParticipantRoomParticipantSubscribeRule> =
+  s.lazySchema(() =>
+    s.object<VideoV1RoomRoomParticipantRoomParticipantSubscribeRule>(
+      {
+        ...videoV1RoomRoomParticipantRoomParticipantSubscribeRuleProperties,
+        participantSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PA[0-9a-fA-F]{32}$")),
+        ),
+        roomSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RM[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

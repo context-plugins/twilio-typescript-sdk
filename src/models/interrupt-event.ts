@@ -1,12 +1,17 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { type4Schema, type Type4 } from "./type4.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { typeTwilioInsightsSchema, type TypeTwilioInsights } from "./type-twilio-insights.js";
 
 export type InterruptEvent = {
   /** Type of interruption event. */
-  type?: Type4;
+  type?: TypeTwilioInsights;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const interruptEventSchema: Schema<InterruptEvent> = s.object<InterruptEvent>({
-  type: s.optional(s.lazy(() => type4Schema)),
-});
+export const interruptEventSchema: Schema<InterruptEvent> = s.object<InterruptEvent>(
+  {
+    type: s.optional(s.lazy(() => typeTwilioInsightsSchema)),
+  },
+  { additionalProperties: s.json() },
+);

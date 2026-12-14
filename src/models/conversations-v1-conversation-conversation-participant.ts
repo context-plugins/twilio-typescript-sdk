@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ConversationsV1ConversationConversationParticipant = {
   /**
@@ -32,7 +32,7 @@ export type ConversationsV1ConversationConversationParticipant = {
    * Information about how this participant exchanges messages with the conversation. A JSON
    * parameter consisting of type and address fields of the participant.
    */
-  messagingBinding?: Record<string, unknown> | null;
+  messagingBinding?: unknown;
   /**
    * The SID of a conversation-level
    * [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the
@@ -57,16 +57,18 @@ export type ConversationsV1ConversationConversationParticipant = {
    * Participant.
    */
   lastReadTimestamp?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const conversationsV1ConversationConversationParticipantSchema: Schema<ConversationsV1ConversationConversationParticipant> =
-  s.object<ConversationsV1ConversationConversationParticipant>({
+const conversationsV1ConversationConversationParticipantProperties: s.Shape<ConversationsV1ConversationConversationParticipant> =
+  {
     accountSid: s.optionalNullable(s.string()),
     conversationSid: s.optionalNullable(s.string()),
     sid: s.optionalNullable(s.string()),
     identity: s.optionalNullable(s.string()),
     attributes: s.optionalNullable(s.string()),
-    messagingBinding: s.optionalNullable(s.record(s.string(), s.unknown())),
+    messagingBinding: s.optional(s.unknown()),
     roleSid: s.optionalNullable(s.string()),
     dateCreated: s.optionalNullable(s.dateTime()),
     dateUpdated: s.optionalNullable(s.dateTime()),
@@ -83,4 +85,33 @@ export const conversationsV1ConversationConversationParticipantSchema: Schema<Co
       lastReadMessageIndex: "last_read_message_index",
       lastReadTimestamp: "last_read_timestamp",
     },
-  });
+  };
+
+export const conversationsV1ConversationConversationParticipantInternalSchema: Schema<ConversationsV1ConversationConversationParticipant> =
+  s.object<ConversationsV1ConversationConversationParticipant>(
+    conversationsV1ConversationConversationParticipantProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const conversationsV1ConversationConversationParticipantSchema: Schema<ConversationsV1ConversationConversationParticipant> =
+  s.lazySchema(() =>
+    s.object<ConversationsV1ConversationConversationParticipant>(
+      {
+        ...conversationsV1ConversationConversationParticipantProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        conversationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CH[0-9a-fA-F]{32}$")),
+        ),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MB[0-9a-fA-F]{32}$")),
+        ),
+        roleSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

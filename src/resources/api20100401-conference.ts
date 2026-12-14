@@ -5,9 +5,10 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import { announceMethodSchema, type AnnounceMethod } from "../models/announce-method.js";
 import {
-  apiV2010AccountConferenceSchema,
+  apiV2010AccountConferenceInternalSchema,
   type ApiV2010AccountConference,
 } from "../models/api-v2010-account-conference.js";
 import { conferenceEnumStatusSchema, type ConferenceEnumStatus } from "../models/conference-enum-status.js";
@@ -16,7 +17,7 @@ import {
   type ConferenceEnumUpdateStatus,
 } from "../models/conference-enum-update-status.js";
 import {
-  listConferenceResponseSchema,
+  listConferenceResponseInternalSchema,
   type ListConferenceResponse,
 } from "../models/list-conference-response.js";
 import type { Servers } from "../servers.js";
@@ -64,7 +65,7 @@ export class Api20100401Conference {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountConferenceSchema },
+        success: { kind: "json", schema: apiV2010AccountConferenceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -116,7 +117,7 @@ export class Api20100401Conference {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listConferenceResponseSchema },
+        success: { kind: "json", schema: listConferenceResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -167,7 +168,7 @@ export class Api20100401Conference {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountConferenceSchema },
+        success: { kind: "json", schema: apiV2010AccountConferenceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -185,6 +186,13 @@ export namespace Api20100401Conference {
     /** The Twilio-provided string that uniquely identifies the Conference resource to fetch */
     sid: string;
   };
+
+  export const fetchConferenceRequestSchema: Schema<FetchConferenceRequest> = s.lazySchema(() =>
+    s.object<FetchConferenceRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListConferenceRequest = {
     /**
@@ -257,6 +265,23 @@ export namespace Api20100401Conference {
     pageToken?: string;
   };
 
+  export const listConferenceRequestSchema: Schema<ListConferenceRequest> = s.lazySchema(() =>
+    s.object<ListConferenceRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      dateCreated: s.optional(s.dateOnly()),
+      dateCreatedQuery: s.optional(s.dateOnly()),
+      dateCreatedQueryQuery: s.optional(s.dateOnly()),
+      dateUpdated: s.optional(s.dateOnly()),
+      dateUpdatedQuery: s.optional(s.dateOnly()),
+      dateUpdatedQueryQuery: s.optional(s.dateOnly()),
+      friendlyName: s.optional(s.string()),
+      status: s.optional(s.lazy(() => conferenceEnumStatusSchema)),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateConferenceRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -278,4 +303,14 @@ export namespace Api20100401Conference {
      */
     announceMethod?: AnnounceMethod;
   };
+
+  export const updateConferenceRequestSchema: Schema<UpdateConferenceRequest> = s.lazySchema(() =>
+    s.object<UpdateConferenceRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+      status: s.optional(s.lazy(() => conferenceEnumUpdateStatusSchema)),
+      announceUrl: s.optional(s.string().check(s.url())),
+      announceMethod: s.optional(s.lazy(() => announceMethodSchema)),
+    }),
+  );
 }

@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listRoomParticipantSubscribedTrackResponseSchema,
+  listRoomParticipantSubscribedTrackResponseInternalSchema,
   type ListRoomParticipantSubscribedTrackResponse,
 } from "../models/list-room-participant-subscribed-track-response.js";
 import {
-  videoV1RoomRoomParticipantRoomParticipantSubscribedTrackSchema,
+  videoV1RoomRoomParticipantRoomParticipantSubscribedTrackInternalSchema,
   type VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack,
 } from "../models/video-v1-room-room-participant-room-participant-subscribed-track.js";
 import type { Servers } from "../servers.js";
@@ -50,7 +51,7 @@ export class VideoV1SubscribedTrack {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6(
+        urlTemplate: this.#servers.defaultTwilioVideo(
           "/v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/SubscribedTracks/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -64,7 +65,10 @@ export class VideoV1SubscribedTrack {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: videoV1RoomRoomParticipantRoomParticipantSubscribedTrackSchema },
+        success: {
+          kind: "json",
+          schema: videoV1RoomRoomParticipantRoomParticipantSubscribedTrackInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -92,7 +96,7 @@ export class VideoV1SubscribedTrack {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6(
+        urlTemplate: this.#servers.defaultTwilioVideo(
           "/v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/SubscribedTracks",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -109,7 +113,7 @@ export class VideoV1SubscribedTrack {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listRoomParticipantSubscribedTrackResponseSchema },
+        success: { kind: "json", schema: listRoomParticipantSubscribedTrackResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -127,6 +131,15 @@ export namespace VideoV1SubscribedTrack {
     sid: string;
   };
 
+  export const fetchRoomParticipantSubscribedTrackRequestSchema: Schema<FetchRoomParticipantSubscribedTrackRequest> =
+    s.lazySchema(() =>
+      s.object<FetchRoomParticipantSubscribedTrackRequest>({
+        roomSid: s.string(),
+        participantSid: s.string(),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MT[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type ListRoomParticipantSubscribedTrackRequest = {
     /** The SID of the Room resource with the Track resources to read. */
     roomSid: string;
@@ -141,4 +154,15 @@ export namespace VideoV1SubscribedTrack {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listRoomParticipantSubscribedTrackRequestSchema: Schema<ListRoomParticipantSubscribedTrackRequest> =
+    s.lazySchema(() =>
+      s.object<ListRoomParticipantSubscribedTrackRequest>({
+        roomSid: s.string(),
+        participantSid: s.string(),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

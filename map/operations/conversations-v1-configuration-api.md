@@ -8,7 +8,7 @@ Accessor: `client.conversationsV1ConfigurationApi` · Source: `src/resources/con
 
 ### fetchConfiguration
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchConfiguration(options?: RequestOptions): ApiPromise<ConversationsV1Configuration, ApiError>`
 - **Wire**: `GET /v1/Configuration`
 - **Auth**: `accountSidAuthToken`
@@ -22,7 +22,7 @@ Accessor: `client.conversationsV1ConfigurationApi` · Source: `src/resources/con
 
 ### fetchServiceConfiguration
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchServiceConfiguration(request: ConversationsV1ConfigurationApi.FetchServiceConfigurationRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceConfiguration, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Configuration`
 - **Auth**: `accountSidAuthToken`
@@ -42,8 +42,8 @@ Accessor: `client.conversationsV1ConfigurationApi` · Source: `src/resources/con
 
 ### updateConfiguration
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `updateConfiguration(request: ConversationsV1ConfigurationApi.UpdateConfigurationRequest, options?: RequestOptions): ApiPromise<ConversationsV1Configuration, ApiError>`
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `updateConfiguration(request?: ConversationsV1ConfigurationApi.UpdateConfigurationRequest, options?: RequestOptions): ApiPromise<ConversationsV1Configuration, ApiError>`
 - **Wire**: `POST /v1/Configuration`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/x-www-form-urlencoded;charset=UTF-8` — every field marked `form`
@@ -66,7 +66,7 @@ Accessor: `client.conversationsV1ConfigurationApi` · Source: `src/resources/con
 
 ### updateServiceConfiguration
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateServiceConfiguration(request: ConversationsV1ConfigurationApi.UpdateServiceConfigurationRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceConfiguration, ApiError>`
 - **Wire**: `POST /v1/Services/{ChatServiceSid}/Configuration`
 - **Auth**: `accountSidAuthToken`

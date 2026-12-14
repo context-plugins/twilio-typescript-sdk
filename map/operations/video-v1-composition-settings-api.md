@@ -8,7 +8,7 @@ Accessor: `client.videoV1CompositionSettingsApi` · Source: `src/resources/video
 
 ### createCompositionSettings
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createCompositionSettings(request: VideoV1CompositionSettingsApi.CreateCompositionSettingsRequest, options?: RequestOptions): ApiPromise<VideoV1CompositionSettings, ApiError>`
 - **Wire**: `POST /v1/CompositionSettings/Default`
 - **Auth**: `accountSidAuthToken`
@@ -34,7 +34,7 @@ Accessor: `client.videoV1CompositionSettingsApi` · Source: `src/resources/video
 
 ### fetchCompositionSettings
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchCompositionSettings(options?: RequestOptions): ApiPromise<VideoV1CompositionSettings, ApiError>`
 - **Wire**: `GET /v1/CompositionSettings/Default`
 - **Auth**: `accountSidAuthToken`

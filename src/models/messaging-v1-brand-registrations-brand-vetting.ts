@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   brandVettingEnumVettingProviderSchema,
   type BrandVettingEnumVettingProvider,
@@ -41,10 +41,12 @@ export type MessagingV1BrandRegistrationsBrandVetting = {
   vettingProvider?: BrandVettingEnumVettingProvider;
   /** The absolute URL of the Brand Vetting resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const messagingV1BrandRegistrationsBrandVettingSchema: Schema<MessagingV1BrandRegistrationsBrandVetting> =
-  s.object<MessagingV1BrandRegistrationsBrandVetting>({
+const messagingV1BrandRegistrationsBrandVettingProperties: s.Shape<MessagingV1BrandRegistrationsBrandVetting> =
+  {
     accountSid: s.optionalNullable(s.string()),
     brandSid: s.optionalNullable(s.string()),
     brandVettingSid: s.optionalNullable(s.string()),
@@ -66,4 +68,29 @@ export const messagingV1BrandRegistrationsBrandVettingSchema: Schema<MessagingV1
       vettingStatus: "vetting_status",
       vettingProvider: "vetting_provider",
     },
+  };
+
+export const messagingV1BrandRegistrationsBrandVettingInternalSchema: Schema<MessagingV1BrandRegistrationsBrandVetting> =
+  s.object<MessagingV1BrandRegistrationsBrandVetting>(messagingV1BrandRegistrationsBrandVettingProperties, {
+    additionalProperties: s.json(),
   });
+
+export const messagingV1BrandRegistrationsBrandVettingSchema: Schema<MessagingV1BrandRegistrationsBrandVetting> =
+  s.lazySchema(() =>
+    s.object<MessagingV1BrandRegistrationsBrandVetting>(
+      {
+        ...messagingV1BrandRegistrationsBrandVettingProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        brandSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BN[0-9a-fA-F]{32}$")),
+        ),
+        brandVettingSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VT[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ApiV2010AccountSipSipIpAccessControlListSipIpAddress = {
   /** A 34 character string that uniquely identifies this resource. */
@@ -34,10 +34,12 @@ export type ApiV2010AccountSipSipIpAccessControlListSipIpAddress = {
   dateUpdated?: string | null;
   /** The URI for this resource, relative to `https://api.twilio.com` */
   uri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountSipSipIpAccessControlListSipIpAddressSchema: Schema<ApiV2010AccountSipSipIpAccessControlListSipIpAddress> =
-  s.object<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>({
+const apiV2010AccountSipSipIpAccessControlListSipIpAddressProperties: s.Shape<ApiV2010AccountSipSipIpAccessControlListSipIpAddress> =
+  {
     sid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
     friendlyName: s.optionalNullable(s.string()),
@@ -56,4 +58,29 @@ export const apiV2010AccountSipSipIpAccessControlListSipIpAddressSchema: Schema<
       dateCreated: "date_created",
       dateUpdated: "date_updated",
     },
-  });
+  };
+
+export const apiV2010AccountSipSipIpAccessControlListSipIpAddressInternalSchema: Schema<ApiV2010AccountSipSipIpAccessControlListSipIpAddress> =
+  s.object<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>(
+    apiV2010AccountSipSipIpAccessControlListSipIpAddressProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const apiV2010AccountSipSipIpAccessControlListSipIpAddressSchema: Schema<ApiV2010AccountSipSipIpAccessControlListSipIpAddress> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>(
+      {
+        ...apiV2010AccountSipSipIpAccessControlListSipIpAddressProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IP[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        ipAccessControlListSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

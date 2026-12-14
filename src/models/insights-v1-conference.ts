@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   conferenceEnumConferenceEndReasonSchema,
   type ConferenceEnumConferenceEndReason,
@@ -50,19 +50,21 @@ export type InsightsV1Conference = {
   /** Boolean. Indicates whether recording was enabled at the conference mixer. */
   recordingEnabled?: boolean | null;
   /** Potential issues detected by Twilio during the conference. */
-  detectedIssues?: Record<string, unknown> | null;
+  detectedIssues?: unknown;
   /** Tags for detected conference conditions and participant behaviors which may be of interest. */
   tags?: ConferenceEnumTag[] | null;
   /** Object. Contains details about conference tags including severity. */
-  tagInfo?: Record<string, unknown> | null;
+  tagInfo?: unknown;
   processingState?: ConferenceEnumProcessingState;
   /** The URL of this resource. */
   url?: string | null;
   /** Contains a dictionary of URL links to nested resources of this Conference. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const insightsV1ConferenceSchema: Schema<InsightsV1Conference> = s.object<InsightsV1Conference>({
+const insightsV1ConferenceProperties: s.Shape<InsightsV1Conference> = {
   conferenceSid: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
   friendlyName: s.optionalNullable(s.string()),
@@ -80,9 +82,9 @@ export const insightsV1ConferenceSchema: Schema<InsightsV1Conference> = s.object
   mixerRegion: s.optional(s.lazy(() => conferenceEnumRegionSchema)),
   mixerRegionRequested: s.optional(s.lazy(() => conferenceEnumRegionSchema)),
   recordingEnabled: s.optionalNullable(s.boolean()),
-  detectedIssues: s.optionalNullable(s.record(s.string(), s.unknown())),
+  detectedIssues: s.optional(s.unknown()),
   tags: s.optionalNullable(s.array(s.lazy(() => conferenceEnumTagSchema))),
-  tagInfo: s.optionalNullable(s.record(s.string(), s.unknown())),
+  tagInfo: s.optional(s.unknown()),
   processingState: s.optional(s.lazy(() => conferenceEnumProcessingStateSchema)),
   url: s.optionalNullable(s.string()),
   links: s.optionalNullable(s.record(s.string(), s.unknown())),
@@ -107,4 +109,26 @@ export const insightsV1ConferenceSchema: Schema<InsightsV1Conference> = s.object
     tagInfo: "tag_info",
     processingState: "processing_state",
   },
-});
+};
+
+export const insightsV1ConferenceInternalSchema: Schema<InsightsV1Conference> =
+  s.object<InsightsV1Conference>(insightsV1ConferenceProperties, { additionalProperties: s.json() });
+
+export const insightsV1ConferenceSchema: Schema<InsightsV1Conference> = s.lazySchema(() =>
+  s.object<InsightsV1Conference>(
+    {
+      ...insightsV1ConferenceProperties,
+      conferenceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      endedBy: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

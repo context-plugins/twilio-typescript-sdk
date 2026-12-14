@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  flexV1PluginConfigurationConfiguredPluginSchema,
+  flexV1PluginConfigurationConfiguredPluginInternalSchema,
   type FlexV1PluginConfigurationConfiguredPlugin,
 } from "../models/flex-v1-plugin-configuration-configured-plugin.js";
 import {
-  listConfiguredPluginResponseSchema,
+  listConfiguredPluginResponseInternalSchema,
   type ListConfiguredPluginResponse,
 } from "../models/list-configured-plugin-response.js";
 import type { Servers } from "../servers.js";
@@ -32,7 +33,7 @@ export class FlexV1ConfiguredPlugin {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13(
+        urlTemplate: this.#servers.defaultTwilioFlex(
           "/v1/PluginService/Configurations/{ConfigurationSid}/Plugins/{PluginSid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -45,7 +46,7 @@ export class FlexV1ConfiguredPlugin {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1PluginConfigurationConfiguredPluginSchema },
+        success: { kind: "json", schema: flexV1PluginConfigurationConfiguredPluginInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -59,7 +60,9 @@ export class FlexV1ConfiguredPlugin {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Configurations/{ConfigurationSid}/Plugins"),
+        urlTemplate: this.#servers.defaultTwilioFlex(
+          "/v1/PluginService/Configurations/{ConfigurationSid}/Plugins",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ConfigurationSid", value: request.configurationSid, schema: s.string() }],
         query: [
@@ -71,7 +74,7 @@ export class FlexV1ConfiguredPlugin {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listConfiguredPluginResponseSchema },
+        success: { kind: "json", schema: listConfiguredPluginResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -103,4 +106,14 @@ export namespace FlexV1ConfiguredPlugin {
     /** The Flex-Metadata HTTP request header */
     flexMetadata?: string;
   };
+
+  export const listConfiguredPluginRequestSchema: Schema<ListConfiguredPluginRequest> = s.lazySchema(() =>
+    s.object<ListConfiguredPluginRequest>({
+      configurationSid: s.string(),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+      flexMetadata: s.optional(s.string()),
+    }),
+  );
 }

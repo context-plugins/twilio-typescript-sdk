@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadSchema,
+  apiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadInternalSchema,
   type ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload,
 } from "../models/api-v2010-account-recording-recording-add-on-result-recording-add-on-result-payload.js";
 import {
-  listRecordingAddOnResultPayloadResponseSchema,
+  listRecordingAddOnResultPayloadResponseInternalSchema,
   type ListRecordingAddOnResultPayloadResponse,
 } from "../models/list-recording-add-on-result-payload-response.js";
 import type { Servers } from "../servers.js";
@@ -107,7 +108,7 @@ export class Api20100401Payload {
       {
         success: {
           kind: "json",
-          schema: apiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadSchema,
+          schema: apiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -154,7 +155,7 @@ export class Api20100401Payload {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listRecordingAddOnResultPayloadResponseSchema },
+        success: { kind: "json", schema: listRecordingAddOnResultPayloadResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -183,6 +184,16 @@ export namespace Api20100401Payload {
     sid: string;
   };
 
+  export const deleteRecordingAddOnResultPayloadRequestSchema: Schema<DeleteRecordingAddOnResultPayloadRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteRecordingAddOnResultPayloadRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        referenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+        addOnResultSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XR[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XH[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchRecordingAddOnResultPayloadRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -202,6 +213,16 @@ export namespace Api20100401Payload {
      */
     sid: string;
   };
+
+  export const fetchRecordingAddOnResultPayloadRequestSchema: Schema<FetchRecordingAddOnResultPayloadRequest> =
+    s.lazySchema(() =>
+      s.object<FetchRecordingAddOnResultPayloadRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        referenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+        addOnResultSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XR[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XH[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type ListRecordingAddOnResultPayloadRequest = {
     /**
@@ -225,4 +246,16 @@ export namespace Api20100401Payload {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listRecordingAddOnResultPayloadRequestSchema: Schema<ListRecordingAddOnResultPayloadRequest> =
+    s.lazySchema(() =>
+      s.object<ListRecordingAddOnResultPayloadRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        referenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+        addOnResultSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XR[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { transcriptionEnumStatusSchema, type TranscriptionEnumStatus } from "./transcription-enum-status.js";
 
 export type ApiV2010AccountTranscription = {
@@ -48,30 +48,54 @@ export type ApiV2010AccountTranscription = {
   type?: string | null;
   /** The URI of the resource, relative to `https://api.twilio.com`. */
   uri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountTranscriptionSchema: Schema<ApiV2010AccountTranscription> =
-  s.object<ApiV2010AccountTranscription>({
-    accountSid: s.optionalNullable(s.string()),
-    apiVersion: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.string()),
-    dateUpdated: s.optionalNullable(s.string()),
-    duration: s.optionalNullable(s.string()),
-    price: s.optionalNullable(s.float64()),
-    priceUnit: s.optionalNullable(s.string()),
-    recordingSid: s.optionalNullable(s.string()),
-    sid: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => transcriptionEnumStatusSchema)),
-    transcriptionText: s.optionalNullable(s.string()),
-    type: s.optionalNullable(s.string()),
-    uri: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      apiVersion: "api_version",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      priceUnit: "price_unit",
-      recordingSid: "recording_sid",
-      transcriptionText: "transcription_text",
-    },
+const apiV2010AccountTranscriptionProperties: s.Shape<ApiV2010AccountTranscription> = {
+  accountSid: s.optionalNullable(s.string()),
+  apiVersion: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.string()),
+  dateUpdated: s.optionalNullable(s.string()),
+  duration: s.optionalNullable(s.string()),
+  price: s.optionalNullable(s.float64()),
+  priceUnit: s.optionalNullable(s.string()),
+  recordingSid: s.optionalNullable(s.string()),
+  sid: s.optionalNullable(s.string()),
+  status: s.optional(s.lazy(() => transcriptionEnumStatusSchema)),
+  transcriptionText: s.optionalNullable(s.string()),
+  type: s.optionalNullable(s.string()),
+  uri: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    apiVersion: "api_version",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    priceUnit: "price_unit",
+    recordingSid: "recording_sid",
+    transcriptionText: "transcription_text",
+  },
+};
+
+export const apiV2010AccountTranscriptionInternalSchema: Schema<ApiV2010AccountTranscription> =
+  s.object<ApiV2010AccountTranscription>(apiV2010AccountTranscriptionProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountTranscriptionSchema: Schema<ApiV2010AccountTranscription> = s.lazySchema(() =>
+  s.object<ApiV2010AccountTranscription>(
+    {
+      ...apiV2010AccountTranscriptionProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      recordingSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^TR[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  insightsV1VideoRoomSummaryVideoParticipantSummarySchema,
+  insightsV1VideoRoomSummaryVideoParticipantSummaryInternalSchema,
   type InsightsV1VideoRoomSummaryVideoParticipantSummary,
 } from "../models/insights-v1-video-room-summary-video-participant-summary.js";
 import {
-  listVideoParticipantSummaryResponseSchema,
+  listVideoParticipantSummaryResponseInternalSchema,
   type ListVideoParticipantSummaryResponse,
 } from "../models/list-video-participant-summary-response.js";
 import type { Servers } from "../servers.js";
@@ -46,7 +47,9 @@ export class InsightsV1Participant {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v1/Video/Rooms/{RoomSid}/Participants/{ParticipantSid}"),
+        urlTemplate: this.#servers.defaultTwilioInsights(
+          "/v1/Video/Rooms/{RoomSid}/Participants/{ParticipantSid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "RoomSid", value: request.roomSid, schema: s.string() },
@@ -57,7 +60,7 @@ export class InsightsV1Participant {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: insightsV1VideoRoomSummaryVideoParticipantSummarySchema },
+        success: { kind: "json", schema: insightsV1VideoRoomSummaryVideoParticipantSummaryInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -85,7 +88,7 @@ export class InsightsV1Participant {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v1/Video/Rooms/{RoomSid}/Participants"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v1/Video/Rooms/{RoomSid}/Participants"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "RoomSid", value: request.roomSid, schema: s.string() }],
         query: [
@@ -97,7 +100,7 @@ export class InsightsV1Participant {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listVideoParticipantSummaryResponseSchema },
+        success: { kind: "json", schema: listVideoParticipantSummaryResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -125,4 +128,14 @@ export namespace InsightsV1Participant {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listVideoParticipantSummaryRequestSchema: Schema<ListVideoParticipantSummaryRequest> =
+    s.lazySchema(() =>
+      s.object<ListVideoParticipantSummaryRequest>({
+        roomSid: s.string(),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

@@ -8,8 +8,8 @@ Accessor: `client.flexV1InsightsSettingsCommentApi` · Source: `src/resources/fl
 
 ### fetchInsightsSettingsComment
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `fetchInsightsSettingsComment(request: FlexV1InsightsSettingsCommentApi.FetchInsightsSettingsCommentRequest, options?: RequestOptions): ApiPromise<FlexV1InsightsSettingsComment, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `fetchInsightsSettingsComment(request?: FlexV1InsightsSettingsCommentApi.FetchInsightsSettingsCommentRequest, options?: RequestOptions): ApiPromise<FlexV1InsightsSettingsComment, ApiError>`
 - **Wire**: `GET /v1/Insights/QualityManagement/Settings/CommentTags`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

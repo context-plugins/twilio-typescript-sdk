@@ -5,7 +5,11 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { apiV2010AccountCallSchema, type ApiV2010AccountCall } from "../models/api-v2010-account-call.js";
+import type { Schema } from "../core/validation/schema.js";
+import {
+  apiV2010AccountCallInternalSchema,
+  type ApiV2010AccountCall,
+} from "../models/api-v2010-account-call.js";
 import {
   asyncAmdStatusCallbackMethodSchema,
   type AsyncAmdStatusCallbackMethod,
@@ -13,21 +17,21 @@ import {
 import { callEnumStatusSchema, type CallEnumStatus } from "../models/call-enum-status.js";
 import { callEnumUpdateStatusSchema, type CallEnumUpdateStatus } from "../models/call-enum-update-status.js";
 import { fallbackMethodSchema, type FallbackMethod } from "../models/fallback-method.js";
-import { listCallResponseSchema, type ListCallResponse } from "../models/list-call-response.js";
+import { listCallResponseInternalSchema, type ListCallResponse } from "../models/list-call-response.js";
+import { methodUpdateCallSchema, type MethodUpdateCall } from "../models/method-update-call.js";
 import { methodSchema, type Method } from "../models/method.js";
-import { method1Schema, type Method1 } from "../models/method1.js";
 import {
   recordingStatusCallbackMethodSchema,
   type RecordingStatusCallbackMethod,
 } from "../models/recording-status-callback-method.js";
 import {
-  statusCallbackMethod8Schema,
-  type StatusCallbackMethod8,
-} from "../models/status-callback-method8.js";
+  statusCallbackMethodCreateCallSchema,
+  type StatusCallbackMethodCreateCall,
+} from "../models/status-callback-method-create-call.js";
 import {
-  statusCallbackMethod9Schema,
-  type StatusCallbackMethod9,
-} from "../models/status-callback-method9.js";
+  statusCallbackMethodUpdateCallSchema,
+  type StatusCallbackMethodUpdateCall,
+} from "../models/status-callback-method-update-call.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401Call {
@@ -88,7 +92,7 @@ export class Api20100401Call {
             {
               name: "StatusCallbackMethod",
               value: request.statusCallbackMethod,
-              schema: s.optional(s.lazy(() => statusCallbackMethod8Schema)),
+              schema: s.optional(s.lazy(() => statusCallbackMethodCreateCallSchema)),
             },
             { name: "SendDigits", value: request.sendDigits, schema: s.optional(s.string()) },
             { name: "Timeout", value: request.timeout, schema: s.optional(s.int()) },
@@ -167,7 +171,7 @@ export class Api20100401Call {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountCallSchema },
+        success: { kind: "json", schema: apiV2010AccountCallInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -247,7 +251,7 @@ export class Api20100401Call {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountCallSchema },
+        success: { kind: "json", schema: apiV2010AccountCallInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -297,7 +301,7 @@ export class Api20100401Call {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listCallResponseSchema },
+        success: { kind: "json", schema: listCallResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -337,7 +341,11 @@ export class Api20100401Call {
           kind: "formUrlEncoded",
           value: [
             { name: "Url", value: request.url, schema: s.optional(s.string()) },
-            { name: "Method", value: request.method, schema: s.optional(s.lazy(() => method1Schema)) },
+            {
+              name: "Method",
+              value: request.method,
+              schema: s.optional(s.lazy(() => methodUpdateCallSchema)),
+            },
             {
               name: "Status",
               value: request.status,
@@ -353,7 +361,7 @@ export class Api20100401Call {
             {
               name: "StatusCallbackMethod",
               value: request.statusCallbackMethod,
-              schema: s.optional(s.lazy(() => statusCallbackMethod9Schema)),
+              schema: s.optional(s.lazy(() => statusCallbackMethodUpdateCallSchema)),
             },
             { name: "Twiml", value: request.twiml, schema: s.optional(s.string()) },
             { name: "TimeLimit", value: request.timeLimit, schema: s.optional(s.int()) },
@@ -361,7 +369,7 @@ export class Api20100401Call {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountCallSchema },
+        success: { kind: "json", schema: apiV2010AccountCallInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -424,7 +432,7 @@ export namespace Api20100401Call {
      * and the default is `POST`. If an `application_sid` parameter is present, this parameter is
      * ignored.
      */
-    statusCallbackMethod?: StatusCallbackMethod8;
+    statusCallbackMethod?: StatusCallbackMethodCreateCall;
     /**
      * The string of keys to dial after connecting to the number, with a maximum length of 32
      * digits. Valid digits in the string include any digit (`0`-`9`), '`A`', '`B`', '`C`', '`D`',
@@ -584,6 +592,51 @@ export namespace Api20100401Call {
     applicationSid?: string;
   };
 
+  export const createCallRequestSchema: Schema<CreateCallRequest> = s.lazySchema(() =>
+    s.object<CreateCallRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      to: s.string(),
+      from: s.string(),
+      method: s.optional(s.lazy(() => methodSchema)),
+      fallbackUrl: s.optional(s.string().check(s.url())),
+      fallbackMethod: s.optional(s.lazy(() => fallbackMethodSchema)),
+      statusCallback: s.optional(s.string().check(s.url())),
+      statusCallbackEvent: s.optional(s.array(s.string())),
+      statusCallbackMethod: s.optional(s.lazy(() => statusCallbackMethodCreateCallSchema)),
+      sendDigits: s.optional(s.string()),
+      timeout: s.optional(s.int()),
+      record: s.optional(s.boolean()),
+      recordingChannels: s.optional(s.string()),
+      recordingStatusCallback: s.optional(s.string()),
+      recordingStatusCallbackMethod: s.optional(s.lazy(() => recordingStatusCallbackMethodSchema)),
+      recordingConfigurationId: s.optional(s.string()),
+      sipAuthUsername: s.optional(s.string()),
+      sipAuthPassword: s.optional(s.string()),
+      machineDetection: s.optional(s.string()),
+      machineDetectionTimeout: s.optional(s.int()),
+      recordingStatusCallbackEvent: s.optional(s.array(s.string())),
+      trim: s.optional(s.string()),
+      callerId: s.optional(s.string()),
+      machineDetectionSpeechThreshold: s.optional(s.int()),
+      machineDetectionSpeechEndThreshold: s.optional(s.int()),
+      machineDetectionSilenceTimeout: s.optional(s.int()),
+      asyncAmd: s.optional(s.string()),
+      asyncAmdStatusCallback: s.optional(s.string().check(s.url())),
+      asyncAmdStatusCallbackMethod: s.optional(s.lazy(() => asyncAmdStatusCallbackMethodSchema)),
+      byoc: s.optional(s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BY[0-9a-fA-F]{32}$"))),
+      callReason: s.optional(s.string()),
+      callToken: s.optional(s.string()),
+      recordingTrack: s.optional(s.string()),
+      timeLimit: s.optional(s.int()),
+      clientNotificationUrl: s.optional(s.string().check(s.url())),
+      url: s.optional(s.string().check(s.url())),
+      twiml: s.optional(s.string()),
+      applicationSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+      ),
+    }),
+  );
+
   export type DeleteCallRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Call
@@ -594,6 +647,13 @@ export namespace Api20100401Call {
     sid: string;
   };
 
+  export const deleteCallRequestSchema: Schema<DeleteCallRequest> = s.lazySchema(() =>
+    s.object<DeleteCallRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchCallRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Call
@@ -603,6 +663,13 @@ export namespace Api20100401Call {
     /** The SID of the Call resource to fetch. */
     sid: string;
   };
+
+  export const fetchCallRequestSchema: Schema<FetchCallRequest> = s.lazySchema(() =>
+    s.object<FetchCallRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListCallRequest = {
     /**
@@ -661,6 +728,27 @@ export namespace Api20100401Call {
     pageToken?: string;
   };
 
+  export const listCallRequestSchema: Schema<ListCallRequest> = s.lazySchema(() =>
+    s.object<ListCallRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      to: s.optional(s.string()),
+      from: s.optional(s.string()),
+      parentCallSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      ),
+      status: s.optional(s.lazy(() => callEnumStatusSchema)),
+      startTime: s.optional(s.dateTime()),
+      startTimeQuery: s.optional(s.dateTime()),
+      startTimeQueryQuery: s.optional(s.dateTime()),
+      endTime: s.optional(s.dateTime()),
+      endTimeQuery: s.optional(s.dateTime()),
+      endTimeQueryQuery: s.optional(s.dateTime()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateCallRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Call
@@ -680,7 +768,7 @@ export namespace Api20100401Call {
      * The HTTP method we should use when calling the `url`. Can be: `GET` or `POST` and the default
      * is `POST`. If an `application_sid` parameter is present, this parameter is ignored.
      */
-    method?: Method1;
+    method?: MethodUpdateCall;
     status?: CallEnumUpdateStatus;
     /**
      * The URL that we call using the `fallback_method` if an error occurs when requesting or
@@ -706,7 +794,7 @@ export namespace Api20100401Call {
      * `POST` and the default is `POST`. If an `application_sid` parameter is present, this
      * parameter is ignored.
      */
-    statusCallbackMethod?: StatusCallbackMethod9;
+    statusCallbackMethod?: StatusCallbackMethodUpdateCall;
     /**
      * TwiML instructions for the call Twilio will use without fetching Twiml from url. Twiml and
      * url parameters are mutually exclusive
@@ -717,4 +805,20 @@ export namespace Api20100401Call {
      */
     timeLimit?: number;
   };
+
+  export const updateCallRequestSchema: Schema<UpdateCallRequest> = s.lazySchema(() =>
+    s.object<UpdateCallRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      url: s.optional(s.string().check(s.url())),
+      method: s.optional(s.lazy(() => methodUpdateCallSchema)),
+      status: s.optional(s.lazy(() => callEnumUpdateStatusSchema)),
+      fallbackUrl: s.optional(s.string().check(s.url())),
+      fallbackMethod: s.optional(s.lazy(() => fallbackMethodSchema)),
+      statusCallback: s.optional(s.string().check(s.url())),
+      statusCallbackMethod: s.optional(s.lazy(() => statusCallbackMethodUpdateCallSchema)),
+      twiml: s.optional(s.string()),
+      timeLimit: s.optional(s.int()),
+    }),
+  );
 }

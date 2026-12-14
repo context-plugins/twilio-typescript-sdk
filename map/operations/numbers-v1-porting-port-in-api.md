@@ -8,7 +8,7 @@ Accessor: `client.numbersV1PortingPortInApi` · Source: `src/resources/numbers-v
 
 ### createPortingPortIn
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createPortingPortIn(request: NumbersV1PortingPortInApi.CreatePortingPortInRequest, options?: RequestOptions): ApiPromise<NumbersV1PortingPortIn, ApiError>`
 - **Wire**: `POST /v1/Porting/PortIn`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.numbersV1PortingPortInApi` · Source: `src/resources/numbers-v
 
 ### deletePortingPortIn
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deletePortingPortIn(request: NumbersV1PortingPortInApi.DeletePortingPortInRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Porting/PortIn/{PortInRequestSid}`
 - **Auth**: `accountSidAuthToken`
@@ -47,7 +47,7 @@ Accessor: `client.numbersV1PortingPortInApi` · Source: `src/resources/numbers-v
 
 ### fetchPortingPortIn
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchPortingPortIn(request: NumbersV1PortingPortInApi.FetchPortingPortInRequest, options?: RequestOptions): ApiPromise<NumbersV1PortingPortIn, ApiError>`
 - **Wire**: `GET /v1/Porting/PortIn/{PortInRequestSid}`
 - **Auth**: `accountSidAuthToken`
@@ -67,8 +67,8 @@ Accessor: `client.numbersV1PortingPortInApi` · Source: `src/resources/numbers-v
 
 ### listPortInRequests
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listPortInRequests(request: NumbersV1PortingPortInApi.ListPortInRequestsRequest, options?: RequestOptions): ApiPromise<ListPortInRequestsResponse, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listPortInRequests(request?: NumbersV1PortingPortInApi.ListPortInRequestsRequest, options?: RequestOptions): ApiPromise<ListPortInRequestsResponse, ApiError>`
 - **Wire**: `GET /v1/Porting/PortIn/PortInRequests`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

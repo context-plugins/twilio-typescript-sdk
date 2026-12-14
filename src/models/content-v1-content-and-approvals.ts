@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ContentV1ContentAndApprovals = {
   /**
@@ -38,24 +38,45 @@ export type ContentV1ContentAndApprovals = {
   types?: Record<string, unknown> | null;
   /** The submitted information and approval request status of the Content resource. */
   approvalRequests?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const contentV1ContentAndApprovalsSchema: Schema<ContentV1ContentAndApprovals> =
-  s.object<ContentV1ContentAndApprovals>({
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    friendlyName: s.optionalNullable(s.string()),
-    language: s.optionalNullable(s.string()),
-    variables: s.optionalNullable(s.record(s.string(), s.unknown())),
-    types: s.optionalNullable(s.record(s.string(), s.unknown())),
-    approvalRequests: s.optionalNullable(s.record(s.string(), s.unknown())),
-    _keysMap: {
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      accountSid: "account_sid",
-      friendlyName: "friendly_name",
-      approvalRequests: "approval_requests",
-    },
+const contentV1ContentAndApprovalsProperties: s.Shape<ContentV1ContentAndApprovals> = {
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  friendlyName: s.optionalNullable(s.string()),
+  language: s.optionalNullable(s.string()),
+  variables: s.optionalNullable(s.record(s.string(), s.unknown())),
+  types: s.optionalNullable(s.record(s.string(), s.unknown())),
+  approvalRequests: s.optionalNullable(s.record(s.string(), s.unknown())),
+  _keysMap: {
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    accountSid: "account_sid",
+    friendlyName: "friendly_name",
+    approvalRequests: "approval_requests",
+  },
+};
+
+export const contentV1ContentAndApprovalsInternalSchema: Schema<ContentV1ContentAndApprovals> =
+  s.object<ContentV1ContentAndApprovals>(contentV1ContentAndApprovalsProperties, {
+    additionalProperties: s.json(),
   });
+
+export const contentV1ContentAndApprovalsSchema: Schema<ContentV1ContentAndApprovals> = s.lazySchema(() =>
+  s.object<ContentV1ContentAndApprovals>(
+    {
+      ...contentV1ContentAndApprovalsProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HX[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

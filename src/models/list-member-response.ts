@@ -1,6 +1,7 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
+  apiV2010AccountQueueMemberInternalSchema,
   apiV2010AccountQueueMemberSchema,
   type ApiV2010AccountQueueMember,
 } from "./api-v2010-account-queue-member.js";
@@ -15,9 +16,11 @@ export type ListMemberResponse = {
   start?: number;
   uri?: string;
   queueMembers?: ApiV2010AccountQueueMember[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const listMemberResponseSchema: Schema<ListMemberResponse> = s.object<ListMemberResponse>({
+const listMemberResponseProperties: s.Shape<ListMemberResponse> = {
   end: s.optional(s.int()),
   firstPageUri: s.optional(s.string()),
   nextPageUri: s.optionalNullable(s.string()),
@@ -26,7 +29,7 @@ export const listMemberResponseSchema: Schema<ListMemberResponse> = s.object<Lis
   previousPageUri: s.optionalNullable(s.string()),
   start: s.optional(s.int()),
   uri: s.optional(s.string()),
-  queueMembers: s.optional(s.array(s.lazy(() => apiV2010AccountQueueMemberSchema))),
+  queueMembers: s.optional(s.array(s.lazy(() => apiV2010AccountQueueMemberInternalSchema))),
   _keysMap: {
     firstPageUri: "first_page_uri",
     nextPageUri: "next_page_uri",
@@ -34,4 +37,23 @@ export const listMemberResponseSchema: Schema<ListMemberResponse> = s.object<Lis
     previousPageUri: "previous_page_uri",
     queueMembers: "queue_members",
   },
-});
+};
+
+export const listMemberResponseInternalSchema: Schema<ListMemberResponse> = s.object<ListMemberResponse>(
+  listMemberResponseProperties,
+  { additionalProperties: s.json() },
+);
+
+export const listMemberResponseSchema: Schema<ListMemberResponse> = s.lazySchema(() =>
+  s.object<ListMemberResponse>(
+    {
+      ...listMemberResponseProperties,
+      firstPageUri: s.optional(s.string().check(s.url())),
+      nextPageUri: s.optionalNullable(s.string().check(s.url())),
+      previousPageUri: s.optionalNullable(s.string().check(s.url())),
+      uri: s.optional(s.string().check(s.url())),
+      queueMembers: s.optional(s.array(s.lazy(() => apiV2010AccountQueueMemberSchema))),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

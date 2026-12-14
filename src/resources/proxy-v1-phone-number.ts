@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listPhoneNumberResponse1Schema,
-  type ListPhoneNumberResponse1,
-} from "../models/list-phone-number-response1.js";
+  listPhoneNumberResponseTwilioProxyInternalSchema,
+  type ListPhoneNumberResponseTwilioProxy,
+} from "../models/list-phone-number-response-twilio-proxy.js";
 import {
-  proxyV1ServicePhoneNumberSchema,
+  proxyV1ServicePhoneNumberInternalSchema,
   type ProxyV1ServicePhoneNumber,
 } from "../models/proxy-v1-service-phone-number.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class ProxyV1PhoneNumber {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default10("/v1/Services/{ServiceSid}/PhoneNumbers"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services/{ServiceSid}/PhoneNumbers"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -62,7 +63,7 @@ export class ProxyV1PhoneNumber {
         },
       },
       {
-        success: { kind: "json", schema: proxyV1ServicePhoneNumberSchema },
+        success: { kind: "json", schema: proxyV1ServicePhoneNumberInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -90,7 +91,7 @@ export class ProxyV1PhoneNumber {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default10("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -129,7 +130,7 @@ export class ProxyV1PhoneNumber {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default10("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -140,7 +141,7 @@ export class ProxyV1PhoneNumber {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: proxyV1ServicePhoneNumberSchema },
+        success: { kind: "json", schema: proxyV1ServicePhoneNumberInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -166,11 +167,11 @@ export class ProxyV1PhoneNumber {
   listPhoneNumber2(
     request: ProxyV1PhoneNumber.ListPhoneNumber2Request,
     options?: RequestOptions,
-  ): ApiPromise<ListPhoneNumberResponse1, ApiError> {
+  ): ApiPromise<ListPhoneNumberResponseTwilioProxy, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default10("/v1/Services/{ServiceSid}/PhoneNumbers"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services/{ServiceSid}/PhoneNumbers"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [
@@ -182,7 +183,7 @@ export class ProxyV1PhoneNumber {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listPhoneNumberResponse1Schema },
+        success: { kind: "json", schema: listPhoneNumberResponseTwilioProxyInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -210,7 +211,7 @@ export class ProxyV1PhoneNumber {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default10("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioProxy("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -224,7 +225,7 @@ export class ProxyV1PhoneNumber {
         },
       },
       {
-        success: { kind: "json", schema: proxyV1ServicePhoneNumberSchema },
+        success: { kind: "json", schema: proxyV1ServicePhoneNumberInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -259,6 +260,15 @@ export namespace ProxyV1PhoneNumber {
     isReserved?: boolean;
   };
 
+  export const createPhoneNumber2RequestSchema: Schema<CreatePhoneNumber2Request> = s.lazySchema(() =>
+    s.object<CreatePhoneNumber2Request>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sid: s.optional(s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$"))),
+      phoneNumber: s.optional(s.string()),
+      isReserved: s.optional(s.boolean()),
+    }),
+  );
+
   export type DeletePhoneNumber2Request = {
     /**
      * The SID of the parent [Service](https://www.twilio.com/docs/proxy/api/service) of the
@@ -269,6 +279,13 @@ export namespace ProxyV1PhoneNumber {
     sid: string;
   };
 
+  export const deletePhoneNumber2RequestSchema: Schema<DeletePhoneNumber2Request> = s.lazySchema(() =>
+    s.object<DeletePhoneNumber2Request>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchPhoneNumber4Request = {
     /**
      * The SID of the parent [Service](https://www.twilio.com/docs/proxy/api/service) of the
@@ -278,6 +295,13 @@ export namespace ProxyV1PhoneNumber {
     /** The Twilio-provided string that uniquely identifies the PhoneNumber resource to fetch. */
     sid: string;
   };
+
+  export const fetchPhoneNumber4RequestSchema: Schema<FetchPhoneNumber4Request> = s.lazySchema(() =>
+    s.object<FetchPhoneNumber4Request>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListPhoneNumber2Request = {
     /**
@@ -295,6 +319,15 @@ export namespace ProxyV1PhoneNumber {
     pageToken?: string;
   };
 
+  export const listPhoneNumber2RequestSchema: Schema<ListPhoneNumber2Request> = s.lazySchema(() =>
+    s.object<ListPhoneNumber2Request>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdatePhoneNumberRequest = {
     /**
      * The SID of the parent [Service](https://www.twilio.com/docs/proxy/api/service) of the
@@ -310,4 +343,12 @@ export namespace ProxyV1PhoneNumber {
      */
     isReserved?: boolean;
   };
+
+  export const updatePhoneNumberRequestSchema: Schema<UpdatePhoneNumberRequest> = s.lazySchema(() =>
+    s.object<UpdatePhoneNumberRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+      isReserved: s.optional(s.boolean()),
+    }),
+  );
 }

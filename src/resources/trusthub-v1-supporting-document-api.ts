@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listSupportingDocumentResponse1Schema,
-  type ListSupportingDocumentResponse1,
-} from "../models/list-supporting-document-response1.js";
+  listSupportingDocumentResponseTwilioTrusthubInternalSchema,
+  type ListSupportingDocumentResponseTwilioTrusthub,
+} from "../models/list-supporting-document-response-twilio-trusthub.js";
 import {
-  trusthubV1SupportingDocumentSchema,
+  trusthubV1SupportingDocumentInternalSchema,
   type TrusthubV1SupportingDocument,
 } from "../models/trusthub-v1-supporting-document.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class TrusthubV1SupportingDocumentApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9("/v1/SupportingDocuments"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/SupportingDocuments"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -57,16 +58,12 @@ export class TrusthubV1SupportingDocumentApi {
           value: [
             { name: "FriendlyName", value: request.friendlyName, schema: s.string() },
             { name: "Type", value: request.type, schema: s.string() },
-            {
-              name: "Attributes",
-              value: request.attributes,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Attributes", value: request.attributes, schema: s.optional(s.unknown()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1SupportingDocumentSchema },
+        success: { kind: "json", schema: trusthubV1SupportingDocumentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -94,7 +91,7 @@ export class TrusthubV1SupportingDocumentApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default9("/v1/SupportingDocuments/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/SupportingDocuments/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -130,7 +127,7 @@ export class TrusthubV1SupportingDocumentApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/SupportingDocuments/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/SupportingDocuments/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -138,7 +135,7 @@ export class TrusthubV1SupportingDocumentApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: trusthubV1SupportingDocumentSchema },
+        success: { kind: "json", schema: trusthubV1SupportingDocumentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -160,13 +157,13 @@ export class TrusthubV1SupportingDocumentApi {
    * could not be obtained
    */
   listSupportingDocument2(
-    request: TrusthubV1SupportingDocumentApi.ListSupportingDocument2Request,
+    request: TrusthubV1SupportingDocumentApi.ListSupportingDocument2Request = {},
     options?: RequestOptions,
-  ): ApiPromise<ListSupportingDocumentResponse1, ApiError> {
+  ): ApiPromise<ListSupportingDocumentResponseTwilioTrusthub, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/SupportingDocuments"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/SupportingDocuments"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -178,7 +175,7 @@ export class TrusthubV1SupportingDocumentApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSupportingDocumentResponse1Schema },
+        success: { kind: "json", schema: listSupportingDocumentResponseTwilioTrusthubInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -206,7 +203,7 @@ export class TrusthubV1SupportingDocumentApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9("/v1/SupportingDocuments/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/SupportingDocuments/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -215,16 +212,12 @@ export class TrusthubV1SupportingDocumentApi {
           kind: "formUrlEncoded",
           value: [
             { name: "FriendlyName", value: request.friendlyName, schema: s.optional(s.string()) },
-            {
-              name: "Attributes",
-              value: request.attributes,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Attributes", value: request.attributes, schema: s.optional(s.unknown()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1SupportingDocumentSchema },
+        success: { kind: "json", schema: trusthubV1SupportingDocumentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -242,7 +235,7 @@ export namespace TrusthubV1SupportingDocumentApi {
      * The set of parameters that are the attributes of the Supporting Documents resource which are
      * derived Supporting Document Types.
      */
-    attributes?: Record<string, unknown>;
+    attributes?: unknown;
   };
 
   export type DeleteSupportingDocument2Request = {
@@ -250,10 +243,24 @@ export namespace TrusthubV1SupportingDocumentApi {
     sid: string;
   };
 
+  export const deleteSupportingDocument2RequestSchema: Schema<DeleteSupportingDocument2Request> =
+    s.lazySchema(() =>
+      s.object<DeleteSupportingDocument2Request>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RD[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchSupportingDocument2Request = {
     /** The unique string created by Twilio to identify the Supporting Document resource. */
     sid: string;
   };
+
+  export const fetchSupportingDocument2RequestSchema: Schema<FetchSupportingDocument2Request> = s.lazySchema(
+    () =>
+      s.object<FetchSupportingDocument2Request>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RD[0-9a-fA-F]{32}$")),
+      }),
+  );
 
   export type ListSupportingDocument2Request = {
     /**
@@ -266,6 +273,15 @@ export namespace TrusthubV1SupportingDocumentApi {
     pageToken?: string;
   };
 
+  export const listSupportingDocument2RequestSchema: Schema<ListSupportingDocument2Request> = s.lazySchema(
+    () =>
+      s.object<ListSupportingDocument2Request>({
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+  );
+
   export type UpdateSupportingDocument2Request = {
     /** The unique string created by Twilio to identify the Supporting Document resource. */
     sid: string;
@@ -275,6 +291,15 @@ export namespace TrusthubV1SupportingDocumentApi {
      * The set of parameters that are the attributes of the Supporting Document resource which are
      * derived Supporting Document Types.
      */
-    attributes?: Record<string, unknown>;
+    attributes?: unknown;
   };
+
+  export const updateSupportingDocument2RequestSchema: Schema<UpdateSupportingDocument2Request> =
+    s.lazySchema(() =>
+      s.object<UpdateSupportingDocument2Request>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RD[0-9a-fA-F]{32}$")),
+        friendlyName: s.optional(s.string()),
+        attributes: s.optional(s.unknown()),
+      }),
+    );
 }

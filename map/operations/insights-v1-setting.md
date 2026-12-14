@@ -8,8 +8,8 @@ Accessor: `client.insightsV1Setting` · Source: `src/resources/insights-v1-setti
 
 ### fetchAccountSettings
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `fetchAccountSettings(request: InsightsV1Setting.FetchAccountSettingsRequest, options?: RequestOptions): ApiPromise<InsightsV1AccountSettings, ApiError>`
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `fetchAccountSettings(request?: InsightsV1Setting.FetchAccountSettingsRequest, options?: RequestOptions): ApiPromise<InsightsV1AccountSettings, ApiError>`
 - **Wire**: `GET /v1/Voice/Settings`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -28,8 +28,8 @@ Accessor: `client.insightsV1Setting` · Source: `src/resources/insights-v1-setti
 
 ### updateAccountSettings
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `updateAccountSettings(request: InsightsV1Setting.UpdateAccountSettingsRequest, options?: RequestOptions): ApiPromise<InsightsV1AccountSettings, ApiError>`
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `updateAccountSettings(request?: InsightsV1Setting.UpdateAccountSettingsRequest, options?: RequestOptions): ApiPromise<InsightsV1AccountSettings, ApiError>`
 - **Wire**: `POST /v1/Voice/Settings`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/x-www-form-urlencoded;charset=UTF-8` — every field marked `form`

@@ -5,7 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
 import {
-  flexV1InsightsUserRolesSchema,
+  flexV1InsightsUserRolesInternalSchema,
   type FlexV1InsightsUserRoles,
 } from "../models/flex-v1-insights-user-roles.js";
 import type { Servers } from "../servers.js";
@@ -36,13 +36,13 @@ export class FlexV1InsightsUserRolesApi {
    * could not be obtained
    */
   fetchInsightsUserRoles(
-    request: FlexV1InsightsUserRolesApi.FetchInsightsUserRolesRequest,
+    request: FlexV1InsightsUserRolesApi.FetchInsightsUserRolesRequest = {},
     options?: RequestOptions,
   ): ApiPromise<FlexV1InsightsUserRoles, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/Insights/UserRoles"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Insights/UserRoles"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -50,7 +50,7 @@ export class FlexV1InsightsUserRolesApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1InsightsUserRolesSchema },
+        success: { kind: "json", schema: flexV1InsightsUserRolesInternalSchema },
         errorFactory: ApiError,
       },
       options,

@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listRoomParticipantPublishedTrackResponseSchema,
+  listRoomParticipantPublishedTrackResponseInternalSchema,
   type ListRoomParticipantPublishedTrackResponse,
 } from "../models/list-room-participant-published-track-response.js";
 import {
-  videoV1RoomRoomParticipantRoomParticipantPublishedTrackSchema,
+  videoV1RoomRoomParticipantRoomParticipantPublishedTrackInternalSchema,
   type VideoV1RoomRoomParticipantRoomParticipantPublishedTrack,
 } from "../models/video-v1-room-room-participant-room-participant-published-track.js";
 import type { Servers } from "../servers.js";
@@ -46,7 +47,7 @@ export class VideoV1PublishedTrack {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6(
+        urlTemplate: this.#servers.defaultTwilioVideo(
           "/v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/PublishedTracks/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -60,7 +61,10 @@ export class VideoV1PublishedTrack {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: videoV1RoomRoomParticipantRoomParticipantPublishedTrackSchema },
+        success: {
+          kind: "json",
+          schema: videoV1RoomRoomParticipantRoomParticipantPublishedTrackInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -90,7 +94,7 @@ export class VideoV1PublishedTrack {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6(
+        urlTemplate: this.#servers.defaultTwilioVideo(
           "/v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/PublishedTracks",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -107,7 +111,7 @@ export class VideoV1PublishedTrack {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listRoomParticipantPublishedTrackResponseSchema },
+        success: { kind: "json", schema: listRoomParticipantPublishedTrackResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -139,4 +143,15 @@ export namespace VideoV1PublishedTrack {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listRoomParticipantPublishedTrackRequestSchema: Schema<ListRoomParticipantPublishedTrackRequest> =
+    s.lazySchema(() =>
+      s.object<ListRoomParticipantPublishedTrackRequest>({
+        roomSid: s.string(),
+        participantSid: s.string(),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

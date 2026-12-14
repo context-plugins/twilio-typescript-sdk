@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listSyncStreamResponseSchema,
+  listSyncStreamResponseInternalSchema,
   type ListSyncStreamResponse,
 } from "../models/list-sync-stream-response.js";
 import {
-  syncV1ServiceSyncStreamSchema,
+  syncV1ServiceSyncStreamInternalSchema,
   type SyncV1ServiceSyncStream,
 } from "../models/sync-v1-service-sync-stream.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class SyncV1SyncStream {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Streams"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Streams"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -61,7 +62,7 @@ export class SyncV1SyncStream {
         },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSyncStreamSchema },
+        success: { kind: "json", schema: syncV1ServiceSyncStreamInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -89,7 +90,7 @@ export class SyncV1SyncStream {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Streams/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Streams/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -128,7 +129,7 @@ export class SyncV1SyncStream {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Streams/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Streams/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -139,7 +140,7 @@ export class SyncV1SyncStream {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSyncStreamSchema },
+        success: { kind: "json", schema: syncV1ServiceSyncStreamInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -167,7 +168,7 @@ export class SyncV1SyncStream {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Streams"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Streams"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [
@@ -179,7 +180,7 @@ export class SyncV1SyncStream {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSyncStreamResponseSchema },
+        success: { kind: "json", schema: listSyncStreamResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -207,7 +208,7 @@ export class SyncV1SyncStream {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Streams/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Streams/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -221,7 +222,7 @@ export class SyncV1SyncStream {
         },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSyncStreamSchema },
+        success: { kind: "json", schema: syncV1ServiceSyncStreamInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -284,6 +285,15 @@ export namespace SyncV1SyncStream {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listSyncStreamRequestSchema: Schema<ListSyncStreamRequest> = s.lazySchema(() =>
+    s.object<ListSyncStreamRequest>({
+      serviceSid: s.string(),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(100))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateSyncStreamRequest = {
     /**

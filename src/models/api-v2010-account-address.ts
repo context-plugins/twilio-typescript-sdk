@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ApiV2010AccountAddress = {
   /**
@@ -55,9 +55,11 @@ export type ApiV2010AccountAddress = {
   verified?: boolean | null;
   /** The additional number and street address of the address. */
   streetSecondary?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountAddressSchema: Schema<ApiV2010AccountAddress> = s.object<ApiV2010AccountAddress>({
+const apiV2010AccountAddressProperties: s.Shape<ApiV2010AccountAddress> = {
   accountSid: s.optionalNullable(s.string()),
   city: s.optionalNullable(s.string()),
   customerName: s.optionalNullable(s.string()),
@@ -85,4 +87,22 @@ export const apiV2010AccountAddressSchema: Schema<ApiV2010AccountAddress> = s.ob
     emergencyEnabled: "emergency_enabled",
     streetSecondary: "street_secondary",
   },
-});
+};
+
+export const apiV2010AccountAddressInternalSchema: Schema<ApiV2010AccountAddress> =
+  s.object<ApiV2010AccountAddress>(apiV2010AccountAddressProperties, { additionalProperties: s.json() });
+
+export const apiV2010AccountAddressSchema: Schema<ApiV2010AccountAddress> = s.lazySchema(() =>
+  s.object<ApiV2010AccountAddress>(
+    {
+      ...apiV2010AccountAddressProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

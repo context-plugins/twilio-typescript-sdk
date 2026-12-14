@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type MessagingV1ServiceUsAppToPerson = {
   /**
@@ -52,7 +52,7 @@ export type MessagingV1ServiceUsAppToPerson = {
   /** Indicates whether the campaign was registered externally or not. */
   isExternallyRegistered?: boolean | null;
   /** Rate limit and/or classification set by each carrier, Ex. AT&T or T-Mobile. */
-  rateLimits?: Record<string, unknown> | null;
+  rateLimits?: unknown;
   /**
    * Details around how a consumer opts-in to their campaign, therefore giving consent to receive
    * their messages. If multiple opt-in methods can be used for the same campaign, they must all be
@@ -126,62 +126,91 @@ export type MessagingV1ServiceUsAppToPerson = {
    * Details indicating why a campaign registration failed. These errors can indicate one or more
    * fields that were incorrect or did not meet review requirements.
    */
-  errors?: Record<string, unknown>[] | null;
+  errors?: unknown[] | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const messagingV1ServiceUsAppToPersonSchema: Schema<MessagingV1ServiceUsAppToPerson> =
-  s.object<MessagingV1ServiceUsAppToPerson>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    brandRegistrationSid: s.optionalNullable(s.string()),
-    messagingServiceSid: s.optionalNullable(s.string()),
-    description: s.optionalNullable(s.string()),
-    messageSamples: s.optionalNullable(s.array(s.string())),
-    usAppToPersonUsecase: s.optionalNullable(s.string()),
-    hasEmbeddedLinks: s.optionalNullable(s.boolean()),
-    hasEmbeddedPhone: s.optionalNullable(s.boolean()),
-    subscriberOptIn: s.optionalNullable(s.boolean()),
-    ageGated: s.optionalNullable(s.boolean()),
-    directLending: s.optionalNullable(s.boolean()),
-    campaignStatus: s.optionalNullable(s.string()),
-    campaignId: s.optionalNullable(s.string()),
-    isExternallyRegistered: s.optionalNullable(s.boolean()),
-    rateLimits: s.optionalNullable(s.record(s.string(), s.unknown())),
-    messageFlow: s.optionalNullable(s.string()),
-    optInMessage: s.optionalNullable(s.string()),
-    optOutMessage: s.optionalNullable(s.string()),
-    helpMessage: s.optionalNullable(s.string()),
-    optInKeywords: s.optionalNullable(s.array(s.string())),
-    optOutKeywords: s.optionalNullable(s.array(s.string())),
-    helpKeywords: s.optionalNullable(s.array(s.string())),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    url: s.optionalNullable(s.string()),
-    mock: s.optionalNullable(s.boolean()),
-    errors: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
-    _keysMap: {
-      accountSid: "account_sid",
-      brandRegistrationSid: "brand_registration_sid",
-      messagingServiceSid: "messaging_service_sid",
-      messageSamples: "message_samples",
-      usAppToPersonUsecase: "us_app_to_person_usecase",
-      hasEmbeddedLinks: "has_embedded_links",
-      hasEmbeddedPhone: "has_embedded_phone",
-      subscriberOptIn: "subscriber_opt_in",
-      ageGated: "age_gated",
-      directLending: "direct_lending",
-      campaignStatus: "campaign_status",
-      campaignId: "campaign_id",
-      isExternallyRegistered: "is_externally_registered",
-      rateLimits: "rate_limits",
-      messageFlow: "message_flow",
-      optInMessage: "opt_in_message",
-      optOutMessage: "opt_out_message",
-      helpMessage: "help_message",
-      optInKeywords: "opt_in_keywords",
-      optOutKeywords: "opt_out_keywords",
-      helpKeywords: "help_keywords",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-    },
+const messagingV1ServiceUsAppToPersonProperties: s.Shape<MessagingV1ServiceUsAppToPerson> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  brandRegistrationSid: s.optionalNullable(s.string()),
+  messagingServiceSid: s.optionalNullable(s.string()),
+  description: s.optionalNullable(s.string()),
+  messageSamples: s.optionalNullable(s.array(s.string())),
+  usAppToPersonUsecase: s.optionalNullable(s.string()),
+  hasEmbeddedLinks: s.optionalNullable(s.boolean()),
+  hasEmbeddedPhone: s.optionalNullable(s.boolean()),
+  subscriberOptIn: s.optionalNullable(s.boolean()),
+  ageGated: s.optionalNullable(s.boolean()),
+  directLending: s.optionalNullable(s.boolean()),
+  campaignStatus: s.optionalNullable(s.string()),
+  campaignId: s.optionalNullable(s.string()),
+  isExternallyRegistered: s.optionalNullable(s.boolean()),
+  rateLimits: s.optional(s.unknown()),
+  messageFlow: s.optionalNullable(s.string()),
+  optInMessage: s.optionalNullable(s.string()),
+  optOutMessage: s.optionalNullable(s.string()),
+  helpMessage: s.optionalNullable(s.string()),
+  optInKeywords: s.optionalNullable(s.array(s.string())),
+  optOutKeywords: s.optionalNullable(s.array(s.string())),
+  helpKeywords: s.optionalNullable(s.array(s.string())),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  url: s.optionalNullable(s.string()),
+  mock: s.optionalNullable(s.boolean()),
+  errors: s.optionalNullable(s.array(s.unknown())),
+  _keysMap: {
+    accountSid: "account_sid",
+    brandRegistrationSid: "brand_registration_sid",
+    messagingServiceSid: "messaging_service_sid",
+    messageSamples: "message_samples",
+    usAppToPersonUsecase: "us_app_to_person_usecase",
+    hasEmbeddedLinks: "has_embedded_links",
+    hasEmbeddedPhone: "has_embedded_phone",
+    subscriberOptIn: "subscriber_opt_in",
+    ageGated: "age_gated",
+    directLending: "direct_lending",
+    campaignStatus: "campaign_status",
+    campaignId: "campaign_id",
+    isExternallyRegistered: "is_externally_registered",
+    rateLimits: "rate_limits",
+    messageFlow: "message_flow",
+    optInMessage: "opt_in_message",
+    optOutMessage: "opt_out_message",
+    helpMessage: "help_message",
+    optInKeywords: "opt_in_keywords",
+    optOutKeywords: "opt_out_keywords",
+    helpKeywords: "help_keywords",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+  },
+};
+
+export const messagingV1ServiceUsAppToPersonInternalSchema: Schema<MessagingV1ServiceUsAppToPerson> =
+  s.object<MessagingV1ServiceUsAppToPerson>(messagingV1ServiceUsAppToPersonProperties, {
+    additionalProperties: s.json(),
   });
+
+export const messagingV1ServiceUsAppToPersonSchema: Schema<MessagingV1ServiceUsAppToPerson> = s.lazySchema(
+  () =>
+    s.object<MessagingV1ServiceUsAppToPerson>(
+      {
+        ...messagingV1ServiceUsAppToPersonProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QE[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        brandRegistrationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BN[0-9a-fA-F]{32}$")),
+        ),
+        messagingServiceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+);

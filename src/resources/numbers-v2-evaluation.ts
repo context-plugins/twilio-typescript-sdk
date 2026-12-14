@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listEvaluationResponseSchema,
+  listEvaluationResponseInternalSchema,
   type ListEvaluationResponse,
 } from "../models/list-evaluation-response.js";
 import {
-  numbersV2RegulatoryComplianceBundleEvaluationSchema,
+  numbersV2RegulatoryComplianceBundleEvaluationInternalSchema,
   type NumbersV2RegulatoryComplianceBundleEvaluation,
 } from "../models/numbers-v2-regulatory-compliance-bundle-evaluation.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,9 @@ export class NumbersV2Evaluation {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations"),
+        urlTemplate: this.#servers.defaultTwilioNumbers(
+          "/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "BundleSid", value: request.bundleSid, schema: s.string() }],
         query: [],
@@ -55,7 +58,7 @@ export class NumbersV2Evaluation {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleEvaluationSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleEvaluationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -83,7 +86,9 @@ export class NumbersV2Evaluation {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers(
+          "/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "BundleSid", value: request.bundleSid, schema: s.string() },
@@ -94,7 +99,7 @@ export class NumbersV2Evaluation {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleEvaluationSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleEvaluationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -122,7 +127,9 @@ export class NumbersV2Evaluation {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations"),
+        urlTemplate: this.#servers.defaultTwilioNumbers(
+          "/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "BundleSid", value: request.bundleSid, schema: s.string() }],
         query: [
@@ -134,7 +141,7 @@ export class NumbersV2Evaluation {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listEvaluationResponseSchema },
+        success: { kind: "json", schema: listEvaluationResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -148,12 +155,25 @@ export namespace NumbersV2Evaluation {
     bundleSid: string;
   };
 
+  export const createEvaluationRequestSchema: Schema<CreateEvaluationRequest> = s.lazySchema(() =>
+    s.object<CreateEvaluationRequest>({
+      bundleSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchEvaluationRequest = {
     /** The unique string that we created to identify the Bundle resource. */
     bundleSid: string;
     /** The unique string that identifies the Evaluation resource. */
     sid: string;
   };
+
+  export const fetchEvaluationRequestSchema: Schema<FetchEvaluationRequest> = s.lazySchema(() =>
+    s.object<FetchEvaluationRequest>({
+      bundleSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^EL[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListEvaluationRequest = {
     /** The unique string that identifies the Bundle resource. */
@@ -167,4 +187,13 @@ export namespace NumbersV2Evaluation {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listEvaluationRequestSchema: Schema<ListEvaluationRequest> = s.lazySchema(() =>
+    s.object<ListEvaluationRequest>({
+      bundleSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

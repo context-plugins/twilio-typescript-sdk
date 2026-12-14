@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   recordingAddOnResultEnumStatusSchema,
   type RecordingAddOnResultEnumStatus,
@@ -41,10 +41,12 @@ export type ApiV2010AccountRecordingRecordingAddOnResult = {
   referenceSid?: string | null;
   /** A list of related resources identified by their relative URIs. */
   subresourceUris?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountRecordingRecordingAddOnResultSchema: Schema<ApiV2010AccountRecordingRecordingAddOnResult> =
-  s.object<ApiV2010AccountRecordingRecordingAddOnResult>({
+const apiV2010AccountRecordingRecordingAddOnResultProperties: s.Shape<ApiV2010AccountRecordingRecordingAddOnResult> =
+  {
     sid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
     status: s.optional(s.lazy(() => recordingAddOnResultEnumStatusSchema)),
@@ -65,4 +67,35 @@ export const apiV2010AccountRecordingRecordingAddOnResultSchema: Schema<ApiV2010
       referenceSid: "reference_sid",
       subresourceUris: "subresource_uris",
     },
-  });
+  };
+
+export const apiV2010AccountRecordingRecordingAddOnResultInternalSchema: Schema<ApiV2010AccountRecordingRecordingAddOnResult> =
+  s.object<ApiV2010AccountRecordingRecordingAddOnResult>(
+    apiV2010AccountRecordingRecordingAddOnResultProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const apiV2010AccountRecordingRecordingAddOnResultSchema: Schema<ApiV2010AccountRecordingRecordingAddOnResult> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountRecordingRecordingAddOnResult>(
+      {
+        ...apiV2010AccountRecordingRecordingAddOnResultProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XR[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        addOnSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XB[0-9a-fA-F]{32}$")),
+        ),
+        addOnConfigurationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+        ),
+        referenceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

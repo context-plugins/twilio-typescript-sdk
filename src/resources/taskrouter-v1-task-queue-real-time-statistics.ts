@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  taskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatisticsSchema,
+  taskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatisticsInternalSchema,
   type TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics,
 } from "../models/taskrouter-v1-workspace-task-queue-task-queue-real-time-statistics.js";
 import type { Servers } from "../servers.js";
@@ -28,7 +29,7 @@ export class TaskrouterV1TaskQueueRealTimeStatistics {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8(
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
           "/v1/Workspaces/{WorkspaceSid}/TaskQueues/{TaskQueueSid}/RealTimeStatistics",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -41,7 +42,10 @@ export class TaskrouterV1TaskQueueRealTimeStatistics {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatisticsSchema },
+        success: {
+          kind: "json",
+          schema: taskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatisticsInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -61,4 +65,13 @@ export namespace TaskrouterV1TaskQueueRealTimeStatistics {
      */
     taskChannel?: string;
   };
+
+  export const fetchTaskQueueRealTimeStatisticsRequestSchema: Schema<FetchTaskQueueRealTimeStatisticsRequest> =
+    s.lazySchema(() =>
+      s.object<FetchTaskQueueRealTimeStatisticsRequest>({
+        workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        taskQueueSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WQ[0-9a-fA-F]{32}$")),
+        taskChannel: s.optional(s.string()),
+      }),
+    );
 }

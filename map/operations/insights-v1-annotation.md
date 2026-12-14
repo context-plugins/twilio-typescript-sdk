@@ -8,7 +8,7 @@ Accessor: `client.insightsV1Annotation` · Source: `src/resources/insights-v1-an
 
 ### fetchAnnotation
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchAnnotation(request: InsightsV1Annotation.FetchAnnotationRequest, options?: RequestOptions): ApiPromise<InsightsV1CallAnnotation, ApiError>`
 - **Wire**: `GET /v1/Voice/{CallSid}/Annotation`
 - **Auth**: `accountSidAuthToken`
@@ -28,7 +28,7 @@ Accessor: `client.insightsV1Annotation` · Source: `src/resources/insights-v1-an
 
 ### updateAnnotation
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateAnnotation(request: InsightsV1Annotation.UpdateAnnotationRequest, options?: RequestOptions): ApiPromise<InsightsV1CallAnnotation, ApiError>`
 - **Wire**: `POST /v1/Voice/{CallSid}/Annotation`
 - **Auth**: `accountSidAuthToken`

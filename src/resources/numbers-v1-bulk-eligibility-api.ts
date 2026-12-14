@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  numbersV1BulkEligibilitySchema,
+  numbersV1BulkEligibilityInternalSchema,
   type NumbersV1BulkEligibility,
 } from "../models/numbers-v1-bulk-eligibility.js";
 import type { Servers } from "../servers.js";
@@ -37,13 +38,13 @@ export class NumbersV1BulkEligibilityApi {
    * could not be obtained
    */
   createBulkEligibility(
-    request: NumbersV1BulkEligibilityApi.CreateBulkEligibilityRequest,
+    request: NumbersV1BulkEligibilityApi.CreateBulkEligibilityRequest = {},
     options?: RequestOptions,
   ): ApiPromise<NumbersV1BulkEligibility, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v1/HostedNumber/Eligibility/Bulk"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v1/HostedNumber/Eligibility/Bulk"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -51,7 +52,7 @@ export class NumbersV1BulkEligibilityApi {
         body: { kind: "json", value: request.body, schema: s.optional(s.record(s.string(), s.unknown())) },
       },
       {
-        success: { kind: "json", schema: numbersV1BulkEligibilitySchema },
+        success: { kind: "json", schema: numbersV1BulkEligibilityInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -79,7 +80,7 @@ export class NumbersV1BulkEligibilityApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v1/HostedNumber/Eligibility/Bulk/{RequestId}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v1/HostedNumber/Eligibility/Bulk/{RequestId}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "RequestId", value: request.requestId, schema: s.string() }],
         query: [],
@@ -87,7 +88,7 @@ export class NumbersV1BulkEligibilityApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: numbersV1BulkEligibilitySchema },
+        success: { kind: "json", schema: numbersV1BulkEligibilityInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -104,4 +105,10 @@ export namespace NumbersV1BulkEligibilityApi {
     /** The SID of the bulk eligibility check that you want to know about. */
     requestId: string;
   };
+
+  export const fetchBulkEligibilityRequestSchema: Schema<FetchBulkEligibilityRequest> = s.lazySchema(() =>
+    s.object<FetchBulkEligibilityRequest>({
+      requestId: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^EC[0-9a-fA-F]{32}$")),
+    }),
+  );
 }

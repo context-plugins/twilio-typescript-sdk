@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listAvailablePhoneNumberVoipResponseSchema,
+  listAvailablePhoneNumberVoipResponseInternalSchema,
   type ListAvailablePhoneNumberVoipResponse,
 } from "../models/list-available-phone-number-voip-response.js";
 import type { Servers } from "../servers.js";
@@ -86,7 +87,7 @@ export class Api20100401Voip {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listAvailablePhoneNumberVoipResponseSchema },
+        success: { kind: "json", schema: listAvailablePhoneNumberVoipResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -207,4 +208,33 @@ export namespace Api20100401Voip {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listAvailablePhoneNumberVoipRequestSchema: Schema<ListAvailablePhoneNumberVoipRequest> =
+    s.lazySchema(() =>
+      s.object<ListAvailablePhoneNumberVoipRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        countryCode: s.string(),
+        areaCode: s.optional(s.int()),
+        contains: s.optional(s.string()),
+        smsEnabled: s.optional(s.boolean()),
+        mmsEnabled: s.optional(s.boolean()),
+        voiceEnabled: s.optional(s.boolean()),
+        excludeAllAddressRequired: s.optional(s.boolean()),
+        excludeLocalAddressRequired: s.optional(s.boolean()),
+        excludeForeignAddressRequired: s.optional(s.boolean()),
+        beta: s.optional(s.boolean()),
+        nearNumber: s.optional(s.string()),
+        nearLatLong: s.optional(s.string()),
+        distance: s.optional(s.int()),
+        inPostalCode: s.optional(s.string()),
+        inRegion: s.optional(s.string()),
+        inRateCenter: s.optional(s.string()),
+        inLata: s.optional(s.string()),
+        inLocality: s.optional(s.string()),
+        faxEnabled: s.optional(s.boolean()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

@@ -4,11 +4,15 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
-import { insightsV1ConferenceSchema, type InsightsV1Conference } from "../models/insights-v1-conference.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listConferenceResponse1Schema,
-  type ListConferenceResponse1,
-} from "../models/list-conference-response1.js";
+  insightsV1ConferenceInternalSchema,
+  type InsightsV1Conference,
+} from "../models/insights-v1-conference.js";
+import {
+  listConferenceResponseTwilioInsightsInternalSchema,
+  type ListConferenceResponseTwilioInsights,
+} from "../models/list-conference-response-twilio-insights.js";
 import type { Servers } from "../servers.js";
 
 export class InsightsV1ConferenceApi {
@@ -43,7 +47,7 @@ export class InsightsV1ConferenceApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v1/Conferences/{ConferenceSid}"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v1/Conferences/{ConferenceSid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ConferenceSid", value: request.conferenceSid, schema: s.string() }],
         query: [],
@@ -51,7 +55,7 @@ export class InsightsV1ConferenceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: insightsV1ConferenceSchema },
+        success: { kind: "json", schema: insightsV1ConferenceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -73,13 +77,13 @@ export class InsightsV1ConferenceApi {
    * could not be obtained
    */
   listConference2(
-    request: InsightsV1ConferenceApi.ListConference2Request,
+    request: InsightsV1ConferenceApi.ListConference2Request = {},
     options?: RequestOptions,
-  ): ApiPromise<ListConferenceResponse1, ApiError> {
+  ): ApiPromise<ListConferenceResponseTwilioInsights, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v1/Conferences"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v1/Conferences"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -101,7 +105,7 @@ export class InsightsV1ConferenceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listConferenceResponse1Schema },
+        success: { kind: "json", schema: listConferenceResponseTwilioInsightsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -114,6 +118,12 @@ export namespace InsightsV1ConferenceApi {
     /** The unique SID identifier of the Conference. */
     conferenceSid: string;
   };
+
+  export const fetchConference2RequestSchema: Schema<FetchConference2Request> = s.lazySchema(() =>
+    s.object<FetchConference2Request>({
+      conferenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListConference2Request = {
     /** The SID of the conference. */
@@ -147,4 +157,24 @@ export namespace InsightsV1ConferenceApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listConference2RequestSchema: Schema<ListConference2Request> = s.lazySchema(() =>
+    s.object<ListConference2Request>({
+      conferenceSid: s.optional(s.string()),
+      friendlyName: s.optional(s.string()),
+      status: s.optional(s.string()),
+      createdAfter: s.optional(s.string()),
+      createdBefore: s.optional(s.string()),
+      mixerRegion: s.optional(s.string()),
+      tags: s.optional(s.string()),
+      subaccount: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      detectedIssues: s.optional(s.string()),
+      endReason: s.optional(s.string()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

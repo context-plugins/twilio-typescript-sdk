@@ -8,7 +8,7 @@ Accessor: `client.conversationsV1CredentialApi` · Source: `src/resources/conver
 
 ### createCredential
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createCredential(request: ConversationsV1CredentialApi.CreateCredentialRequest, options?: RequestOptions): ApiPromise<ConversationsV1Credential, ApiError>`
 - **Wire**: `POST /v1/Credentials`
 - **Auth**: `accountSidAuthToken`
@@ -36,7 +36,7 @@ Accessor: `client.conversationsV1CredentialApi` · Source: `src/resources/conver
 
 ### deleteCredential
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteCredential(request: ConversationsV1CredentialApi.DeleteCredentialRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Credentials/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -53,7 +53,7 @@ Accessor: `client.conversationsV1CredentialApi` · Source: `src/resources/conver
 
 ### fetchCredential
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchCredential(request: ConversationsV1CredentialApi.FetchCredentialRequest, options?: RequestOptions): ApiPromise<ConversationsV1Credential, ApiError>`
 - **Wire**: `GET /v1/Credentials/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -73,8 +73,8 @@ Accessor: `client.conversationsV1CredentialApi` · Source: `src/resources/conver
 
 ### listCredential
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listCredential(request: ConversationsV1CredentialApi.ListCredentialRequest, options?: RequestOptions): ApiPromise<ListCredentialResponse, ApiError>`
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listCredential(request?: ConversationsV1CredentialApi.ListCredentialRequest, options?: RequestOptions): ApiPromise<ListCredentialResponse, ApiError>`
 - **Wire**: `GET /v1/Credentials`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -95,7 +95,7 @@ Accessor: `client.conversationsV1CredentialApi` · Source: `src/resources/conver
 
 ### updateCredential
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateCredential(request: ConversationsV1CredentialApi.UpdateCredentialRequest, options?: RequestOptions): ApiPromise<ConversationsV1Credential, ApiError>`
 - **Wire**: `POST /v1/Credentials/{Sid}`
 - **Auth**: `accountSidAuthToken`

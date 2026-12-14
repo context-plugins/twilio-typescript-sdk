@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   brandRegistrationsEnumBrandFeedbackSchema,
   type BrandRegistrationsEnumBrandFeedback,
@@ -54,7 +54,7 @@ export type MessagingV1BrandRegistrations = {
    */
   failureReason?: string | null;
   /** A list of errors that occurred during the brand registration process. */
-  errors?: Record<string, unknown>[] | null;
+  errors?: unknown[] | null;
   /** The absolute URL of the Brand Registration resource. */
   url?: string | null;
   /**
@@ -83,46 +83,74 @@ export type MessagingV1BrandRegistrations = {
    */
   mock?: boolean | null;
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const messagingV1BrandRegistrationsSchema: Schema<MessagingV1BrandRegistrations> =
-  s.object<MessagingV1BrandRegistrations>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    customerProfileBundleSid: s.optionalNullable(s.string()),
-    a2PProfileBundleSid: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    brandType: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => brandRegistrationsEnumStatusSchema)),
-    tcrId: s.optionalNullable(s.string()),
-    failureReason: s.optionalNullable(s.string()),
-    errors: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
-    url: s.optionalNullable(s.string()),
-    brandScore: s.optionalNullable(s.int()),
-    brandFeedback: s.optionalNullable(s.array(s.lazy(() => brandRegistrationsEnumBrandFeedbackSchema))),
-    identityStatus: s.optional(s.lazy(() => brandRegistrationsEnumIdentityStatusSchema)),
-    russell3000: s.optionalNullable(s.boolean()),
-    governmentEntity: s.optionalNullable(s.boolean()),
-    taxExemptStatus: s.optionalNullable(s.string()),
-    skipAutomaticSecVet: s.optionalNullable(s.boolean()),
-    mock: s.optionalNullable(s.boolean()),
-    links: s.optionalNullable(s.record(s.string(), s.unknown())),
-    _keysMap: {
-      accountSid: "account_sid",
-      customerProfileBundleSid: "customer_profile_bundle_sid",
-      a2PProfileBundleSid: "a2p_profile_bundle_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      brandType: "brand_type",
-      tcrId: "tcr_id",
-      failureReason: "failure_reason",
-      brandScore: "brand_score",
-      brandFeedback: "brand_feedback",
-      identityStatus: "identity_status",
-      russell3000: "russell_3000",
-      governmentEntity: "government_entity",
-      taxExemptStatus: "tax_exempt_status",
-      skipAutomaticSecVet: "skip_automatic_sec_vet",
-    },
+const messagingV1BrandRegistrationsProperties: s.Shape<MessagingV1BrandRegistrations> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  customerProfileBundleSid: s.optionalNullable(s.string()),
+  a2PProfileBundleSid: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  brandType: s.optionalNullable(s.string()),
+  status: s.optional(s.lazy(() => brandRegistrationsEnumStatusSchema)),
+  tcrId: s.optionalNullable(s.string()),
+  failureReason: s.optionalNullable(s.string()),
+  errors: s.optionalNullable(s.array(s.unknown())),
+  url: s.optionalNullable(s.string()),
+  brandScore: s.optionalNullable(s.int()),
+  brandFeedback: s.optionalNullable(s.array(s.lazy(() => brandRegistrationsEnumBrandFeedbackSchema))),
+  identityStatus: s.optional(s.lazy(() => brandRegistrationsEnumIdentityStatusSchema)),
+  russell3000: s.optionalNullable(s.boolean()),
+  governmentEntity: s.optionalNullable(s.boolean()),
+  taxExemptStatus: s.optionalNullable(s.string()),
+  skipAutomaticSecVet: s.optionalNullable(s.boolean()),
+  mock: s.optionalNullable(s.boolean()),
+  links: s.optionalNullable(s.record(s.string(), s.unknown())),
+  _keysMap: {
+    accountSid: "account_sid",
+    customerProfileBundleSid: "customer_profile_bundle_sid",
+    a2PProfileBundleSid: "a2p_profile_bundle_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    brandType: "brand_type",
+    tcrId: "tcr_id",
+    failureReason: "failure_reason",
+    brandScore: "brand_score",
+    brandFeedback: "brand_feedback",
+    identityStatus: "identity_status",
+    russell3000: "russell_3000",
+    governmentEntity: "government_entity",
+    taxExemptStatus: "tax_exempt_status",
+    skipAutomaticSecVet: "skip_automatic_sec_vet",
+  },
+};
+
+export const messagingV1BrandRegistrationsInternalSchema: Schema<MessagingV1BrandRegistrations> =
+  s.object<MessagingV1BrandRegistrations>(messagingV1BrandRegistrationsProperties, {
+    additionalProperties: s.json(),
   });
+
+export const messagingV1BrandRegistrationsSchema: Schema<MessagingV1BrandRegistrations> = s.lazySchema(() =>
+  s.object<MessagingV1BrandRegistrations>(
+    {
+      ...messagingV1BrandRegistrationsProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BN[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      customerProfileBundleSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      ),
+      a2PProfileBundleSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

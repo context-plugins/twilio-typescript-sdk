@@ -6,7 +6,7 @@ import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
-  flexV1PluginVersionArchiveSchema,
+  flexV1PluginVersionArchiveInternalSchema,
   type FlexV1PluginVersionArchive,
 } from "../models/flex-v1-plugin-version-archive.js";
 import type { Servers } from "../servers.js";
@@ -29,7 +29,9 @@ export class FlexV1PluginVersionArchiveApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Plugins/{PluginSid}/Versions/{Sid}/Archive"),
+        urlTemplate: this.#servers.defaultTwilioFlex(
+          "/v1/PluginService/Plugins/{PluginSid}/Versions/{Sid}/Archive",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "PluginSid", value: request.pluginSid, schema: s.string() },
@@ -43,7 +45,7 @@ export class FlexV1PluginVersionArchiveApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1PluginVersionArchiveSchema },
+        success: { kind: "json", schema: flexV1PluginVersionArchiveInternalSchema },
         errorFactory: ApiError,
       },
       options,

@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountMessageMessageFeedbackSchema,
+  apiV2010AccountMessageMessageFeedbackInternalSchema,
   type ApiV2010AccountMessageMessageFeedback,
 } from "../models/api-v2010-account-message-message-feedback.js";
 import {
@@ -71,7 +72,7 @@ export class Api20100401Feedback {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountMessageMessageFeedbackSchema },
+        success: { kind: "json", schema: apiV2010AccountMessageMessageFeedbackInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -96,4 +97,12 @@ export namespace Api20100401Feedback {
      */
     outcome?: MessageFeedbackEnumOutcome;
   };
+
+  export const createMessageFeedbackRequestSchema: Schema<CreateMessageFeedbackRequest> = s.lazySchema(() =>
+    s.object<CreateMessageFeedbackRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      messageSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^(SM|MM)[0-9a-fA-F]{32}$")),
+      outcome: s.optional(s.lazy(() => messageFeedbackEnumOutcomeSchema)),
+    }),
+  );
 }

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   callSummaryCrelayInterruptionsSchema,
   type CallSummaryCrelayInterruptions,
@@ -33,28 +33,33 @@ export type CallSummaryAgentSessionSummary = {
   turns?: number;
   interruptions?: CallSummaryCrelayInterruptions;
   sessionState?: CallSummaryCrelaySessionState;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const callSummaryAgentSessionSummarySchema: Schema<CallSummaryAgentSessionSummary> =
-  s.object<CallSummaryAgentSessionSummary>({
-    sessionId: s.optional(s.string()),
-    ttsLatencyMs: s.optional(s.lazy(() => callSummaryCrelayRateStatsSchema)),
-    sttLatencyMs: s.optional(s.lazy(() => callSummaryCrelayRateStatsSchema)),
-    networkLatencyMs: s.optional(s.lazy(() => callSummaryCrelayRateStatsSchema)),
-    timeToFirstAudioMs: s.optional(s.lazy(() => callSummaryCrelayRateStatsSchema)),
-    applicationLatencyMs: s.optional(s.lazy(() => callSummaryCrelayRateStatsSchema)),
-    tokens: s.optional(s.lazy(() => callSummaryCrelayTokenStatsSchema)),
-    words: s.optional(s.lazy(() => callSummaryCrelayWordStatsSchema)),
-    turns: s.optional(s.int()),
-    interruptions: s.optional(s.lazy(() => callSummaryCrelayInterruptionsSchema)),
-    sessionState: s.optional(s.lazy(() => callSummaryCrelaySessionStateSchema)),
-    _keysMap: {
-      sessionId: "session_id",
-      ttsLatencyMs: "tts_latency_ms",
-      sttLatencyMs: "stt_latency_ms",
-      networkLatencyMs: "network_latency_ms",
-      timeToFirstAudioMs: "time_to_first_audio_ms",
-      applicationLatencyMs: "application_latency_ms",
-      sessionState: "session_state",
+  s.object<CallSummaryAgentSessionSummary>(
+    {
+      sessionId: s.optional(s.string()),
+      ttsLatencyMs: s.optional(s.lazy(() => callSummaryCrelayRateStatsSchema)),
+      sttLatencyMs: s.optional(s.lazy(() => callSummaryCrelayRateStatsSchema)),
+      networkLatencyMs: s.optional(s.lazy(() => callSummaryCrelayRateStatsSchema)),
+      timeToFirstAudioMs: s.optional(s.lazy(() => callSummaryCrelayRateStatsSchema)),
+      applicationLatencyMs: s.optional(s.lazy(() => callSummaryCrelayRateStatsSchema)),
+      tokens: s.optional(s.lazy(() => callSummaryCrelayTokenStatsSchema)),
+      words: s.optional(s.lazy(() => callSummaryCrelayWordStatsSchema)),
+      turns: s.optional(s.int()),
+      interruptions: s.optional(s.lazy(() => callSummaryCrelayInterruptionsSchema)),
+      sessionState: s.optional(s.lazy(() => callSummaryCrelaySessionStateSchema)),
+      _keysMap: {
+        sessionId: "session_id",
+        ttsLatencyMs: "tts_latency_ms",
+        sttLatencyMs: "stt_latency_ms",
+        networkLatencyMs: "network_latency_ms",
+        timeToFirstAudioMs: "time_to_first_audio_ms",
+        applicationLatencyMs: "application_latency_ms",
+        sessionState: "session_state",
+      },
     },
-  });
+    { additionalProperties: s.json() },
+  );

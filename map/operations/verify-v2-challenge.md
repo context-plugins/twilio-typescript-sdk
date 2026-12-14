@@ -8,7 +8,7 @@ Accessor: `client.verifyV2Challenge` · Source: `src/resources/verify-v2-challen
 
 ### createChallenge
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createChallenge(request: VerifyV2Challenge.CreateChallengeRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceEntityChallenge, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/Entities/{Identity}/Challenges`
 - **Auth**: `accountSidAuthToken`
@@ -26,8 +26,8 @@ Accessor: `client.verifyV2Challenge` · Source: `src/resources/verify-v2-challen
 | `factorSid` | `form` | `FactorSid` | `string` | yes |
 | `expirationDate` | `form` | `ExpirationDate` | `Date` (date-time) | no |
 | `detailsMessage` | `form` | `Details.Message` | `string` | no |
-| `detailsFields` | `form` | `Details.Fields` | `Record<string, unknown>[]` | no |
-| `hiddenDetails` | `form` | `HiddenDetails` | `Record<string, unknown>` | no |
+| `detailsFields` | `form` | `Details.Fields` | `unknown[]` | no |
+| `hiddenDetails` | `form` | `HiddenDetails` | `unknown` | no |
 | `authPayload` | `form` | `AuthPayload` | `string` | no |
 
 | Type | Schema value | Source |
@@ -36,7 +36,7 @@ Accessor: `client.verifyV2Challenge` · Source: `src/resources/verify-v2-challen
 
 ### fetchChallenge
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchChallenge(request: VerifyV2Challenge.FetchChallengeRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceEntityChallenge, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -58,7 +58,7 @@ Accessor: `client.verifyV2Challenge` · Source: `src/resources/verify-v2-challen
 
 ### listChallenge
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listChallenge(request: VerifyV2Challenge.ListChallengeRequest, options?: RequestOptions): ApiPromise<ListChallengeResponse, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/Entities/{Identity}/Challenges`
 - **Auth**: `accountSidAuthToken`
@@ -87,7 +87,7 @@ Accessor: `client.verifyV2Challenge` · Source: `src/resources/verify-v2-challen
 
 ### updateChallenge
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateChallenge(request: VerifyV2Challenge.UpdateChallengeRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceEntityChallenge, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -104,7 +104,7 @@ Accessor: `client.verifyV2Challenge` · Source: `src/resources/verify-v2-challen
 | `identity` | `path` | `Identity` | `string` | yes |
 | `sid` | `path` | `Sid` | `string` | yes |
 | `authPayload` | `form` | `AuthPayload` | `string` | no |
-| `metadata` | `form` | `Metadata` | `Record<string, unknown>` | no |
+| `metadata` | `form` | `Metadata` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |

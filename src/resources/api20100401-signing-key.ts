@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountSigningKeySchema,
+  apiV2010AccountSigningKeyInternalSchema,
   type ApiV2010AccountSigningKey,
 } from "../models/api-v2010-account-signing-key.js";
 import {
-  listSigningKeyResponseSchema,
+  listSigningKeyResponseInternalSchema,
   type ListSigningKeyResponse,
 } from "../models/list-signing-key-response.js";
 import type { Servers } from "../servers.js";
@@ -69,7 +70,7 @@ export class Api20100401SigningKey {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSigningKeySchema },
+        success: { kind: "json", schema: apiV2010AccountSigningKeyInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -106,7 +107,7 @@ export class Api20100401SigningKey {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSigningKeyResponseSchema },
+        success: { kind: "json", schema: listSigningKeyResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -134,7 +135,7 @@ export class Api20100401SigningKey {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSigningKeySchema },
+        success: { kind: "json", schema: apiV2010AccountSigningKeyInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -148,10 +149,24 @@ export namespace Api20100401SigningKey {
     sid: string;
   };
 
+  export const deleteSigningKeyRequestSchema: Schema<DeleteSigningKeyRequest> = s.lazySchema(() =>
+    s.object<DeleteSigningKeyRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SK[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchSigningKeyRequest = {
     accountSid: string;
     sid: string;
   };
+
+  export const fetchSigningKeyRequestSchema: Schema<FetchSigningKeyRequest> = s.lazySchema(() =>
+    s.object<FetchSigningKeyRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SK[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListSigningKeyRequest = {
     accountSid: string;
@@ -165,9 +180,26 @@ export namespace Api20100401SigningKey {
     pageToken?: string;
   };
 
+  export const listSigningKeyRequestSchema: Schema<ListSigningKeyRequest> = s.lazySchema(() =>
+    s.object<ListSigningKeyRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateSigningKeyRequest = {
     accountSid: string;
     sid: string;
     friendlyName?: string;
   };
+
+  export const updateSigningKeyRequestSchema: Schema<UpdateSigningKeyRequest> = s.lazySchema(() =>
+    s.object<UpdateSigningKeyRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SK[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+    }),
+  );
 }

@@ -43,7 +43,7 @@ export class NumbersV1PortingWebhookConfigurationDeleteApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default5("/v1/Porting/Configuration/Webhook/{WebhookType}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v1/Porting/Configuration/Webhook/{WebhookType}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           {

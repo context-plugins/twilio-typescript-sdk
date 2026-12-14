@@ -8,15 +8,15 @@ Accessor: `client.messagingV3TypingIndicator` · Source: `src/resources/messagin
 
 ### createV3TypingIndicator
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createV3TypingIndicator(request: MessagingV3TypingIndicator.CreateV3TypingIndicatorRequest, options?: RequestOptions): ApiPromise<V2IndicatorsTypingJsonResponse, MessagingV3TypingIndicator.CreateV3TypingIndicatorError>`
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createV3TypingIndicator(request: MessagingV3TypingIndicator.CreateV3TypingIndicatorRequest, options?: RequestOptions): ApiPromise<V3IndicatorsTypingJsonResponse, MessagingV3TypingIndicator.CreateV3TypingIndicatorError>`
 - **Wire**: `POST /v3/Indicators/Typing.json`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `V2IndicatorsTypingJsonResponse`
+- **Returns**: `V3IndicatorsTypingJsonResponse`
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `MessagingV3TypingIndicator.CreateV3TypingIndicatorError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [400] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error12"` [401] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error13"` [403] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"v3IndicatorsTypingJson400ErrorCreateV3TypingIndicator"` [400] `V3IndicatorsTypingJson400ErrorCreateV3TypingIndicator` · `"v3IndicatorsTypingJson401ErrorCreateV3TypingIndicator"` [401] `V3IndicatorsTypingJson401ErrorCreateV3TypingIndicator` · `"v3IndicatorsTypingJson403ErrorCreateV3TypingIndicator"` [403] `V3IndicatorsTypingJson403ErrorCreateV3TypingIndicator` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `MessagingV3TypingIndicator.CreateV3TypingIndicatorRequest` (1):
 
@@ -27,6 +27,8 @@ Accessor: `client.messagingV3TypingIndicator` · Source: `src/resources/messagin
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `TypingIndicatorRequest` | `typingIndicatorRequestSchema` | `src/models/unions/typing-indicator-request.ts` |
-| `V2IndicatorsTypingJsonResponse` | `v2IndicatorsTypingJsonResponseSchema` | `src/models/v2-indicators-typing-json-response.ts` |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `V3IndicatorsTypingJsonResponse` | `v3IndicatorsTypingJsonResponseSchema` | `src/models/v3-indicators-typing-json-response.ts` |
+| `V3IndicatorsTypingJson400ErrorCreateV3TypingIndicator` | `v3IndicatorsTypingJson400ErrorCreateV3TypingIndicatorSchema` | `src/models/v3-indicators-typing-json400-error-create-v3-typing-indicator.ts` |
+| `V3IndicatorsTypingJson401ErrorCreateV3TypingIndicator` | `v3IndicatorsTypingJson401ErrorCreateV3TypingIndicatorSchema` | `src/models/v3-indicators-typing-json401-error-create-v3-typing-indicator.ts` |
+| `V3IndicatorsTypingJson403ErrorCreateV3TypingIndicator` | `v3IndicatorsTypingJson403ErrorCreateV3TypingIndicatorSchema` | `src/models/v3-indicators-typing-json403-error-create-v3-typing-indicator.ts` |
 

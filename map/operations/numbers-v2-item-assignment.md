@@ -8,7 +8,7 @@ Accessor: `client.numbersV2ItemAssignment` · Source: `src/resources/numbers-v2-
 
 ### createItemAssignment
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createItemAssignment(request: NumbersV2ItemAssignment.CreateItemAssignmentRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceBundleItemAssignment, ApiError>`
 - **Wire**: `POST /v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.numbersV2ItemAssignment` · Source: `src/resources/numbers-v2-
 
 ### deleteItemAssignment
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteItemAssignment(request: NumbersV2ItemAssignment.DeleteItemAssignmentRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -48,7 +48,7 @@ Accessor: `client.numbersV2ItemAssignment` · Source: `src/resources/numbers-v2-
 
 ### fetchItemAssignment
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchItemAssignment(request: NumbersV2ItemAssignment.FetchItemAssignmentRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceBundleItemAssignment, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -69,7 +69,7 @@ Accessor: `client.numbersV2ItemAssignment` · Source: `src/resources/numbers-v2-
 
 ### listItemAssignment
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listItemAssignment(request: NumbersV2ItemAssignment.ListItemAssignmentRequest, options?: RequestOptions): ApiPromise<ListItemAssignmentResponse, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments`
 - **Auth**: `accountSidAuthToken`

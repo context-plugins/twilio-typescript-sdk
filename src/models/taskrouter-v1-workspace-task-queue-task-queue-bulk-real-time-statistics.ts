@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics = {
   /**
@@ -32,18 +32,20 @@ export type TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics = {
    *
    * `activity_statistics`: The number of current Workers grouped by Activity.
    */
-  taskQueueData?: Record<string, unknown>[] | null;
+  taskQueueData?: unknown[] | null;
   /** The number of TaskQueue statistics received in task_queue_data. @default 0 */
   taskQueueResponseCount?: number;
   /** The absolute URL of the TaskQueue statistics resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const taskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatisticsSchema: Schema<TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics> =
-  s.object<TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics>({
+const taskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatisticsProperties: s.Shape<TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics> =
+  {
     accountSid: s.optionalNullable(s.string()),
     workspaceSid: s.optionalNullable(s.string()),
-    taskQueueData: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
+    taskQueueData: s.optionalNullable(s.array(s.unknown())),
     taskQueueResponseCount: s.defaulted(s.int(), 0),
     url: s.optionalNullable(s.string()),
     _keysMap: {
@@ -52,4 +54,27 @@ export const taskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatisticsSchema
       taskQueueData: "task_queue_data",
       taskQueueResponseCount: "task_queue_response_count",
     },
-  });
+  };
+
+export const taskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatisticsInternalSchema: Schema<TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics> =
+  s.object<TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics>(
+    taskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatisticsProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const taskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatisticsSchema: Schema<TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics> =
+  s.lazySchema(() =>
+    s.object<TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics>(
+      {
+        ...taskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatisticsProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        workspaceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

@@ -8,7 +8,7 @@ Accessor: `client.proxyV1Session` · Source: `src/resources/proxy-v1-session.ts`
 
 ### createSession
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createSession(request: ProxyV1Session.CreateSessionRequest, options?: RequestOptions): ApiPromise<ProxyV1ServiceSession, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Sessions`
 - **Auth**: `accountSidAuthToken`
@@ -27,7 +27,7 @@ Accessor: `client.proxyV1Session` · Source: `src/resources/proxy-v1-session.ts`
 | `ttl` | `form` | `Ttl` | `number` | no |
 | `mode` | `form` | `Mode` | `SessionEnumMode` | no |
 | `status` | `form` | `Status` | `SessionEnumStatus` | no |
-| `participants` | `form` | `Participants` | `Record<string, unknown>[]` | no |
+| `participants` | `form` | `Participants` | `unknown[]` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Accessor: `client.proxyV1Session` · Source: `src/resources/proxy-v1-session.ts`
 
 ### deleteSession
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteSession(request: ProxyV1Session.DeleteSessionRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/Sessions/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -55,7 +55,7 @@ Accessor: `client.proxyV1Session` · Source: `src/resources/proxy-v1-session.ts`
 
 ### fetchSession
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchSession(request: ProxyV1Session.FetchSessionRequest, options?: RequestOptions): ApiPromise<ProxyV1ServiceSession, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Sessions/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -76,7 +76,7 @@ Accessor: `client.proxyV1Session` · Source: `src/resources/proxy-v1-session.ts`
 
 ### listSession
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listSession(request: ProxyV1Session.ListSessionRequest, options?: RequestOptions): ApiPromise<ListSessionResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Sessions`
 - **Auth**: `accountSidAuthToken`
@@ -99,7 +99,7 @@ Accessor: `client.proxyV1Session` · Source: `src/resources/proxy-v1-session.ts`
 
 ### updateSession
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateSession(request: ProxyV1Session.UpdateSessionRequest, options?: RequestOptions): ApiPromise<ProxyV1ServiceSession, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Sessions/{Sid}`
 - **Auth**: `accountSidAuthToken`

@@ -5,8 +5,12 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { listServiceResponse4Schema, type ListServiceResponse4 } from "../models/list-service-response4.js";
-import { syncV1ServiceSchema, type SyncV1Service } from "../models/sync-v1-service.js";
+import type { Schema } from "../core/validation/schema.js";
+import {
+  listServiceResponseTwilioSyncInternalSchema,
+  type ListServiceResponseTwilioSync,
+} from "../models/list-service-response-twilio-sync.js";
+import { syncV1ServiceInternalSchema, type SyncV1Service } from "../models/sync-v1-service.js";
 import type { Servers } from "../servers.js";
 
 export class SyncV1ServiceApi {
@@ -32,13 +36,13 @@ export class SyncV1ServiceApi {
    * could not be obtained
    */
   createService5(
-    request: SyncV1ServiceApi.CreateService5Request,
+    request: SyncV1ServiceApi.CreateService5Request = {},
     options?: RequestOptions,
   ): ApiPromise<SyncV1Service, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default12("/v1/Services"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -73,7 +77,7 @@ export class SyncV1ServiceApi {
         },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSchema },
+        success: { kind: "json", schema: syncV1ServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -98,7 +102,7 @@ export class SyncV1ServiceApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default12("/v1/Services/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -131,7 +135,7 @@ export class SyncV1ServiceApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default12("/v1/Services/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -139,7 +143,7 @@ export class SyncV1ServiceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSchema },
+        success: { kind: "json", schema: syncV1ServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -158,13 +162,13 @@ export class SyncV1ServiceApi {
    * could not be obtained
    */
   listService5(
-    request: SyncV1ServiceApi.ListService5Request,
+    request: SyncV1ServiceApi.ListService5Request = {},
     options?: RequestOptions,
-  ): ApiPromise<ListServiceResponse4, ApiError> {
+  ): ApiPromise<ListServiceResponseTwilioSync, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default12("/v1/Services"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -176,7 +180,7 @@ export class SyncV1ServiceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listServiceResponse4Schema },
+        success: { kind: "json", schema: listServiceResponseTwilioSyncInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -201,7 +205,7 @@ export class SyncV1ServiceApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default12("/v1/Services/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -236,7 +240,7 @@ export class SyncV1ServiceApi {
         },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSchema },
+        success: { kind: "json", schema: syncV1ServiceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -282,6 +286,18 @@ export namespace SyncV1ServiceApi {
     webhooksFromRestEnabled?: boolean;
   };
 
+  export const createService5RequestSchema: Schema<CreateService5Request> = s.lazySchema(() =>
+    s.object<CreateService5Request>({
+      friendlyName: s.optional(s.string()),
+      webhookUrl: s.optional(s.string().check(s.url())),
+      reachabilityWebhooksEnabled: s.optional(s.boolean()),
+      aclEnabled: s.optional(s.boolean()),
+      reachabilityDebouncingEnabled: s.optional(s.boolean()),
+      reachabilityDebouncingWindow: s.optional(s.int()),
+      webhooksFromRestEnabled: s.optional(s.boolean()),
+    }),
+  );
+
   export type DeleteService5Request = {
     /** The SID of the Service resource to delete. */
     sid: string;
@@ -302,6 +318,14 @@ export namespace SyncV1ServiceApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listService5RequestSchema: Schema<ListService5Request> = s.lazySchema(() =>
+    s.object<ListService5Request>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(100))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateService4Request = {
     /** The SID of the Service resource to update. */
@@ -341,4 +365,17 @@ export namespace SyncV1ServiceApi {
      */
     webhooksFromRestEnabled?: boolean;
   };
+
+  export const updateService4RequestSchema: Schema<UpdateService4Request> = s.lazySchema(() =>
+    s.object<UpdateService4Request>({
+      sid: s.string(),
+      webhookUrl: s.optional(s.string().check(s.url())),
+      friendlyName: s.optional(s.string()),
+      reachabilityWebhooksEnabled: s.optional(s.boolean()),
+      aclEnabled: s.optional(s.boolean()),
+      reachabilityDebouncingEnabled: s.optional(s.boolean()),
+      reachabilityDebouncingWindow: s.optional(s.int()),
+      webhooksFromRestEnabled: s.optional(s.boolean()),
+    }),
+  );
 }

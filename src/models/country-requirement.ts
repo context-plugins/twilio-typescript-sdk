@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type CountryRequirement = {
   /** Iso country code as per ISO 3166-1 alpha-2 standard */
@@ -39,9 +39,11 @@ export type CountryRequirement = {
   senderIdRegistrationRules?: string | null;
   /** Whether USO (Unified Sender Onboarding) is enabled for this country */
   usoEnabled?: boolean | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const countryRequirementSchema: Schema<CountryRequirement> = s.object<CountryRequirement>({
+const countryRequirementProperties: s.Shape<CountryRequirement> = {
   isoCountry: s.string(),
   registrationRequired: s.boolean(),
   slaInDays: s.int(),
@@ -72,4 +74,19 @@ export const countryRequirementSchema: Schema<CountryRequirement> = s.object<Cou
     senderIdRegistrationRules: "sender_id_registration_rules",
     usoEnabled: "uso_enabled",
   },
-});
+};
+
+export const countryRequirementInternalSchema: Schema<CountryRequirement> = s.object<CountryRequirement>(
+  countryRequirementProperties,
+  { additionalProperties: s.json() },
+);
+
+export const countryRequirementSchema: Schema<CountryRequirement> = s.lazySchema(() =>
+  s.object<CountryRequirement>(
+    {
+      ...countryRequirementProperties,
+      isoCountry: s.string().check(s.minLength(2), s.maxLength(2)),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

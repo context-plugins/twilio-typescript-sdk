@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listShortCodeResponse1Schema,
-  type ListShortCodeResponse1,
-} from "../models/list-short-code-response1.js";
+  listShortCodeResponseTwilioMessagingInternalSchema,
+  type ListShortCodeResponseTwilioMessaging,
+} from "../models/list-short-code-response-twilio-messaging.js";
 import {
-  messagingV1ServiceShortCodeSchema,
+  messagingV1ServiceShortCodeInternalSchema,
   type MessagingV1ServiceShortCode,
 } from "../models/messaging-v1-service-short-code.js";
 import type { Servers } from "../servers.js";
@@ -45,7 +46,7 @@ export class MessagingV1ShortCode {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/ShortCodes"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{ServiceSid}/ShortCodes"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -56,7 +57,7 @@ export class MessagingV1ShortCode {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1ServiceShortCodeSchema },
+        success: { kind: "json", schema: messagingV1ServiceShortCodeInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -82,7 +83,7 @@ export class MessagingV1ShortCode {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/ShortCodes/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{ServiceSid}/ShortCodes/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -119,7 +120,7 @@ export class MessagingV1ShortCode {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/ShortCodes/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{ServiceSid}/ShortCodes/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -130,7 +131,7 @@ export class MessagingV1ShortCode {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1ServiceShortCodeSchema },
+        success: { kind: "json", schema: messagingV1ServiceShortCodeInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -152,11 +153,11 @@ export class MessagingV1ShortCode {
   listShortCode2(
     request: MessagingV1ShortCode.ListShortCode2Request,
     options?: RequestOptions,
-  ): ApiPromise<ListShortCodeResponse1, ApiError> {
+  ): ApiPromise<ListShortCodeResponseTwilioMessaging, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/ShortCodes"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{ServiceSid}/ShortCodes"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [
@@ -168,7 +169,7 @@ export class MessagingV1ShortCode {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listShortCodeResponse1Schema },
+        success: { kind: "json", schema: listShortCodeResponseTwilioMessagingInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -187,6 +188,13 @@ export namespace MessagingV1ShortCode {
     shortCodeSid: string;
   };
 
+  export const createShortCodeRequestSchema: Schema<CreateShortCodeRequest> = s.lazySchema(() =>
+    s.object<CreateShortCodeRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      shortCodeSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SC[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type DeleteShortCodeRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/chat/rest/service-resource) to delete
@@ -197,6 +205,13 @@ export namespace MessagingV1ShortCode {
     sid: string;
   };
 
+  export const deleteShortCodeRequestSchema: Schema<DeleteShortCodeRequest> = s.lazySchema(() =>
+    s.object<DeleteShortCodeRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+    }),
+  );
+
   export type FetchShortCode2Request = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/chat/rest/service-resource) to fetch the
@@ -206,6 +221,13 @@ export namespace MessagingV1ShortCode {
     /** The SID of the ShortCode resource to fetch. */
     sid: string;
   };
+
+  export const fetchShortCode2RequestSchema: Schema<FetchShortCode2Request> = s.lazySchema(() =>
+    s.object<FetchShortCode2Request>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+    }),
+  );
 
   export type ListShortCode2Request = {
     /**
@@ -222,4 +244,13 @@ export namespace MessagingV1ShortCode {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listShortCode2RequestSchema: Schema<ListShortCode2Request> = s.lazySchema(() =>
+    s.object<ListShortCode2Request>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

@@ -8,7 +8,7 @@ Accessor: `client.flexV1InteractionChannelInvite` · Source: `src/resources/flex
 
 ### createInteractionChannelInvite
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createInteractionChannelInvite(request: FlexV1InteractionChannelInvite.CreateInteractionChannelInviteRequest, options?: RequestOptions): ApiPromise<FlexV1InteractionInteractionChannelInteractionChannelInvite, ApiError>`
 - **Wire**: `POST /v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Invites`
 - **Auth**: `accountSidAuthToken`
@@ -23,7 +23,7 @@ Accessor: `client.flexV1InteractionChannelInvite` · Source: `src/resources/flex
 | --- | --- | --- | --- | --- |
 | `interactionSid` | `path` | `InteractionSid` | `string` | yes |
 | `channelSid` | `path` | `ChannelSid` | `string` | yes |
-| `routing` | `form` | `Routing` | `Record<string, unknown>` | yes |
+| `routing` | `form` | `Routing` | `unknown` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Accessor: `client.flexV1InteractionChannelInvite` · Source: `src/resources/flex
 
 ### listInteractionChannelInvite
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listInteractionChannelInvite(request: FlexV1InteractionChannelInvite.ListInteractionChannelInviteRequest, options?: RequestOptions): ApiPromise<ListInteractionChannelInviteResponse, ApiError>`
 - **Wire**: `GET /v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Invites`
 - **Auth**: `accountSidAuthToken`

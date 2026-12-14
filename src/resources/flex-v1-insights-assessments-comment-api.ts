@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  flexV1InsightsAssessmentsCommentSchema,
+  flexV1InsightsAssessmentsCommentInternalSchema,
   type FlexV1InsightsAssessmentsComment,
 } from "../models/flex-v1-insights-assessments-comment.js";
 import {
-  listInsightsAssessmentsCommentResponseSchema,
+  listInsightsAssessmentsCommentResponseInternalSchema,
   type ListInsightsAssessmentsCommentResponse,
 } from "../models/list-insights-assessments-comment-response.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class FlexV1InsightsAssessmentsCommentApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Assessments/Comments"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Insights/QualityManagement/Assessments/Comments"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -68,7 +69,7 @@ export class FlexV1InsightsAssessmentsCommentApi {
         },
       },
       {
-        success: { kind: "json", schema: flexV1InsightsAssessmentsCommentSchema },
+        success: { kind: "json", schema: flexV1InsightsAssessmentsCommentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -90,13 +91,13 @@ export class FlexV1InsightsAssessmentsCommentApi {
    * could not be obtained
    */
   listInsightsAssessmentsComment(
-    request: FlexV1InsightsAssessmentsCommentApi.ListInsightsAssessmentsCommentRequest,
+    request: FlexV1InsightsAssessmentsCommentApi.ListInsightsAssessmentsCommentRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListInsightsAssessmentsCommentResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/Insights/QualityManagement/Assessments/Comments"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Insights/QualityManagement/Assessments/Comments"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -110,7 +111,7 @@ export class FlexV1InsightsAssessmentsCommentApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listInsightsAssessmentsCommentResponseSchema },
+        success: { kind: "json", schema: listInsightsAssessmentsCommentResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -152,4 +153,16 @@ export namespace FlexV1InsightsAssessmentsCommentApi {
     /** The Authorization HTTP request header */
     authorization?: string;
   };
+
+  export const listInsightsAssessmentsCommentRequestSchema: Schema<ListInsightsAssessmentsCommentRequest> =
+    s.lazySchema(() =>
+      s.object<ListInsightsAssessmentsCommentRequest>({
+        segmentId: s.optional(s.string()),
+        agentId: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+        authorization: s.optional(s.string()),
+      }),
+    );
 }

@@ -8,7 +8,7 @@ Accessor: `client.videoV1RecordingSettingsApi` · Source: `src/resources/video-v
 
 ### createRecordingSettings
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createRecordingSettings(request: VideoV1RecordingSettingsApi.CreateRecordingSettingsRequest, options?: RequestOptions): ApiPromise<VideoV1RecordingSettings, ApiError>`
 - **Wire**: `POST /v1/RecordingSettings/Default`
 - **Auth**: `accountSidAuthToken`
@@ -34,7 +34,7 @@ Accessor: `client.videoV1RecordingSettingsApi` · Source: `src/resources/video-v
 
 ### fetchRecordingSettings
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchRecordingSettings(options?: RequestOptions): ApiPromise<VideoV1RecordingSettings, ApiError>`
 - **Wire**: `GET /v1/RecordingSettings/Default`
 - **Auth**: `accountSidAuthToken`

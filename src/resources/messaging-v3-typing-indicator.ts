@@ -1,22 +1,31 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
-  accountsCallsRecordingsSidJson201041408Error1Schema,
-  type AccountsCallsRecordingsSidJson201041408Error1,
-} from "../models/accounts-calls-recordings-sid-json201041408-error1.js";
-import {
-  typingIndicatorRequestSchema,
+  typingIndicatorRequestInternalSchema,
   type TypingIndicatorRequest,
 } from "../models/unions/typing-indicator-request.js";
 import {
-  v2IndicatorsTypingJsonResponseSchema,
-  type V2IndicatorsTypingJsonResponse,
-} from "../models/v2-indicators-typing-json-response.js";
+  v3IndicatorsTypingJsonResponseSchema,
+  type V3IndicatorsTypingJsonResponse,
+} from "../models/v3-indicators-typing-json-response.js";
+import {
+  v3IndicatorsTypingJson400ErrorCreateV3TypingIndicatorSchema,
+  type V3IndicatorsTypingJson400ErrorCreateV3TypingIndicator,
+} from "../models/v3-indicators-typing-json400-error-create-v3-typing-indicator.js";
+import {
+  v3IndicatorsTypingJson401ErrorCreateV3TypingIndicatorSchema,
+  type V3IndicatorsTypingJson401ErrorCreateV3TypingIndicator,
+} from "../models/v3-indicators-typing-json401-error-create-v3-typing-indicator.js";
+import {
+  v3IndicatorsTypingJson403ErrorCreateV3TypingIndicatorSchema,
+  type V3IndicatorsTypingJson403ErrorCreateV3TypingIndicator,
+} from "../models/v3-indicators-typing-json403-error-create-v3-typing-indicator.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -53,19 +62,19 @@ export class MessagingV3TypingIndicator {
   createV3TypingIndicator(
     request: MessagingV3TypingIndicator.CreateV3TypingIndicatorRequest,
     options?: RequestOptions,
-  ): ApiPromise<V2IndicatorsTypingJsonResponse, MessagingV3TypingIndicator.CreateV3TypingIndicatorError> {
+  ): ApiPromise<V3IndicatorsTypingJsonResponse, MessagingV3TypingIndicator.CreateV3TypingIndicatorError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v3/Indicators/Typing.json"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v3/Indicators/Typing.json"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: typingIndicatorRequestSchema },
+        body: { kind: "json", value: request.body, schema: typingIndicatorRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: v2IndicatorsTypingJsonResponseSchema },
+        success: { kind: "json", schema: v3IndicatorsTypingJsonResponseSchema },
         errorFactory: MessagingV3TypingIndicator.CreateV3TypingIndicatorError,
       },
       options,
@@ -79,36 +88,36 @@ export namespace MessagingV3TypingIndicator {
   };
 
   export class CreateV3TypingIndicatorError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
+          "v3IndicatorsTypingJson400ErrorCreateV3TypingIndicator",
+          V3IndicatorsTypingJson400ErrorCreateV3TypingIndicator
         >
       | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
+          "v3IndicatorsTypingJson401ErrorCreateV3TypingIndicator",
+          V3IndicatorsTypingJson401ErrorCreateV3TypingIndicator
         >
       | Declared<
-          "accountsCallsRecordingsSidJson201041408Error13",
-          AccountsCallsRecordingsSidJson201041408Error1
+          "v3IndicatorsTypingJson403ErrorCreateV3TypingIndicator",
+          V3IndicatorsTypingJson403ErrorCreateV3TypingIndicator
         >
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateV3TypingIndicatorError> = [
       {
         on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v3IndicatorsTypingJson400ErrorCreateV3TypingIndicator",
+        decode: { kind: "json", schema: v3IndicatorsTypingJson400ErrorCreateV3TypingIndicatorSchema },
       },
       {
         on: 401,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v3IndicatorsTypingJson401ErrorCreateV3TypingIndicator",
+        decode: { kind: "json", schema: v3IndicatorsTypingJson401ErrorCreateV3TypingIndicatorSchema },
       },
       {
         on: 403,
-        kind: "accountsCallsRecordingsSidJson201041408Error13",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v3IndicatorsTypingJson403ErrorCreateV3TypingIndicator",
+        decode: { kind: "json", schema: v3IndicatorsTypingJson403ErrorCreateV3TypingIndicatorSchema },
       },
     ];
   }

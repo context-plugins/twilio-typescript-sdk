@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { keywordConfigurationSchema, type KeywordConfiguration } from "./keyword-configuration.js";
 
 export type KeywordsResponse = {
@@ -9,9 +9,11 @@ export type KeywordsResponse = {
   optOutSid: string;
   /** List of keyword configurations for different keyword types */
   config: KeywordConfiguration[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const keywordsResponseSchema: Schema<KeywordsResponse> = s.object<KeywordsResponse>({
+const keywordsResponseProperties: s.Shape<KeywordsResponse> = {
   accountSid: s.string(),
   optOutSid: s.string(),
   config: s.array(s.lazy(() => keywordConfigurationSchema)),
@@ -19,4 +21,20 @@ export const keywordsResponseSchema: Schema<KeywordsResponse> = s.object<Keyword
     accountSid: "account_sid",
     optOutSid: "opt_out_sid",
   },
-});
+};
+
+export const keywordsResponseInternalSchema: Schema<KeywordsResponse> = s.object<KeywordsResponse>(
+  keywordsResponseProperties,
+  { additionalProperties: s.json() },
+);
+
+export const keywordsResponseSchema: Schema<KeywordsResponse> = s.lazySchema(() =>
+  s.object<KeywordsResponse>(
+    {
+      ...keywordsResponseProperties,
+      accountSid: s.string().check(s.pattern("^AC[0-9a-fA-F]{32}$")),
+      optOutSid: s.string().check(s.pattern("^OO[0-9a-fA-F]{32}$")),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

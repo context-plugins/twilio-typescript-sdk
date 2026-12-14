@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  insightsV1VideoRoomSummarySchema,
+  insightsV1VideoRoomSummaryInternalSchema,
   type InsightsV1VideoRoomSummary,
 } from "../models/insights-v1-video-room-summary.js";
 import {
-  listVideoRoomSummaryResponseSchema,
+  listVideoRoomSummaryResponseInternalSchema,
   type ListVideoRoomSummaryResponse,
 } from "../models/list-video-room-summary-response.js";
 import {
@@ -54,7 +55,7 @@ export class InsightsV1Room {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v1/Video/Rooms/{RoomSid}"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v1/Video/Rooms/{RoomSid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "RoomSid", value: request.roomSid, schema: s.string() }],
         query: [],
@@ -62,7 +63,7 @@ export class InsightsV1Room {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: insightsV1VideoRoomSummarySchema },
+        success: { kind: "json", schema: insightsV1VideoRoomSummaryInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -84,13 +85,13 @@ export class InsightsV1Room {
    * could not be obtained
    */
   listVideoRoomSummary(
-    request: InsightsV1Room.ListVideoRoomSummaryRequest,
+    request: InsightsV1Room.ListVideoRoomSummaryRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListVideoRoomSummaryResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v1/Video/Rooms"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v1/Video/Rooms"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -115,7 +116,7 @@ export class InsightsV1Room {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listVideoRoomSummaryResponseSchema },
+        success: { kind: "json", schema: listVideoRoomSummaryResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -149,4 +150,17 @@ export namespace InsightsV1Room {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listVideoRoomSummaryRequestSchema: Schema<ListVideoRoomSummaryRequest> = s.lazySchema(() =>
+    s.object<ListVideoRoomSummaryRequest>({
+      roomType: s.optional(s.array(s.lazy(() => videoRoomSummaryEnumRoomTypeSchema))),
+      codec: s.optional(s.array(s.lazy(() => videoRoomSummaryEnumCodecSchema))),
+      roomName: s.optional(s.string()),
+      createdAfter: s.optional(s.dateTime()),
+      createdBefore: s.optional(s.dateTime()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

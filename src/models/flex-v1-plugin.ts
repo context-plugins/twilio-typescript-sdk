@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type FlexV1Plugin = {
   /** The unique string that we created to identify the Flex Plugin resource. */
@@ -33,9 +33,11 @@ export type FlexV1Plugin = {
   /** The absolute URL of the Flex Plugin resource. */
   url?: string | null;
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const flexV1PluginSchema: Schema<FlexV1Plugin> = s.object<FlexV1Plugin>({
+const flexV1PluginProperties: s.Shape<FlexV1Plugin> = {
   sid: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
   uniqueName: s.optionalNullable(s.string()),
@@ -53,4 +55,25 @@ export const flexV1PluginSchema: Schema<FlexV1Plugin> = s.object<FlexV1Plugin>({
     dateCreated: "date_created",
     dateUpdated: "date_updated",
   },
-});
+};
+
+export const flexV1PluginInternalSchema: Schema<FlexV1Plugin> = s.object<FlexV1Plugin>(
+  flexV1PluginProperties,
+  { additionalProperties: s.json() },
+);
+
+export const flexV1PluginSchema: Schema<FlexV1Plugin> = s.lazySchema(() =>
+  s.object<FlexV1Plugin>(
+    {
+      ...flexV1PluginProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FP[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

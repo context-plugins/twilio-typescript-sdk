@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  numbersV2RegulatoryComplianceBundleReplaceItemsSchema,
+  numbersV2RegulatoryComplianceBundleReplaceItemsInternalSchema,
   type NumbersV2RegulatoryComplianceBundleReplaceItems,
 } from "../models/numbers-v2-regulatory-compliance-bundle-replace-items.js";
 import type { Servers } from "../servers.js";
@@ -45,7 +46,9 @@ export class NumbersV2ReplaceItems {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ReplaceItems"),
+        urlTemplate: this.#servers.defaultTwilioNumbers(
+          "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ReplaceItems",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "BundleSid", value: request.bundleSid, schema: s.string() }],
         query: [],
@@ -56,7 +59,7 @@ export class NumbersV2ReplaceItems {
         },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleReplaceItemsSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleReplaceItemsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -74,4 +77,11 @@ export namespace NumbersV2ReplaceItems {
     /** The source bundle sid to copy the item assignments from. */
     fromBundleSid: string;
   };
+
+  export const createReplaceItemsRequestSchema: Schema<CreateReplaceItemsRequest> = s.lazySchema(() =>
+    s.object<CreateReplaceItemsRequest>({
+      bundleSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      fromBundleSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+    }),
+  );
 }

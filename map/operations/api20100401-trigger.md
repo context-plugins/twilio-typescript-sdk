@@ -24,14 +24,14 @@ Accessor: `client.api20100401Trigger` · Source: `src/resources/api20100401-trig
 | `callbackUrl` | `form` | `CallbackUrl` | `string` | yes |
 | `triggerValue` | `form` | `TriggerValue` | `string` | yes |
 | `usageCategory` | `form` | `UsageCategory` | `string` | yes |
-| `callbackMethod` | `form` | `CallbackMethod` | `CallbackMethod1` | no |
+| `callbackMethod` | `form` | `CallbackMethod` | `CallbackMethodVariantLspxyo` | no |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
 | `recurring` | `form` | `Recurring` | `UsageTriggerEnumRecurring` | no |
 | `triggerBy` | `form` | `TriggerBy` | `UsageTriggerEnumTriggerField` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `CallbackMethod1` | `callbackMethod1Schema` | `src/models/callback-method1.ts` |
+| `CallbackMethodVariantLspxyo` | `callbackMethodVariantLspxyoSchema` | `src/models/callback-method-variant-lspxyo.ts` |
 | `UsageTriggerEnumRecurring` | `usageTriggerEnumRecurringSchema` | `src/models/usage-trigger-enum-recurring.ts` |
 | `UsageTriggerEnumTriggerField` | `usageTriggerEnumTriggerFieldSchema` | `src/models/usage-trigger-enum-trigger-field.ts` |
 | `ApiV2010AccountUsageUsageTrigger` | `apiV2010AccountUsageUsageTriggerSchema` | `src/models/api-v2010-account-usage-usage-trigger.ts` |
@@ -116,12 +116,12 @@ Accessor: `client.api20100401Trigger` · Source: `src/resources/api20100401-trig
 | --- | --- | --- | --- | --- |
 | `accountSid` | `path` | `AccountSid` | `string` | yes |
 | `sid` | `path` | `Sid` | `string` | yes |
-| `callbackMethod` | `form` | `CallbackMethod` | `CallbackMethod1` | no |
+| `callbackMethod` | `form` | `CallbackMethod` | `CallbackMethodVariantLspxyo` | no |
 | `callbackUrl` | `form` | `CallbackUrl` | `string` | no |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `CallbackMethod1` | `callbackMethod1Schema` | `src/models/callback-method1.ts` |
+| `CallbackMethodVariantLspxyo` | `callbackMethodVariantLspxyoSchema` | `src/models/callback-method-variant-lspxyo.ts` |
 | `ApiV2010AccountUsageUsageTrigger` | `apiV2010AccountUsageUsageTriggerSchema` | `src/models/api-v2010-account-usage-usage-trigger.ts` |
 

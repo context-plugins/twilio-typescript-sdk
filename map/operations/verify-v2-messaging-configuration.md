@@ -8,7 +8,7 @@ Accessor: `client.verifyV2MessagingConfiguration` · Source: `src/resources/veri
 
 ### createMessagingConfiguration
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createMessagingConfiguration(request: VerifyV2MessagingConfiguration.CreateMessagingConfigurationRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceMessagingConfiguration, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/MessagingConfigurations`
 - **Auth**: `accountSidAuthToken`
@@ -31,7 +31,7 @@ Accessor: `client.verifyV2MessagingConfiguration` · Source: `src/resources/veri
 
 ### deleteMessagingConfiguration
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteMessagingConfiguration(request: VerifyV2MessagingConfiguration.DeleteMessagingConfigurationRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/Services/{ServiceSid}/MessagingConfigurations/{Country}`
 - **Auth**: `accountSidAuthToken`
@@ -49,7 +49,7 @@ Accessor: `client.verifyV2MessagingConfiguration` · Source: `src/resources/veri
 
 ### fetchMessagingConfiguration
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchMessagingConfiguration(request: VerifyV2MessagingConfiguration.FetchMessagingConfigurationRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceMessagingConfiguration, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/MessagingConfigurations/{Country}`
 - **Auth**: `accountSidAuthToken`
@@ -70,7 +70,7 @@ Accessor: `client.verifyV2MessagingConfiguration` · Source: `src/resources/veri
 
 ### listMessagingConfiguration
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listMessagingConfiguration(request: VerifyV2MessagingConfiguration.ListMessagingConfigurationRequest, options?: RequestOptions): ApiPromise<ListMessagingConfigurationResponse, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/MessagingConfigurations`
 - **Auth**: `accountSidAuthToken`
@@ -93,7 +93,7 @@ Accessor: `client.verifyV2MessagingConfiguration` · Source: `src/resources/veri
 
 ### updateMessagingConfiguration
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateMessagingConfiguration(request: VerifyV2MessagingConfiguration.UpdateMessagingConfigurationRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceMessagingConfiguration, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/MessagingConfigurations/{Country}`
 - **Auth**: `accountSidAuthToken`

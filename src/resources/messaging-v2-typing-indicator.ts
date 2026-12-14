@@ -5,6 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import { channelSchema, type Channel } from "../models/channel.js";
 import {
   v2IndicatorsTypingJsonResponseSchema,
@@ -45,7 +46,7 @@ export class MessagingV2TypingIndicator {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v2/Indicators/Typing.json"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v2/Indicators/Typing.json"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -77,4 +78,11 @@ export namespace MessagingV2TypingIndicator {
      */
     messageId: string;
   };
+
+  export const createTypingIndicatorRequestSchema: Schema<CreateTypingIndicatorRequest> = s.lazySchema(() =>
+    s.object<CreateTypingIndicatorRequest>({
+      channel: channelSchema,
+      messageId: s.string().check(s.pattern("^(SM|MM)[0-9a-fA-F]{32}$")),
+    }),
+  );
 }

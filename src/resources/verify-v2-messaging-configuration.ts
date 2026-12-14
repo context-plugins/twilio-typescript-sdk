@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listMessagingConfigurationResponseSchema,
+  listMessagingConfigurationResponseInternalSchema,
   type ListMessagingConfigurationResponse,
 } from "../models/list-messaging-configuration-response.js";
 import {
-  verifyV2ServiceMessagingConfigurationSchema,
+  verifyV2ServiceMessagingConfigurationInternalSchema,
   type VerifyV2ServiceMessagingConfiguration,
 } from "../models/verify-v2-service-messaging-configuration.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class VerifyV2MessagingConfiguration {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/MessagingConfigurations"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/MessagingConfigurations"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -61,7 +62,7 @@ export class VerifyV2MessagingConfiguration {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceMessagingConfigurationSchema },
+        success: { kind: "json", schema: verifyV2ServiceMessagingConfigurationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -89,7 +90,9 @@ export class VerifyV2MessagingConfiguration {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"),
+        urlTemplate: this.#servers.defaultTwilioVerify(
+          "/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -128,7 +131,9 @@ export class VerifyV2MessagingConfiguration {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"),
+        urlTemplate: this.#servers.defaultTwilioVerify(
+          "/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -139,7 +144,7 @@ export class VerifyV2MessagingConfiguration {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceMessagingConfigurationSchema },
+        success: { kind: "json", schema: verifyV2ServiceMessagingConfigurationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -167,7 +172,7 @@ export class VerifyV2MessagingConfiguration {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/MessagingConfigurations"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/MessagingConfigurations"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [
@@ -179,7 +184,7 @@ export class VerifyV2MessagingConfiguration {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listMessagingConfigurationResponseSchema },
+        success: { kind: "json", schema: listMessagingConfigurationResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -207,7 +212,9 @@ export class VerifyV2MessagingConfiguration {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"),
+        urlTemplate: this.#servers.defaultTwilioVerify(
+          "/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -221,7 +228,7 @@ export class VerifyV2MessagingConfiguration {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceMessagingConfigurationSchema },
+        success: { kind: "json", schema: verifyV2ServiceMessagingConfigurationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -250,6 +257,17 @@ export namespace VerifyV2MessagingConfiguration {
     messagingServiceSid: string;
   };
 
+  export const createMessagingConfigurationRequestSchema: Schema<CreateMessagingConfigurationRequest> =
+    s.lazySchema(() =>
+      s.object<CreateMessagingConfigurationRequest>({
+        serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        country: s.string(),
+        messagingServiceSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type DeleteMessagingConfigurationRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/verify/api/service) that the resource is
@@ -264,6 +282,14 @@ export namespace VerifyV2MessagingConfiguration {
     country: string;
   };
 
+  export const deleteMessagingConfigurationRequestSchema: Schema<DeleteMessagingConfigurationRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteMessagingConfigurationRequest>({
+        serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        country: s.string(),
+      }),
+    );
+
   export type FetchMessagingConfigurationRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/verify/api/service) that the resource is
@@ -277,6 +303,14 @@ export namespace VerifyV2MessagingConfiguration {
      */
     country: string;
   };
+
+  export const fetchMessagingConfigurationRequestSchema: Schema<FetchMessagingConfigurationRequest> =
+    s.lazySchema(() =>
+      s.object<FetchMessagingConfigurationRequest>({
+        serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        country: s.string(),
+      }),
+    );
 
   export type ListMessagingConfigurationRequest = {
     /**
@@ -293,6 +327,16 @@ export namespace VerifyV2MessagingConfiguration {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listMessagingConfigurationRequestSchema: Schema<ListMessagingConfigurationRequest> =
+    s.lazySchema(() =>
+      s.object<ListMessagingConfigurationRequest>({
+        serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 
   export type UpdateMessagingConfigurationRequest = {
     /**
@@ -313,4 +357,15 @@ export namespace VerifyV2MessagingConfiguration {
      */
     messagingServiceSid: string;
   };
+
+  export const updateMessagingConfigurationRequestSchema: Schema<UpdateMessagingConfigurationRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateMessagingConfigurationRequest>({
+        serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        country: s.string(),
+        messagingServiceSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      }),
+    );
 }

@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { amdStatusCallbackMethodSchema, type AmdStatusCallbackMethod } from "./amd-status-callback-method.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  configurationWebhookEnumMethodSchema,
+  type ConfigurationWebhookEnumMethod,
+} from "./configuration-webhook-enum-method.js";
 import {
   configurationWebhookEnumTargetSchema,
   type ConfigurationWebhookEnumTarget,
@@ -13,7 +16,7 @@ export type ConversationsV1ConfigurationConfigurationWebhook = {
    */
   accountSid?: string | null;
   /** The HTTP method to be used when sending a webhook request. */
-  method?: AmdStatusCallbackMethod;
+  method?: ConfigurationWebhookEnumMethod;
   /**
    * The list of webhook event triggers that are enabled for this Service: `onMessageAdded`,
    * `onMessageUpdated`, `onMessageRemoved`, `onMessageAdd`, `onMessageUpdate`, `onMessageRemove`,
@@ -32,12 +35,14 @@ export type ConversationsV1ConfigurationConfigurationWebhook = {
   target?: ConfigurationWebhookEnumTarget;
   /** An absolute API resource API resource URL for this webhook. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const conversationsV1ConfigurationConfigurationWebhookSchema: Schema<ConversationsV1ConfigurationConfigurationWebhook> =
-  s.object<ConversationsV1ConfigurationConfigurationWebhook>({
+const conversationsV1ConfigurationConfigurationWebhookProperties: s.Shape<ConversationsV1ConfigurationConfigurationWebhook> =
+  {
     accountSid: s.optionalNullable(s.string()),
-    method: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+    method: s.optional(s.lazy(() => configurationWebhookEnumMethodSchema)),
     filters: s.optionalNullable(s.array(s.string())),
     preWebhookUrl: s.optionalNullable(s.string()),
     postWebhookUrl: s.optionalNullable(s.string()),
@@ -48,4 +53,24 @@ export const conversationsV1ConfigurationConfigurationWebhookSchema: Schema<Conv
       preWebhookUrl: "pre_webhook_url",
       postWebhookUrl: "post_webhook_url",
     },
-  });
+  };
+
+export const conversationsV1ConfigurationConfigurationWebhookInternalSchema: Schema<ConversationsV1ConfigurationConfigurationWebhook> =
+  s.object<ConversationsV1ConfigurationConfigurationWebhook>(
+    conversationsV1ConfigurationConfigurationWebhookProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const conversationsV1ConfigurationConfigurationWebhookSchema: Schema<ConversationsV1ConfigurationConfigurationWebhook> =
+  s.lazySchema(() =>
+    s.object<ConversationsV1ConfigurationConfigurationWebhook>(
+      {
+        ...conversationsV1ConfigurationConfigurationWebhookProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

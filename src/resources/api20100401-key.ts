@@ -5,8 +5,12 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { apiV2010AccountKeySchema, type ApiV2010AccountKey } from "../models/api-v2010-account-key.js";
-import { listKeyResponseSchema, type ListKeyResponse } from "../models/list-key-response.js";
+import type { Schema } from "../core/validation/schema.js";
+import {
+  apiV2010AccountKeyInternalSchema,
+  type ApiV2010AccountKey,
+} from "../models/api-v2010-account-key.js";
+import { listKeyResponseInternalSchema, type ListKeyResponse } from "../models/list-key-response.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401Key {
@@ -85,7 +89,7 @@ export class Api20100401Key {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountKeySchema },
+        success: { kind: "json", schema: apiV2010AccountKeyInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -122,7 +126,7 @@ export class Api20100401Key {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listKeyResponseSchema },
+        success: { kind: "json", schema: listKeyResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -161,7 +165,7 @@ export class Api20100401Key {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountKeySchema },
+        success: { kind: "json", schema: apiV2010AccountKeyInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -180,6 +184,13 @@ export namespace Api20100401Key {
     sid: string;
   };
 
+  export const deleteKeyRequestSchema: Schema<DeleteKeyRequest> = s.lazySchema(() =>
+    s.object<DeleteKeyRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SK[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchKeyRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Key
@@ -189,6 +200,13 @@ export namespace Api20100401Key {
     /** The Twilio-provided string that uniquely identifies the Key resource to fetch. */
     sid: string;
   };
+
+  export const fetchKeyRequestSchema: Schema<FetchKeyRequest> = s.lazySchema(() =>
+    s.object<FetchKeyRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SK[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListKeyRequest = {
     /**
@@ -206,6 +224,15 @@ export namespace Api20100401Key {
     pageToken?: string;
   };
 
+  export const listKeyRequestSchema: Schema<ListKeyRequest> = s.lazySchema(() =>
+    s.object<ListKeyRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateKeyRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Key
@@ -220,4 +247,12 @@ export namespace Api20100401Key {
      */
     friendlyName?: string;
   };
+
+  export const updateKeyRequestSchema: Schema<UpdateKeyRequest> = s.lazySchema(() =>
+    s.object<UpdateKeyRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SK[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+    }),
+  );
 }

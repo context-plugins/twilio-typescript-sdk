@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   verificationCheckEnumChannelSchema,
   type VerificationCheckEnumChannel,
@@ -59,28 +59,53 @@ export type VerifyV2ServiceVerificationCheck = {
    * codes are chronologically ordered, from the first attempt to the latest attempt. This will be
    * an empty list if no errors occured or `null` if the last channel used wasn't `sna`.
    */
-  snaAttemptsErrorCodes?: Record<string, unknown>[] | null;
+  snaAttemptsErrorCodes?: unknown[] | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const verifyV2ServiceVerificationCheckSchema: Schema<VerifyV2ServiceVerificationCheck> =
-  s.object<VerifyV2ServiceVerificationCheck>({
-    sid: s.optionalNullable(s.string()),
-    serviceSid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    to: s.optionalNullable(s.string()),
-    channel: s.optional(s.lazy(() => verificationCheckEnumChannelSchema)),
-    status: s.optionalNullable(s.string()),
-    valid: s.optionalNullable(s.boolean()),
-    amount: s.optionalNullable(s.string()),
-    payee: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    snaAttemptsErrorCodes: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
-    _keysMap: {
-      serviceSid: "service_sid",
-      accountSid: "account_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      snaAttemptsErrorCodes: "sna_attempts_error_codes",
-    },
+const verifyV2ServiceVerificationCheckProperties: s.Shape<VerifyV2ServiceVerificationCheck> = {
+  sid: s.optionalNullable(s.string()),
+  serviceSid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  to: s.optionalNullable(s.string()),
+  channel: s.optional(s.lazy(() => verificationCheckEnumChannelSchema)),
+  status: s.optionalNullable(s.string()),
+  valid: s.optionalNullable(s.boolean()),
+  amount: s.optionalNullable(s.string()),
+  payee: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  snaAttemptsErrorCodes: s.optionalNullable(s.array(s.unknown())),
+  _keysMap: {
+    serviceSid: "service_sid",
+    accountSid: "account_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    snaAttemptsErrorCodes: "sna_attempts_error_codes",
+  },
+};
+
+export const verifyV2ServiceVerificationCheckInternalSchema: Schema<VerifyV2ServiceVerificationCheck> =
+  s.object<VerifyV2ServiceVerificationCheck>(verifyV2ServiceVerificationCheckProperties, {
+    additionalProperties: s.json(),
   });
+
+export const verifyV2ServiceVerificationCheckSchema: Schema<VerifyV2ServiceVerificationCheck> = s.lazySchema(
+  () =>
+    s.object<VerifyV2ServiceVerificationCheck>(
+      {
+        ...verifyV2ServiceVerificationCheckProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VE[0-9a-fA-F]{32}$")),
+        ),
+        serviceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+);

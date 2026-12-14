@@ -4,7 +4,8 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
-import { insightsV1CallSchema, type InsightsV1Call } from "../models/insights-v1-call.js";
+import type { Schema } from "../core/validation/schema.js";
+import { insightsV1CallInternalSchema, type InsightsV1Call } from "../models/insights-v1-call.js";
 import type { Servers } from "../servers.js";
 
 export class InsightsV1CallApi {
@@ -25,7 +26,7 @@ export class InsightsV1CallApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v1/Voice/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v1/Voice/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -33,7 +34,7 @@ export class InsightsV1CallApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: insightsV1CallSchema },
+        success: { kind: "json", schema: insightsV1CallInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -45,4 +46,10 @@ export namespace InsightsV1CallApi {
   export type FetchCall2Request = {
     sid: string;
   };
+
+  export const fetchCall2RequestSchema: Schema<FetchCall2Request> = s.lazySchema(() =>
+    s.object<FetchCall2Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+    }),
+  );
 }

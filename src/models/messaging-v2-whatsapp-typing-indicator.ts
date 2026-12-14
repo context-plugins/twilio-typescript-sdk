@@ -1,9 +1,8 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /**
- * - Payload for typing indicator request, Typing indicator request for WhatsApp channel. Requires a
- *   messageId from a recent inbound message.
+ * - Payload for typing indicator request
  */
 export type MessagingV2WhatsappTypingIndicator = {
   /** Shared channel identifier @default "whatsapp" */
@@ -13,10 +12,27 @@ export type MessagingV2WhatsappTypingIndicator = {
    * Twilio Message SID (SM*) or Media SID (MM*) from an existing WhatsApp conversation.
    */
   messageId: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const messagingV2WhatsappTypingIndicatorSchema: Schema<MessagingV2WhatsappTypingIndicator> =
-  s.object<MessagingV2WhatsappTypingIndicator>({
-    channel: s.defaulted(s.literal("whatsapp"), "whatsapp"),
-    messageId: s.string(),
+const messagingV2WhatsappTypingIndicatorProperties: s.Shape<MessagingV2WhatsappTypingIndicator> = {
+  channel: s.defaulted(s.literal("whatsapp"), "whatsapp"),
+  messageId: s.string(),
+};
+
+export const messagingV2WhatsappTypingIndicatorInternalSchema: Schema<MessagingV2WhatsappTypingIndicator> =
+  s.object<MessagingV2WhatsappTypingIndicator>(messagingV2WhatsappTypingIndicatorProperties, {
+    additionalProperties: s.json(),
   });
+
+export const messagingV2WhatsappTypingIndicatorSchema: Schema<MessagingV2WhatsappTypingIndicator> =
+  s.lazySchema(() =>
+    s.object<MessagingV2WhatsappTypingIndicator>(
+      {
+        ...messagingV2WhatsappTypingIndicatorProperties,
+        messageId: s.string().check(s.pattern("^(SM|MM)[0-9a-fA-F]{32}$")),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

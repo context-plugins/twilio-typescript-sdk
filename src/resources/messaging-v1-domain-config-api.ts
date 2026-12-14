@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  messagingV1DomainConfigSchema,
+  messagingV1DomainConfigInternalSchema,
   type MessagingV1DomainConfig,
 } from "../models/messaging-v1-domain-config.js";
 import type { Servers } from "../servers.js";
@@ -29,7 +30,7 @@ export class MessagingV1DomainConfigApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/LinkShortening/Domains/{DomainSid}/Config"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/LinkShortening/Domains/{DomainSid}/Config"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "DomainSid", value: request.domainSid, schema: s.string() }],
         query: [],
@@ -37,7 +38,7 @@ export class MessagingV1DomainConfigApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1DomainConfigSchema },
+        success: { kind: "json", schema: messagingV1DomainConfigInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -51,7 +52,7 @@ export class MessagingV1DomainConfigApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/LinkShortening/Domains/{DomainSid}/Config"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/LinkShortening/Domains/{DomainSid}/Config"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "DomainSid", value: request.domainSid, schema: s.string() }],
         query: [],
@@ -67,7 +68,7 @@ export class MessagingV1DomainConfigApi {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1DomainConfigSchema },
+        success: { kind: "json", schema: messagingV1DomainConfigInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -80,6 +81,12 @@ export namespace MessagingV1DomainConfigApi {
     /** Unique string used to identify the domain that this config should be associated with. */
     domainSid: string;
   };
+
+  export const fetchDomainConfigRequestSchema: Schema<FetchDomainConfigRequest> = s.lazySchema(() =>
+    s.object<FetchDomainConfigRequest>({
+      domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DN[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type UpdateDomainConfigRequest = {
     /** Unique string used to identify the domain that this config should be associated with. */
@@ -108,4 +115,14 @@ export namespace MessagingV1DomainConfigApi {
      */
     disableHttps?: boolean;
   };
+
+  export const updateDomainConfigRequestSchema: Schema<UpdateDomainConfigRequest> = s.lazySchema(() =>
+    s.object<UpdateDomainConfigRequest>({
+      domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DN[0-9a-fA-F]{32}$")),
+      fallbackUrl: s.optional(s.string().check(s.url())),
+      callbackUrl: s.optional(s.string().check(s.url())),
+      continueOnFailure: s.optional(s.boolean()),
+      disableHttps: s.optional(s.boolean()),
+    }),
+  );
 }

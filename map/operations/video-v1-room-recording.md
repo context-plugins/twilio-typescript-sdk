@@ -8,7 +8,7 @@ Accessor: `client.videoV1RoomRecording` · Source: `src/resources/video-v1-room-
 
 ### deleteRoomRecording
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteRoomRecording(request: VideoV1RoomRecording.DeleteRoomRecordingRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Rooms/{RoomSid}/Recordings/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -26,7 +26,7 @@ Accessor: `client.videoV1RoomRecording` · Source: `src/resources/video-v1-room-
 
 ### fetchRoomRecording
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchRoomRecording(request: VideoV1RoomRecording.FetchRoomRecordingRequest, options?: RequestOptions): ApiPromise<VideoV1RoomRoomRecording, ApiError>`
 - **Wire**: `GET /v1/Rooms/{RoomSid}/Recordings/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -47,7 +47,7 @@ Accessor: `client.videoV1RoomRecording` · Source: `src/resources/video-v1-room-
 
 ### listRoomRecording
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listRoomRecording(request: VideoV1RoomRecording.ListRoomRecordingRequest, options?: RequestOptions): ApiPromise<ListRoomRecordingResponse, ApiError>`
 - **Wire**: `GET /v1/Rooms/{RoomSid}/Recordings`
 - **Auth**: `accountSidAuthToken`

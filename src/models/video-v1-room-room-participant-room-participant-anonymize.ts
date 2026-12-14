@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   roomParticipantAnonymizeEnumStatusSchema,
   type RoomParticipantAnonymizeEnumStatus,
@@ -46,10 +46,12 @@ export type VideoV1RoomRoomParticipantRoomParticipantAnonymize = {
   duration?: number | null;
   /** The absolute URL of the resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const videoV1RoomRoomParticipantRoomParticipantAnonymizeSchema: Schema<VideoV1RoomRoomParticipantRoomParticipantAnonymize> =
-  s.object<VideoV1RoomRoomParticipantRoomParticipantAnonymize>({
+const videoV1RoomRoomParticipantRoomParticipantAnonymizeProperties: s.Shape<VideoV1RoomRoomParticipantRoomParticipantAnonymize> =
+  {
     sid: s.optionalNullable(s.string()),
     roomSid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
@@ -69,4 +71,33 @@ export const videoV1RoomRoomParticipantRoomParticipantAnonymizeSchema: Schema<Vi
       startTime: "start_time",
       endTime: "end_time",
     },
-  });
+  };
+
+export const videoV1RoomRoomParticipantRoomParticipantAnonymizeInternalSchema: Schema<VideoV1RoomRoomParticipantRoomParticipantAnonymize> =
+  s.object<VideoV1RoomRoomParticipantRoomParticipantAnonymize>(
+    videoV1RoomRoomParticipantRoomParticipantAnonymizeProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const videoV1RoomRoomParticipantRoomParticipantAnonymizeSchema: Schema<VideoV1RoomRoomParticipantRoomParticipantAnonymize> =
+  s.lazySchema(() =>
+    s.object<VideoV1RoomRoomParticipantRoomParticipantAnonymize>(
+      {
+        ...videoV1RoomRoomParticipantRoomParticipantAnonymizeProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PA[0-9a-fA-F]{32}$")),
+        ),
+        roomSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RM[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        identity: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PA[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

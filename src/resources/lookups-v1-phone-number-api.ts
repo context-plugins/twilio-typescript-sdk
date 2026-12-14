@@ -4,7 +4,10 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
-import { lookupsV1PhoneNumberSchema, type LookupsV1PhoneNumber } from "../models/lookups-v1-phone-number.js";
+import {
+  lookupsV1PhoneNumberInternalSchema,
+  type LookupsV1PhoneNumber,
+} from "../models/lookups-v1-phone-number.js";
 import type { Servers } from "../servers.js";
 
 export class LookupsV1PhoneNumberApi {
@@ -36,24 +39,20 @@ export class LookupsV1PhoneNumberApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default4("/v1/PhoneNumbers/{PhoneNumber}"),
+        urlTemplate: this.#servers.defaultTwilioLookups("/v1/PhoneNumbers/{PhoneNumber}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "PhoneNumber", value: request.phoneNumber, schema: s.string() }],
         query: [
           { name: "CountryCode", value: request.countryCode, schema: s.optional(s.string()) },
           { name: "Type", value: request.type, schema: s.optional(s.array(s.string())) },
           { name: "AddOns", value: request.addOns, schema: s.optional(s.array(s.string())) },
-          {
-            name: "AddOnsData",
-            value: request.addOnsData,
-            schema: s.optional(s.record(s.string(), s.unknown())),
-          },
+          { value: request.addOnsData, schema: s.optional(s.record(s.string(), s.unknown())) },
         ],
         headers: [],
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: lookupsV1PhoneNumberSchema },
+        success: { kind: "json", schema: lookupsV1PhoneNumberInternalSchema },
         errorFactory: ApiError,
       },
       options,

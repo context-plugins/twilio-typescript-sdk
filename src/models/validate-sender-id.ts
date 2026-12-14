@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { senderIdPurposeSchema, type SenderIdPurpose } from "./sender-id-purpose.js";
 
 export type ValidateSenderId = {
@@ -9,14 +9,19 @@ export type ValidateSenderId = {
   purpose: SenderIdPurpose;
   /** Sender ID string */
   senderId: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const validateSenderIdSchema: Schema<ValidateSenderId> = s.object<ValidateSenderId>({
-  isoCountry: s.string(),
-  purpose: senderIdPurposeSchema,
-  senderId: s.string(),
-  _keysMap: {
-    isoCountry: "iso_country",
-    senderId: "sender_id",
+export const validateSenderIdSchema: Schema<ValidateSenderId> = s.object<ValidateSenderId>(
+  {
+    isoCountry: s.string(),
+    purpose: senderIdPurposeSchema,
+    senderId: s.string(),
+    _keysMap: {
+      isoCountry: "iso_country",
+      senderId: "sender_id",
+    },
   },
-});
+  { additionalProperties: s.json() },
+);

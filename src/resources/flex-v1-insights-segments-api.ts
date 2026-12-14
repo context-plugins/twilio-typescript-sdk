@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listInsightsSegmentsResponseSchema,
+  listInsightsSegmentsResponseInternalSchema,
   type ListInsightsSegmentsResponse,
 } from "../models/list-insights-segments-response.js";
 import type { Servers } from "../servers.js";
@@ -36,13 +37,13 @@ export class FlexV1InsightsSegmentsApi {
    * could not be obtained
    */
   listInsightsSegments(
-    request: FlexV1InsightsSegmentsApi.ListInsightsSegmentsRequest,
+    request: FlexV1InsightsSegmentsApi.ListInsightsSegmentsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListInsightsSegmentsResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/Insights/Segments"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Insights/Segments"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -56,7 +57,7 @@ export class FlexV1InsightsSegmentsApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listInsightsSegmentsResponseSchema },
+        success: { kind: "json", schema: listInsightsSegmentsResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -81,4 +82,17 @@ export namespace FlexV1InsightsSegmentsApi {
     /** The Authorization HTTP request header */
     authorization?: string;
   };
+
+  export const listInsightsSegmentsRequestSchema: Schema<ListInsightsSegmentsRequest> = s.lazySchema(() =>
+    s.object<ListInsightsSegmentsRequest>({
+      segmentId: s.optional(s.string()),
+      reservationId: s.optional(
+        s.array(s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WR[0-9a-fA-F]{32}$"))),
+      ),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+      authorization: s.optional(s.string()),
+    }),
+  );
 }

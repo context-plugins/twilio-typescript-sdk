@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics = {
   /**
@@ -35,7 +35,7 @@ export type TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics = {
    * A list of objects that describe the number of Tasks canceled and reservations accepted above
    * and below the thresholds specified in seconds.
    */
-  splitByWaitTime?: Record<string, unknown> | null;
+  splitByWaitTime?: unknown;
   /** The SID of the TaskQueue from which these statistics were calculated. */
   taskQueueSid?: string | null;
   /**
@@ -44,17 +44,17 @@ export type TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics = {
    * wait duration is counted from the moment ***the Task was created***, and not from when the
    * transfer was initiated.
    */
-  waitDurationUntilAccepted?: Record<string, unknown> | null;
+  waitDurationUntilAccepted?: unknown;
   /**
    * The wait duration statistics (`avg`, `min`, `max`, `total`) for Tasks canceled while in the
    * TaskQueue.
    */
-  waitDurationUntilCanceled?: Record<string, unknown> | null;
+  waitDurationUntilCanceled?: unknown;
   /**
    * The relative wait duration statistics (`avg`, `min`, `max`, `total`) for Tasks accepted while
    * in the TaskQueue. Calculation is based on the time when the Tasks entered the TaskQueue.
    */
-  waitDurationInQueueUntilAccepted?: Record<string, unknown> | null;
+  waitDurationInQueueUntilAccepted?: unknown;
   /** The total number of Tasks canceled in the TaskQueue. @default 0 */
   tasksCanceled?: number;
   /** The total number of Tasks completed in the TaskQueue. @default 0 */
@@ -69,10 +69,12 @@ export type TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics = {
   workspaceSid?: string | null;
   /** The absolute URL of the TaskQueue statistics resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const taskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatisticsSchema: Schema<TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics> =
-  s.object<TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics>({
+const taskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatisticsProperties: s.Shape<TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics> =
+  {
     accountSid: s.optionalNullable(s.string()),
     avgTaskAcceptanceTime: s.defaulted(s.int(), 0),
     startTime: s.optionalNullable(s.dateTime()),
@@ -83,11 +85,11 @@ export const taskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatisticsSchema: 
     reservationsTimedOut: s.defaulted(s.int(), 0),
     reservationsCanceled: s.defaulted(s.int(), 0),
     reservationsRescinded: s.defaulted(s.int(), 0),
-    splitByWaitTime: s.optionalNullable(s.record(s.string(), s.unknown())),
+    splitByWaitTime: s.optional(s.unknown()),
     taskQueueSid: s.optionalNullable(s.string()),
-    waitDurationUntilAccepted: s.optionalNullable(s.record(s.string(), s.unknown())),
-    waitDurationUntilCanceled: s.optionalNullable(s.record(s.string(), s.unknown())),
-    waitDurationInQueueUntilAccepted: s.optionalNullable(s.record(s.string(), s.unknown())),
+    waitDurationUntilAccepted: s.optional(s.unknown()),
+    waitDurationUntilCanceled: s.optional(s.unknown()),
+    waitDurationInQueueUntilAccepted: s.optional(s.unknown()),
     tasksCanceled: s.defaulted(s.int(), 0),
     tasksCompleted: s.defaulted(s.int(), 0),
     tasksDeleted: s.defaulted(s.int(), 0),
@@ -118,4 +120,30 @@ export const taskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatisticsSchema: 
       tasksMoved: "tasks_moved",
       workspaceSid: "workspace_sid",
     },
-  });
+  };
+
+export const taskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatisticsInternalSchema: Schema<TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics> =
+  s.object<TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics>(
+    taskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatisticsProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const taskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatisticsSchema: Schema<TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics> =
+  s.lazySchema(() =>
+    s.object<TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics>(
+      {
+        ...taskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatisticsProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        taskQueueSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WQ[0-9a-fA-F]{32}$")),
+        ),
+        workspaceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

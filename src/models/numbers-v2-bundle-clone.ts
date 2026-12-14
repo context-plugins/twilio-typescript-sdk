@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { bundleCloneEnumStatusSchema, type BundleCloneEnumStatus } from "./bundle-clone-enum-status.js";
 
 export type NumbersV2BundleClone = {
@@ -37,9 +37,11 @@ export type NumbersV2BundleClone = {
   dateUpdated?: Date | null;
   /** The URL of this resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV2BundleCloneSchema: Schema<NumbersV2BundleClone> = s.object<NumbersV2BundleClone>({
+const numbersV2BundleCloneProperties: s.Shape<NumbersV2BundleClone> = {
   bundleSid: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
   regulationSid: s.optionalNullable(s.string()),
@@ -61,4 +63,27 @@ export const numbersV2BundleCloneSchema: Schema<NumbersV2BundleClone> = s.object
     dateCreated: "date_created",
     dateUpdated: "date_updated",
   },
-});
+};
+
+export const numbersV2BundleCloneInternalSchema: Schema<NumbersV2BundleClone> =
+  s.object<NumbersV2BundleClone>(numbersV2BundleCloneProperties, { additionalProperties: s.json() });
+
+export const numbersV2BundleCloneSchema: Schema<NumbersV2BundleClone> = s.lazySchema(() =>
+  s.object<NumbersV2BundleClone>(
+    {
+      ...numbersV2BundleCloneProperties,
+      bundleSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      regulationSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RN[0-9a-fA-F]{32}$")),
+      ),
+      statusCallback: s.optionalNullable(s.string().check(s.url())),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

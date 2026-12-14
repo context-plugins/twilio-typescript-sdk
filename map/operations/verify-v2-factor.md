@@ -8,7 +8,7 @@ Accessor: `client.verifyV2Factor` · Source: `src/resources/verify-v2-factor.ts`
 
 ### deleteFactor
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteFactor(request: VerifyV2Factor.DeleteFactorRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/Services/{ServiceSid}/Entities/{Identity}/Factors/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -27,7 +27,7 @@ Accessor: `client.verifyV2Factor` · Source: `src/resources/verify-v2-factor.ts`
 
 ### fetchFactor
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchFactor(request: VerifyV2Factor.FetchFactorRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceEntityFactor, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/Entities/{Identity}/Factors/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -49,7 +49,7 @@ Accessor: `client.verifyV2Factor` · Source: `src/resources/verify-v2-factor.ts`
 
 ### listFactor
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listFactor(request: VerifyV2Factor.ListFactorRequest, options?: RequestOptions): ApiPromise<ListFactorResponse, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/Entities/{Identity}/Factors`
 - **Auth**: `accountSidAuthToken`
@@ -73,7 +73,7 @@ Accessor: `client.verifyV2Factor` · Source: `src/resources/verify-v2-factor.ts`
 
 ### updateFactor
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateFactor(request: VerifyV2Factor.UpdateFactorRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceEntityFactor, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/Entities/{Identity}/Factors/{Sid}`
 - **Auth**: `accountSidAuthToken`

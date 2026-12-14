@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ApiV2010AccountOutgoingCallerId = {
   /** The unique string that that we created to identify the OutgoingCallerId resource. */
@@ -28,22 +28,44 @@ export type ApiV2010AccountOutgoingCallerId = {
   phoneNumber?: string | null;
   /** The URI of the resource, relative to `https://api.twilio.com`. */
   uri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountOutgoingCallerIdSchema: Schema<ApiV2010AccountOutgoingCallerId> =
-  s.object<ApiV2010AccountOutgoingCallerId>({
-    sid: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.string()),
-    dateUpdated: s.optionalNullable(s.string()),
-    friendlyName: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    phoneNumber: s.optionalNullable(s.string()),
-    uri: s.optionalNullable(s.string()),
-    _keysMap: {
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      friendlyName: "friendly_name",
-      accountSid: "account_sid",
-      phoneNumber: "phone_number",
-    },
+const apiV2010AccountOutgoingCallerIdProperties: s.Shape<ApiV2010AccountOutgoingCallerId> = {
+  sid: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.string()),
+  dateUpdated: s.optionalNullable(s.string()),
+  friendlyName: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  phoneNumber: s.optionalNullable(s.string()),
+  uri: s.optionalNullable(s.string()),
+  _keysMap: {
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    friendlyName: "friendly_name",
+    accountSid: "account_sid",
+    phoneNumber: "phone_number",
+  },
+};
+
+export const apiV2010AccountOutgoingCallerIdInternalSchema: Schema<ApiV2010AccountOutgoingCallerId> =
+  s.object<ApiV2010AccountOutgoingCallerId>(apiV2010AccountOutgoingCallerIdProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountOutgoingCallerIdSchema: Schema<ApiV2010AccountOutgoingCallerId> = s.lazySchema(
+  () =>
+    s.object<ApiV2010AccountOutgoingCallerId>(
+      {
+        ...apiV2010AccountOutgoingCallerIdProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+);

@@ -4,20 +4,21 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  conversationsV1ConversationConversationMessageConversationMessageReceiptSchema,
+  conversationsV1ConversationConversationMessageConversationMessageReceiptInternalSchema,
   type ConversationsV1ConversationConversationMessageConversationMessageReceipt,
 } from "../models/conversations-v1-conversation-conversation-message-conversation-message-receipt.js";
 import {
-  listConversationMessageReceiptResponseSchema,
+  listConversationMessageReceiptResponseInternalSchema,
   type ListConversationMessageReceiptResponse,
 } from "../models/list-conversation-message-receipt-response.js";
 import {
-  listServiceConversationMessageReceiptResponseSchema,
+  listServiceConversationMessageReceiptResponseInternalSchema,
   type ListServiceConversationMessageReceiptResponse,
 } from "../models/list-service-conversation-message-receipt-response.js";
 import {
-  serviceConversationMessageReceiptSchema,
+  serviceConversationMessageReceiptInternalSchema,
   type ServiceConversationMessageReceipt,
 } from "../models/service-conversation-message-receipt.js";
 import type { Servers } from "../servers.js";
@@ -54,7 +55,7 @@ export class ConversationsV1DeliveryReceipt {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -70,7 +71,7 @@ export class ConversationsV1DeliveryReceipt {
       {
         success: {
           kind: "json",
-          schema: conversationsV1ConversationConversationMessageConversationMessageReceiptSchema,
+          schema: conversationsV1ConversationConversationMessageConversationMessageReceiptInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -99,7 +100,7 @@ export class ConversationsV1DeliveryReceipt {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -114,7 +115,7 @@ export class ConversationsV1DeliveryReceipt {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: serviceConversationMessageReceiptSchema },
+        success: { kind: "json", schema: serviceConversationMessageReceiptInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -142,7 +143,7 @@ export class ConversationsV1DeliveryReceipt {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -159,7 +160,7 @@ export class ConversationsV1DeliveryReceipt {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listConversationMessageReceiptResponseSchema },
+        success: { kind: "json", schema: listConversationMessageReceiptResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -187,7 +188,7 @@ export class ConversationsV1DeliveryReceipt {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -205,7 +206,7 @@ export class ConversationsV1DeliveryReceipt {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listServiceConversationMessageReceiptResponseSchema },
+        success: { kind: "json", schema: listServiceConversationMessageReceiptResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -231,6 +232,15 @@ export namespace ConversationsV1DeliveryReceipt {
     sid: string;
   };
 
+  export const fetchConversationMessageReceiptRequestSchema: Schema<FetchConversationMessageReceiptRequest> =
+    s.lazySchema(() =>
+      s.object<FetchConversationMessageReceiptRequest>({
+        conversationSid: s.string(),
+        messageSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IM[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DY[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchServiceConversationMessageReceiptRequest = {
     /**
      * The SID of the [Conversation
@@ -254,6 +264,16 @@ export namespace ConversationsV1DeliveryReceipt {
     sid: string;
   };
 
+  export const fetchServiceConversationMessageReceiptRequestSchema: Schema<FetchServiceConversationMessageReceiptRequest> =
+    s.lazySchema(() =>
+      s.object<FetchServiceConversationMessageReceiptRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        conversationSid: s.string(),
+        messageSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IM[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DY[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type ListConversationMessageReceiptRequest = {
     /**
      * The unique ID of the
@@ -274,6 +294,17 @@ export namespace ConversationsV1DeliveryReceipt {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listConversationMessageReceiptRequestSchema: Schema<ListConversationMessageReceiptRequest> =
+    s.lazySchema(() =>
+      s.object<ListConversationMessageReceiptRequest>({
+        conversationSid: s.string(),
+        messageSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IM[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(50))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 
   export type ListServiceConversationMessageReceiptRequest = {
     /**
@@ -301,4 +332,16 @@ export namespace ConversationsV1DeliveryReceipt {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listServiceConversationMessageReceiptRequestSchema: Schema<ListServiceConversationMessageReceiptRequest> =
+    s.lazySchema(() =>
+      s.object<ListServiceConversationMessageReceiptRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        conversationSid: s.string(),
+        messageSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IM[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(50))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

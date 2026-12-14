@@ -8,7 +8,7 @@ Accessor: `client.taskrouterV1Event` · Source: `src/resources/taskrouter-v1-eve
 
 ### fetchEvent
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchEvent(request: TaskrouterV1Event.FetchEventRequest, options?: RequestOptions): ApiPromise<TaskrouterV1WorkspaceEvent, ApiError>`
 - **Wire**: `GET /v1/Workspaces/{WorkspaceSid}/Events/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -29,7 +29,7 @@ Accessor: `client.taskrouterV1Event` · Source: `src/resources/taskrouter-v1-eve
 
 ### listEvent
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listEvent(request: TaskrouterV1Event.ListEventRequest, options?: RequestOptions): ApiPromise<ListEventResponse, ApiError>`
 - **Wire**: `GET /v1/Workspaces/{WorkspaceSid}/Events`
 - **Auth**: `accountSidAuthToken`

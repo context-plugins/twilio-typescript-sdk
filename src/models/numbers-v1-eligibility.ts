@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type NumbersV1Eligibility = {
   /**
@@ -12,9 +12,14 @@ export type NumbersV1Eligibility = {
    * Reason for number's ineligibility (if applicable), next_step: Suggested next step in the
    * hosting process based on the eligibility status.
    */
-  results?: Record<string, unknown>[] | null;
+  results?: unknown[] | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV1EligibilitySchema: Schema<NumbersV1Eligibility> = s.object<NumbersV1Eligibility>({
-  results: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
-});
+export const numbersV1EligibilitySchema: Schema<NumbersV1Eligibility> = s.object<NumbersV1Eligibility>(
+  {
+    results: s.optionalNullable(s.array(s.unknown())),
+  },
+  { additionalProperties: s.json() },
+);

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type StudioV1FlowExecutionExecutionStepExecutionStepContext = {
   /**
@@ -12,7 +12,7 @@ export type StudioV1FlowExecutionExecutionStepExecutionStepContext = {
    * context. We save data that your widgets can access as variables in configuration fields or in
    * text areas as variable substitution.
    */
-  context?: Record<string, unknown> | null;
+  context?: unknown;
   /** The SID of the context's Execution resource. */
   executionSid?: string | null;
   /** The SID of the Flow. */
@@ -21,12 +21,14 @@ export type StudioV1FlowExecutionExecutionStepExecutionStepContext = {
   stepSid?: string | null;
   /** The absolute URL of the resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const studioV1FlowExecutionExecutionStepExecutionStepContextSchema: Schema<StudioV1FlowExecutionExecutionStepExecutionStepContext> =
-  s.object<StudioV1FlowExecutionExecutionStepExecutionStepContext>({
+const studioV1FlowExecutionExecutionStepExecutionStepContextProperties: s.Shape<StudioV1FlowExecutionExecutionStepExecutionStepContext> =
+  {
     accountSid: s.optionalNullable(s.string()),
-    context: s.optionalNullable(s.record(s.string(), s.unknown())),
+    context: s.optional(s.unknown()),
     executionSid: s.optionalNullable(s.string()),
     flowSid: s.optionalNullable(s.string()),
     stepSid: s.optionalNullable(s.string()),
@@ -37,4 +39,33 @@ export const studioV1FlowExecutionExecutionStepExecutionStepContextSchema: Schem
       flowSid: "flow_sid",
       stepSid: "step_sid",
     },
-  });
+  };
+
+export const studioV1FlowExecutionExecutionStepExecutionStepContextInternalSchema: Schema<StudioV1FlowExecutionExecutionStepExecutionStepContext> =
+  s.object<StudioV1FlowExecutionExecutionStepExecutionStepContext>(
+    studioV1FlowExecutionExecutionStepExecutionStepContextProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const studioV1FlowExecutionExecutionStepExecutionStepContextSchema: Schema<StudioV1FlowExecutionExecutionStepExecutionStepContext> =
+  s.lazySchema(() =>
+    s.object<StudioV1FlowExecutionExecutionStepExecutionStepContext>(
+      {
+        ...studioV1FlowExecutionExecutionStepExecutionStepContextProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        executionSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FN[0-9a-fA-F]{32}$")),
+        ),
+        flowSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+        ),
+        stepSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FT[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

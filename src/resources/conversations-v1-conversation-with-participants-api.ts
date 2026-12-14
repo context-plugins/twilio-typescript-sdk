@@ -5,23 +5,31 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { confirmationSchema, type Confirmation } from "../models/confirmation.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   conversationWithParticipantsEnumStateSchema,
   type ConversationWithParticipantsEnumState,
 } from "../models/conversation-with-participants-enum-state.js";
 import {
-  conversationsV1ConversationWithParticipantsSchema,
+  conversationWithParticipantsEnumWebhookEnabledTypeSchema,
+  type ConversationWithParticipantsEnumWebhookEnabledType,
+} from "../models/conversation-with-participants-enum-webhook-enabled-type.js";
+import {
+  conversationsV1ConversationWithParticipantsInternalSchema,
   type ConversationsV1ConversationWithParticipants,
 } from "../models/conversations-v1-conversation-with-participants.js";
 import {
-  conversationsV1ServiceServiceConversationWithParticipantsSchema,
+  conversationsV1ServiceServiceConversationWithParticipantsInternalSchema,
   type ConversationsV1ServiceServiceConversationWithParticipants,
 } from "../models/conversations-v1-service-service-conversation-with-participants.js";
 import {
   serviceConversationWithParticipantsEnumStateSchema,
   type ServiceConversationWithParticipantsEnumState,
 } from "../models/service-conversation-with-participants-enum-state.js";
+import {
+  serviceConversationWithParticipantsEnumWebhookEnabledTypeSchema,
+  type ServiceConversationWithParticipantsEnumWebhookEnabledType,
+} from "../models/service-conversation-with-participants-enum-webhook-enabled-type.js";
 import type { Servers } from "../servers.js";
 
 export class ConversationsV1ConversationWithParticipantsApi {
@@ -50,13 +58,13 @@ export class ConversationsV1ConversationWithParticipantsApi {
    * could not be obtained
    */
   createConversationWithParticipants(
-    request: ConversationsV1ConversationWithParticipantsApi.CreateConversationWithParticipantsRequest,
+    request: ConversationsV1ConversationWithParticipantsApi.CreateConversationWithParticipantsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ConversationsV1ConversationWithParticipants, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/ConversationWithParticipants"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/ConversationWithParticipants"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -64,7 +72,7 @@ export class ConversationsV1ConversationWithParticipantsApi {
           {
             name: "X-Twilio-Webhook-Enabled",
             value: request.xTwilioWebhookEnabled,
-            schema: s.optional(s.lazy(() => confirmationSchema)),
+            schema: s.optional(s.lazy(() => conversationWithParticipantsEnumWebhookEnabledTypeSchema)),
           },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
@@ -99,7 +107,7 @@ export class ConversationsV1ConversationWithParticipantsApi {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ConversationWithParticipantsSchema },
+        success: { kind: "json", schema: conversationsV1ConversationWithParticipantsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -127,7 +135,9 @@ export class ConversationsV1ConversationWithParticipantsApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Services/{ChatServiceSid}/ConversationWithParticipants"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Services/{ChatServiceSid}/ConversationWithParticipants",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ChatServiceSid", value: request.chatServiceSid, schema: s.string() }],
         query: [],
@@ -135,7 +145,7 @@ export class ConversationsV1ConversationWithParticipantsApi {
           {
             name: "X-Twilio-Webhook-Enabled",
             value: request.xTwilioWebhookEnabled,
-            schema: s.optional(s.lazy(() => confirmationSchema)),
+            schema: s.optional(s.lazy(() => serviceConversationWithParticipantsEnumWebhookEnabledTypeSchema)),
           },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
@@ -170,7 +180,10 @@ export class ConversationsV1ConversationWithParticipantsApi {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ServiceServiceConversationWithParticipantsSchema },
+        success: {
+          kind: "json",
+          schema: conversationsV1ServiceServiceConversationWithParticipantsInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -181,7 +194,7 @@ export class ConversationsV1ConversationWithParticipantsApi {
 export namespace ConversationsV1ConversationWithParticipantsApi {
   export type CreateConversationWithParticipantsRequest = {
     /** The X-Twilio-Webhook-Enabled HTTP request header */
-    xTwilioWebhookEnabled?: Confirmation;
+    xTwilioWebhookEnabled?: ConversationWithParticipantsEnumWebhookEnabledType;
     /** The human-readable name of this conversation, limited to 256 characters. Optional. */
     friendlyName?: string;
     /**
@@ -236,6 +249,29 @@ export namespace ConversationsV1ConversationWithParticipantsApi {
     participant?: string[];
   };
 
+  export const createConversationWithParticipantsRequestSchema: Schema<CreateConversationWithParticipantsRequest> =
+    s.lazySchema(() =>
+      s.object<CreateConversationWithParticipantsRequest>({
+        xTwilioWebhookEnabled: s.optional(
+          s.lazy(() => conversationWithParticipantsEnumWebhookEnabledTypeSchema),
+        ),
+        friendlyName: s.optional(s.string()),
+        uniqueName: s.optional(s.string()),
+        dateCreated: s.optional(s.dateTime()),
+        dateUpdated: s.optional(s.dateTime()),
+        messagingServiceSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        ),
+        attributes: s.optional(s.string()),
+        state: s.optional(s.lazy(() => conversationWithParticipantsEnumStateSchema)),
+        timersInactive: s.optional(s.string()),
+        timersClosed: s.optional(s.string()),
+        bindingsEmailAddress: s.optional(s.string()),
+        bindingsEmailName: s.optional(s.string()),
+        participant: s.optional(s.array(s.string())),
+      }),
+    );
+
   export type CreateServiceConversationWithParticipantsRequest = {
     /**
      * The SID of the [Conversation
@@ -244,7 +280,7 @@ export namespace ConversationsV1ConversationWithParticipantsApi {
      */
     chatServiceSid: string;
     /** The X-Twilio-Webhook-Enabled HTTP request header */
-    xTwilioWebhookEnabled?: Confirmation;
+    xTwilioWebhookEnabled?: ServiceConversationWithParticipantsEnumWebhookEnabledType;
     /** The human-readable name of this conversation, limited to 256 characters. Optional. */
     friendlyName?: string;
     /**
@@ -298,4 +334,28 @@ export namespace ConversationsV1ConversationWithParticipantsApi {
      */
     participant?: string[];
   };
+
+  export const createServiceConversationWithParticipantsRequestSchema: Schema<CreateServiceConversationWithParticipantsRequest> =
+    s.lazySchema(() =>
+      s.object<CreateServiceConversationWithParticipantsRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        xTwilioWebhookEnabled: s.optional(
+          s.lazy(() => serviceConversationWithParticipantsEnumWebhookEnabledTypeSchema),
+        ),
+        friendlyName: s.optional(s.string()),
+        uniqueName: s.optional(s.string()),
+        dateCreated: s.optional(s.dateTime()),
+        dateUpdated: s.optional(s.dateTime()),
+        messagingServiceSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        ),
+        attributes: s.optional(s.string()),
+        state: s.optional(s.lazy(() => serviceConversationWithParticipantsEnumStateSchema)),
+        timersInactive: s.optional(s.string()),
+        timersClosed: s.optional(s.string()),
+        bindingsEmailAddress: s.optional(s.string()),
+        bindingsEmailName: s.optional(s.string()),
+        participant: s.optional(s.array(s.string())),
+      }),
+    );
 }

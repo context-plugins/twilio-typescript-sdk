@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type MessagingV1ServiceAddons = {
   /** The unique string that we created to identify the add on resource. */
@@ -30,24 +30,47 @@ export type MessagingV1ServiceAddons = {
   addOnConfig?: string | null;
   /** The absolute URL of the add on resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const messagingV1ServiceAddonsSchema: Schema<MessagingV1ServiceAddons> =
-  s.object<MessagingV1ServiceAddons>({
-    sid: s.optional(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    serviceSid: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    addOnTypeSid: s.optionalNullable(s.string()),
-    addOnConfig: s.optionalNullable(s.string()),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      serviceSid: "service_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      addOnTypeSid: "add_on_type_sid",
-      addOnConfig: "add_on_config",
+const messagingV1ServiceAddonsProperties: s.Shape<MessagingV1ServiceAddons> = {
+  sid: s.optional(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  serviceSid: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  addOnTypeSid: s.optionalNullable(s.string()),
+  addOnConfig: s.optionalNullable(s.string()),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    serviceSid: "service_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    addOnTypeSid: "add_on_type_sid",
+    addOnConfig: "add_on_config",
+  },
+};
+
+export const messagingV1ServiceAddonsInternalSchema: Schema<MessagingV1ServiceAddons> =
+  s.object<MessagingV1ServiceAddons>(messagingV1ServiceAddonsProperties, { additionalProperties: s.json() });
+
+export const messagingV1ServiceAddonsSchema: Schema<MessagingV1ServiceAddons> = s.lazySchema(() =>
+  s.object<MessagingV1ServiceAddons>(
+    {
+      ...messagingV1ServiceAddonsProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      serviceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      ),
+      addOnTypeSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AO[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
     },
-  });
+    { additionalProperties: s.json() },
+  ),
+);

@@ -8,7 +8,7 @@ Accessor: `client.proxyV1Interaction` · Source: `src/resources/proxy-v1-interac
 
 ### deleteInteraction
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteInteraction(request: ProxyV1Interaction.DeleteInteractionRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -27,7 +27,7 @@ Accessor: `client.proxyV1Interaction` · Source: `src/resources/proxy-v1-interac
 
 ### fetchInteraction
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchInteraction(request: ProxyV1Interaction.FetchInteractionRequest, options?: RequestOptions): ApiPromise<ProxyV1ServiceSessionInteraction, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -49,7 +49,7 @@ Accessor: `client.proxyV1Interaction` · Source: `src/resources/proxy-v1-interac
 
 ### listInteraction
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listInteraction(request: ProxyV1Interaction.ListInteractionRequest, options?: RequestOptions): ApiPromise<ListInteractionResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions`
 - **Auth**: `accountSidAuthToken`

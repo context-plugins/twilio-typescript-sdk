@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   flexFlowEnumChannelTypeSchema,
   type FlexFlowEnumChannelType,
@@ -51,7 +51,7 @@ export type FlexV1FlexFlow = {
    */
   integrationType?: FlexFlowEnumIntegrationType;
   /** An object that contains specific parameters for the integration. */
-  integration?: Record<string, unknown> | null;
+  integration?: unknown;
   /**
    * When enabled, Flex will keep the chat channel active so that it may be used for subsequent
    * interactions with a contact identity. Defaults to `false`.
@@ -64,9 +64,11 @@ export type FlexV1FlexFlow = {
   janitorEnabled?: boolean | null;
   /** The absolute URL of the Flex Flow resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const flexV1FlexFlowSchema: Schema<FlexV1FlexFlow> = s.object<FlexV1FlexFlow>({
+const flexV1FlexFlowProperties: s.Shape<FlexV1FlexFlow> = {
   accountSid: s.optionalNullable(s.string()),
   dateCreated: s.optionalNullable(s.dateTime()),
   dateUpdated: s.optionalNullable(s.dateTime()),
@@ -77,7 +79,7 @@ export const flexV1FlexFlowSchema: Schema<FlexV1FlexFlow> = s.object<FlexV1FlexF
   contactIdentity: s.optionalNullable(s.string()),
   enabled: s.optionalNullable(s.boolean()),
   integrationType: s.optional(s.lazy(() => flexFlowEnumIntegrationTypeSchema)),
-  integration: s.optionalNullable(s.record(s.string(), s.unknown())),
+  integration: s.optional(s.unknown()),
   longLived: s.optionalNullable(s.boolean()),
   janitorEnabled: s.optionalNullable(s.boolean()),
   url: s.optionalNullable(s.string()),
@@ -93,4 +95,28 @@ export const flexV1FlexFlowSchema: Schema<FlexV1FlexFlow> = s.object<FlexV1FlexF
     longLived: "long_lived",
     janitorEnabled: "janitor_enabled",
   },
-});
+};
+
+export const flexV1FlexFlowInternalSchema: Schema<FlexV1FlexFlow> = s.object<FlexV1FlexFlow>(
+  flexV1FlexFlowProperties,
+  { additionalProperties: s.json() },
+);
+
+export const flexV1FlexFlowSchema: Schema<FlexV1FlexFlow> = s.lazySchema(() =>
+  s.object<FlexV1FlexFlow>(
+    {
+      ...flexV1FlexFlowProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FO[0-9a-fA-F]{32}$")),
+      ),
+      chatServiceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

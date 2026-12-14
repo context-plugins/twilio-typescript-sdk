@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type VerifyV2ServiceMessagingConfiguration = {
   /**
@@ -35,22 +35,48 @@ export type VerifyV2ServiceMessagingConfiguration = {
   dateUpdated?: Date | null;
   /** The URL of this resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const verifyV2ServiceMessagingConfigurationSchema: Schema<VerifyV2ServiceMessagingConfiguration> =
-  s.object<VerifyV2ServiceMessagingConfiguration>({
-    accountSid: s.optionalNullable(s.string()),
-    serviceSid: s.optionalNullable(s.string()),
-    country: s.optionalNullable(s.string()),
-    messagingServiceSid: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      serviceSid: "service_sid",
-      messagingServiceSid: "messaging_service_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-    },
+const verifyV2ServiceMessagingConfigurationProperties: s.Shape<VerifyV2ServiceMessagingConfiguration> = {
+  accountSid: s.optionalNullable(s.string()),
+  serviceSid: s.optionalNullable(s.string()),
+  country: s.optionalNullable(s.string()),
+  messagingServiceSid: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    serviceSid: "service_sid",
+    messagingServiceSid: "messaging_service_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+  },
+};
+
+export const verifyV2ServiceMessagingConfigurationInternalSchema: Schema<VerifyV2ServiceMessagingConfiguration> =
+  s.object<VerifyV2ServiceMessagingConfiguration>(verifyV2ServiceMessagingConfigurationProperties, {
+    additionalProperties: s.json(),
   });
+
+export const verifyV2ServiceMessagingConfigurationSchema: Schema<VerifyV2ServiceMessagingConfiguration> =
+  s.lazySchema(() =>
+    s.object<VerifyV2ServiceMessagingConfiguration>(
+      {
+        ...verifyV2ServiceMessagingConfigurationProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        serviceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        ),
+        messagingServiceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

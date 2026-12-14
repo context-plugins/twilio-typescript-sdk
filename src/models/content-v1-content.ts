@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ContentV1Content = {
   /**
@@ -40,9 +40,11 @@ export type ContentV1Content = {
   url?: string | null;
   /** A list of links related to the Content resource, such as approval_fetch and approval_create */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const contentV1ContentSchema: Schema<ContentV1Content> = s.object<ContentV1Content>({
+const contentV1ContentProperties: s.Shape<ContentV1Content> = {
   dateCreated: s.optionalNullable(s.dateTime()),
   dateUpdated: s.optionalNullable(s.dateTime()),
   sid: s.optionalNullable(s.string()),
@@ -59,4 +61,25 @@ export const contentV1ContentSchema: Schema<ContentV1Content> = s.object<Content
     accountSid: "account_sid",
     friendlyName: "friendly_name",
   },
-});
+};
+
+export const contentV1ContentInternalSchema: Schema<ContentV1Content> = s.object<ContentV1Content>(
+  contentV1ContentProperties,
+  { additionalProperties: s.json() },
+);
+
+export const contentV1ContentSchema: Schema<ContentV1Content> = s.lazySchema(() =>
+  s.object<ContentV1Content>(
+    {
+      ...contentV1ContentProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HX[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

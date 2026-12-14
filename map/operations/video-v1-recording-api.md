@@ -8,7 +8,7 @@ Accessor: `client.videoV1RecordingApi` · Source: `src/resources/video-v1-record
 
 ### deleteRecording2
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteRecording2(request: VideoV1RecordingApi.DeleteRecording2Request, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Recordings/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -25,7 +25,7 @@ Accessor: `client.videoV1RecordingApi` · Source: `src/resources/video-v1-record
 
 ### fetchRecording2
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchRecording2(request: VideoV1RecordingApi.FetchRecording2Request, options?: RequestOptions): ApiPromise<VideoV1Recording, ApiError>`
 - **Wire**: `GET /v1/Recordings/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -45,19 +45,19 @@ Accessor: `client.videoV1RecordingApi` · Source: `src/resources/video-v1-record
 
 ### listRecording2
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listRecording2(request: VideoV1RecordingApi.ListRecording2Request, options?: RequestOptions): ApiPromise<ListRecordingResponse1, ApiError>`
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listRecording2(request?: VideoV1RecordingApi.ListRecording2Request, options?: RequestOptions): ApiPromise<ListRecordingResponseTwilioVideo, ApiError>`
 - **Wire**: `GET /v1/Recordings`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListRecordingResponse1`
+- **Returns**: `ListRecordingResponseTwilioVideo`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `VideoV1RecordingApi.ListRecording2Request` (9):
 
 | Field | Channel | Wire | Type | Req | Default |
 | --- | --- | --- | --- | --- | --- |
-| `status` | `query` | `Status` | `RecordingEnumStatus1` | no | — |
+| `status` | `query` | `Status` | `RecordingEnumStatusTwilioVideo` | no | — |
 | `sourceSid` | `query` | `SourceSid` | `string` | no | — |
 | `groupingSid` | `query` | `GroupingSid` | `string[]` | no | — |
 | `dateCreatedAfter` | `query` | `DateCreatedAfter` | `Date` (date-time) | no | — |
@@ -69,7 +69,7 @@ Accessor: `client.videoV1RecordingApi` · Source: `src/resources/video-v1-record
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `RecordingEnumStatus1` | `recordingEnumStatus1Schema` | `src/models/recording-enum-status1.ts` |
+| `RecordingEnumStatusTwilioVideo` | `recordingEnumStatusTwilioVideoSchema` | `src/models/recording-enum-status-twilio-video.ts` |
 | `RecordingEnumType` | `recordingEnumTypeSchema` | `src/models/recording-enum-type.ts` |
-| `ListRecordingResponse1` | `listRecordingResponse1Schema` | `src/models/list-recording-response1.ts` |
+| `ListRecordingResponseTwilioVideo` | `listRecordingResponseTwilioVideoSchema` | `src/models/list-recording-response-twilio-video.ts` |
 

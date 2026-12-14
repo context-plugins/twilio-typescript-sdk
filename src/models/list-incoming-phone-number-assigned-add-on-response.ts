@@ -1,6 +1,7 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
+  apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnInternalSchema,
   apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnSchema,
   type ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn,
 } from "./api-v2010-account-incoming-phone-number-incoming-phone-number-assigned-add-on.js";
@@ -15,10 +16,12 @@ export type ListIncomingPhoneNumberAssignedAddOnResponse = {
   start?: number;
   uri?: string;
   assignedAddOns?: ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const listIncomingPhoneNumberAssignedAddOnResponseSchema: Schema<ListIncomingPhoneNumberAssignedAddOnResponse> =
-  s.object<ListIncomingPhoneNumberAssignedAddOnResponse>({
+const listIncomingPhoneNumberAssignedAddOnResponseProperties: s.Shape<ListIncomingPhoneNumberAssignedAddOnResponse> =
+  {
     end: s.optional(s.int()),
     firstPageUri: s.optional(s.string()),
     nextPageUri: s.optionalNullable(s.string()),
@@ -28,7 +31,7 @@ export const listIncomingPhoneNumberAssignedAddOnResponseSchema: Schema<ListInco
     start: s.optional(s.int()),
     uri: s.optional(s.string()),
     assignedAddOns: s.optional(
-      s.array(s.lazy(() => apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnSchema)),
+      s.array(s.lazy(() => apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnInternalSchema)),
     ),
     _keysMap: {
       firstPageUri: "first_page_uri",
@@ -37,4 +40,27 @@ export const listIncomingPhoneNumberAssignedAddOnResponseSchema: Schema<ListInco
       previousPageUri: "previous_page_uri",
       assignedAddOns: "assigned_add_ons",
     },
-  });
+  };
+
+export const listIncomingPhoneNumberAssignedAddOnResponseInternalSchema: Schema<ListIncomingPhoneNumberAssignedAddOnResponse> =
+  s.object<ListIncomingPhoneNumberAssignedAddOnResponse>(
+    listIncomingPhoneNumberAssignedAddOnResponseProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const listIncomingPhoneNumberAssignedAddOnResponseSchema: Schema<ListIncomingPhoneNumberAssignedAddOnResponse> =
+  s.lazySchema(() =>
+    s.object<ListIncomingPhoneNumberAssignedAddOnResponse>(
+      {
+        ...listIncomingPhoneNumberAssignedAddOnResponseProperties,
+        firstPageUri: s.optional(s.string().check(s.url())),
+        nextPageUri: s.optionalNullable(s.string().check(s.url())),
+        previousPageUri: s.optionalNullable(s.string().check(s.url())),
+        uri: s.optional(s.string().check(s.url())),
+        assignedAddOns: s.optional(
+          s.array(s.lazy(() => apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnSchema)),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

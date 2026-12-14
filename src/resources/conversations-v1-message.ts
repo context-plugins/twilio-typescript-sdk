@@ -5,27 +5,39 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  challengeEnumListOrdersSchema,
-  type ChallengeEnumListOrders,
-} from "../models/challenge-enum-list-orders.js";
-import { confirmationSchema, type Confirmation } from "../models/confirmation.js";
+  conversationMessageEnumOrderTypeSchema,
+  type ConversationMessageEnumOrderType,
+} from "../models/conversation-message-enum-order-type.js";
 import {
-  conversationsV1ConversationConversationMessageSchema,
+  conversationMessageEnumWebhookEnabledTypeSchema,
+  type ConversationMessageEnumWebhookEnabledType,
+} from "../models/conversation-message-enum-webhook-enabled-type.js";
+import {
+  conversationsV1ConversationConversationMessageInternalSchema,
   type ConversationsV1ConversationConversationMessage,
 } from "../models/conversations-v1-conversation-conversation-message.js";
 import {
-  conversationsV1ServiceServiceConversationServiceConversationMessageSchema,
+  conversationsV1ServiceServiceConversationServiceConversationMessageInternalSchema,
   type ConversationsV1ServiceServiceConversationServiceConversationMessage,
 } from "../models/conversations-v1-service-service-conversation-service-conversation-message.js";
 import {
-  listConversationMessageResponseSchema,
+  listConversationMessageResponseInternalSchema,
   type ListConversationMessageResponse,
 } from "../models/list-conversation-message-response.js";
 import {
-  listServiceConversationMessageResponseSchema,
+  listServiceConversationMessageResponseInternalSchema,
   type ListServiceConversationMessageResponse,
 } from "../models/list-service-conversation-message-response.js";
+import {
+  serviceConversationMessageEnumOrderTypeSchema,
+  type ServiceConversationMessageEnumOrderType,
+} from "../models/service-conversation-message-enum-order-type.js";
+import {
+  serviceConversationMessageEnumWebhookEnabledTypeSchema,
+  type ServiceConversationMessageEnumWebhookEnabledType,
+} from "../models/service-conversation-message-enum-webhook-enabled-type.js";
 import type { Servers } from "../servers.js";
 
 export class ConversationsV1Message {
@@ -60,7 +72,7 @@ export class ConversationsV1Message {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Conversations/{ConversationSid}/Messages"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Conversations/{ConversationSid}/Messages"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ConversationSid", value: request.conversationSid, schema: s.string() }],
         query: [],
@@ -68,7 +80,7 @@ export class ConversationsV1Message {
           {
             name: "X-Twilio-Webhook-Enabled",
             value: request.xTwilioWebhookEnabled,
-            schema: s.optional(s.lazy(() => confirmationSchema)),
+            schema: s.optional(s.lazy(() => conversationMessageEnumWebhookEnabledTypeSchema)),
           },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
@@ -88,7 +100,7 @@ export class ConversationsV1Message {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ConversationConversationMessageSchema },
+        success: { kind: "json", schema: conversationsV1ConversationConversationMessageInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -116,7 +128,7 @@ export class ConversationsV1Message {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -129,7 +141,7 @@ export class ConversationsV1Message {
           {
             name: "X-Twilio-Webhook-Enabled",
             value: request.xTwilioWebhookEnabled,
-            schema: s.optional(s.lazy(() => confirmationSchema)),
+            schema: s.optional(s.lazy(() => serviceConversationMessageEnumWebhookEnabledTypeSchema)),
           },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
@@ -151,7 +163,7 @@ export class ConversationsV1Message {
       {
         success: {
           kind: "json",
-          schema: conversationsV1ServiceServiceConversationServiceConversationMessageSchema,
+          schema: conversationsV1ServiceServiceConversationServiceConversationMessageInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -180,7 +192,9 @@ export class ConversationsV1Message {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default7("/v1/Conversations/{ConversationSid}/Messages/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Conversations/{ConversationSid}/Messages/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ConversationSid", value: request.conversationSid, schema: s.string() },
@@ -191,7 +205,7 @@ export class ConversationsV1Message {
           {
             name: "X-Twilio-Webhook-Enabled",
             value: request.xTwilioWebhookEnabled,
-            schema: s.optional(s.lazy(() => confirmationSchema)),
+            schema: s.optional(s.lazy(() => conversationMessageEnumWebhookEnabledTypeSchema)),
           },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
@@ -226,7 +240,7 @@ export class ConversationsV1Message {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -240,7 +254,7 @@ export class ConversationsV1Message {
           {
             name: "X-Twilio-Webhook-Enabled",
             value: request.xTwilioWebhookEnabled,
-            schema: s.optional(s.lazy(() => confirmationSchema)),
+            schema: s.optional(s.lazy(() => serviceConversationMessageEnumWebhookEnabledTypeSchema)),
           },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
@@ -275,7 +289,9 @@ export class ConversationsV1Message {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Conversations/{ConversationSid}/Messages/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Conversations/{ConversationSid}/Messages/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ConversationSid", value: request.conversationSid, schema: s.string() },
@@ -286,7 +302,7 @@ export class ConversationsV1Message {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: conversationsV1ConversationConversationMessageSchema },
+        success: { kind: "json", schema: conversationsV1ConversationConversationMessageInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -314,7 +330,7 @@ export class ConversationsV1Message {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -330,7 +346,7 @@ export class ConversationsV1Message {
       {
         success: {
           kind: "json",
-          schema: conversationsV1ServiceServiceConversationServiceConversationMessageSchema,
+          schema: conversationsV1ServiceServiceConversationServiceConversationMessageInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -359,14 +375,14 @@ export class ConversationsV1Message {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Conversations/{ConversationSid}/Messages"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Conversations/{ConversationSid}/Messages"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ConversationSid", value: request.conversationSid, schema: s.string() }],
         query: [
           {
             name: "Order",
             value: request.order,
-            schema: s.optional(s.lazy(() => challengeEnumListOrdersSchema)),
+            schema: s.optional(s.lazy(() => conversationMessageEnumOrderTypeSchema)),
           },
           { name: "PageSize", value: request.pageSize, schema: s.optional(s.int()) },
           { name: "Page", value: request.page, schema: s.optional(s.int()) },
@@ -376,7 +392,7 @@ export class ConversationsV1Message {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listConversationMessageResponseSchema },
+        success: { kind: "json", schema: listConversationMessageResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -404,7 +420,7 @@ export class ConversationsV1Message {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -416,7 +432,7 @@ export class ConversationsV1Message {
           {
             name: "Order",
             value: request.order,
-            schema: s.optional(s.lazy(() => challengeEnumListOrdersSchema)),
+            schema: s.optional(s.lazy(() => serviceConversationMessageEnumOrderTypeSchema)),
           },
           { name: "PageSize", value: request.pageSize, schema: s.optional(s.int()) },
           { name: "Page", value: request.page, schema: s.optional(s.int()) },
@@ -426,7 +442,7 @@ export class ConversationsV1Message {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listServiceConversationMessageResponseSchema },
+        success: { kind: "json", schema: listServiceConversationMessageResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -454,7 +470,9 @@ export class ConversationsV1Message {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Conversations/{ConversationSid}/Messages/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Conversations/{ConversationSid}/Messages/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ConversationSid", value: request.conversationSid, schema: s.string() },
@@ -465,7 +483,7 @@ export class ConversationsV1Message {
           {
             name: "X-Twilio-Webhook-Enabled",
             value: request.xTwilioWebhookEnabled,
-            schema: s.optional(s.lazy(() => confirmationSchema)),
+            schema: s.optional(s.lazy(() => conversationMessageEnumWebhookEnabledTypeSchema)),
           },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
@@ -482,7 +500,7 @@ export class ConversationsV1Message {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ConversationConversationMessageSchema },
+        success: { kind: "json", schema: conversationsV1ConversationConversationMessageInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -510,7 +528,7 @@ export class ConversationsV1Message {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -524,7 +542,7 @@ export class ConversationsV1Message {
           {
             name: "X-Twilio-Webhook-Enabled",
             value: request.xTwilioWebhookEnabled,
-            schema: s.optional(s.lazy(() => confirmationSchema)),
+            schema: s.optional(s.lazy(() => serviceConversationMessageEnumWebhookEnabledTypeSchema)),
           },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
@@ -543,7 +561,7 @@ export class ConversationsV1Message {
       {
         success: {
           kind: "json",
-          schema: conversationsV1ServiceServiceConversationServiceConversationMessageSchema,
+          schema: conversationsV1ServiceServiceConversationServiceConversationMessageInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -561,7 +579,7 @@ export namespace ConversationsV1Message {
      */
     conversationSid: string;
     /** The X-Twilio-Webhook-Enabled HTTP request header */
-    xTwilioWebhookEnabled?: Confirmation;
+    xTwilioWebhookEnabled?: ConversationMessageEnumWebhookEnabledType;
     /** The channel specific identifier of the message's author. Defaults to `system`. */
     author?: string;
     /** The content of the message, can be up to 1,600 characters long. */
@@ -592,6 +610,27 @@ export namespace ConversationsV1Message {
     /** The subject of the message, can be up to 256 characters long. */
     subject?: string;
   };
+
+  export const createConversationMessageRequestSchema: Schema<CreateConversationMessageRequest> =
+    s.lazySchema(() =>
+      s.object<CreateConversationMessageRequest>({
+        conversationSid: s.string(),
+        xTwilioWebhookEnabled: s.optional(s.lazy(() => conversationMessageEnumWebhookEnabledTypeSchema)),
+        author: s.optional(s.string()),
+        body2: s.optional(s.string()),
+        dateCreated: s.optional(s.dateTime()),
+        dateUpdated: s.optional(s.dateTime()),
+        attributes: s.optional(s.string()),
+        mediaSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^ME[0-9a-fA-F]{32}$")),
+        ),
+        contentSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HX[0-9a-fA-F]{32}$")),
+        ),
+        contentVariables: s.optional(s.string()),
+        subject: s.optional(s.string()),
+      }),
+    );
 
   export type CreateServiceConversationMessageRequest = {
     /**
@@ -607,7 +646,7 @@ export namespace ConversationsV1Message {
      */
     conversationSid: string;
     /** The X-Twilio-Webhook-Enabled HTTP request header */
-    xTwilioWebhookEnabled?: Confirmation;
+    xTwilioWebhookEnabled?: ServiceConversationMessageEnumWebhookEnabledType;
     /** The channel specific identifier of the message's author. Defaults to `system`. */
     author?: string;
     /** The content of the message, can be up to 1,600 characters long. */
@@ -639,6 +678,30 @@ export namespace ConversationsV1Message {
     subject?: string;
   };
 
+  export const createServiceConversationMessageRequestSchema: Schema<CreateServiceConversationMessageRequest> =
+    s.lazySchema(() =>
+      s.object<CreateServiceConversationMessageRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        conversationSid: s.string(),
+        xTwilioWebhookEnabled: s.optional(
+          s.lazy(() => serviceConversationMessageEnumWebhookEnabledTypeSchema),
+        ),
+        author: s.optional(s.string()),
+        body2: s.optional(s.string()),
+        dateCreated: s.optional(s.dateTime()),
+        dateUpdated: s.optional(s.dateTime()),
+        attributes: s.optional(s.string()),
+        mediaSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^ME[0-9a-fA-F]{32}$")),
+        ),
+        contentSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HX[0-9a-fA-F]{32}$")),
+        ),
+        contentVariables: s.optional(s.string()),
+        subject: s.optional(s.string()),
+      }),
+    );
+
   export type DeleteConversationMessageRequest = {
     /**
      * The unique ID of the
@@ -649,8 +712,17 @@ export namespace ConversationsV1Message {
     /** A 34 character string that uniquely identifies this resource. */
     sid: string;
     /** The X-Twilio-Webhook-Enabled HTTP request header */
-    xTwilioWebhookEnabled?: Confirmation;
+    xTwilioWebhookEnabled?: ConversationMessageEnumWebhookEnabledType;
   };
+
+  export const deleteConversationMessageRequestSchema: Schema<DeleteConversationMessageRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteConversationMessageRequest>({
+        conversationSid: s.string(),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IM[0-9a-fA-F]{32}$")),
+        xTwilioWebhookEnabled: s.optional(s.lazy(() => conversationMessageEnumWebhookEnabledTypeSchema)),
+      }),
+    );
 
   export type DeleteServiceConversationMessageRequest = {
     /**
@@ -668,8 +740,20 @@ export namespace ConversationsV1Message {
     /** A 34 character string that uniquely identifies this resource. */
     sid: string;
     /** The X-Twilio-Webhook-Enabled HTTP request header */
-    xTwilioWebhookEnabled?: Confirmation;
+    xTwilioWebhookEnabled?: ServiceConversationMessageEnumWebhookEnabledType;
   };
+
+  export const deleteServiceConversationMessageRequestSchema: Schema<DeleteServiceConversationMessageRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteServiceConversationMessageRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        conversationSid: s.string(),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IM[0-9a-fA-F]{32}$")),
+        xTwilioWebhookEnabled: s.optional(
+          s.lazy(() => serviceConversationMessageEnumWebhookEnabledTypeSchema),
+        ),
+      }),
+    );
 
   export type FetchConversationMessageRequest = {
     /**
@@ -681,6 +765,14 @@ export namespace ConversationsV1Message {
     /** A 34 character string that uniquely identifies this resource. */
     sid: string;
   };
+
+  export const fetchConversationMessageRequestSchema: Schema<FetchConversationMessageRequest> = s.lazySchema(
+    () =>
+      s.object<FetchConversationMessageRequest>({
+        conversationSid: s.string(),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IM[0-9a-fA-F]{32}$")),
+      }),
+  );
 
   export type FetchServiceConversationMessageRequest = {
     /**
@@ -699,6 +791,15 @@ export namespace ConversationsV1Message {
     sid: string;
   };
 
+  export const fetchServiceConversationMessageRequestSchema: Schema<FetchServiceConversationMessageRequest> =
+    s.lazySchema(() =>
+      s.object<FetchServiceConversationMessageRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        conversationSid: s.string(),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IM[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type ListConversationMessageRequest = {
     /**
      * The unique ID of the
@@ -710,7 +811,7 @@ export namespace ConversationsV1Message {
      * The sort order of the returned messages. Can be: `asc` (ascending) or `desc` (descending),
      * with `asc` as the default.
      */
-    order?: ChallengeEnumListOrders;
+    order?: ConversationMessageEnumOrderType;
     /**
      * How many resources to return in each list page. The default is 50, and the maximum is 100.
      */
@@ -720,6 +821,17 @@ export namespace ConversationsV1Message {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listConversationMessageRequestSchema: Schema<ListConversationMessageRequest> = s.lazySchema(
+    () =>
+      s.object<ListConversationMessageRequest>({
+        conversationSid: s.string(),
+        order: s.optional(s.lazy(() => conversationMessageEnumOrderTypeSchema)),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(100))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+  );
 
   export type ListServiceConversationMessageRequest = {
     /**
@@ -738,7 +850,7 @@ export namespace ConversationsV1Message {
      * The sort order of the returned messages. Can be: `asc` (ascending) or `desc` (descending),
      * with `asc` as the default.
      */
-    order?: ChallengeEnumListOrders;
+    order?: ServiceConversationMessageEnumOrderType;
     /**
      * How many resources to return in each list page. The default is 50, and the maximum is 100.
      */
@@ -748,6 +860,18 @@ export namespace ConversationsV1Message {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listServiceConversationMessageRequestSchema: Schema<ListServiceConversationMessageRequest> =
+    s.lazySchema(() =>
+      s.object<ListServiceConversationMessageRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        conversationSid: s.string(),
+        order: s.optional(s.lazy(() => serviceConversationMessageEnumOrderTypeSchema)),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(100))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 
   export type UpdateConversationMessageRequest = {
     /**
@@ -759,7 +883,7 @@ export namespace ConversationsV1Message {
     /** A 34 character string that uniquely identifies this resource. */
     sid: string;
     /** The X-Twilio-Webhook-Enabled HTTP request header */
-    xTwilioWebhookEnabled?: Confirmation;
+    xTwilioWebhookEnabled?: ConversationMessageEnumWebhookEnabledType;
     /** The channel specific identifier of the message's author. Defaults to `system`. */
     author?: string;
     /** The content of the message, can be up to 1,600 characters long. */
@@ -777,6 +901,21 @@ export namespace ConversationsV1Message {
     /** The subject of the message, can be up to 256 characters long. */
     subject?: string;
   };
+
+  export const updateConversationMessageRequestSchema: Schema<UpdateConversationMessageRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateConversationMessageRequest>({
+        conversationSid: s.string(),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IM[0-9a-fA-F]{32}$")),
+        xTwilioWebhookEnabled: s.optional(s.lazy(() => conversationMessageEnumWebhookEnabledTypeSchema)),
+        author: s.optional(s.string()),
+        body2: s.optional(s.string()),
+        dateCreated: s.optional(s.dateTime()),
+        dateUpdated: s.optional(s.dateTime()),
+        attributes: s.optional(s.string()),
+        subject: s.optional(s.string()),
+      }),
+    );
 
   export type UpdateServiceConversationMessageRequest = {
     /**
@@ -794,7 +933,7 @@ export namespace ConversationsV1Message {
     /** A 34 character string that uniquely identifies this resource. */
     sid: string;
     /** The X-Twilio-Webhook-Enabled HTTP request header */
-    xTwilioWebhookEnabled?: Confirmation;
+    xTwilioWebhookEnabled?: ServiceConversationMessageEnumWebhookEnabledType;
     /** The channel specific identifier of the message's author. Defaults to `system`. */
     author?: string;
     /** The content of the message, can be up to 1,600 characters long. */
@@ -812,4 +951,22 @@ export namespace ConversationsV1Message {
     /** The subject of the message, can be up to 256 characters long. */
     subject?: string;
   };
+
+  export const updateServiceConversationMessageRequestSchema: Schema<UpdateServiceConversationMessageRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateServiceConversationMessageRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        conversationSid: s.string(),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IM[0-9a-fA-F]{32}$")),
+        xTwilioWebhookEnabled: s.optional(
+          s.lazy(() => serviceConversationMessageEnumWebhookEnabledTypeSchema),
+        ),
+        author: s.optional(s.string()),
+        body2: s.optional(s.string()),
+        dateCreated: s.optional(s.dateTime()),
+        dateUpdated: s.optional(s.dateTime()),
+        attributes: s.optional(s.string()),
+        subject: s.optional(s.string()),
+      }),
+    );
 }

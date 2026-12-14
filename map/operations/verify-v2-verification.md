@@ -8,7 +8,7 @@ Accessor: `client.verifyV2Verification` · Source: `src/resources/verify-v2-veri
 
 ### createVerification
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createVerification(request: VerifyV2Verification.CreateVerificationRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceVerification, VerifyV2Verification.CreateVerificationError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/Verifications`
 - **Auth**: `accountSidAuthToken`
@@ -16,7 +16,7 @@ Accessor: `client.verifyV2Verification` · Source: `src/resources/verify-v2-veri
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `VerifyV2ServiceVerification`
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `VerifyV2Verification.CreateVerificationError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [429] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"v2ServicesVerifications429ErrorCreateVerification"` [429] `V2ServicesVerifications429ErrorCreateVerification` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `VerifyV2Verification.CreateVerificationRequest` (19):
 
@@ -32,25 +32,25 @@ Accessor: `client.verifyV2Verification` · Source: `src/resources/verify-v2-veri
 | `customCode` | `form` | `CustomCode` | `string` | no |
 | `amount` | `form` | `Amount` | `string` | no |
 | `payee` | `form` | `Payee` | `string` | no |
-| `rateLimits` | `form` | `RateLimits` | `Record<string, unknown>` | no |
-| `channelConfiguration` | `form` | `ChannelConfiguration` | `Record<string, unknown>` | no |
+| `rateLimits` | `form` | `RateLimits` | `unknown` | no |
+| `channelConfiguration` | `form` | `ChannelConfiguration` | `unknown` | no |
 | `appHash` | `form` | `AppHash` | `string` | no |
 | `templateSid` | `form` | `TemplateSid` | `string` | no |
 | `templateCustomSubstitutions` | `form` | `TemplateCustomSubstitutions` | `string` | no |
 | `deviceIp` | `form` | `DeviceIp` | `string` | no |
 | `enableSnaClientToken` | `form` | `EnableSnaClientToken` | `boolean` | no |
-| `riskCheck` | `form` | `RiskCheck` | `MessageEnumRiskCheck` | no |
+| `riskCheck` | `form` | `RiskCheck` | `VerificationEnumRiskCheck` | no |
 | `tags` | `form` | `Tags` | `string` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `MessageEnumRiskCheck` | `messageEnumRiskCheckSchema` | `src/models/message-enum-risk-check.ts` |
+| `VerificationEnumRiskCheck` | `verificationEnumRiskCheckSchema` | `src/models/verification-enum-risk-check.ts` |
 | `VerifyV2ServiceVerification` | `verifyV2ServiceVerificationSchema` | `src/models/verify-v2-service-verification.ts` |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `V2ServicesVerifications429ErrorCreateVerification` | `v2ServicesVerifications429ErrorCreateVerificationSchema` | `src/models/v2-services-verifications429-error-create-verification.ts` |
 
 ### fetchVerification
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchVerification(request: VerifyV2Verification.FetchVerificationRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceVerification, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/Verifications/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -71,7 +71,7 @@ Accessor: `client.verifyV2Verification` · Source: `src/resources/verify-v2-veri
 
 ### updateVerification
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateVerification(request: VerifyV2Verification.UpdateVerificationRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceVerification, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/Verifications/{Sid}`
 - **Auth**: `accountSidAuthToken`

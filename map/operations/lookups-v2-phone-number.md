@@ -8,7 +8,7 @@ Accessor: `client.lookupsV2PhoneNumber` · Source: `src/resources/lookups-v2-pho
 
 ### fetchPhoneNumber3
 
-- **Server**: `default4` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioLookups` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchPhoneNumber3(request: LookupsV2PhoneNumber.FetchPhoneNumber3Request, options?: RequestOptions): ApiPromise<LookupResponse, ApiError>`
 - **Wire**: `GET /v2/PhoneNumbers/{PhoneNumber}`
 - **Auth**: `accountSidAuthToken`

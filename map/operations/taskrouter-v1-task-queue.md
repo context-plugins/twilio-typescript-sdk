@@ -8,7 +8,7 @@ Accessor: `client.taskrouterV1TaskQueue` · Source: `src/resources/taskrouter-v1
 
 ### createTaskQueue
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createTaskQueue(request: TaskrouterV1TaskQueue.CreateTaskQueueRequest, options?: RequestOptions): ApiPromise<TaskrouterV1WorkspaceTaskQueue, ApiError>`
 - **Wire**: `POST /v1/Workspaces/{WorkspaceSid}/TaskQueues`
 - **Auth**: `accountSidAuthToken`
@@ -36,7 +36,7 @@ Accessor: `client.taskrouterV1TaskQueue` · Source: `src/resources/taskrouter-v1
 
 ### deleteTaskQueue
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteTaskQueue(request: TaskrouterV1TaskQueue.DeleteTaskQueueRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Workspaces/{WorkspaceSid}/TaskQueues/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -54,7 +54,7 @@ Accessor: `client.taskrouterV1TaskQueue` · Source: `src/resources/taskrouter-v1
 
 ### fetchTaskQueue
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchTaskQueue(request: TaskrouterV1TaskQueue.FetchTaskQueueRequest, options?: RequestOptions): ApiPromise<TaskrouterV1WorkspaceTaskQueue, ApiError>`
 - **Wire**: `GET /v1/Workspaces/{WorkspaceSid}/TaskQueues/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -75,7 +75,7 @@ Accessor: `client.taskrouterV1TaskQueue` · Source: `src/resources/taskrouter-v1
 
 ### listTaskQueue
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listTaskQueue(request: TaskrouterV1TaskQueue.ListTaskQueueRequest, options?: RequestOptions): ApiPromise<ListTaskQueueResponse, ApiError>`
 - **Wire**: `GET /v1/Workspaces/{WorkspaceSid}/TaskQueues`
 - **Auth**: `accountSidAuthToken`
@@ -102,7 +102,7 @@ Accessor: `client.taskrouterV1TaskQueue` · Source: `src/resources/taskrouter-v1
 
 ### updateTaskQueue
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateTaskQueue(request: TaskrouterV1TaskQueue.UpdateTaskQueueRequest, options?: RequestOptions): ApiPromise<TaskrouterV1WorkspaceTaskQueue, ApiError>`
 - **Wire**: `POST /v1/Workspaces/{WorkspaceSid}/TaskQueues/{Sid}`
 - **Auth**: `accountSidAuthToken`

@@ -8,7 +8,7 @@ Accessor: `client.messagingV1RequestManagedCertApi` · Source: `src/resources/me
 
 ### updateRequestManagedCert
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateRequestManagedCert(request: MessagingV1RequestManagedCertApi.UpdateRequestManagedCertRequest, options?: RequestOptions): ApiPromise<MessagingV1RequestManagedCert, ApiError>`
 - **Wire**: `POST /v1/LinkShortening/Domains/{DomainSid}/RequestManagedCert`
 - **Auth**: `accountSidAuthToken`

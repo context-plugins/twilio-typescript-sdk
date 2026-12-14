@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listSyncListPermissionResponseSchema,
+  listSyncListPermissionResponseInternalSchema,
   type ListSyncListPermissionResponse,
 } from "../models/list-sync-list-permission-response.js";
 import {
-  syncV1ServiceSyncListSyncListPermissionSchema,
+  syncV1ServiceSyncListSyncListPermissionInternalSchema,
   type SyncV1ServiceSyncListSyncListPermission,
 } from "../models/sync-v1-service-sync-list-sync-list-permission.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class SyncV1SyncListPermission {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default12(
+        urlTemplate: this.#servers.defaultTwilioSync(
           "/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -89,7 +90,7 @@ export class SyncV1SyncListPermission {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default12(
+        urlTemplate: this.#servers.defaultTwilioSync(
           "/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -103,7 +104,7 @@ export class SyncV1SyncListPermission {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSyncListSyncListPermissionSchema },
+        success: { kind: "json", schema: syncV1ServiceSyncListSyncListPermissionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -131,7 +132,7 @@ export class SyncV1SyncListPermission {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -146,7 +147,7 @@ export class SyncV1SyncListPermission {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSyncListPermissionResponseSchema },
+        success: { kind: "json", schema: listSyncListPermissionResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -174,7 +175,7 @@ export class SyncV1SyncListPermission {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default12(
+        urlTemplate: this.#servers.defaultTwilioSync(
           "/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -195,7 +196,7 @@ export class SyncV1SyncListPermission {
         },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceSyncListSyncListPermissionSchema },
+        success: { kind: "json", schema: syncV1ServiceSyncListSyncListPermissionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -260,6 +261,16 @@ export namespace SyncV1SyncListPermission {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listSyncListPermissionRequestSchema: Schema<ListSyncListPermissionRequest> = s.lazySchema(() =>
+    s.object<ListSyncListPermissionRequest>({
+      serviceSid: s.string(),
+      listSid: s.string(),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(100))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateSyncListPermissionRequest = {
     /**

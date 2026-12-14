@@ -8,7 +8,7 @@ Accessor: `client.v2ShortCodeApplications` · Source: `src/resources/v2-short-co
 
 ### createShortCodeApplication
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createShortCodeApplication(request: V2ShortCodeApplications.CreateShortCodeApplicationRequestParams, options?: RequestOptions): ApiPromise<CreateShortCodeApplicationResponse, ApiError>`
 - **Wire**: `POST /v2/ShortCodes/Applications`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.v2ShortCodeApplications` · Source: `src/resources/v2-short-co
 
 ### fetchShortCodeApplication
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchShortCodeApplication(request: V2ShortCodeApplications.FetchShortCodeApplicationRequest, options?: RequestOptions): ApiPromise<ShortCodeApplication, ApiError>`
 - **Wire**: `GET /v2/ShortCodes/Applications/{sid}`
 - **Auth**: `accountSidAuthToken`
@@ -50,8 +50,8 @@ Accessor: `client.v2ShortCodeApplications` · Source: `src/resources/v2-short-co
 
 ### listShortCodeApplications
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listShortCodeApplications(request: V2ShortCodeApplications.ListShortCodeApplicationsRequest, options?: RequestOptions): ApiPromise<ShortCodeApplicationResponsePage, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listShortCodeApplications(request?: V2ShortCodeApplications.ListShortCodeApplicationsRequest, options?: RequestOptions): ApiPromise<ShortCodeApplicationResponsePage, ApiError>`
 - **Wire**: `GET /v2/ShortCodes/Applications`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

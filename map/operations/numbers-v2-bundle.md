@@ -8,7 +8,7 @@ Accessor: `client.numbersV2Bundle` · Source: `src/resources/numbers-v2-bundle.t
 
 ### createBundle
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createBundle(request: NumbersV2Bundle.CreateBundleRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceBundle, ApiError>`
 - **Wire**: `POST /v2/RegulatoryCompliance/Bundles`
 - **Auth**: `accountSidAuthToken`
@@ -37,7 +37,7 @@ Accessor: `client.numbersV2Bundle` · Source: `src/resources/numbers-v2-bundle.t
 
 ### deleteBundle
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteBundle(request: NumbersV2Bundle.DeleteBundleRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/RegulatoryCompliance/Bundles/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -54,7 +54,7 @@ Accessor: `client.numbersV2Bundle` · Source: `src/resources/numbers-v2-bundle.t
 
 ### fetchBundle
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchBundle(request: NumbersV2Bundle.FetchBundleRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceBundle, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/Bundles/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -74,8 +74,8 @@ Accessor: `client.numbersV2Bundle` · Source: `src/resources/numbers-v2-bundle.t
 
 ### listBundle
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listBundle(request: NumbersV2Bundle.ListBundleRequest, options?: RequestOptions): ApiPromise<ListBundleResponse, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listBundle(request?: NumbersV2Bundle.ListBundleRequest, options?: RequestOptions): ApiPromise<ListBundleResponse, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/Bundles`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -113,7 +113,7 @@ Accessor: `client.numbersV2Bundle` · Source: `src/resources/numbers-v2-bundle.t
 
 ### updateBundle
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateBundle(request: NumbersV2Bundle.UpdateBundleRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceBundle, ApiError>`
 - **Wire**: `POST /v2/RegulatoryCompliance/Bundles/{Sid}`
 - **Auth**: `accountSidAuthToken`

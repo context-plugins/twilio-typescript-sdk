@@ -8,7 +8,7 @@ Accessor: `client.trusthubV1TrustProductsEvaluations` · Source: `src/resources/
 
 ### createTrustProductEvaluation
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createTrustProductEvaluation(request: TrusthubV1TrustProductsEvaluations.CreateTrustProductEvaluationRequest, options?: RequestOptions): ApiPromise<TrusthubV1TrustProductTrustProductEvaluation, ApiError>`
 - **Wire**: `POST /v1/TrustProducts/{TrustProductSid}/Evaluations`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.trusthubV1TrustProductsEvaluations` · Source: `src/resources/
 
 ### fetchTrustProductEvaluation
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchTrustProductEvaluation(request: TrusthubV1TrustProductsEvaluations.FetchTrustProductEvaluationRequest, options?: RequestOptions): ApiPromise<TrusthubV1TrustProductTrustProductEvaluation, ApiError>`
 - **Wire**: `GET /v1/TrustProducts/{TrustProductSid}/Evaluations/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -51,7 +51,7 @@ Accessor: `client.trusthubV1TrustProductsEvaluations` · Source: `src/resources/
 
 ### listTrustProductEvaluation
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listTrustProductEvaluation(request: TrusthubV1TrustProductsEvaluations.ListTrustProductEvaluationRequest, options?: RequestOptions): ApiPromise<ListTrustProductEvaluationResponse, ApiError>`
 - **Wire**: `GET /v1/TrustProducts/{TrustProductSid}/Evaluations`
 - **Auth**: `accountSidAuthToken`

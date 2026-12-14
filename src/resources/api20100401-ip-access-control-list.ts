@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountSipSipIpAccessControlListSchema,
+  apiV2010AccountSipSipIpAccessControlListInternalSchema,
   type ApiV2010AccountSipSipIpAccessControlList,
 } from "../models/api-v2010-account-sip-sip-ip-access-control-list.js";
 import {
-  listSipIpAccessControlListResponseSchema,
+  listSipIpAccessControlListResponseInternalSchema,
   type ListSipIpAccessControlListResponse,
 } from "../models/list-sip-ip-access-control-list-response.js";
 import type { Servers } from "../servers.js";
@@ -58,7 +59,7 @@ export class Api20100401IpAccessControlList {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipIpAccessControlListSchema },
+        success: { kind: "json", schema: apiV2010AccountSipSipIpAccessControlListInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -140,7 +141,7 @@ export class Api20100401IpAccessControlList {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipIpAccessControlListSchema },
+        success: { kind: "json", schema: apiV2010AccountSipSipIpAccessControlListInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -180,7 +181,7 @@ export class Api20100401IpAccessControlList {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSipIpAccessControlListResponseSchema },
+        success: { kind: "json", schema: listSipIpAccessControlListResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -224,7 +225,7 @@ export class Api20100401IpAccessControlList {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountSipSipIpAccessControlListSchema },
+        success: { kind: "json", schema: apiV2010AccountSipSipIpAccessControlListInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -246,6 +247,14 @@ export namespace Api20100401IpAccessControlList {
     friendlyName: string;
   };
 
+  export const createSipIpAccessControlListRequestSchema: Schema<CreateSipIpAccessControlListRequest> =
+    s.lazySchema(() =>
+      s.object<CreateSipIpAccessControlListRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        friendlyName: s.string(),
+      }),
+    );
+
   export type DeleteSipIpAccessControlListRequest = {
     /**
      * The unique id of the [Account](https://www.twilio.com/docs/iam/api/account) responsible for
@@ -256,6 +265,14 @@ export namespace Api20100401IpAccessControlList {
     sid: string;
   };
 
+  export const deleteSipIpAccessControlListRequestSchema: Schema<DeleteSipIpAccessControlListRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteSipIpAccessControlListRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchSipIpAccessControlListRequest = {
     /**
      * The unique id of the [Account](https://www.twilio.com/docs/iam/api/account) responsible for
@@ -265,6 +282,14 @@ export namespace Api20100401IpAccessControlList {
     /** A 34 character string that uniquely identifies the resource to fetch. */
     sid: string;
   };
+
+  export const fetchSipIpAccessControlListRequestSchema: Schema<FetchSipIpAccessControlListRequest> =
+    s.lazySchema(() =>
+      s.object<FetchSipIpAccessControlListRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type ListSipIpAccessControlListRequest = {
     /**
@@ -282,6 +307,16 @@ export namespace Api20100401IpAccessControlList {
     pageToken?: string;
   };
 
+  export const listSipIpAccessControlListRequestSchema: Schema<ListSipIpAccessControlListRequest> =
+    s.lazySchema(() =>
+      s.object<ListSipIpAccessControlListRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
+
   export type UpdateSipIpAccessControlListRequest = {
     /**
      * The unique id of the [Account](https://www.twilio.com/docs/iam/api/account) responsible for
@@ -293,4 +328,13 @@ export namespace Api20100401IpAccessControlList {
     /** A human readable descriptive text, up to 255 characters long. */
     friendlyName: string;
   };
+
+  export const updateSipIpAccessControlListRequestSchema: Schema<UpdateSipIpAccessControlListRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateSipIpAccessControlListRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+        friendlyName: s.string(),
+      }),
+    );
 }

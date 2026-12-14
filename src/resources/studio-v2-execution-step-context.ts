@@ -4,10 +4,11 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  studioV1FlowExecutionExecutionStepExecutionStepContextSchema,
-  type StudioV1FlowExecutionExecutionStepExecutionStepContext,
-} from "../models/studio-v1-flow-execution-execution-step-execution-step-context.js";
+  studioV2FlowExecutionExecutionStepExecutionStepContextInternalSchema,
+  type StudioV2FlowExecutionExecutionStepExecutionStepContext,
+} from "../models/studio-v2-flow-execution-execution-step-execution-step-context.js";
 import type { Servers } from "../servers.js";
 
 export class StudioV2ExecutionStepContext {
@@ -38,11 +39,11 @@ export class StudioV2ExecutionStepContext {
   fetchExecutionStepContext2(
     request: StudioV2ExecutionStepContext.FetchExecutionStepContext2Request,
     options?: RequestOptions,
-  ): ApiPromise<StudioV1FlowExecutionExecutionStepExecutionStepContext, ApiError> {
+  ): ApiPromise<StudioV2FlowExecutionExecutionStepExecutionStepContext, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default11(
+        urlTemplate: this.#servers.defaultTwilioStudio(
           "/v2/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps/{StepSid}/Context",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -56,7 +57,10 @@ export class StudioV2ExecutionStepContext {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: studioV1FlowExecutionExecutionStepExecutionStepContextSchema },
+        success: {
+          kind: "json",
+          schema: studioV2FlowExecutionExecutionStepExecutionStepContextInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -73,4 +77,13 @@ export namespace StudioV2ExecutionStepContext {
     /** The SID of the Step to fetch. */
     stepSid: string;
   };
+
+  export const fetchExecutionStepContext2RequestSchema: Schema<FetchExecutionStepContext2Request> =
+    s.lazySchema(() =>
+      s.object<FetchExecutionStepContext2Request>({
+        flowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+        executionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FN[0-9a-fA-F]{32}$")),
+        stepSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FT[0-9a-fA-F]{32}$")),
+      }),
+    );
 }

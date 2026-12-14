@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type VerifyV2VerificationTemplate = {
   /** A 34 character string that uniquely identifies a Verification Template. */
@@ -18,18 +18,39 @@ export type VerifyV2VerificationTemplate = {
    * identified by the language short name and contains its respective information as the approval
    * status, text and created/modified date.
    */
-  translations?: Record<string, unknown> | null;
+  translations?: unknown;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const verifyV2VerificationTemplateSchema: Schema<VerifyV2VerificationTemplate> =
-  s.object<VerifyV2VerificationTemplate>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    friendlyName: s.optionalNullable(s.string()),
-    channels: s.optionalNullable(s.array(s.string())),
-    translations: s.optionalNullable(s.record(s.string(), s.unknown())),
-    _keysMap: {
-      accountSid: "account_sid",
-      friendlyName: "friendly_name",
-    },
+const verifyV2VerificationTemplateProperties: s.Shape<VerifyV2VerificationTemplate> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  friendlyName: s.optionalNullable(s.string()),
+  channels: s.optionalNullable(s.array(s.string())),
+  translations: s.optional(s.unknown()),
+  _keysMap: {
+    accountSid: "account_sid",
+    friendlyName: "friendly_name",
+  },
+};
+
+export const verifyV2VerificationTemplateInternalSchema: Schema<VerifyV2VerificationTemplate> =
+  s.object<VerifyV2VerificationTemplate>(verifyV2VerificationTemplateProperties, {
+    additionalProperties: s.json(),
   });
+
+export const verifyV2VerificationTemplateSchema: Schema<VerifyV2VerificationTemplate> = s.lazySchema(() =>
+  s.object<VerifyV2VerificationTemplate>(
+    {
+      ...verifyV2VerificationTemplateProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HJ[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

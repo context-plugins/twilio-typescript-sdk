@@ -8,7 +8,7 @@ Accessor: `client.proxyV1PhoneNumber` · Source: `src/resources/proxy-v1-phone-n
 
 ### createPhoneNumber2
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createPhoneNumber2(request: ProxyV1PhoneNumber.CreatePhoneNumber2Request, options?: RequestOptions): ApiPromise<ProxyV1ServicePhoneNumber, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/PhoneNumbers`
 - **Auth**: `accountSidAuthToken`
@@ -32,7 +32,7 @@ Accessor: `client.proxyV1PhoneNumber` · Source: `src/resources/proxy-v1-phone-n
 
 ### deletePhoneNumber2
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deletePhoneNumber2(request: ProxyV1PhoneNumber.DeletePhoneNumber2Request, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/PhoneNumbers/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -50,7 +50,7 @@ Accessor: `client.proxyV1PhoneNumber` · Source: `src/resources/proxy-v1-phone-n
 
 ### fetchPhoneNumber4
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchPhoneNumber4(request: ProxyV1PhoneNumber.FetchPhoneNumber4Request, options?: RequestOptions): ApiPromise<ProxyV1ServicePhoneNumber, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/PhoneNumbers/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -71,12 +71,12 @@ Accessor: `client.proxyV1PhoneNumber` · Source: `src/resources/proxy-v1-phone-n
 
 ### listPhoneNumber2
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listPhoneNumber2(request: ProxyV1PhoneNumber.ListPhoneNumber2Request, options?: RequestOptions): ApiPromise<ListPhoneNumberResponse1, ApiError>`
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listPhoneNumber2(request: ProxyV1PhoneNumber.ListPhoneNumber2Request, options?: RequestOptions): ApiPromise<ListPhoneNumberResponseTwilioProxy, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/PhoneNumbers`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListPhoneNumberResponse1`
+- **Returns**: `ListPhoneNumberResponseTwilioProxy`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `ProxyV1PhoneNumber.ListPhoneNumber2Request` (4):
@@ -90,11 +90,11 @@ Accessor: `client.proxyV1PhoneNumber` · Source: `src/resources/proxy-v1-phone-n
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ListPhoneNumberResponse1` | `listPhoneNumberResponse1Schema` | `src/models/list-phone-number-response1.ts` |
+| `ListPhoneNumberResponseTwilioProxy` | `listPhoneNumberResponseTwilioProxySchema` | `src/models/list-phone-number-response-twilio-proxy.ts` |
 
 ### updatePhoneNumber
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updatePhoneNumber(request: ProxyV1PhoneNumber.UpdatePhoneNumberRequest, options?: RequestOptions): ApiPromise<ProxyV1ServicePhoneNumber, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/PhoneNumbers/{Sid}`
 - **Auth**: `accountSidAuthToken`

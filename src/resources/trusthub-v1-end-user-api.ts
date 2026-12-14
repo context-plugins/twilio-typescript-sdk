@@ -5,8 +5,12 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { listEndUserResponse1Schema, type ListEndUserResponse1 } from "../models/list-end-user-response1.js";
-import { trusthubV1EndUserSchema, type TrusthubV1EndUser } from "../models/trusthub-v1-end-user.js";
+import type { Schema } from "../core/validation/schema.js";
+import {
+  listEndUserResponseTwilioTrusthubInternalSchema,
+  type ListEndUserResponseTwilioTrusthub,
+} from "../models/list-end-user-response-twilio-trusthub.js";
+import { trusthubV1EndUserInternalSchema, type TrusthubV1EndUser } from "../models/trusthub-v1-end-user.js";
 import type { Servers } from "../servers.js";
 
 export class TrusthubV1EndUserApi {
@@ -41,7 +45,7 @@ export class TrusthubV1EndUserApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9("/v1/EndUsers"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/EndUsers"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -51,16 +55,12 @@ export class TrusthubV1EndUserApi {
           value: [
             { name: "FriendlyName", value: request.friendlyName, schema: s.string() },
             { name: "Type", value: request.type, schema: s.string() },
-            {
-              name: "Attributes",
-              value: request.attributes,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Attributes", value: request.attributes, schema: s.optional(s.unknown()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1EndUserSchema },
+        success: { kind: "json", schema: trusthubV1EndUserInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -88,7 +88,7 @@ export class TrusthubV1EndUserApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default9("/v1/EndUsers/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/EndUsers/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -124,7 +124,7 @@ export class TrusthubV1EndUserApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/EndUsers/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/EndUsers/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -132,7 +132,7 @@ export class TrusthubV1EndUserApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: trusthubV1EndUserSchema },
+        success: { kind: "json", schema: trusthubV1EndUserInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -154,13 +154,13 @@ export class TrusthubV1EndUserApi {
    * could not be obtained
    */
   listEndUser2(
-    request: TrusthubV1EndUserApi.ListEndUser2Request,
+    request: TrusthubV1EndUserApi.ListEndUser2Request = {},
     options?: RequestOptions,
-  ): ApiPromise<ListEndUserResponse1, ApiError> {
+  ): ApiPromise<ListEndUserResponseTwilioTrusthub, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/EndUsers"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/EndUsers"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -172,7 +172,7 @@ export class TrusthubV1EndUserApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listEndUserResponse1Schema },
+        success: { kind: "json", schema: listEndUserResponseTwilioTrusthubInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -200,7 +200,7 @@ export class TrusthubV1EndUserApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9("/v1/EndUsers/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/EndUsers/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -209,16 +209,12 @@ export class TrusthubV1EndUserApi {
           kind: "formUrlEncoded",
           value: [
             { name: "FriendlyName", value: request.friendlyName, schema: s.optional(s.string()) },
-            {
-              name: "Attributes",
-              value: request.attributes,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Attributes", value: request.attributes, schema: s.optional(s.unknown()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1EndUserSchema },
+        success: { kind: "json", schema: trusthubV1EndUserInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -236,7 +232,7 @@ export namespace TrusthubV1EndUserApi {
      * The set of parameters that are the attributes of the End User resource which are derived End
      * User Types.
      */
-    attributes?: Record<string, unknown>;
+    attributes?: unknown;
   };
 
   export type DeleteEndUser2Request = {
@@ -244,10 +240,22 @@ export namespace TrusthubV1EndUserApi {
     sid: string;
   };
 
+  export const deleteEndUser2RequestSchema: Schema<DeleteEndUser2Request> = s.lazySchema(() =>
+    s.object<DeleteEndUser2Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IT[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchEndUser2Request = {
     /** The unique string created by Twilio to identify the End User resource. */
     sid: string;
   };
+
+  export const fetchEndUser2RequestSchema: Schema<FetchEndUser2Request> = s.lazySchema(() =>
+    s.object<FetchEndUser2Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IT[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListEndUser2Request = {
     /**
@@ -260,6 +268,14 @@ export namespace TrusthubV1EndUserApi {
     pageToken?: string;
   };
 
+  export const listEndUser2RequestSchema: Schema<ListEndUser2Request> = s.lazySchema(() =>
+    s.object<ListEndUser2Request>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateEndUser2Request = {
     /** The unique string created by Twilio to identify the End User resource. */
     sid: string;
@@ -269,6 +285,14 @@ export namespace TrusthubV1EndUserApi {
      * The set of parameters that are the attributes of the End User resource which are derived End
      * User Types.
      */
-    attributes?: Record<string, unknown>;
+    attributes?: unknown;
   };
+
+  export const updateEndUser2RequestSchema: Schema<UpdateEndUser2Request> = s.lazySchema(() =>
+    s.object<UpdateEndUser2Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IT[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      attributes: s.optional(s.unknown()),
+    }),
+  );
 }

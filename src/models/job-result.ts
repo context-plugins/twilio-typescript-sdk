@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type JobResult = {
   fileUrl?: string | null;
@@ -8,9 +8,11 @@ export type JobResult = {
   successCount?: number;
   errorCount?: number;
   details?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const jobResultSchema: Schema<JobResult> = s.object<JobResult>({
+const jobResultProperties: s.Shape<JobResult> = {
   fileUrl: s.optionalNullable(s.string()),
   totalCount: s.optional(s.int()),
   processedCount: s.optional(s.int()),
@@ -24,4 +26,18 @@ export const jobResultSchema: Schema<JobResult> = s.object<JobResult>({
     successCount: "success_count",
     errorCount: "error_count",
   },
+};
+
+export const jobResultInternalSchema: Schema<JobResult> = s.object<JobResult>(jobResultProperties, {
+  additionalProperties: s.json(),
 });
+
+export const jobResultSchema: Schema<JobResult> = s.lazySchema(() =>
+  s.object<JobResult>(
+    {
+      ...jobResultProperties,
+      fileUrl: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

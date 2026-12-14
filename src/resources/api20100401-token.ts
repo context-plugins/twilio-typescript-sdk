@@ -5,7 +5,11 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { apiV2010AccountTokenSchema, type ApiV2010AccountToken } from "../models/api-v2010-account-token.js";
+import type { Schema } from "../core/validation/schema.js";
+import {
+  apiV2010AccountTokenInternalSchema,
+  type ApiV2010AccountToken,
+} from "../models/api-v2010-account-token.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401Token {
@@ -51,7 +55,7 @@ export class Api20100401Token {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountTokenSchema },
+        success: { kind: "json", schema: apiV2010AccountTokenInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -72,4 +76,11 @@ export namespace Api20100401Token {
      */
     ttl?: number;
   };
+
+  export const createTokenRequestSchema: Schema<CreateTokenRequest> = s.lazySchema(() =>
+    s.object<CreateTokenRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ttl: s.optional(s.int()),
+    }),
+  );
 }

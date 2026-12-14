@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type MessagingV1ExternalCampaign = {
   /**
@@ -24,19 +24,43 @@ export type MessagingV1ExternalCampaign = {
    * 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
    */
   dateCreated?: Date | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const messagingV1ExternalCampaignSchema: Schema<MessagingV1ExternalCampaign> =
-  s.object<MessagingV1ExternalCampaign>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    campaignId: s.optionalNullable(s.string()),
-    messagingServiceSid: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    _keysMap: {
-      accountSid: "account_sid",
-      campaignId: "campaign_id",
-      messagingServiceSid: "messaging_service_sid",
-      dateCreated: "date_created",
-    },
+const messagingV1ExternalCampaignProperties: s.Shape<MessagingV1ExternalCampaign> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  campaignId: s.optionalNullable(s.string()),
+  messagingServiceSid: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  _keysMap: {
+    accountSid: "account_sid",
+    campaignId: "campaign_id",
+    messagingServiceSid: "messaging_service_sid",
+    dateCreated: "date_created",
+  },
+};
+
+export const messagingV1ExternalCampaignInternalSchema: Schema<MessagingV1ExternalCampaign> =
+  s.object<MessagingV1ExternalCampaign>(messagingV1ExternalCampaignProperties, {
+    additionalProperties: s.json(),
   });
+
+export const messagingV1ExternalCampaignSchema: Schema<MessagingV1ExternalCampaign> = s.lazySchema(() =>
+  s.object<MessagingV1ExternalCampaign>(
+    {
+      ...messagingV1ExternalCampaignProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QE[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      messagingServiceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

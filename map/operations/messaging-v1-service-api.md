@@ -8,7 +8,7 @@ Accessor: `client.messagingV1ServiceApi` · Source: `src/resources/messaging-v1-
 
 ### createService
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createService(request: MessagingV1ServiceApi.CreateServiceRequest, options?: RequestOptions): ApiPromise<MessagingV1Service, ApiError>`
 - **Wire**: `POST /v1/Services`
 - **Auth**: `accountSidAuthToken`
@@ -23,9 +23,9 @@ Accessor: `client.messagingV1ServiceApi` · Source: `src/resources/messaging-v1-
 | --- | --- | --- | --- | --- |
 | `friendlyName` | `form` | `FriendlyName` | `string` | yes |
 | `inboundRequestUrl` | `form` | `InboundRequestUrl` | `string` | no |
-| `inboundMethod` | `form` | `InboundMethod` | `AmdStatusCallbackMethod` | no |
+| `inboundMethod` | `form` | `InboundMethod` | `InboundMethodVariantZzbjka` | no |
 | `fallbackUrl` | `form` | `FallbackUrl` | `string` | no |
-| `fallbackMethod` | `form` | `FallbackMethod` | `AmdStatusCallbackMethod` | no |
+| `fallbackMethod` | `form` | `FallbackMethod` | `FallbackMethodVariantOpplbm` | no |
 | `statusCallback` | `form` | `StatusCallback` | `string` | no |
 | `stickySender` | `form` | `StickySender` | `boolean` | no |
 | `mmsConverter` | `form` | `MmsConverter` | `boolean` | no |
@@ -40,13 +40,14 @@ Accessor: `client.messagingV1ServiceApi` · Source: `src/resources/messaging-v1-
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `AmdStatusCallbackMethod` | `amdStatusCallbackMethodSchema` | `src/models/amd-status-callback-method.ts` |
+| `InboundMethodVariantZzbjka` | `inboundMethodVariantZzbjkaSchema` | `src/models/inbound-method-variant-zzbjka.ts` |
+| `FallbackMethodVariantOpplbm` | `fallbackMethodVariantOpplbmSchema` | `src/models/fallback-method-variant-opplbm.ts` |
 | `ServiceEnumScanMessageContent` | `serviceEnumScanMessageContentSchema` | `src/models/service-enum-scan-message-content.ts` |
 | `MessagingV1Service` | `messagingV1ServiceSchema` | `src/models/messaging-v1-service.ts` |
 
 ### deleteService
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteService(request: MessagingV1ServiceApi.DeleteServiceRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -63,7 +64,7 @@ Accessor: `client.messagingV1ServiceApi` · Source: `src/resources/messaging-v1-
 
 ### fetchService
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchService(request: MessagingV1ServiceApi.FetchServiceRequest, options?: RequestOptions): ApiPromise<MessagingV1Service, ApiError>`
 - **Wire**: `GET /v1/Services/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -83,8 +84,8 @@ Accessor: `client.messagingV1ServiceApi` · Source: `src/resources/messaging-v1-
 
 ### listService
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listService(request: MessagingV1ServiceApi.ListServiceRequest, options?: RequestOptions): ApiPromise<ListServiceResponse, ApiError>`
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listService(request?: MessagingV1ServiceApi.ListServiceRequest, options?: RequestOptions): ApiPromise<ListServiceResponse, ApiError>`
 - **Wire**: `GET /v1/Services`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -105,7 +106,7 @@ Accessor: `client.messagingV1ServiceApi` · Source: `src/resources/messaging-v1-
 
 ### updateService
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateService(request: MessagingV1ServiceApi.UpdateServiceRequest, options?: RequestOptions): ApiPromise<MessagingV1Service, ApiError>`
 - **Wire**: `POST /v1/Services/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -121,9 +122,9 @@ Accessor: `client.messagingV1ServiceApi` · Source: `src/resources/messaging-v1-
 | `sid` | `path` | `Sid` | `string` | yes |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
 | `inboundRequestUrl` | `form` | `InboundRequestUrl` | `string` | no |
-| `inboundMethod` | `form` | `InboundMethod` | `AmdStatusCallbackMethod` | no |
+| `inboundMethod` | `form` | `InboundMethod` | `InboundMethodVariantZzbjka` | no |
 | `fallbackUrl` | `form` | `FallbackUrl` | `string` | no |
-| `fallbackMethod` | `form` | `FallbackMethod` | `AmdStatusCallbackMethod` | no |
+| `fallbackMethod` | `form` | `FallbackMethod` | `FallbackMethodVariantOpplbm` | no |
 | `statusCallback` | `form` | `StatusCallback` | `string` | no |
 | `stickySender` | `form` | `StickySender` | `boolean` | no |
 | `mmsConverter` | `form` | `MmsConverter` | `boolean` | no |
@@ -138,7 +139,8 @@ Accessor: `client.messagingV1ServiceApi` · Source: `src/resources/messaging-v1-
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `AmdStatusCallbackMethod` | `amdStatusCallbackMethodSchema` | `src/models/amd-status-callback-method.ts` |
+| `InboundMethodVariantZzbjka` | `inboundMethodVariantZzbjkaSchema` | `src/models/inbound-method-variant-zzbjka.ts` |
+| `FallbackMethodVariantOpplbm` | `fallbackMethodVariantOpplbmSchema` | `src/models/fallback-method-variant-opplbm.ts` |
 | `ServiceEnumScanMessageContent` | `serviceEnumScanMessageContentSchema` | `src/models/service-enum-scan-message-content.ts` |
 | `MessagingV1Service` | `messagingV1ServiceSchema` | `src/models/messaging-v1-service.ts` |
 

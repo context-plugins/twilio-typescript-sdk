@@ -8,7 +8,7 @@ Accessor: `client.flexV1ConfiguredPlugin` · Source: `src/resources/flex-v1-conf
 
 ### fetchConfiguredPlugin
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchConfiguredPlugin(request: FlexV1ConfiguredPlugin.FetchConfiguredPluginRequest, options?: RequestOptions): ApiPromise<FlexV1PluginConfigurationConfiguredPlugin, ApiError>`
 - **Wire**: `GET /v1/PluginService/Configurations/{ConfigurationSid}/Plugins/{PluginSid}`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.flexV1ConfiguredPlugin` · Source: `src/resources/flex-v1-conf
 
 ### listConfiguredPlugin
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listConfiguredPlugin(request: FlexV1ConfiguredPlugin.ListConfiguredPluginRequest, options?: RequestOptions): ApiPromise<ListConfiguredPluginResponse, ApiError>`
 - **Wire**: `GET /v1/PluginService/Configurations/{ConfigurationSid}/Plugins`
 - **Auth**: `accountSidAuthToken`

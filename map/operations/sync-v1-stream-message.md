@@ -8,7 +8,7 @@ Accessor: `client.syncV1StreamMessage` · Source: `src/resources/sync-v1-stream-
 
 ### createStreamMessage
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createStreamMessage(request: SyncV1StreamMessage.CreateStreamMessageRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncStreamStreamMessage, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Streams/{StreamSid}/Messages`
 - **Auth**: `accountSidAuthToken`
@@ -23,7 +23,7 @@ Accessor: `client.syncV1StreamMessage` · Source: `src/resources/sync-v1-stream-
 | --- | --- | --- | --- | --- |
 | `serviceSid` | `path` | `ServiceSid` | `string` | yes |
 | `streamSid` | `path` | `StreamSid` | `string` | yes |
-| `data` | `form` | `Data` | `Record<string, unknown>` | yes |
+| `data` | `form` | `Data` | `unknown` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |

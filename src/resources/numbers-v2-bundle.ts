@@ -5,6 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   bundleEnumEndUserTypeSchema,
   type BundleEnumEndUserType,
@@ -15,9 +16,9 @@ import {
   type BundleEnumSortDirection,
 } from "../models/bundle-enum-sort-direction.js";
 import { bundleEnumStatusSchema, type BundleEnumStatus } from "../models/bundle-enum-status.js";
-import { listBundleResponseSchema, type ListBundleResponse } from "../models/list-bundle-response.js";
+import { listBundleResponseInternalSchema, type ListBundleResponse } from "../models/list-bundle-response.js";
 import {
-  numbersV2RegulatoryComplianceBundleSchema,
+  numbersV2RegulatoryComplianceBundleInternalSchema,
   type NumbersV2RegulatoryComplianceBundle,
 } from "../models/numbers-v2-regulatory-compliance-bundle.js";
 import type { Servers } from "../servers.js";
@@ -54,7 +55,7 @@ export class NumbersV2Bundle {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Bundles"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/Bundles"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -78,7 +79,7 @@ export class NumbersV2Bundle {
         },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -106,7 +107,7 @@ export class NumbersV2Bundle {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Bundles/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/Bundles/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -142,7 +143,7 @@ export class NumbersV2Bundle {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Bundles/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/Bundles/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -150,7 +151,7 @@ export class NumbersV2Bundle {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -172,13 +173,13 @@ export class NumbersV2Bundle {
    * could not be obtained
    */
   listBundle(
-    request: NumbersV2Bundle.ListBundleRequest,
+    request: NumbersV2Bundle.ListBundleRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListBundleResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Bundles"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/Bundles"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -215,7 +216,7 @@ export class NumbersV2Bundle {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listBundleResponseSchema },
+        success: { kind: "json", schema: listBundleResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -243,7 +244,7 @@ export class NumbersV2Bundle {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/Bundles/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/Bundles/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -263,7 +264,7 @@ export class NumbersV2Bundle {
         },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceBundleInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -296,15 +297,42 @@ export namespace NumbersV2Bundle {
     isTest?: boolean;
   };
 
+  export const createBundleRequestSchema: Schema<CreateBundleRequest> = s.lazySchema(() =>
+    s.object<CreateBundleRequest>({
+      friendlyName: s.string(),
+      email: s.string(),
+      statusCallback: s.optional(s.string().check(s.url())),
+      regulationSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RN[0-9a-fA-F]{32}$")),
+      ),
+      isoCountry: s.optional(s.string()),
+      endUserType: s.optional(s.lazy(() => bundleEnumEndUserTypeSchema)),
+      numberType: s.optional(s.string()),
+      isTest: s.optional(s.boolean()),
+    }),
+  );
+
   export type DeleteBundleRequest = {
     /** The unique string that we created to identify the Bundle resource. */
     sid: string;
   };
 
+  export const deleteBundleRequestSchema: Schema<DeleteBundleRequest> = s.lazySchema(() =>
+    s.object<DeleteBundleRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchBundleRequest = {
     /** The unique string that we created to identify the Bundle resource. */
     sid: string;
   };
+
+  export const fetchBundleRequestSchema: Schema<FetchBundleRequest> = s.lazySchema(() =>
+    s.object<FetchBundleRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListBundleRequest = {
     /**
@@ -375,6 +403,29 @@ export namespace NumbersV2Bundle {
     pageToken?: string;
   };
 
+  export const listBundleRequestSchema: Schema<ListBundleRequest> = s.lazySchema(() =>
+    s.object<ListBundleRequest>({
+      status: s.optional(s.lazy(() => bundleEnumStatusSchema)),
+      bundleSids: s.optional(s.string().check(s.pattern("^BU[0-9a-fA-F]{32}(,BU[0-9a-fA-F]{32}){0,19}$"))),
+      friendlyName: s.optional(s.string()),
+      regulationSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RN[0-9a-fA-F]{32}$")),
+      ),
+      isoCountry: s.optional(s.string()),
+      numberType: s.optional(s.string()),
+      endUserType: s.optional(s.lazy(() => bundleEnumEndUserTypeSchema)),
+      hasValidUntilDate: s.optional(s.boolean()),
+      sortBy: s.optional(s.lazy(() => bundleEnumSortBySchema)),
+      sortDirection: s.optional(s.lazy(() => bundleEnumSortDirectionSchema)),
+      validUntilDate: s.optional(s.dateTime()),
+      validUntilDateQuery: s.optional(s.dateTime()),
+      validUntilDateQueryQuery: s.optional(s.dateTime()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateBundleRequest = {
     /** The unique string that we created to identify the Bundle resource. */
     sid: string;
@@ -387,4 +438,14 @@ export namespace NumbersV2Bundle {
     /** The email address that will receive updates when the Bundle resource changes status. */
     email?: string;
   };
+
+  export const updateBundleRequestSchema: Schema<UpdateBundleRequest> = s.lazySchema(() =>
+    s.object<UpdateBundleRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+      status: s.optional(s.lazy(() => bundleEnumStatusSchema)),
+      statusCallback: s.optional(s.string().check(s.url())),
+      friendlyName: s.optional(s.string()),
+      email: s.optional(s.string()),
+    }),
+  );
 }

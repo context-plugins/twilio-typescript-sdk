@@ -4,6 +4,7 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   messagingV1ServiceUsAppToPersonUsecaseSchema,
   type MessagingV1ServiceUsAppToPersonUsecase,
@@ -42,7 +43,9 @@ export class MessagingV1UsAppToPersonUsecase {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/Usecases"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/Usecases",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "MessagingServiceSid", value: request.messagingServiceSid, schema: s.string() }],
         query: [
@@ -75,4 +78,16 @@ export namespace MessagingV1UsAppToPersonUsecase {
     /** The unique string to identify the A2P brand. */
     brandRegistrationSid?: string;
   };
+
+  export const fetchUsAppToPersonUsecaseRequestSchema: Schema<FetchUsAppToPersonUsecaseRequest> =
+    s.lazySchema(() =>
+      s.object<FetchUsAppToPersonUsecaseRequest>({
+        messagingServiceSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        brandRegistrationSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BN[0-9a-fA-F]{32}$")),
+        ),
+      }),
+    );
 }

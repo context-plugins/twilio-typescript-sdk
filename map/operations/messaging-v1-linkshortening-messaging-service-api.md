@@ -8,7 +8,7 @@ Accessor: `client.messagingV1LinkshorteningMessagingServiceApi` · Source: `src/
 
 ### createLinkshorteningMessagingService
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createLinkshorteningMessagingService(request: MessagingV1LinkshorteningMessagingServiceApi.CreateLinkshorteningMessagingServiceRequest, options?: RequestOptions): ApiPromise<MessagingV1LinkshorteningMessagingService, ApiError>`
 - **Wire**: `POST /v1/LinkShortening/Domains/{DomainSid}/MessagingServices/{MessagingServiceSid}`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.messagingV1LinkshorteningMessagingServiceApi` · Source: `src/
 
 ### deleteLinkshorteningMessagingService
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteLinkshorteningMessagingService(request: MessagingV1LinkshorteningMessagingServiceApi.DeleteLinkshorteningMessagingServiceRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/LinkShortening/Domains/{DomainSid}/MessagingServices/{MessagingServiceSid}`
 - **Auth**: `accountSidAuthToken`

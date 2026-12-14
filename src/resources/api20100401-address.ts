@@ -5,11 +5,15 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountAddressSchema,
+  apiV2010AccountAddressInternalSchema,
   type ApiV2010AccountAddress,
 } from "../models/api-v2010-account-address.js";
-import { listAddressResponseSchema, type ListAddressResponse } from "../models/list-address-response.js";
+import {
+  listAddressResponseInternalSchema,
+  type ListAddressResponse,
+} from "../models/list-address-response.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401Address {
@@ -69,7 +73,7 @@ export class Api20100401Address {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountAddressSchema },
+        success: { kind: "json", schema: apiV2010AccountAddressInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -145,7 +149,7 @@ export class Api20100401Address {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountAddressSchema },
+        success: { kind: "json", schema: apiV2010AccountAddressInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -188,7 +192,7 @@ export class Api20100401Address {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listAddressResponseSchema },
+        success: { kind: "json", schema: listAddressResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -243,7 +247,7 @@ export class Api20100401Address {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountAddressSchema },
+        success: { kind: "json", schema: apiV2010AccountAddressInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -288,6 +292,22 @@ export namespace Api20100401Address {
     streetSecondary?: string;
   };
 
+  export const createAddressRequestSchema: Schema<CreateAddressRequest> = s.lazySchema(() =>
+    s.object<CreateAddressRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      customerName: s.string(),
+      street: s.string(),
+      city: s.string(),
+      region: s.string(),
+      postalCode: s.string(),
+      isoCountry: s.string(),
+      friendlyName: s.optional(s.string()),
+      emergencyEnabled: s.optional(s.boolean()),
+      autoCorrectAddress: s.optional(s.boolean()),
+      streetSecondary: s.optional(s.string()),
+    }),
+  );
+
   export type DeleteAddressRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that is responsible for
@@ -298,6 +318,13 @@ export namespace Api20100401Address {
     sid: string;
   };
 
+  export const deleteAddressRequestSchema: Schema<DeleteAddressRequest> = s.lazySchema(() =>
+    s.object<DeleteAddressRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchAddressRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that is responsible for
@@ -307,6 +334,13 @@ export namespace Api20100401Address {
     /** The Twilio-provided string that uniquely identifies the Address resource to fetch. */
     sid: string;
   };
+
+  export const fetchAddressRequestSchema: Schema<FetchAddressRequest> = s.lazySchema(() =>
+    s.object<FetchAddressRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListAddressRequest = {
     /**
@@ -331,6 +365,19 @@ export namespace Api20100401Address {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listAddressRequestSchema: Schema<ListAddressRequest> = s.lazySchema(() =>
+    s.object<ListAddressRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      customerName: s.optional(s.string()),
+      friendlyName: s.optional(s.string()),
+      emergencyEnabled: s.optional(s.boolean()),
+      isoCountry: s.optional(s.string()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateAddressRequest = {
     /**
@@ -367,4 +414,20 @@ export namespace Api20100401Address {
     /** The additional number and street address of the address. */
     streetSecondary?: string;
   };
+
+  export const updateAddressRequestSchema: Schema<UpdateAddressRequest> = s.lazySchema(() =>
+    s.object<UpdateAddressRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      customerName: s.optional(s.string()),
+      street: s.optional(s.string()),
+      city: s.optional(s.string()),
+      region: s.optional(s.string()),
+      postalCode: s.optional(s.string()),
+      emergencyEnabled: s.optional(s.boolean()),
+      autoCorrectAddress: s.optional(s.boolean()),
+      streetSecondary: s.optional(s.string()),
+    }),
+  );
 }

@@ -8,7 +8,7 @@ Accessor: `client.insightsV1GetOutboundPhoneNumbersReport` · Source: `src/resou
 
 ### listOutboundPhoneNumbersReport
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listOutboundPhoneNumbersReport(request: InsightsV1GetOutboundPhoneNumbersReport.ListOutboundPhoneNumbersReportRequest, options?: RequestOptions): ApiPromise<ListOutboundPhoneNumbersReports, ApiError>`
 - **Wire**: `GET /v2/Voice/Reports/PhoneNumbers/Outbound/{reportId}`
 - **Auth**: `accountSidAuthToken`

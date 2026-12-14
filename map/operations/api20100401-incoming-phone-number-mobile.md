@@ -25,17 +25,17 @@ Accessor: `client.api20100401IncomingPhoneNumberMobile` · Source: `src/resource
 | `apiVersion` | `form` | `ApiVersion` | `string` | no |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
 | `smsApplicationSid` | `form` | `SmsApplicationSid` | `string` | no |
-| `smsFallbackMethod` | `form` | `SmsFallbackMethod` | `SmsFallbackMethod9` | no |
+| `smsFallbackMethod` | `form` | `SmsFallbackMethod` | `SmsFallbackMethodVariantUfzvvc` | no |
 | `smsFallbackUrl` | `form` | `SmsFallbackUrl` | `string` | no |
-| `smsMethod` | `form` | `SmsMethod` | `SmsMethod9` | no |
+| `smsMethod` | `form` | `SmsMethod` | `SmsMethodVariantEemfnw` | no |
 | `smsUrl` | `form` | `SmsUrl` | `string` | no |
 | `statusCallback` | `form` | `StatusCallback` | `string` | no |
-| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethod10` | no |
+| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethodVariantSsrqoe` | no |
 | `voiceApplicationSid` | `form` | `VoiceApplicationSid` | `string` | no |
 | `voiceCallerIdLookup` | `form` | `VoiceCallerIdLookup` | `boolean` | no |
-| `voiceFallbackMethod` | `form` | `VoiceFallbackMethod` | `VoiceFallbackMethod9` | no |
+| `voiceFallbackMethod` | `form` | `VoiceFallbackMethod` | `VoiceFallbackMethodVariantVdnibm` | no |
 | `voiceFallbackUrl` | `form` | `VoiceFallbackUrl` | `string` | no |
-| `voiceMethod` | `form` | `VoiceMethod` | `VoiceMethod9` | no |
+| `voiceMethod` | `form` | `VoiceMethod` | `VoiceMethodVariantUymmjm` | no |
 | `voiceUrl` | `form` | `VoiceUrl` | `string` | no |
 | `identitySid` | `form` | `IdentitySid` | `string` | no |
 | `addressSid` | `form` | `AddressSid` | `string` | no |
@@ -47,11 +47,11 @@ Accessor: `client.api20100401IncomingPhoneNumberMobile` · Source: `src/resource
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SmsFallbackMethod9` | `smsFallbackMethod9Schema` | `src/models/sms-fallback-method9.ts` |
-| `SmsMethod9` | `smsMethod9Schema` | `src/models/sms-method9.ts` |
-| `StatusCallbackMethod10` | `statusCallbackMethod10Schema` | `src/models/status-callback-method10.ts` |
-| `VoiceFallbackMethod9` | `voiceFallbackMethod9Schema` | `src/models/voice-fallback-method9.ts` |
-| `VoiceMethod9` | `voiceMethod9Schema` | `src/models/voice-method9.ts` |
+| `SmsFallbackMethodVariantUfzvvc` | `smsFallbackMethodVariantUfzvvcSchema` | `src/models/sms-fallback-method-variant-ufzvvc.ts` |
+| `SmsMethodVariantEemfnw` | `smsMethodVariantEemfnwSchema` | `src/models/sms-method-variant-eemfnw.ts` |
+| `StatusCallbackMethodVariantSsrqoe` | `statusCallbackMethodVariantSsrqoeSchema` | `src/models/status-callback-method-variant-ssrqoe.ts` |
+| `VoiceFallbackMethodVariantVdnibm` | `voiceFallbackMethodVariantVdnibmSchema` | `src/models/voice-fallback-method-variant-vdnibm.ts` |
+| `VoiceMethodVariantUymmjm` | `voiceMethodVariantUymmjmSchema` | `src/models/voice-method-variant-uymmjm.ts` |
 | `IncomingPhoneNumberMobileEnumEmergencyStatus` | `incomingPhoneNumberMobileEnumEmergencyStatusSchema` | `src/models/incoming-phone-number-mobile-enum-emergency-status.ts` |
 | `IncomingPhoneNumberMobileEnumVoiceReceiveMode` | `incomingPhoneNumberMobileEnumVoiceReceiveModeSchema` | `src/models/incoming-phone-number-mobile-enum-voice-receive-mode.ts` |
 | `ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile` | `apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobileSchema` | `src/models/api-v2010-account-incoming-phone-number-incoming-phone-number-mobile.ts` |

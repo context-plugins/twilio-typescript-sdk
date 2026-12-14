@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { callForwardingInfoSchema, type CallForwardingInfo } from "./call-forwarding-info.js";
 import { callerNameInfoSchema, type CallerNameInfo } from "./caller-name-info.js";
 import { identityMatchInfoSchema, type IdentityMatchInfo } from "./identity-match-info.js";
@@ -31,46 +31,51 @@ export type LookupBatchResponse = {
   identityMatch?: IdentityMatchInfo;
   reassignedNumber?: ReassignedNumberInfo;
   smsPumpingRisk?: SmsPumpingRiskInfo;
-  phoneNumberQualityScore?: Record<string, unknown> | null;
-  preFill?: Record<string, unknown> | null;
+  phoneNumberQualityScore?: unknown;
+  preFill?: unknown;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const lookupBatchResponseSchema: Schema<LookupBatchResponse> = s.object<LookupBatchResponse>({
-  correlationId: s.optional(s.string()),
-  twilioErrorCode: s.optional(s.int()),
-  callingCountryCode: s.optional(s.string()),
-  countryCode: s.optional(s.string()),
-  phoneNumber: s.optional(s.string()),
-  nationalFormat: s.optional(s.string()),
-  valid: s.optional(s.boolean()),
-  validationErrors: s.optional(s.array(s.string())),
-  callerName: s.optional(s.lazy(() => callerNameInfoSchema)),
-  simSwap: s.optional(s.lazy(() => simSwapInfoSchema)),
-  callForwarding: s.optional(s.lazy(() => callForwardingInfoSchema)),
-  lineTypeIntelligence: s.optional(s.lazy(() => lineTypeIntelligenceInfoSchema)),
-  lineStatus: s.optional(s.lazy(() => lineStatusInfoSchema)),
-  identityMatch: s.optional(s.lazy(() => identityMatchInfoSchema)),
-  reassignedNumber: s.optional(s.lazy(() => reassignedNumberInfoSchema)),
-  smsPumpingRisk: s.optional(s.lazy(() => smsPumpingRiskInfoSchema)),
-  phoneNumberQualityScore: s.optionalNullable(s.record(s.string(), s.unknown())),
-  preFill: s.optionalNullable(s.record(s.string(), s.unknown())),
-  _keysMap: {
-    correlationId: "correlation_id",
-    twilioErrorCode: "twilio_error_code",
-    callingCountryCode: "calling_country_code",
-    countryCode: "country_code",
-    phoneNumber: "phone_number",
-    nationalFormat: "national_format",
-    validationErrors: "validation_errors",
-    callerName: "caller_name",
-    simSwap: "sim_swap",
-    callForwarding: "call_forwarding",
-    lineTypeIntelligence: "line_type_intelligence",
-    lineStatus: "line_status",
-    identityMatch: "identity_match",
-    reassignedNumber: "reassigned_number",
-    smsPumpingRisk: "sms_pumping_risk",
-    phoneNumberQualityScore: "phone_number_quality_score",
-    preFill: "pre_fill",
+export const lookupBatchResponseSchema: Schema<LookupBatchResponse> = s.object<LookupBatchResponse>(
+  {
+    correlationId: s.optional(s.string()),
+    twilioErrorCode: s.optional(s.int()),
+    callingCountryCode: s.optional(s.string()),
+    countryCode: s.optional(s.string()),
+    phoneNumber: s.optional(s.string()),
+    nationalFormat: s.optional(s.string()),
+    valid: s.optional(s.boolean()),
+    validationErrors: s.optional(s.array(s.string())),
+    callerName: s.optional(s.lazy(() => callerNameInfoSchema)),
+    simSwap: s.optional(s.lazy(() => simSwapInfoSchema)),
+    callForwarding: s.optional(s.lazy(() => callForwardingInfoSchema)),
+    lineTypeIntelligence: s.optional(s.lazy(() => lineTypeIntelligenceInfoSchema)),
+    lineStatus: s.optional(s.lazy(() => lineStatusInfoSchema)),
+    identityMatch: s.optional(s.lazy(() => identityMatchInfoSchema)),
+    reassignedNumber: s.optional(s.lazy(() => reassignedNumberInfoSchema)),
+    smsPumpingRisk: s.optional(s.lazy(() => smsPumpingRiskInfoSchema)),
+    phoneNumberQualityScore: s.optional(s.unknown()),
+    preFill: s.optional(s.unknown()),
+    _keysMap: {
+      correlationId: "correlation_id",
+      twilioErrorCode: "twilio_error_code",
+      callingCountryCode: "calling_country_code",
+      countryCode: "country_code",
+      phoneNumber: "phone_number",
+      nationalFormat: "national_format",
+      validationErrors: "validation_errors",
+      callerName: "caller_name",
+      simSwap: "sim_swap",
+      callForwarding: "call_forwarding",
+      lineTypeIntelligence: "line_type_intelligence",
+      lineStatus: "line_status",
+      identityMatch: "identity_match",
+      reassignedNumber: "reassigned_number",
+      smsPumpingRisk: "sms_pumping_risk",
+      phoneNumberQualityScore: "phone_number_quality_score",
+      preFill: "pre_fill",
+    },
   },
-});
+  { additionalProperties: s.json() },
+);

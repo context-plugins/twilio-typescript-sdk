@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type SyncV1ServiceDocumentDocumentPermission = {
   /**
@@ -27,21 +27,47 @@ export type SyncV1ServiceDocumentDocumentPermission = {
   manage?: boolean | null;
   /** The absolute URL of the Sync Document Permission resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const syncV1ServiceDocumentDocumentPermissionSchema: Schema<SyncV1ServiceDocumentDocumentPermission> =
-  s.object<SyncV1ServiceDocumentDocumentPermission>({
-    accountSid: s.optionalNullable(s.string()),
-    serviceSid: s.optionalNullable(s.string()),
-    documentSid: s.optionalNullable(s.string()),
-    identity: s.optionalNullable(s.string()),
-    read: s.optionalNullable(s.boolean()),
-    write: s.optionalNullable(s.boolean()),
-    manage: s.optionalNullable(s.boolean()),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      serviceSid: "service_sid",
-      documentSid: "document_sid",
-    },
+const syncV1ServiceDocumentDocumentPermissionProperties: s.Shape<SyncV1ServiceDocumentDocumentPermission> = {
+  accountSid: s.optionalNullable(s.string()),
+  serviceSid: s.optionalNullable(s.string()),
+  documentSid: s.optionalNullable(s.string()),
+  identity: s.optionalNullable(s.string()),
+  read: s.optionalNullable(s.boolean()),
+  write: s.optionalNullable(s.boolean()),
+  manage: s.optionalNullable(s.boolean()),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    serviceSid: "service_sid",
+    documentSid: "document_sid",
+  },
+};
+
+export const syncV1ServiceDocumentDocumentPermissionInternalSchema: Schema<SyncV1ServiceDocumentDocumentPermission> =
+  s.object<SyncV1ServiceDocumentDocumentPermission>(syncV1ServiceDocumentDocumentPermissionProperties, {
+    additionalProperties: s.json(),
   });
+
+export const syncV1ServiceDocumentDocumentPermissionSchema: Schema<SyncV1ServiceDocumentDocumentPermission> =
+  s.lazySchema(() =>
+    s.object<SyncV1ServiceDocumentDocumentPermission>(
+      {
+        ...syncV1ServiceDocumentDocumentPermissionProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        serviceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        ),
+        documentSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^ET[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

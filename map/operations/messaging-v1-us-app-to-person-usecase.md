@@ -8,7 +8,7 @@ Accessor: `client.messagingV1UsAppToPersonUsecase` · Source: `src/resources/mes
 
 ### fetchUsAppToPersonUsecase
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchUsAppToPersonUsecase(request: MessagingV1UsAppToPersonUsecase.FetchUsAppToPersonUsecaseRequest, options?: RequestOptions): ApiPromise<MessagingV1ServiceUsAppToPersonUsecase, ApiError>`
 - **Wire**: `GET /v1/Services/{MessagingServiceSid}/Compliance/Usa2p/Usecases`
 - **Auth**: `accountSidAuthToken`

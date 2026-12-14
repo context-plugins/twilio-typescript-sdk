@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { configurationEnumStatusSchema, type ConfigurationEnumStatus } from "./configuration-enum-status.js";
 
 export type FlexV1Configuration = {
@@ -19,7 +19,7 @@ export type FlexV1Configuration = {
    */
   dateUpdated?: Date | null;
   /** An object that contains application-specific data. */
-  attributes?: Record<string, unknown> | null;
+  attributes?: unknown;
   /** The status of the Flex onboarding. Can be: `ok`, `inprogress`,`notstarted`. */
   status?: ConfigurationEnumStatus;
   /** The SID of the TaskRouter Workspace. */
@@ -29,13 +29,13 @@ export type FlexV1Configuration = {
   /** The SID of the TaskRouter Target TaskQueue. */
   taskrouterTargetTaskqueueSid?: string | null;
   /** The list of TaskRouter TaskQueues. */
-  taskrouterTaskqueues?: Record<string, unknown>[] | null;
+  taskrouterTaskqueues?: unknown[] | null;
   /** The Skill description for TaskRouter workers. */
-  taskrouterSkills?: Record<string, unknown>[] | null;
+  taskrouterSkills?: unknown[] | null;
   /** The TaskRouter default channel capacities and availability for workers. */
-  taskrouterWorkerChannels?: Record<string, unknown> | null;
+  taskrouterWorkerChannels?: unknown;
   /** The TaskRouter Worker attributes. */
-  taskrouterWorkerAttributes?: Record<string, unknown> | null;
+  taskrouterWorkerAttributes?: unknown;
   /** The TaskRouter SID of the offline activity. */
   taskrouterOfflineActivitySid?: string | null;
   /** The URL where the Flex instance is hosted. */
@@ -51,9 +51,9 @@ export type FlexV1Configuration = {
   /** The primary language of the Flex UI. */
   uiLanguage?: string | null;
   /** The object that describes Flex UI characteristics and settings. */
-  uiAttributes?: Record<string, unknown> | null;
+  uiAttributes?: unknown;
   /** The object that defines the NPM packages and versions to be used in Hosted Flex. */
-  uiDependencies?: Record<string, unknown> | null;
+  uiDependencies?: unknown;
   /** The Pinned UI version. */
   uiVersion?: string | null;
   /** The Flex Service version. */
@@ -71,63 +71,65 @@ export type FlexV1Configuration = {
   /** The CRM Fallback URL. */
   crmFallbackUrl?: string | null;
   /** An object that contains the CRM attributes. */
-  crmAttributes?: Record<string, unknown> | null;
+  crmAttributes?: unknown;
   /** The list of public attributes, which are visible to unauthenticated clients. */
-  publicAttributes?: Record<string, unknown> | null;
+  publicAttributes?: unknown;
   /** Whether the plugin service enabled. */
   pluginServiceEnabled?: boolean | null;
   /** The plugin service attributes. */
-  pluginServiceAttributes?: Record<string, unknown> | null;
+  pluginServiceAttributes?: unknown;
   /**
    * A list of objects that contain the configurations for the Integrations supported in this
    * configuration.
    */
-  integrations?: Record<string, unknown>[] | null;
+  integrations?: unknown[] | null;
   /** The list of outbound call flows. */
-  outboundCallFlows?: Record<string, unknown> | null;
+  outboundCallFlows?: unknown;
   /** The list of serverless service SIDs. */
   serverlessServiceSids?: string[] | null;
   /** Configurable parameters for Queues Statistics. */
-  queueStatsConfiguration?: Record<string, unknown> | null;
+  queueStatsConfiguration?: unknown;
   /** Configurable parameters for Notifications. */
-  notifications?: Record<string, unknown> | null;
+  notifications?: unknown;
   /** Configurable parameters for Markdown. */
-  markdown?: Record<string, unknown> | null;
+  markdown?: unknown;
   /** The absolute URL of the Configuration resource. */
   url?: string | null;
   /** Object with enabled/disabled flag with list of workspaces. */
-  flexInsightsHr?: Record<string, unknown> | null;
+  flexInsightsHr?: unknown;
   /** Setting this to true will redirect Flex UI to the URL set in flex_url */
   flexInsightsDrilldown?: boolean | null;
   /** URL to redirect to in case drilldown is enabled. */
   flexUrl?: string | null;
   /** Settings for different limits for Flex Conversations channels attachments. */
-  channelConfigs?: Record<string, unknown>[] | null;
+  channelConfigs?: unknown[] | null;
   /** Configurable parameters for Debugger Integration. */
-  debuggerIntegration?: Record<string, unknown> | null;
+  debuggerIntegration?: unknown;
   /** Configurable parameters for Flex UI Status report. */
-  flexUiStatusReport?: Record<string, unknown> | null;
+  flexUiStatusReport?: unknown;
   /** Agent conversation end methods. */
-  agentConvEndMethods?: Record<string, unknown> | null;
+  agentConvEndMethods?: unknown;
   /** Citrix voice vdi configuration and settings. */
-  citrixVoiceVdi?: Record<string, unknown> | null;
+  citrixVoiceVdi?: unknown;
   /** Presence and presence ttl configuration */
-  offlineConfig?: Record<string, unknown> | null;
+  offlineConfig?: unknown;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const flexV1ConfigurationSchema: Schema<FlexV1Configuration> = s.object<FlexV1Configuration>({
+const flexV1ConfigurationProperties: s.Shape<FlexV1Configuration> = {
   accountSid: s.optionalNullable(s.string()),
   dateCreated: s.optionalNullable(s.dateTime()),
   dateUpdated: s.optionalNullable(s.dateTime()),
-  attributes: s.optionalNullable(s.record(s.string(), s.unknown())),
+  attributes: s.optional(s.unknown()),
   status: s.optional(s.lazy(() => configurationEnumStatusSchema)),
   taskrouterWorkspaceSid: s.optionalNullable(s.string()),
   taskrouterTargetWorkflowSid: s.optionalNullable(s.string()),
   taskrouterTargetTaskqueueSid: s.optionalNullable(s.string()),
-  taskrouterTaskqueues: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
-  taskrouterSkills: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
-  taskrouterWorkerChannels: s.optionalNullable(s.record(s.string(), s.unknown())),
-  taskrouterWorkerAttributes: s.optionalNullable(s.record(s.string(), s.unknown())),
+  taskrouterTaskqueues: s.optionalNullable(s.array(s.unknown())),
+  taskrouterSkills: s.optionalNullable(s.array(s.unknown())),
+  taskrouterWorkerChannels: s.optional(s.unknown()),
+  taskrouterWorkerAttributes: s.optional(s.unknown()),
   taskrouterOfflineActivitySid: s.optionalNullable(s.string()),
   runtimeDomain: s.optionalNullable(s.string()),
   messagingServiceInstanceSid: s.optionalNullable(s.string()),
@@ -135,8 +137,8 @@ export const flexV1ConfigurationSchema: Schema<FlexV1Configuration> = s.object<F
   flexServiceInstanceSid: s.optionalNullable(s.string()),
   flexInstanceSid: s.optionalNullable(s.string()),
   uiLanguage: s.optionalNullable(s.string()),
-  uiAttributes: s.optionalNullable(s.record(s.string(), s.unknown())),
-  uiDependencies: s.optionalNullable(s.record(s.string(), s.unknown())),
+  uiAttributes: s.optional(s.unknown()),
+  uiDependencies: s.optional(s.unknown()),
   uiVersion: s.optionalNullable(s.string()),
   serviceVersion: s.optionalNullable(s.string()),
   callRecordingEnabled: s.optionalNullable(s.boolean()),
@@ -145,26 +147,26 @@ export const flexV1ConfigurationSchema: Schema<FlexV1Configuration> = s.object<F
   crmType: s.optionalNullable(s.string()),
   crmCallbackUrl: s.optionalNullable(s.string()),
   crmFallbackUrl: s.optionalNullable(s.string()),
-  crmAttributes: s.optionalNullable(s.record(s.string(), s.unknown())),
-  publicAttributes: s.optionalNullable(s.record(s.string(), s.unknown())),
+  crmAttributes: s.optional(s.unknown()),
+  publicAttributes: s.optional(s.unknown()),
   pluginServiceEnabled: s.optionalNullable(s.boolean()),
-  pluginServiceAttributes: s.optionalNullable(s.record(s.string(), s.unknown())),
-  integrations: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
-  outboundCallFlows: s.optionalNullable(s.record(s.string(), s.unknown())),
+  pluginServiceAttributes: s.optional(s.unknown()),
+  integrations: s.optionalNullable(s.array(s.unknown())),
+  outboundCallFlows: s.optional(s.unknown()),
   serverlessServiceSids: s.optionalNullable(s.array(s.string())),
-  queueStatsConfiguration: s.optionalNullable(s.record(s.string(), s.unknown())),
-  notifications: s.optionalNullable(s.record(s.string(), s.unknown())),
-  markdown: s.optionalNullable(s.record(s.string(), s.unknown())),
+  queueStatsConfiguration: s.optional(s.unknown()),
+  notifications: s.optional(s.unknown()),
+  markdown: s.optional(s.unknown()),
   url: s.optionalNullable(s.string()),
-  flexInsightsHr: s.optionalNullable(s.record(s.string(), s.unknown())),
+  flexInsightsHr: s.optional(s.unknown()),
   flexInsightsDrilldown: s.optionalNullable(s.boolean()),
   flexUrl: s.optionalNullable(s.string()),
-  channelConfigs: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
-  debuggerIntegration: s.optionalNullable(s.record(s.string(), s.unknown())),
-  flexUiStatusReport: s.optionalNullable(s.record(s.string(), s.unknown())),
-  agentConvEndMethods: s.optionalNullable(s.record(s.string(), s.unknown())),
-  citrixVoiceVdi: s.optionalNullable(s.record(s.string(), s.unknown())),
-  offlineConfig: s.optionalNullable(s.record(s.string(), s.unknown())),
+  channelConfigs: s.optionalNullable(s.array(s.unknown())),
+  debuggerIntegration: s.optional(s.unknown()),
+  flexUiStatusReport: s.optional(s.unknown()),
+  agentConvEndMethods: s.optional(s.unknown()),
+  citrixVoiceVdi: s.optional(s.unknown()),
+  offlineConfig: s.optional(s.unknown()),
   _keysMap: {
     accountSid: "account_sid",
     dateCreated: "date_created",
@@ -210,4 +212,49 @@ export const flexV1ConfigurationSchema: Schema<FlexV1Configuration> = s.object<F
     citrixVoiceVdi: "citrix_voice_vdi",
     offlineConfig: "offline_config",
   },
-});
+};
+
+export const flexV1ConfigurationInternalSchema: Schema<FlexV1Configuration> = s.object<FlexV1Configuration>(
+  flexV1ConfigurationProperties,
+  { additionalProperties: s.json() },
+);
+
+export const flexV1ConfigurationSchema: Schema<FlexV1Configuration> = s.lazySchema(() =>
+  s.object<FlexV1Configuration>(
+    {
+      ...flexV1ConfigurationProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      taskrouterWorkspaceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      ),
+      taskrouterTargetWorkflowSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WW[0-9a-fA-F]{32}$")),
+      ),
+      taskrouterTargetTaskqueueSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WQ[0-9a-fA-F]{32}$")),
+      ),
+      taskrouterOfflineActivitySid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      messagingServiceInstanceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      ),
+      chatServiceInstanceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      ),
+      flexServiceInstanceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      ),
+      flexInstanceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^GO[0-9a-fA-F]{32}$")),
+      ),
+      serverlessServiceSids: s.optionalNullable(
+        s.array(s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^ZS[0-9a-fA-F]{32}$"))),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

@@ -8,7 +8,7 @@ Accessor: `client.messagingV1DomainConfigMessagingServiceApi` · Source: `src/re
 
 ### fetchDomainConfigMessagingService
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchDomainConfigMessagingService(request: MessagingV1DomainConfigMessagingServiceApi.FetchDomainConfigMessagingServiceRequest, options?: RequestOptions): ApiPromise<MessagingV1DomainConfigMessagingService, ApiError>`
 - **Wire**: `GET /v1/LinkShortening/MessagingService/{MessagingServiceSid}/DomainConfig`
 - **Auth**: `accountSidAuthToken`

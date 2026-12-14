@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { channel2Schema, type Channel2 } from "./channel2.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  channelConversationsV2SendAddressSchema,
+  type ChannelConversationsV2SendAddress,
+} from "./channel-conversations-v2-send-address.js";
 
 export type ConversationsV2SendAddress = {
   /**
@@ -16,17 +19,22 @@ export type ConversationsV2SendAddress = {
    * Channel type for sending communications. Note: VOICE is receive-only and not supported for send
    * operations.
    */
-  channel: Channel2;
+  channel: ChannelConversationsV2SendAddress;
   /**
    * Optional Participant ID. If omitted, the system will resolve or create the participant based on
    * address and channel.
    */
   participantId?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const conversationsV2SendAddressSchema: Schema<ConversationsV2SendAddress> =
-  s.object<ConversationsV2SendAddress>({
-    address: s.string(),
-    channel: channel2Schema,
-    participantId: s.optional(s.string()),
-  });
+  s.object<ConversationsV2SendAddress>(
+    {
+      address: s.string(),
+      channel: channelConversationsV2SendAddressSchema,
+      participantId: s.optional(s.string()),
+    },
+    { additionalProperties: s.json() },
+  );

@@ -8,7 +8,7 @@ Accessor: `client.lookupsV1PhoneNumberApi` · Source: `src/resources/lookups-v1-
 
 ### fetchPhoneNumber2
 
-- **Server**: `default4` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioLookups` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchPhoneNumber2(request: LookupsV1PhoneNumberApi.FetchPhoneNumber2Request, options?: RequestOptions): ApiPromise<LookupsV1PhoneNumber, ApiError>`
 - **Wire**: `GET /v1/PhoneNumbers/{PhoneNumber}`
 - **Auth**: `accountSidAuthToken`
@@ -18,13 +18,13 @@ Accessor: `client.lookupsV1PhoneNumberApi` · Source: `src/resources/lookups-v1-
 
 **Fields** — `LookupsV1PhoneNumberApi.FetchPhoneNumber2Request` (5):
 
-| Field | Channel | Wire | Type | Req |
-| --- | --- | --- | --- | --- |
-| `phoneNumber` | `path` | `PhoneNumber` | `string` | yes |
-| `countryCode` | `query` | `CountryCode` | `string` | no |
-| `type` | `query` | `Type` | `string[]` | no |
-| `addOns` | `query` | `AddOns` | `string[]` | no |
-| `addOnsData` | `query` | `AddOnsData` | `Record<string, unknown>` | no |
+| Field | Channel | Wire | Type | Req | Style |
+| --- | --- | --- | --- | --- | --- |
+| `phoneNumber` | `path` | `PhoneNumber` | `string` | yes | — |
+| `countryCode` | `query` | `CountryCode` | `string` | no | — |
+| `type` | `query` | `Type` | `string[]` | no | — |
+| `addOns` | `query` | `AddOns` | `string[]` | no | — |
+| `addOnsData` | `query` | `AddOnsData` | `Record<string, unknown>` | no | `spread` |
 
 | Type | Schema value | Source |
 | --- | --- | --- |

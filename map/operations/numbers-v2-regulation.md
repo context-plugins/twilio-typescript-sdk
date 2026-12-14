@@ -8,7 +8,7 @@ Accessor: `client.numbersV2Regulation` · Source: `src/resources/numbers-v2-regu
 
 ### fetchRegulation
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchRegulation(request: NumbersV2Regulation.FetchRegulationRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceRegulation, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/Regulations/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -29,8 +29,8 @@ Accessor: `client.numbersV2Regulation` · Source: `src/resources/numbers-v2-regu
 
 ### listRegulation
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listRegulation(request: NumbersV2Regulation.ListRegulationRequest, options?: RequestOptions): ApiPromise<ListRegulationResponse, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listRegulation(request?: NumbersV2Regulation.ListRegulationRequest, options?: RequestOptions): ApiPromise<ListRegulationResponse, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/Regulations`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { requestMethodSchema, type RequestMethod } from "./request-method.js";
 
 export type ApiV2010AccountCallCallNotificationInstance = {
@@ -75,10 +75,12 @@ export type ApiV2010AccountCallCallNotificationInstance = {
   sid?: string | null;
   /** The URI of the resource, relative to `https://api.twilio.com`. */
   uri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountCallCallNotificationInstanceSchema: Schema<ApiV2010AccountCallCallNotificationInstance> =
-  s.object<ApiV2010AccountCallCallNotificationInstance>({
+const apiV2010AccountCallCallNotificationInstanceProperties: s.Shape<ApiV2010AccountCallCallNotificationInstance> =
+  {
     accountSid: s.optionalNullable(s.string()),
     apiVersion: s.optionalNullable(s.string()),
     callSid: s.optionalNullable(s.string()),
@@ -112,4 +114,31 @@ export const apiV2010AccountCallCallNotificationInstanceSchema: Schema<ApiV2010A
       responseBody: "response_body",
       responseHeaders: "response_headers",
     },
-  });
+  };
+
+export const apiV2010AccountCallCallNotificationInstanceInternalSchema: Schema<ApiV2010AccountCallCallNotificationInstance> =
+  s.object<ApiV2010AccountCallCallNotificationInstance>(
+    apiV2010AccountCallCallNotificationInstanceProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const apiV2010AccountCallCallNotificationInstanceSchema: Schema<ApiV2010AccountCallCallNotificationInstance> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountCallCallNotificationInstance>(
+      {
+        ...apiV2010AccountCallCallNotificationInstanceProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        callSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+        ),
+        moreInfo: s.optionalNullable(s.string().check(s.url())),
+        requestUrl: s.optionalNullable(s.string().check(s.url())),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^NO[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  taskrouterV1WorkspaceWorkspaceCumulativeStatisticsSchema,
+  taskrouterV1WorkspaceWorkspaceCumulativeStatisticsInternalSchema,
   type TaskrouterV1WorkspaceWorkspaceCumulativeStatistics,
 } from "../models/taskrouter-v1-workspace-workspace-cumulative-statistics.js";
 import type { Servers } from "../servers.js";
@@ -28,7 +29,9 @@ export class TaskrouterV1WorkspaceCumulativeStatistics {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/CumulativeStatistics"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
+          "/v1/Workspaces/{WorkspaceSid}/CumulativeStatistics",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [
@@ -42,7 +45,7 @@ export class TaskrouterV1WorkspaceCumulativeStatistics {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceWorkspaceCumulativeStatisticsSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceWorkspaceCumulativeStatisticsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -86,4 +89,16 @@ export namespace TaskrouterV1WorkspaceCumulativeStatistics {
      */
     splitByWaitTime?: string;
   };
+
+  export const fetchWorkspaceCumulativeStatisticsRequestSchema: Schema<FetchWorkspaceCumulativeStatisticsRequest> =
+    s.lazySchema(() =>
+      s.object<FetchWorkspaceCumulativeStatisticsRequest>({
+        workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        endDate: s.optional(s.dateTime()),
+        minutes: s.optional(s.int()),
+        startDate: s.optional(s.dateTime()),
+        taskChannel: s.optional(s.string()),
+        splitByWaitTime: s.optional(s.string()),
+      }),
+    );
 }

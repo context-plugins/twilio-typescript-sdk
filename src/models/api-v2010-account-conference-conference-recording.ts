@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   conferenceRecordingEnumSourceSchema,
   type ConferenceRecordingEnumSource,
@@ -77,13 +77,15 @@ export type ApiV2010AccountConferenceConferenceRecording = {
    * How to decrypt the recording if it was encrypted using [Call Recording
    * Encryption](https://www.twilio.com/docs/voice/tutorials/voice-recording-encryption) feature.
    */
-  encryptionDetails?: Record<string, unknown> | null;
+  encryptionDetails?: unknown;
   /** The URI of the resource, relative to `https://api.twilio.com`. */
   uri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountConferenceConferenceRecordingSchema: Schema<ApiV2010AccountConferenceConferenceRecording> =
-  s.object<ApiV2010AccountConferenceConferenceRecording>({
+const apiV2010AccountConferenceConferenceRecordingProperties: s.Shape<ApiV2010AccountConferenceConferenceRecording> =
+  {
     accountSid: s.optionalNullable(s.string()),
     apiVersion: s.optionalNullable(s.string()),
     callSid: s.optionalNullable(s.string()),
@@ -99,7 +101,7 @@ export const apiV2010AccountConferenceConferenceRecordingSchema: Schema<ApiV2010
     channels: s.defaulted(s.int(), 0),
     source: s.optional(s.lazy(() => conferenceRecordingEnumSourceSchema)),
     errorCode: s.optionalNullable(s.int()),
-    encryptionDetails: s.optionalNullable(s.record(s.string(), s.unknown())),
+    encryptionDetails: s.optional(s.unknown()),
     uri: s.optionalNullable(s.string()),
     _keysMap: {
       accountSid: "account_sid",
@@ -113,4 +115,32 @@ export const apiV2010AccountConferenceConferenceRecordingSchema: Schema<ApiV2010
       errorCode: "error_code",
       encryptionDetails: "encryption_details",
     },
-  });
+  };
+
+export const apiV2010AccountConferenceConferenceRecordingInternalSchema: Schema<ApiV2010AccountConferenceConferenceRecording> =
+  s.object<ApiV2010AccountConferenceConferenceRecording>(
+    apiV2010AccountConferenceConferenceRecordingProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const apiV2010AccountConferenceConferenceRecordingSchema: Schema<ApiV2010AccountConferenceConferenceRecording> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountConferenceConferenceRecording>(
+      {
+        ...apiV2010AccountConferenceConferenceRecordingProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        callSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+        ),
+        conferenceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+        ),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { channel3Schema, type Channel3 } from "./channel3.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  channelConversationsV2SendMessageParticipantSchema,
+  type ChannelConversationsV2SendMessageParticipant,
+} from "./channel-conversations-v2-send-message-participant.js";
 
 /**
  * Identifies a participant for an Action. Supports three resolution modes:
@@ -14,12 +17,17 @@ export type ConversationsV2SendMessageParticipant = {
   /** Explicit address formatted according to channel type. */
   address?: string;
   /** Channel type for address resolution. */
-  channel?: Channel3;
+  channel?: ChannelConversationsV2SendMessageParticipant;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const conversationsV2SendMessageParticipantSchema: Schema<ConversationsV2SendMessageParticipant> =
-  s.object<ConversationsV2SendMessageParticipant>({
-    participantId: s.optional(s.string()),
-    address: s.optional(s.string()),
-    channel: s.optional(s.lazy(() => channel3Schema)),
-  });
+  s.object<ConversationsV2SendMessageParticipant>(
+    {
+      participantId: s.optional(s.string()),
+      address: s.optional(s.string()),
+      channel: s.optional(s.lazy(() => channelConversationsV2SendMessageParticipantSchema)),
+    },
+    { additionalProperties: s.json() },
+  );

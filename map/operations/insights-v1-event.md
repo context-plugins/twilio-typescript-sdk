@@ -8,12 +8,12 @@ Accessor: `client.insightsV1Event` · Source: `src/resources/insights-v1-event.t
 
 ### listEvent2
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listEvent2(request: InsightsV1Event.ListEvent2Request, options?: RequestOptions): ApiPromise<ListEventResponse1, ApiError>`
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listEvent2(request: InsightsV1Event.ListEvent2Request, options?: RequestOptions): ApiPromise<ListEventResponseTwilioInsights, ApiError>`
 - **Wire**: `GET /v1/Voice/{CallSid}/Events`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListEventResponse1`
+- **Returns**: `ListEventResponseTwilioInsights`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `InsightsV1Event.ListEvent2Request` (5):
@@ -29,5 +29,5 @@ Accessor: `client.insightsV1Event` · Source: `src/resources/insights-v1-event.t
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `EventEnumTwilioEdge` | `eventEnumTwilioEdgeSchema` | `src/models/event-enum-twilio-edge.ts` |
-| `ListEventResponse1` | `listEventResponse1Schema` | `src/models/list-event-response1.ts` |
+| `ListEventResponseTwilioInsights` | `listEventResponseTwilioInsightsSchema` | `src/models/list-event-response-twilio-insights.ts` |
 

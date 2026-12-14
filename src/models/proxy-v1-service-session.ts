@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { sessionEnumModeSchema, type SessionEnumMode } from "./session-enum-mode.js";
 import { sessionEnumStatusSchema, type SessionEnumStatus } from "./session-enum-status.js";
 
@@ -63,9 +63,11 @@ export type ProxyV1ServiceSession = {
   url?: string | null;
   /** The URLs of resources related to the Session. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const proxyV1ServiceSessionSchema: Schema<ProxyV1ServiceSession> = s.object<ProxyV1ServiceSession>({
+const proxyV1ServiceSessionProperties: s.Shape<ProxyV1ServiceSession> = {
   sid: s.optionalNullable(s.string()),
   serviceSid: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
@@ -94,4 +96,26 @@ export const proxyV1ServiceSessionSchema: Schema<ProxyV1ServiceSession> = s.obje
     dateCreated: "date_created",
     dateUpdated: "date_updated",
   },
-});
+};
+
+export const proxyV1ServiceSessionInternalSchema: Schema<ProxyV1ServiceSession> =
+  s.object<ProxyV1ServiceSession>(proxyV1ServiceSessionProperties, { additionalProperties: s.json() });
+
+export const proxyV1ServiceSessionSchema: Schema<ProxyV1ServiceSession> = s.lazySchema(() =>
+  s.object<ProxyV1ServiceSession>(
+    {
+      ...proxyV1ServiceSessionProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KC[0-9a-fA-F]{32}$")),
+      ),
+      serviceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

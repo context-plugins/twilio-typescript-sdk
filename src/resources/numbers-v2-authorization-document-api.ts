@@ -5,16 +5,17 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  authorizationDocumentEnumStatusSchema,
-  type AuthorizationDocumentEnumStatus,
-} from "../models/authorization-document-enum-status.js";
+  authorizationDocumentEnumStatusTwilioNumbersSchema,
+  type AuthorizationDocumentEnumStatusTwilioNumbers,
+} from "../models/authorization-document-enum-status-twilio-numbers.js";
 import {
-  listAuthorizationDocumentResponseSchema,
+  listAuthorizationDocumentResponseInternalSchema,
   type ListAuthorizationDocumentResponse,
 } from "../models/list-authorization-document-response.js";
 import {
-  numbersV2AuthorizationDocumentSchema,
+  numbersV2AuthorizationDocumentInternalSchema,
   type NumbersV2AuthorizationDocument,
 } from "../models/numbers-v2-authorization-document.js";
 import type { Servers } from "../servers.js";
@@ -53,7 +54,7 @@ export class NumbersV2AuthorizationDocumentApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/HostedNumber/AuthorizationDocuments"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/HostedNumber/AuthorizationDocuments"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -75,7 +76,7 @@ export class NumbersV2AuthorizationDocumentApi {
         },
       },
       {
-        success: { kind: "json", schema: numbersV2AuthorizationDocumentSchema },
+        success: { kind: "json", schema: numbersV2AuthorizationDocumentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -103,7 +104,7 @@ export class NumbersV2AuthorizationDocumentApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default5("/v2/HostedNumber/AuthorizationDocuments/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/HostedNumber/AuthorizationDocuments/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -139,7 +140,7 @@ export class NumbersV2AuthorizationDocumentApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/HostedNumber/AuthorizationDocuments/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/HostedNumber/AuthorizationDocuments/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -147,7 +148,7 @@ export class NumbersV2AuthorizationDocumentApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: numbersV2AuthorizationDocumentSchema },
+        success: { kind: "json", schema: numbersV2AuthorizationDocumentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -169,13 +170,13 @@ export class NumbersV2AuthorizationDocumentApi {
    * could not be obtained
    */
   listAuthorizationDocument(
-    request: NumbersV2AuthorizationDocumentApi.ListAuthorizationDocumentRequest,
+    request: NumbersV2AuthorizationDocumentApi.ListAuthorizationDocumentRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListAuthorizationDocumentResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/HostedNumber/AuthorizationDocuments"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/HostedNumber/AuthorizationDocuments"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -183,7 +184,7 @@ export class NumbersV2AuthorizationDocumentApi {
           {
             name: "Status",
             value: request.status,
-            schema: s.optional(s.lazy(() => authorizationDocumentEnumStatusSchema)),
+            schema: s.optional(s.lazy(() => authorizationDocumentEnumStatusTwilioNumbersSchema)),
           },
           { name: "PageSize", value: request.pageSize, schema: s.optional(s.int()) },
           { name: "Page", value: request.page, schema: s.optional(s.int()) },
@@ -193,7 +194,7 @@ export class NumbersV2AuthorizationDocumentApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listAuthorizationDocumentResponseSchema },
+        success: { kind: "json", schema: listAuthorizationDocumentResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -228,15 +229,41 @@ export namespace NumbersV2AuthorizationDocumentApi {
     ccEmails?: string[];
   };
 
+  export const createAuthorizationDocumentRequestSchema: Schema<CreateAuthorizationDocumentRequest> =
+    s.lazySchema(() =>
+      s.object<CreateAuthorizationDocumentRequest>({
+        addressSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+        email: s.string(),
+        contactPhoneNumber: s.string(),
+        hostedNumberOrderSids: s.array(s.string()),
+        contactTitle: s.optional(s.string()),
+        ccEmails: s.optional(s.array(s.string())),
+      }),
+    );
+
   export type DeleteAuthorizationDocumentRequest = {
     /** A 34 character string that uniquely identifies this AuthorizationDocument. */
     sid: string;
   };
 
+  export const deleteAuthorizationDocumentRequestSchema: Schema<DeleteAuthorizationDocumentRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteAuthorizationDocumentRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PX[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchAuthorizationDocumentRequest = {
     /** A 34 character string that uniquely identifies this AuthorizationDocument. */
     sid: string;
   };
+
+  export const fetchAuthorizationDocumentRequestSchema: Schema<FetchAuthorizationDocumentRequest> =
+    s.lazySchema(() =>
+      s.object<FetchAuthorizationDocumentRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PX[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type ListAuthorizationDocumentRequest = {
     /** Email that this AuthorizationDocument will be sent to for signing. */
@@ -247,7 +274,7 @@ export namespace NumbersV2AuthorizationDocumentApi {
      * Values](https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/authorization-document-resource#status-values)
      * for more information on each of these statuses.
      */
-    status?: AuthorizationDocumentEnumStatus;
+    status?: AuthorizationDocumentEnumStatusTwilioNumbers;
     /**
      * How many resources to return in each list page. The default is 50, and the maximum is 1000.
      */
@@ -257,4 +284,15 @@ export namespace NumbersV2AuthorizationDocumentApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listAuthorizationDocumentRequestSchema: Schema<ListAuthorizationDocumentRequest> =
+    s.lazySchema(() =>
+      s.object<ListAuthorizationDocumentRequest>({
+        email: s.optional(s.string()),
+        status: s.optional(s.lazy(() => authorizationDocumentEnumStatusTwilioNumbersSchema)),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

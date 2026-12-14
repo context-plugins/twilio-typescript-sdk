@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics = {
   /**
@@ -35,11 +35,11 @@ export type TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics = {
    * A list of objects that describe the number of Tasks canceled and reservations accepted above
    * and below the thresholds specified in seconds.
    */
-  splitByWaitTime?: Record<string, unknown> | null;
+  splitByWaitTime?: unknown;
   /** The wait duration statistics (`avg`, `min`, `max`, `total`) for Tasks that were accepted. */
-  waitDurationUntilAccepted?: Record<string, unknown> | null;
+  waitDurationUntilAccepted?: unknown;
   /** The wait duration statistics (`avg`, `min`, `max`, `total`) for Tasks that were canceled. */
-  waitDurationUntilCanceled?: Record<string, unknown> | null;
+  waitDurationUntilCanceled?: unknown;
   /** The total number of Tasks that were canceled. @default 0 */
   tasksCanceled?: number;
   /** The total number of Tasks that were completed. @default 0 */
@@ -61,10 +61,12 @@ export type TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics = {
   workspaceSid?: string | null;
   /** The absolute URL of the Workflow statistics resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const taskrouterV1WorkspaceWorkflowWorkflowCumulativeStatisticsSchema: Schema<TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics> =
-  s.object<TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics>({
+const taskrouterV1WorkspaceWorkflowWorkflowCumulativeStatisticsProperties: s.Shape<TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics> =
+  {
     accountSid: s.optionalNullable(s.string()),
     avgTaskAcceptanceTime: s.defaulted(s.int(), 0),
     startTime: s.optionalNullable(s.dateTime()),
@@ -75,9 +77,9 @@ export const taskrouterV1WorkspaceWorkflowWorkflowCumulativeStatisticsSchema: Sc
     reservationsTimedOut: s.defaulted(s.int(), 0),
     reservationsCanceled: s.defaulted(s.int(), 0),
     reservationsRescinded: s.defaulted(s.int(), 0),
-    splitByWaitTime: s.optionalNullable(s.record(s.string(), s.unknown())),
-    waitDurationUntilAccepted: s.optionalNullable(s.record(s.string(), s.unknown())),
-    waitDurationUntilCanceled: s.optionalNullable(s.record(s.string(), s.unknown())),
+    splitByWaitTime: s.optional(s.unknown()),
+    waitDurationUntilAccepted: s.optional(s.unknown()),
+    waitDurationUntilCanceled: s.optional(s.unknown()),
     tasksCanceled: s.defaulted(s.int(), 0),
     tasksCompleted: s.defaulted(s.int(), 0),
     tasksEntered: s.defaulted(s.int(), 0),
@@ -110,4 +112,30 @@ export const taskrouterV1WorkspaceWorkflowWorkflowCumulativeStatisticsSchema: Sc
       workflowSid: "workflow_sid",
       workspaceSid: "workspace_sid",
     },
-  });
+  };
+
+export const taskrouterV1WorkspaceWorkflowWorkflowCumulativeStatisticsInternalSchema: Schema<TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics> =
+  s.object<TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics>(
+    taskrouterV1WorkspaceWorkflowWorkflowCumulativeStatisticsProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const taskrouterV1WorkspaceWorkflowWorkflowCumulativeStatisticsSchema: Schema<TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics> =
+  s.lazySchema(() =>
+    s.object<TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics>(
+      {
+        ...taskrouterV1WorkspaceWorkflowWorkflowCumulativeStatisticsProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        workflowSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WW[0-9a-fA-F]{32}$")),
+        ),
+        workspaceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

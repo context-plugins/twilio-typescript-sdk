@@ -5,19 +5,23 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   createShortCodeApplicationRequestSchema,
   type CreateShortCodeApplicationRequest,
 } from "../models/create-short-code-application-request.js";
 import {
-  createShortCodeApplicationResponseSchema,
+  createShortCodeApplicationResponseInternalSchema,
   type CreateShortCodeApplicationResponse,
 } from "../models/create-short-code-application-response.js";
 import {
-  shortCodeApplicationResponsePageSchema,
+  shortCodeApplicationResponsePageInternalSchema,
   type ShortCodeApplicationResponsePage,
 } from "../models/short-code-application-response-page.js";
-import { shortCodeApplicationSchema, type ShortCodeApplication } from "../models/short-code-application.js";
+import {
+  shortCodeApplicationInternalSchema,
+  type ShortCodeApplication,
+} from "../models/short-code-application.js";
 import type { Servers } from "../servers.js";
 
 export class V2ShortCodeApplications {
@@ -52,7 +56,7 @@ export class V2ShortCodeApplications {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/ShortCodes/Applications"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/ShortCodes/Applications"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -60,7 +64,7 @@ export class V2ShortCodeApplications {
         body: { kind: "json", value: request.body, schema: createShortCodeApplicationRequestSchema },
       },
       {
-        success: { kind: "json", schema: createShortCodeApplicationResponseSchema },
+        success: { kind: "json", schema: createShortCodeApplicationResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -88,7 +92,7 @@ export class V2ShortCodeApplications {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/ShortCodes/Applications/{sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/ShortCodes/Applications/{sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -96,7 +100,7 @@ export class V2ShortCodeApplications {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: shortCodeApplicationSchema },
+        success: { kind: "json", schema: shortCodeApplicationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -118,13 +122,13 @@ export class V2ShortCodeApplications {
    * could not be obtained
    */
   listShortCodeApplications(
-    request: V2ShortCodeApplications.ListShortCodeApplicationsRequest,
+    request: V2ShortCodeApplications.ListShortCodeApplicationsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ShortCodeApplicationResponsePage, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/ShortCodes/Applications"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/ShortCodes/Applications"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -140,7 +144,7 @@ export class V2ShortCodeApplications {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: shortCodeApplicationResponsePageSchema },
+        success: { kind: "json", schema: shortCodeApplicationResponsePageInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -158,6 +162,13 @@ export namespace V2ShortCodeApplications {
     sid: string;
   };
 
+  export const fetchShortCodeApplicationRequestSchema: Schema<FetchShortCodeApplicationRequest> =
+    s.lazySchema(() =>
+      s.object<FetchShortCodeApplicationRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WF[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type ListShortCodeApplicationsRequest = {
     /** The Account SID to filter by. */
     accountSid?: string;
@@ -174,4 +185,17 @@ export namespace V2ShortCodeApplications {
     /** The current page. @default 0 */
     page?: number;
   };
+
+  export const listShortCodeApplicationsRequestSchema: Schema<ListShortCodeApplicationsRequest> =
+    s.lazySchema(() =>
+      s.object<ListShortCodeApplicationsRequest>({
+        accountSid: s.optional(s.string()),
+        isoCountry: s.optional(s.string()),
+        status: s.optional(s.string()),
+        friendlyName: s.optional(s.string()),
+        sid: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(50))),
+        page: s.defaulted(s.int(), 0),
+      }),
+    );
 }

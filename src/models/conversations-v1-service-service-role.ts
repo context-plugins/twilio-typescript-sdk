@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   serviceRoleEnumRoleTypeSchema,
   type ServiceRoleEnumRoleType,
@@ -42,24 +42,50 @@ export type ConversationsV1ServiceServiceRole = {
   dateUpdated?: Date | null;
   /** An absolute API resource URL for this user role. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const conversationsV1ServiceServiceRoleSchema: Schema<ConversationsV1ServiceServiceRole> =
-  s.object<ConversationsV1ServiceServiceRole>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    chatServiceSid: s.optionalNullable(s.string()),
-    friendlyName: s.optionalNullable(s.string()),
-    type: s.optional(s.lazy(() => serviceRoleEnumRoleTypeSchema)),
-    permissions: s.optionalNullable(s.array(s.string())),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      chatServiceSid: "chat_service_sid",
-      friendlyName: "friendly_name",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-    },
+const conversationsV1ServiceServiceRoleProperties: s.Shape<ConversationsV1ServiceServiceRole> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  chatServiceSid: s.optionalNullable(s.string()),
+  friendlyName: s.optionalNullable(s.string()),
+  type: s.optional(s.lazy(() => serviceRoleEnumRoleTypeSchema)),
+  permissions: s.optionalNullable(s.array(s.string())),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    chatServiceSid: "chat_service_sid",
+    friendlyName: "friendly_name",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+  },
+};
+
+export const conversationsV1ServiceServiceRoleInternalSchema: Schema<ConversationsV1ServiceServiceRole> =
+  s.object<ConversationsV1ServiceServiceRole>(conversationsV1ServiceServiceRoleProperties, {
+    additionalProperties: s.json(),
   });
+
+export const conversationsV1ServiceServiceRoleSchema: Schema<ConversationsV1ServiceServiceRole> =
+  s.lazySchema(() =>
+    s.object<ConversationsV1ServiceServiceRole>(
+      {
+        ...conversationsV1ServiceServiceRoleProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        chatServiceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

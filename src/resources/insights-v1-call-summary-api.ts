@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  insightsV1CallSummarySchema,
+  insightsV1CallSummaryInternalSchema,
   type InsightsV1CallSummary,
 } from "../models/insights-v1-call-summary.js";
 import {
@@ -46,7 +47,7 @@ export class InsightsV1CallSummaryApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v1/Voice/{CallSid}/Summary"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v1/Voice/{CallSid}/Summary"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "CallSid", value: request.callSid, schema: s.string() }],
         query: [
@@ -60,7 +61,7 @@ export class InsightsV1CallSummaryApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: insightsV1CallSummarySchema },
+        success: { kind: "json", schema: insightsV1CallSummaryInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -75,4 +76,11 @@ export namespace InsightsV1CallSummaryApi {
     /** The Processing State of this Call Summary. One of `complete`, `partial` or `all`. */
     processingState?: SummaryEnumProcessingState;
   };
+
+  export const fetchSummaryRequestSchema: Schema<FetchSummaryRequest> = s.lazySchema(() =>
+    s.object<FetchSummaryRequest>({
+      callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      processingState: s.optional(s.lazy(() => summaryEnumProcessingStateSchema)),
+    }),
+  );
 }

@@ -8,8 +8,8 @@ Accessor: `client.numbersV1PortingWebhookConfigurationApi` · Source: `src/resou
 
 ### createPortingWebhookConfiguration
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createPortingWebhookConfiguration(request: NumbersV1PortingWebhookConfigurationApi.CreatePortingWebhookConfigurationRequest, options?: RequestOptions): ApiPromise<NumbersV1PortingWebhookConfiguration, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createPortingWebhookConfiguration(request?: NumbersV1PortingWebhookConfigurationApi.CreatePortingWebhookConfigurationRequest, options?: RequestOptions): ApiPromise<NumbersV1PortingWebhookConfiguration, ApiError>`
 - **Wire**: `POST /v1/Porting/Configuration/Webhook`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/json` — the `body` field, a bare top-level JSON map with no fixed keys. **Optional**: omit it and the request carries no body and no `Content-Type` header at all

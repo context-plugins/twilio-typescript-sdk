@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { callStatePercentageSchema, type CallStatePercentage } from "./call-state-percentage.js";
 
 export type InsightsV2InboundPhoneNumberReport = {
@@ -19,19 +19,24 @@ export type InsightsV2InboundPhoneNumberReport = {
    * indicative of a connectivity issue or muted audio.
    */
   silentCallsPercentage?: number;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const insightsV2InboundPhoneNumberReportSchema: Schema<InsightsV2InboundPhoneNumberReport> =
-  s.object<InsightsV2InboundPhoneNumberReport>({
-    handle: s.optional(s.string()),
-    totalCalls: s.optional(s.int()),
-    callAnswerScore: s.optional(s.float64()),
-    callStatePercentage: s.optional(s.lazy(() => callStatePercentageSchema)),
-    silentCallsPercentage: s.optional(s.float64()),
-    _keysMap: {
-      totalCalls: "total_calls",
-      callAnswerScore: "call_answer_score",
-      callStatePercentage: "call_state_percentage",
-      silentCallsPercentage: "silent_calls_percentage",
+  s.object<InsightsV2InboundPhoneNumberReport>(
+    {
+      handle: s.optional(s.string()),
+      totalCalls: s.optional(s.int()),
+      callAnswerScore: s.optional(s.float64()),
+      callStatePercentage: s.optional(s.lazy(() => callStatePercentageSchema)),
+      silentCallsPercentage: s.optional(s.float64()),
+      _keysMap: {
+        totalCalls: "total_calls",
+        callAnswerScore: "call_answer_score",
+        callStatePercentage: "call_state_percentage",
+        silentCallsPercentage: "silent_calls_percentage",
+      },
     },
-  });
+    { additionalProperties: s.json() },
+  );

@@ -8,7 +8,7 @@ Accessor: `client.flexV1InteractionTransfer` · Source: `src/resources/flex-v1-i
 
 ### createInteractionTransfer
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createInteractionTransfer(request: FlexV1InteractionTransfer.CreateInteractionTransferRequest, options?: RequestOptions): ApiPromise<FlexV1InteractionInteractionChannelInteractionTransfer, ApiError>`
 - **Wire**: `POST /v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Transfers`
 - **Auth**: `accountSidAuthToken`
@@ -31,7 +31,7 @@ Accessor: `client.flexV1InteractionTransfer` · Source: `src/resources/flex-v1-i
 
 ### fetchInteractionTransfer
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchInteractionTransfer(request: FlexV1InteractionTransfer.FetchInteractionTransferRequest, options?: RequestOptions): ApiPromise<FlexV1InteractionInteractionChannelInteractionTransfer, ApiError>`
 - **Wire**: `GET /v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Transfers/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -53,7 +53,7 @@ Accessor: `client.flexV1InteractionTransfer` · Source: `src/resources/flex-v1-i
 
 ### updateInteractionTransfer
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateInteractionTransfer(request: FlexV1InteractionTransfer.UpdateInteractionTransferRequest, options?: RequestOptions): ApiPromise<FlexV1InteractionInteractionChannelInteractionTransfer, ApiError>`
 - **Wire**: `POST /v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Transfers/{Sid}`
 - **Auth**: `accountSidAuthToken`

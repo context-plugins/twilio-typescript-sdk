@@ -8,7 +8,7 @@ Accessor: `client.numbersV1PortingWebhookConfigurationFetchApi` · Source: `src/
 
 ### fetchPortingWebhookConfigurationFetch
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchPortingWebhookConfigurationFetch(options?: RequestOptions): ApiPromise<NumbersV1PortingWebhookConfigurationFetch, ApiError>`
 - **Wire**: `GET /v1/Porting/Configuration/Webhook`
 - **Auth**: `accountSidAuthToken`

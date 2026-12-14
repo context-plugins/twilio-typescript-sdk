@@ -1,23 +1,24 @@
 import { buildAuthSchemes, type AuthSchemes } from "./auth-schemes.js";
 import type { ClientOptions } from "./client-options.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "./core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "./core/api-error.js";
 import type { ApiPromise } from "./core/api-promise.js";
 import type { RequestOptions } from "./core/api-request.js";
 import { buildCoreClientOptions } from "./core/client-options.js";
 import { RawClient } from "./core/raw-client.js";
+import type { ErrorDecoders } from "./core/response-decoder.js";
 import * as host from "./core/runtime-environment.js";
 import { uuid } from "./core/uuid.js";
 import * as s from "./core/validation/index.js";
-import {
-  accountsCallsRecordingsSidJson201041408Error1Schema,
-  type AccountsCallsRecordingsSidJson201041408Error1,
-} from "./models/accounts-calls-recordings-sid-json201041408-error1.js";
+import type { Schema } from "./core/validation/schema.js";
 import {
   approvePasskeysChallengeRequestSchema,
   type ApprovePasskeysChallengeRequest,
 } from "./models/approve-passkeys-challenge-request.js";
-import { lookupRequestSchema, type LookupRequest } from "./models/lookup-request.js";
-import { lookupResponse1Schema, type LookupResponse1 } from "./models/lookup-response1.js";
+import { lookupRequestInternalSchema, type LookupRequest } from "./models/lookup-request.js";
+import {
+  lookupResponseCreateBulkLookupSchema,
+  type LookupResponseCreateBulkLookup,
+} from "./models/lookup-response-create-bulk-lookup.js";
 import { overridesRequestSchema, type OverridesRequest } from "./models/overrides-request.js";
 import { overridesResponseSchema, type OverridesResponse } from "./models/overrides-response.js";
 import {
@@ -27,11 +28,31 @@ import {
 import { rateLimitRequestSchema, type RateLimitRequest } from "./models/rate-limit-request.js";
 import { rateLimitResponseSchema, type RateLimitResponse } from "./models/rate-limit-response.js";
 import {
-  v2ServicesPasskeysApproveChallengeResponseSchema,
+  v2PhoneNumbersOverrides400ErrorModelSchema,
+  type V2PhoneNumbersOverrides400ErrorModel,
+} from "./models/v2-phone-numbers-overrides400-error-model.js";
+import {
+  v2PhoneNumbersOverrides404ErrorModelSchema,
+  type V2PhoneNumbersOverrides404ErrorModel,
+} from "./models/v2-phone-numbers-overrides404-error-model.js";
+import {
+  v2RateLimitsFieldsBucket400ErrorModelSchema,
+  type V2RateLimitsFieldsBucket400ErrorModel,
+} from "./models/v2-rate-limits-fields-bucket400-error-model.js";
+import {
+  v2RateLimitsFieldsBucket404ErrorFetchLookupRateLimitSchema,
+  type V2RateLimitsFieldsBucket404ErrorFetchLookupRateLimit,
+} from "./models/v2-rate-limits-fields-bucket404-error-fetch-lookup-rate-limit.js";
+import {
+  v2RateLimits400ErrorFetchLookupAccountRateLimitsSchema,
+  type V2RateLimits400ErrorFetchLookupAccountRateLimits,
+} from "./models/v2-rate-limits400-error-fetch-lookup-account-rate-limits.js";
+import {
+  v2ServicesPasskeysApproveChallengeResponseInternalSchema,
   type V2ServicesPasskeysApproveChallengeResponse,
 } from "./models/v2-services-passkeys-approve-challenge-response.js";
 import {
-  v2ServicesPasskeysVerifyFactorResponseSchema,
+  v2ServicesPasskeysVerifyFactorResponseInternalSchema,
   type V2ServicesPasskeysVerifyFactorResponse,
 } from "./models/v2-services-passkeys-verify-factor-response.js";
 import {
@@ -313,10 +334,10 @@ import { TrusthubV1CustomerProfilesEntityAssignments } from "./resources/trusthu
 import { TrusthubV1CustomerProfilesEvaluations } from "./resources/trusthub-v1-customer-profiles-evaluations.js";
 import { TrusthubV1CustomerProfiles } from "./resources/trusthub-v1-customer-profiles.js";
 import { TrusthubV1EndUserApi } from "./resources/trusthub-v1-end-user-api.js";
-import { TrusthubV1EndUserType } from "./resources/trusthub-v1-end-user-type.js";
+import { TrusthubV1EndUserTypeApi } from "./resources/trusthub-v1-end-user-type-api.js";
 import { TrusthubV1PoliciesApi } from "./resources/trusthub-v1-policies-api.js";
 import { TrusthubV1SupportingDocumentApi } from "./resources/trusthub-v1-supporting-document-api.js";
-import { TrusthubV1SupportingDocumentType } from "./resources/trusthub-v1-supporting-document-type.js";
+import { TrusthubV1SupportingDocumentTypeApi } from "./resources/trusthub-v1-supporting-document-type-api.js";
 import { TrusthubV1TrustProductsChannelEndpointAssignment } from "./resources/trusthub-v1-trust-products-channel-endpoint-assignment.js";
 import { TrusthubV1TrustProductsEntityAssignments } from "./resources/trusthub-v1-trust-products-entity-assignments.js";
 import { TrusthubV1TrustProductsEvaluations } from "./resources/trusthub-v1-trust-products-evaluations.js";
@@ -598,10 +619,10 @@ export class TwilioSdkClient {
   #trusthubV1CustomerProfilesEntityAssignments?: TrusthubV1CustomerProfilesEntityAssignments;
   #trusthubV1CustomerProfilesEvaluations?: TrusthubV1CustomerProfilesEvaluations;
   #trusthubV1EndUserApi?: TrusthubV1EndUserApi;
-  #trusthubV1EndUserType?: TrusthubV1EndUserType;
+  #trusthubV1EndUserTypeApi?: TrusthubV1EndUserTypeApi;
   #trusthubV1PoliciesApi?: TrusthubV1PoliciesApi;
   #trusthubV1SupportingDocumentApi?: TrusthubV1SupportingDocumentApi;
-  #trusthubV1SupportingDocumentType?: TrusthubV1SupportingDocumentType;
+  #trusthubV1SupportingDocumentTypeApi?: TrusthubV1SupportingDocumentTypeApi;
   #trusthubV1TrustProducts?: TrusthubV1TrustProducts;
   #trusthubV1TrustProductsChannelEndpointAssignment?: TrusthubV1TrustProductsChannelEndpointAssignment;
   #trusthubV1TrustProductsEntityAssignments?: TrusthubV1TrustProductsEntityAssignments;
@@ -692,7 +713,7 @@ export class TwilioSdkClient {
 
   constructor(options: ClientOptions = {}) {
     this.#rawClient = new RawClient({
-      ...buildCoreClientOptions(options, "TWILIO_SDK_CLIENT_LOG"),
+      ...buildCoreClientOptions(options, "TWILIO_SDK_LOG"),
       defaultHeaders: [
         { name: "User-Agent", value: "TwilioSdkClient/1.0.0 TypeScript", schema: s.string() },
         { name: "X-APIMatic-Lang", value: "TypeScript", schema: s.string() },
@@ -2331,8 +2352,8 @@ export class TwilioSdkClient {
     ));
   }
 
-  get trusthubV1EndUserType(): TrusthubV1EndUserType {
-    return (this.#trusthubV1EndUserType ??= new TrusthubV1EndUserType(
+  get trusthubV1EndUserTypeApi(): TrusthubV1EndUserTypeApi {
+    return (this.#trusthubV1EndUserTypeApi ??= new TrusthubV1EndUserTypeApi(
       this.#rawClient,
       this.#servers,
       this.#auth,
@@ -2355,8 +2376,8 @@ export class TwilioSdkClient {
     ));
   }
 
-  get trusthubV1SupportingDocumentType(): TrusthubV1SupportingDocumentType {
-    return (this.#trusthubV1SupportingDocumentType ??= new TrusthubV1SupportingDocumentType(
+  get trusthubV1SupportingDocumentTypeApi(): TrusthubV1SupportingDocumentTypeApi {
+    return (this.#trusthubV1SupportingDocumentTypeApi ??= new TrusthubV1SupportingDocumentTypeApi(
       this.#rawClient,
       this.#servers,
       this.#auth,
@@ -2955,21 +2976,25 @@ export class TwilioSdkClient {
    * could not be obtained
    */
   createBulkLookup(
-    request: TwilioSdkClient.CreateBulkLookupRequest,
+    request: TwilioSdkClient.CreateBulkLookupRequest = {},
     options?: RequestOptions,
-  ): ApiPromise<LookupResponse1, ApiError> {
+  ): ApiPromise<LookupResponseCreateBulkLookup, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default4("/v2/batch/query"),
+        urlTemplate: this.#servers.defaultTwilioLookups("/v2/batch/query"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: s.optional(s.lazy(() => lookupRequestSchema)) },
+        body: {
+          kind: "json",
+          value: request.body,
+          schema: s.optional(s.lazy(() => lookupRequestInternalSchema)),
+        },
       },
       {
-        success: { kind: "json", schema: lookupResponse1Schema },
+        success: { kind: "json", schema: lookupResponseCreateBulkLookupSchema },
         errorFactory: ApiError,
       },
       options,
@@ -2998,7 +3023,7 @@ export class TwilioSdkClient {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default4("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
+        urlTemplate: this.#servers.defaultTwilioLookups("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "Field", value: request.field, schema: s.string() },
@@ -3038,7 +3063,7 @@ export class TwilioSdkClient {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default4("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
+        urlTemplate: this.#servers.defaultTwilioLookups("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "Field", value: request.field, schema: s.string() },
@@ -3075,7 +3100,7 @@ export class TwilioSdkClient {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default4("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
+        urlTemplate: this.#servers.defaultTwilioLookups("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "Field", value: request.field, schema: s.string() },
@@ -3110,13 +3135,13 @@ export class TwilioSdkClient {
    * could not be obtained
    */
   fetchLookupAccountRateLimits(
-    request: TwilioSdkClient.FetchLookupAccountRateLimitsRequest,
+    request: TwilioSdkClient.FetchLookupAccountRateLimitsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<RateLimitListResponse, TwilioSdkClient.FetchLookupAccountRateLimitsError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default4("/v2/RateLimits"),
+        urlTemplate: this.#servers.defaultTwilioLookups("/v2/RateLimits"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [{ name: "Fields", value: request.fields, schema: s.optional(s.array(s.string())) }],
@@ -3153,7 +3178,7 @@ export class TwilioSdkClient {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default4("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
+        urlTemplate: this.#servers.defaultTwilioLookups("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "Field", value: request.field, schema: s.string() },
@@ -3190,7 +3215,7 @@ export class TwilioSdkClient {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default4("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
+        urlTemplate: this.#servers.defaultTwilioLookups("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "Field", value: request.field, schema: s.string() },
@@ -3229,7 +3254,7 @@ export class TwilioSdkClient {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Passkeys/ApproveChallenge"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Passkeys/ApproveChallenge"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -3237,7 +3262,7 @@ export class TwilioSdkClient {
         body: { kind: "json", value: request.body, schema: approvePasskeysChallengeRequestSchema },
       },
       {
-        success: { kind: "json", schema: v2ServicesPasskeysApproveChallengeResponseSchema },
+        success: { kind: "json", schema: v2ServicesPasskeysApproveChallengeResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -3266,7 +3291,7 @@ export class TwilioSdkClient {
     return this.#rawClient.execute(
       {
         method: "PUT",
-        urlTemplate: this.#servers.default4("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
+        urlTemplate: this.#servers.defaultTwilioLookups("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "Field", value: request.field, schema: s.string() },
@@ -3303,7 +3328,7 @@ export class TwilioSdkClient {
     return this.#rawClient.execute(
       {
         method: "PUT",
-        urlTemplate: this.#servers.default4("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
+        urlTemplate: this.#servers.defaultTwilioLookups("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "Field", value: request.field, schema: s.string() },
@@ -3342,7 +3367,7 @@ export class TwilioSdkClient {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Passkeys/VerifyFactor"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Passkeys/VerifyFactor"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -3350,7 +3375,7 @@ export class TwilioSdkClient {
         body: { kind: "json", value: request.body, schema: verifyPasskeysFactorRequestSchema },
       },
       {
-        success: { kind: "json", schema: v2ServicesPasskeysVerifyFactorResponseSchema },
+        success: { kind: "json", schema: v2ServicesPasskeysVerifyFactorResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -3370,15 +3395,15 @@ export namespace TwilioSdkClient {
   };
 
   export class CreateLookupPhoneNumberOverridesError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"accountsCallsRecordingsSidJson201041408Error1", AccountsCallsRecordingsSidJson201041408Error1>
-    >;
+    declare readonly payload:
+      | Declared<"v2PhoneNumbersOverrides400ErrorModel", V2PhoneNumbersOverrides400ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateLookupPhoneNumberOverridesError> = [
       {
         on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v2PhoneNumbersOverrides400ErrorModel",
+        decode: { kind: "json", schema: v2PhoneNumbersOverrides400ErrorModelSchema },
       },
     ];
   }
@@ -3389,15 +3414,15 @@ export namespace TwilioSdkClient {
   };
 
   export class DeleteLookupPhoneNumberOverridesError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"accountsCallsRecordingsSidJson201041408Error1", AccountsCallsRecordingsSidJson201041408Error1>
-    >;
+    declare readonly payload:
+      | Declared<"v2PhoneNumbersOverrides400ErrorModel", V2PhoneNumbersOverrides400ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<DeleteLookupPhoneNumberOverridesError> = [
       {
         on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v2PhoneNumbersOverrides400ErrorModel",
+        decode: { kind: "json", schema: v2PhoneNumbersOverrides400ErrorModelSchema },
       },
     ];
   }
@@ -3410,15 +3435,15 @@ export namespace TwilioSdkClient {
   };
 
   export class DeleteLookupRateLimitError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"accountsCallsRecordingsSidJson201041408Error1", AccountsCallsRecordingsSidJson201041408Error1>
-    >;
+    declare readonly payload:
+      | Declared<"v2RateLimitsFieldsBucket400ErrorModel", V2RateLimitsFieldsBucket400ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<DeleteLookupRateLimitError> = [
       {
         on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v2RateLimitsFieldsBucket400ErrorModel",
+        decode: { kind: "json", schema: v2RateLimitsFieldsBucket400ErrorModelSchema },
       },
     ];
   }
@@ -3428,15 +3453,18 @@ export namespace TwilioSdkClient {
   };
 
   export class FetchLookupAccountRateLimitsError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"accountsCallsRecordingsSidJson201041408Error1", AccountsCallsRecordingsSidJson201041408Error1>
-    >;
+    declare readonly payload:
+      | Declared<
+          "v2RateLimits400ErrorFetchLookupAccountRateLimits",
+          V2RateLimits400ErrorFetchLookupAccountRateLimits
+        >
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<FetchLookupAccountRateLimitsError> = [
       {
         on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v2RateLimits400ErrorFetchLookupAccountRateLimits",
+        decode: { kind: "json", schema: v2RateLimits400ErrorFetchLookupAccountRateLimitsSchema },
       },
     ];
   }
@@ -3447,27 +3475,21 @@ export namespace TwilioSdkClient {
   };
 
   export class FetchLookupPhoneNumberOverridesError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-    >;
+    declare readonly payload:
+      | Declared<"v2PhoneNumbersOverrides400ErrorModel", V2PhoneNumbersOverrides400ErrorModel>
+      | Declared<"v2PhoneNumbersOverrides404ErrorModel", V2PhoneNumbersOverrides404ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<FetchLookupPhoneNumberOverridesError> = [
       {
         on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v2PhoneNumbersOverrides400ErrorModel",
+        decode: { kind: "json", schema: v2PhoneNumbersOverrides400ErrorModelSchema },
       },
       {
         on: 404,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v2PhoneNumbersOverrides404ErrorModel",
+        decode: { kind: "json", schema: v2PhoneNumbersOverrides404ErrorModelSchema },
       },
     ];
   }
@@ -3480,27 +3502,24 @@ export namespace TwilioSdkClient {
   };
 
   export class FetchLookupRateLimitError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
+      | Declared<"v2RateLimitsFieldsBucket400ErrorModel", V2RateLimitsFieldsBucket400ErrorModel>
       | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
+          "v2RateLimitsFieldsBucket404ErrorFetchLookupRateLimit",
+          V2RateLimitsFieldsBucket404ErrorFetchLookupRateLimit
         >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<FetchLookupRateLimitError> = [
       {
         on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v2RateLimitsFieldsBucket400ErrorModel",
+        decode: { kind: "json", schema: v2RateLimitsFieldsBucket400ErrorModelSchema },
       },
       {
         on: 404,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v2RateLimitsFieldsBucket404ErrorFetchLookupRateLimit",
+        decode: { kind: "json", schema: v2RateLimitsFieldsBucket404ErrorFetchLookupRateLimitSchema },
       },
     ];
   }
@@ -3511,6 +3530,14 @@ export namespace TwilioSdkClient {
     body: ApprovePasskeysChallengeRequest;
   };
 
+  export const updateChallengePasskeysRequestSchema: Schema<UpdateChallengePasskeysRequest> = s.lazySchema(
+    () =>
+      s.object<UpdateChallengePasskeysRequest>({
+        serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        body: approvePasskeysChallengeRequestSchema,
+      }),
+  );
+
   export type UpdateLookupPhoneNumberOverridesRequest = {
     field: string;
     phoneNumber: string;
@@ -3518,27 +3545,21 @@ export namespace TwilioSdkClient {
   };
 
   export class UpdateLookupPhoneNumberOverridesError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-    >;
+    declare readonly payload:
+      | Declared<"v2PhoneNumbersOverrides400ErrorModel", V2PhoneNumbersOverrides400ErrorModel>
+      | Declared<"v2PhoneNumbersOverrides404ErrorModel", V2PhoneNumbersOverrides404ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateLookupPhoneNumberOverridesError> = [
       {
         on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v2PhoneNumbersOverrides400ErrorModel",
+        decode: { kind: "json", schema: v2PhoneNumbersOverrides400ErrorModelSchema },
       },
       {
         on: 404,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v2PhoneNumbersOverrides404ErrorModel",
+        decode: { kind: "json", schema: v2PhoneNumbersOverrides404ErrorModelSchema },
       },
     ];
   }
@@ -3552,15 +3573,15 @@ export namespace TwilioSdkClient {
   };
 
   export class UpdateLookupRateLimitError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"accountsCallsRecordingsSidJson201041408Error1", AccountsCallsRecordingsSidJson201041408Error1>
-    >;
+    declare readonly payload:
+      | Declared<"v2RateLimitsFieldsBucket400ErrorModel", V2RateLimitsFieldsBucket400ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateLookupRateLimitError> = [
       {
         on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v2RateLimitsFieldsBucket400ErrorModel",
+        decode: { kind: "json", schema: v2RateLimitsFieldsBucket400ErrorModelSchema },
       },
     ];
   }
@@ -3570,4 +3591,11 @@ export namespace TwilioSdkClient {
     serviceSid: string;
     body: VerifyPasskeysFactorRequest;
   };
+
+  export const updatePasskeysFactorRequestSchema: Schema<UpdatePasskeysFactorRequest> = s.lazySchema(() =>
+    s.object<UpdatePasskeysFactorRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      body: verifyPasskeysFactorRequestSchema,
+    }),
+  );
 }

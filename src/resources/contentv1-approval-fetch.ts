@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  contentV1ContentApprovalFetchSchema,
+  contentV1ContentApprovalFetchInternalSchema,
   type ContentV1ContentApprovalFetch,
 } from "../models/content-v1-content-approval-fetch.js";
 import type { Servers } from "../servers.js";
@@ -42,7 +43,7 @@ export class Contentv1ApprovalFetch {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default2("/v1/Content/{Sid}/ApprovalRequests"),
+        urlTemplate: this.#servers.defaultTwilioContent("/v1/Content/{Sid}/ApprovalRequests"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -50,7 +51,7 @@ export class Contentv1ApprovalFetch {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: contentV1ContentApprovalFetchSchema },
+        success: { kind: "json", schema: contentV1ContentApprovalFetchInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -66,4 +67,10 @@ export namespace Contentv1ApprovalFetch {
      */
     sid: string;
   };
+
+  export const fetchApprovalFetchRequestSchema: Schema<FetchApprovalFetchRequest> = s.lazySchema(() =>
+    s.object<FetchApprovalFetchRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HX[0-9a-fA-F]{32}$")),
+    }),
+  );
 }

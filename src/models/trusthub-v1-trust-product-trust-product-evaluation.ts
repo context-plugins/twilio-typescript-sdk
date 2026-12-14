@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { evaluationEnumStatusSchema, type EvaluationEnumStatus } from "./evaluation-enum-status.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  trustProductEvaluationEnumStatusSchema,
+  type TrustProductEvaluationEnumStatus,
+} from "./trust-product-evaluation-enum-status.js";
 
 export type TrusthubV1TrustProductTrustProductEvaluation = {
   /** The unique string that identifies the Evaluation resource. */
@@ -15,21 +18,23 @@ export type TrusthubV1TrustProductTrustProductEvaluation = {
   /** The unique string that we created to identify the trust_product resource. */
   trustProductSid?: string | null;
   /** The compliance status of the Evaluation resource. */
-  status?: EvaluationEnumStatus;
+  status?: TrustProductEvaluationEnumStatus;
   /** The results of the Evaluation which includes the valid and invalid attributes. */
-  results?: Record<string, unknown>[] | null;
+  results?: unknown[] | null;
   dateCreated?: Date | null;
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const trusthubV1TrustProductTrustProductEvaluationSchema: Schema<TrusthubV1TrustProductTrustProductEvaluation> =
-  s.object<TrusthubV1TrustProductTrustProductEvaluation>({
+const trusthubV1TrustProductTrustProductEvaluationProperties: s.Shape<TrusthubV1TrustProductTrustProductEvaluation> =
+  {
     sid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
     policySid: s.optionalNullable(s.string()),
     trustProductSid: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => evaluationEnumStatusSchema)),
-    results: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
+    status: s.optional(s.lazy(() => trustProductEvaluationEnumStatusSchema)),
+    results: s.optionalNullable(s.array(s.unknown())),
     dateCreated: s.optionalNullable(s.dateTime()),
     url: s.optionalNullable(s.string()),
     _keysMap: {
@@ -38,4 +43,33 @@ export const trusthubV1TrustProductTrustProductEvaluationSchema: Schema<Trusthub
       trustProductSid: "trust_product_sid",
       dateCreated: "date_created",
     },
-  });
+  };
+
+export const trusthubV1TrustProductTrustProductEvaluationInternalSchema: Schema<TrusthubV1TrustProductTrustProductEvaluation> =
+  s.object<TrusthubV1TrustProductTrustProductEvaluation>(
+    trusthubV1TrustProductTrustProductEvaluationProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const trusthubV1TrustProductTrustProductEvaluationSchema: Schema<TrusthubV1TrustProductTrustProductEvaluation> =
+  s.lazySchema(() =>
+    s.object<TrusthubV1TrustProductTrustProductEvaluation>(
+      {
+        ...trusthubV1TrustProductTrustProductEvaluationProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^EL[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        policySid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RN[0-9a-fA-F]{32}$")),
+        ),
+        trustProductSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

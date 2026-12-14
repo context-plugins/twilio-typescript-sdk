@@ -3,7 +3,7 @@ import type { EnumSchema } from "../core/validation/schema.js";
 
 /**
  * The type of customer account in the losing carrier. This should either be: 'Individual' or
- * 'Business'., The type of End User the regulation requires - can be `Individual` or `Business`.
+ * 'Business'.
  */
 export const CustomerType = {
   Business: "Business",

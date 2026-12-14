@@ -8,7 +8,7 @@ Accessor: `client.studioV2FlowValidateApi` · Source: `src/resources/studio-v2-f
 
 ### updateFlowValidate
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateFlowValidate(request: StudioV2FlowValidateApi.UpdateFlowValidateRequest, options?: RequestOptions): ApiPromise<StudioV2FlowValidate, ApiError>`
 - **Wire**: `POST /v2/Flows/Validate`
 - **Auth**: `accountSidAuthToken`
@@ -22,12 +22,12 @@ Accessor: `client.studioV2FlowValidateApi` · Source: `src/resources/studio-v2-f
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `friendlyName` | `form` | `FriendlyName` | `string` | yes |
-| `status` | `form` | `Status` | `FlowEnumStatus` | yes |
-| `definition` | `form` | `Definition` | `Record<string, unknown>` | yes |
+| `status` | `form` | `Status` | `FlowValidateEnumStatus` | yes |
+| `definition` | `form` | `Definition` | `unknown` | yes |
 | `commitMessage` | `form` | `CommitMessage` | `string` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `FlowEnumStatus` | `flowEnumStatusSchema` | `src/models/flow-enum-status.ts` |
+| `FlowValidateEnumStatus` | `flowValidateEnumStatusSchema` | `src/models/flow-validate-enum-status.ts` |
 | `StudioV2FlowValidate` | `studioV2FlowValidateSchema` | `src/models/studio-v2-flow-validate.ts` |
 

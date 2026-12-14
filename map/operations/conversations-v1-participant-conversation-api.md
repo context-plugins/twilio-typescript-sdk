@@ -8,8 +8,8 @@ Accessor: `client.conversationsV1ParticipantConversationApi` · Source: `src/res
 
 ### listParticipantConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listParticipantConversation(request: ConversationsV1ParticipantConversationApi.ListParticipantConversationRequest, options?: RequestOptions): ApiPromise<ListParticipantConversationResponse, ApiError>`
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listParticipantConversation(request?: ConversationsV1ParticipantConversationApi.ListParticipantConversationRequest, options?: RequestOptions): ApiPromise<ListParticipantConversationResponse, ApiError>`
 - **Wire**: `GET /v1/ParticipantConversations`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -32,7 +32,7 @@ Accessor: `client.conversationsV1ParticipantConversationApi` · Source: `src/res
 
 ### listServiceParticipantConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listServiceParticipantConversation(request: ConversationsV1ParticipantConversationApi.ListServiceParticipantConversationRequest, options?: RequestOptions): ApiPromise<ListServiceParticipantConversationResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/ParticipantConversations`
 - **Auth**: `accountSidAuthToken`

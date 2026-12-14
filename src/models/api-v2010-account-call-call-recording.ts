@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { callRecordingEnumSourceSchema, type CallRecordingEnumSource } from "./call-recording-enum-source.js";
 import { callRecordingEnumStatusSchema, type CallRecordingEnumStatus } from "./call-recording-enum-status.js";
 
@@ -48,7 +48,7 @@ export type ApiV2010AccountCallCallRecording = {
    * How to decrypt the recording if it was encrypted using [Call Recording
    * Encryption](https://www.twilio.com/docs/voice/tutorials/voice-recording-encryption) feature.
    */
-  encryptionDetails?: Record<string, unknown> | null;
+  encryptionDetails?: unknown;
   /** The currency used in the `price` property. Example: `USD`. */
   priceUnit?: string | null;
   /**
@@ -79,38 +79,66 @@ export type ApiV2010AccountCallCallRecording = {
   errorCode?: number | null;
   /** The recorded track. Can be: `inbound`, `outbound`, or `both`. */
   track?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountCallCallRecordingSchema: Schema<ApiV2010AccountCallCallRecording> =
-  s.object<ApiV2010AccountCallCallRecording>({
-    accountSid: s.optionalNullable(s.string()),
-    apiVersion: s.optionalNullable(s.string()),
-    callSid: s.optionalNullable(s.string()),
-    conferenceSid: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.string()),
-    dateUpdated: s.optionalNullable(s.string()),
-    startTime: s.optionalNullable(s.string()),
-    duration: s.optionalNullable(s.string()),
-    sid: s.optionalNullable(s.string()),
-    price: s.optionalNullable(s.float64()),
-    uri: s.optionalNullable(s.string()),
-    encryptionDetails: s.optionalNullable(s.record(s.string(), s.unknown())),
-    priceUnit: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => callRecordingEnumStatusSchema)),
-    channels: s.defaulted(s.int(), 0),
-    source: s.optional(s.lazy(() => callRecordingEnumSourceSchema)),
-    errorCode: s.optionalNullable(s.int()),
-    track: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      apiVersion: "api_version",
-      callSid: "call_sid",
-      conferenceSid: "conference_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      startTime: "start_time",
-      encryptionDetails: "encryption_details",
-      priceUnit: "price_unit",
-      errorCode: "error_code",
-    },
+const apiV2010AccountCallCallRecordingProperties: s.Shape<ApiV2010AccountCallCallRecording> = {
+  accountSid: s.optionalNullable(s.string()),
+  apiVersion: s.optionalNullable(s.string()),
+  callSid: s.optionalNullable(s.string()),
+  conferenceSid: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.string()),
+  dateUpdated: s.optionalNullable(s.string()),
+  startTime: s.optionalNullable(s.string()),
+  duration: s.optionalNullable(s.string()),
+  sid: s.optionalNullable(s.string()),
+  price: s.optionalNullable(s.float64()),
+  uri: s.optionalNullable(s.string()),
+  encryptionDetails: s.optional(s.unknown()),
+  priceUnit: s.optionalNullable(s.string()),
+  status: s.optional(s.lazy(() => callRecordingEnumStatusSchema)),
+  channels: s.defaulted(s.int(), 0),
+  source: s.optional(s.lazy(() => callRecordingEnumSourceSchema)),
+  errorCode: s.optionalNullable(s.int()),
+  track: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    apiVersion: "api_version",
+    callSid: "call_sid",
+    conferenceSid: "conference_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    startTime: "start_time",
+    encryptionDetails: "encryption_details",
+    priceUnit: "price_unit",
+    errorCode: "error_code",
+  },
+};
+
+export const apiV2010AccountCallCallRecordingInternalSchema: Schema<ApiV2010AccountCallCallRecording> =
+  s.object<ApiV2010AccountCallCallRecording>(apiV2010AccountCallCallRecordingProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountCallCallRecordingSchema: Schema<ApiV2010AccountCallCallRecording> = s.lazySchema(
+  () =>
+    s.object<ApiV2010AccountCallCallRecording>(
+      {
+        ...apiV2010AccountCallCallRecordingProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        callSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+        ),
+        conferenceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+        ),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+);

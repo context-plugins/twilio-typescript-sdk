@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listEngagementResponseSchema,
+  listEngagementResponseInternalSchema,
   type ListEngagementResponse,
 } from "../models/list-engagement-response.js";
 import {
-  studioV1FlowEngagementSchema,
+  studioV1FlowEngagementInternalSchema,
   type StudioV1FlowEngagement,
 } from "../models/studio-v1-flow-engagement.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class StudioV1Engagement {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default11("/v1/Flows/{FlowSid}/Engagements"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v1/Flows/{FlowSid}/Engagements"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "FlowSid", value: request.flowSid, schema: s.string() }],
         query: [],
@@ -57,16 +58,12 @@ export class StudioV1Engagement {
           value: [
             { name: "To", value: request.to, schema: s.string() },
             { name: "From", value: request.from, schema: s.string() },
-            {
-              name: "Parameters",
-              value: request.parameters,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Parameters", value: request.parameters, schema: s.optional(s.unknown()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: studioV1FlowEngagementSchema },
+        success: { kind: "json", schema: studioV1FlowEngagementInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -94,7 +91,7 @@ export class StudioV1Engagement {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default11("/v1/Flows/{FlowSid}/Engagements/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v1/Flows/{FlowSid}/Engagements/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "FlowSid", value: request.flowSid, schema: s.string() },
@@ -133,7 +130,7 @@ export class StudioV1Engagement {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default11("/v1/Flows/{FlowSid}/Engagements/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v1/Flows/{FlowSid}/Engagements/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "FlowSid", value: request.flowSid, schema: s.string() },
@@ -144,7 +141,7 @@ export class StudioV1Engagement {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: studioV1FlowEngagementSchema },
+        success: { kind: "json", schema: studioV1FlowEngagementInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -172,7 +169,7 @@ export class StudioV1Engagement {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default11("/v1/Flows/{FlowSid}/Engagements"),
+        urlTemplate: this.#servers.defaultTwilioStudio("/v1/Flows/{FlowSid}/Engagements"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "FlowSid", value: request.flowSid, schema: s.string() }],
         query: [
@@ -184,7 +181,7 @@ export class StudioV1Engagement {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listEngagementResponseSchema },
+        success: { kind: "json", schema: listEngagementResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -213,8 +210,17 @@ export namespace StudioV1Engagement {
      * the JSON value must explicitly be passed as a string, not as a hash object. Depending on your
      * particular HTTP library, you may need to add quotes or URL encode your JSON string.
      */
-    parameters?: Record<string, unknown>;
+    parameters?: unknown;
   };
+
+  export const createEngagementRequestSchema: Schema<CreateEngagementRequest> = s.lazySchema(() =>
+    s.object<CreateEngagementRequest>({
+      flowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      to: s.string(),
+      from: s.string(),
+      parameters: s.optional(s.unknown()),
+    }),
+  );
 
   export type DeleteEngagementRequest = {
     /** The SID of the Flow to delete Engagements from. */
@@ -223,12 +229,26 @@ export namespace StudioV1Engagement {
     sid: string;
   };
 
+  export const deleteEngagementRequestSchema: Schema<DeleteEngagementRequest> = s.lazySchema(() =>
+    s.object<DeleteEngagementRequest>({
+      flowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FN[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchEngagementRequest = {
     /** The SID of the Flow. */
     flowSid: string;
     /** The SID of the Engagement resource to fetch. */
     sid: string;
   };
+
+  export const fetchEngagementRequestSchema: Schema<FetchEngagementRequest> = s.lazySchema(() =>
+    s.object<FetchEngagementRequest>({
+      flowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FN[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListEngagementRequest = {
     /** The SID of the Flow to read Engagements from. */
@@ -242,4 +262,13 @@ export namespace StudioV1Engagement {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listEngagementRequestSchema: Schema<ListEngagementRequest> = s.lazySchema(() =>
+    s.object<ListEngagementRequest>({
+      flowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

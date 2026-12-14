@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   channelsSenderEnumStatusSchema,
   type ChannelsSenderEnumStatus,
@@ -9,6 +9,7 @@ import {
   type MessagingV2ChannelsSenderConfiguration,
 } from "./messaging-v2-channels-sender-configuration.js";
 import {
+  messagingV2ChannelsSenderOfflineReasonsItemsInternalSchema,
   messagingV2ChannelsSenderOfflineReasonsItemsSchema,
   type MessagingV2ChannelsSenderOfflineReasonsItems,
 } from "./messaging-v2-channels-sender-offline-reasons-items.js";
@@ -50,24 +51,47 @@ export type MessagingV2ChannelsSenderResponse = {
   compliance?: MessagingV2RcsComplianceResponse | null;
   /** The URL of the resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const messagingV2ChannelsSenderResponseSchema: Schema<MessagingV2ChannelsSenderResponse> =
-  s.object<MessagingV2ChannelsSenderResponse>({
-    sid: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => channelsSenderEnumStatusSchema)),
-    senderId: s.optionalNullable(s.string()),
-    configuration: s.optionalNullable(s.lazy(() => messagingV2ChannelsSenderConfigurationSchema)),
-    webhook: s.optionalNullable(s.lazy(() => messagingV2ChannelsSenderWebhookSchema)),
-    profile: s.optionalNullable(s.lazy(() => messagingV2ChannelsSenderProfileGenericResponseSchema)),
-    properties: s.optionalNullable(s.lazy(() => messagingV2ChannelsSenderPropertiesSchema)),
-    offlineReasons: s.optionalNullable(
-      s.array(s.nullable(s.lazy(() => messagingV2ChannelsSenderOfflineReasonsItemsSchema))),
-    ),
-    compliance: s.optionalNullable(s.lazy(() => messagingV2RcsComplianceResponseSchema)),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      senderId: "sender_id",
-      offlineReasons: "offline_reasons",
-    },
+const messagingV2ChannelsSenderResponseProperties: s.Shape<MessagingV2ChannelsSenderResponse> = {
+  sid: s.optionalNullable(s.string()),
+  status: s.optional(s.lazy(() => channelsSenderEnumStatusSchema)),
+  senderId: s.optionalNullable(s.string()),
+  configuration: s.optionalNullable(s.lazy(() => messagingV2ChannelsSenderConfigurationSchema)),
+  webhook: s.optionalNullable(s.lazy(() => messagingV2ChannelsSenderWebhookSchema)),
+  profile: s.optionalNullable(s.lazy(() => messagingV2ChannelsSenderProfileGenericResponseSchema)),
+  properties: s.optionalNullable(s.lazy(() => messagingV2ChannelsSenderPropertiesSchema)),
+  offlineReasons: s.optionalNullable(
+    s.array(s.nullable(s.lazy(() => messagingV2ChannelsSenderOfflineReasonsItemsInternalSchema))),
+  ),
+  compliance: s.optionalNullable(s.lazy(() => messagingV2RcsComplianceResponseSchema)),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    senderId: "sender_id",
+    offlineReasons: "offline_reasons",
+  },
+};
+
+export const messagingV2ChannelsSenderResponseInternalSchema: Schema<MessagingV2ChannelsSenderResponse> =
+  s.object<MessagingV2ChannelsSenderResponse>(messagingV2ChannelsSenderResponseProperties, {
+    additionalProperties: s.json(),
   });
+
+export const messagingV2ChannelsSenderResponseSchema: Schema<MessagingV2ChannelsSenderResponse> =
+  s.lazySchema(() =>
+    s.object<MessagingV2ChannelsSenderResponse>(
+      {
+        ...messagingV2ChannelsSenderResponseProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+        ),
+        offlineReasons: s.optionalNullable(
+          s.array(s.nullable(s.lazy(() => messagingV2ChannelsSenderOfflineReasonsItemsSchema))),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

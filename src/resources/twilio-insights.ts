@@ -1,10 +1,12 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   insightsMetadataResponseSchema,
   type InsightsMetadataResponse,
@@ -15,29 +17,29 @@ import {
   type InsightsQueryResponse,
 } from "../models/insights-query-response.js";
 import {
-  v3InsightsDomainsConversationsMetadata400Error1Schema,
-  type V3InsightsDomainsConversationsMetadata400Error1,
-} from "../models/v3-insights-domains-conversations-metadata400-error1.js";
+  v3InsightsDomainsConversationsMetadata400ErrorFetchMetadataSchema,
+  type V3InsightsDomainsConversationsMetadata400ErrorFetchMetadata,
+} from "../models/v3-insights-domains-conversations-metadata400-error-fetch-metadata.js";
 import {
-  v3InsightsDomainsConversationsMetadata429Error1Schema,
-  type V3InsightsDomainsConversationsMetadata429Error1,
-} from "../models/v3-insights-domains-conversations-metadata429-error1.js";
+  v3InsightsDomainsConversationsMetadata429ErrorFetchMetadataSchema,
+  type V3InsightsDomainsConversationsMetadata429ErrorFetchMetadata,
+} from "../models/v3-insights-domains-conversations-metadata429-error-fetch-metadata.js";
 import {
-  v3InsightsDomainsConversationsMetadata500Error1Schema,
-  type V3InsightsDomainsConversationsMetadata500Error1,
-} from "../models/v3-insights-domains-conversations-metadata500-error1.js";
+  v3InsightsDomainsConversationsMetadata500ErrorFetchMetadataSchema,
+  type V3InsightsDomainsConversationsMetadata500ErrorFetchMetadata,
+} from "../models/v3-insights-domains-conversations-metadata500-error-fetch-metadata.js";
 import {
-  v3InsightsDomainsConversationsQuery400Error1Schema,
-  type V3InsightsDomainsConversationsQuery400Error1,
-} from "../models/v3-insights-domains-conversations-query400-error1.js";
+  v3InsightsDomainsConversationsQuery400ErrorModelSchema,
+  type V3InsightsDomainsConversationsQuery400ErrorModel,
+} from "../models/v3-insights-domains-conversations-query400-error-model.js";
 import {
-  v3InsightsDomainsConversationsQuery429Error1Schema,
-  type V3InsightsDomainsConversationsQuery429Error1,
-} from "../models/v3-insights-domains-conversations-query429-error1.js";
+  v3InsightsDomainsConversationsQuery429ErrorModelSchema,
+  type V3InsightsDomainsConversationsQuery429ErrorModel,
+} from "../models/v3-insights-domains-conversations-query429-error-model.js";
 import {
-  v3InsightsDomainsConversationsQuery500Error1Schema,
-  type V3InsightsDomainsConversationsQuery500Error1,
-} from "../models/v3-insights-domains-conversations-query500-error1.js";
+  v3InsightsDomainsConversationsQuery500ErrorModelSchema,
+  type V3InsightsDomainsConversationsQuery500ErrorModel,
+} from "../models/v3-insights-domains-conversations-query500-error-model.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -76,7 +78,7 @@ export class TwilioInsights {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default14("/v3/InsightsDomains/Conversations/Query"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v3/InsightsDomains/Conversations/Query"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [{ name: "pageSize", value: request.pageSize, schema: s.optional(s.int()) }],
@@ -112,7 +114,7 @@ export class TwilioInsights {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v3/InsightsDomains/Conversations/Metadata"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v3/InsightsDomains/Conversations/Metadata"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -146,7 +148,7 @@ export class TwilioInsights {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v3/InsightsDomains/Conversations/Query"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v3/InsightsDomains/Conversations/Query"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [{ name: "pageToken", value: request.pageToken, schema: s.string() }],
@@ -169,63 +171,79 @@ export namespace TwilioInsights {
     body: InsightsQueryRequest;
   };
 
+  export const createQueryResultsRequestSchema: Schema<CreateQueryResultsRequest> = s.lazySchema(() =>
+    s.object<CreateQueryResultsRequest>({
+      pageSize: s.optional(s.int().check(s.gte(1))),
+      body: insightsQueryRequestSchema,
+    }),
+  );
+
   export class CreateQueryResultsError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"v3InsightsDomainsConversationsQuery400Error1", V3InsightsDomainsConversationsQuery400Error1>
-      | Declared<"v3InsightsDomainsConversationsQuery429Error1", V3InsightsDomainsConversationsQuery429Error1>
-      | Declared<"v3InsightsDomainsConversationsQuery500Error1", V3InsightsDomainsConversationsQuery500Error1>
-    >;
+    declare readonly payload:
+      | Declared<
+          "v3InsightsDomainsConversationsQuery400ErrorModel",
+          V3InsightsDomainsConversationsQuery400ErrorModel
+        >
+      | Declared<
+          "v3InsightsDomainsConversationsQuery429ErrorModel",
+          V3InsightsDomainsConversationsQuery429ErrorModel
+        >
+      | Declared<
+          "v3InsightsDomainsConversationsQuery500ErrorModel",
+          V3InsightsDomainsConversationsQuery500ErrorModel
+        >
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateQueryResultsError> = [
       {
         on: 400,
-        kind: "v3InsightsDomainsConversationsQuery400Error1",
-        decode: { kind: "json", schema: v3InsightsDomainsConversationsQuery400Error1Schema },
+        kind: "v3InsightsDomainsConversationsQuery400ErrorModel",
+        decode: { kind: "json", schema: v3InsightsDomainsConversationsQuery400ErrorModelSchema },
       },
       {
         on: 429,
-        kind: "v3InsightsDomainsConversationsQuery429Error1",
-        decode: { kind: "json", schema: v3InsightsDomainsConversationsQuery429Error1Schema },
+        kind: "v3InsightsDomainsConversationsQuery429ErrorModel",
+        decode: { kind: "json", schema: v3InsightsDomainsConversationsQuery429ErrorModelSchema },
       },
       {
         on: 500,
-        kind: "v3InsightsDomainsConversationsQuery500Error1",
-        decode: { kind: "json", schema: v3InsightsDomainsConversationsQuery500Error1Schema },
+        kind: "v3InsightsDomainsConversationsQuery500ErrorModel",
+        decode: { kind: "json", schema: v3InsightsDomainsConversationsQuery500ErrorModelSchema },
       },
     ];
   }
 
   export class FetchMetadataError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<
-          "v3InsightsDomainsConversationsMetadata400Error1",
-          V3InsightsDomainsConversationsMetadata400Error1
+          "v3InsightsDomainsConversationsMetadata400ErrorFetchMetadata",
+          V3InsightsDomainsConversationsMetadata400ErrorFetchMetadata
         >
       | Declared<
-          "v3InsightsDomainsConversationsMetadata429Error1",
-          V3InsightsDomainsConversationsMetadata429Error1
+          "v3InsightsDomainsConversationsMetadata429ErrorFetchMetadata",
+          V3InsightsDomainsConversationsMetadata429ErrorFetchMetadata
         >
       | Declared<
-          "v3InsightsDomainsConversationsMetadata500Error1",
-          V3InsightsDomainsConversationsMetadata500Error1
+          "v3InsightsDomainsConversationsMetadata500ErrorFetchMetadata",
+          V3InsightsDomainsConversationsMetadata500ErrorFetchMetadata
         >
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<FetchMetadataError> = [
       {
         on: 400,
-        kind: "v3InsightsDomainsConversationsMetadata400Error1",
-        decode: { kind: "json", schema: v3InsightsDomainsConversationsMetadata400Error1Schema },
+        kind: "v3InsightsDomainsConversationsMetadata400ErrorFetchMetadata",
+        decode: { kind: "json", schema: v3InsightsDomainsConversationsMetadata400ErrorFetchMetadataSchema },
       },
       {
         on: 429,
-        kind: "v3InsightsDomainsConversationsMetadata429Error1",
-        decode: { kind: "json", schema: v3InsightsDomainsConversationsMetadata429Error1Schema },
+        kind: "v3InsightsDomainsConversationsMetadata429ErrorFetchMetadata",
+        decode: { kind: "json", schema: v3InsightsDomainsConversationsMetadata429ErrorFetchMetadataSchema },
       },
       {
         on: 500,
-        kind: "v3InsightsDomainsConversationsMetadata500Error1",
-        decode: { kind: "json", schema: v3InsightsDomainsConversationsMetadata500Error1Schema },
+        kind: "v3InsightsDomainsConversationsMetadata500ErrorFetchMetadata",
+        decode: { kind: "json", schema: v3InsightsDomainsConversationsMetadata500ErrorFetchMetadataSchema },
       },
     ];
   }
@@ -236,27 +254,36 @@ export namespace TwilioInsights {
   };
 
   export class FetchQueryResultsError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"v3InsightsDomainsConversationsQuery400Error1", V3InsightsDomainsConversationsQuery400Error1>
-      | Declared<"v3InsightsDomainsConversationsQuery429Error1", V3InsightsDomainsConversationsQuery429Error1>
-      | Declared<"v3InsightsDomainsConversationsQuery500Error1", V3InsightsDomainsConversationsQuery500Error1>
-    >;
+    declare readonly payload:
+      | Declared<
+          "v3InsightsDomainsConversationsQuery400ErrorModel",
+          V3InsightsDomainsConversationsQuery400ErrorModel
+        >
+      | Declared<
+          "v3InsightsDomainsConversationsQuery429ErrorModel",
+          V3InsightsDomainsConversationsQuery429ErrorModel
+        >
+      | Declared<
+          "v3InsightsDomainsConversationsQuery500ErrorModel",
+          V3InsightsDomainsConversationsQuery500ErrorModel
+        >
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<FetchQueryResultsError> = [
       {
         on: 400,
-        kind: "v3InsightsDomainsConversationsQuery400Error1",
-        decode: { kind: "json", schema: v3InsightsDomainsConversationsQuery400Error1Schema },
+        kind: "v3InsightsDomainsConversationsQuery400ErrorModel",
+        decode: { kind: "json", schema: v3InsightsDomainsConversationsQuery400ErrorModelSchema },
       },
       {
         on: 429,
-        kind: "v3InsightsDomainsConversationsQuery429Error1",
-        decode: { kind: "json", schema: v3InsightsDomainsConversationsQuery429Error1Schema },
+        kind: "v3InsightsDomainsConversationsQuery429ErrorModel",
+        decode: { kind: "json", schema: v3InsightsDomainsConversationsQuery429ErrorModelSchema },
       },
       {
         on: 500,
-        kind: "v3InsightsDomainsConversationsQuery500Error1",
-        decode: { kind: "json", schema: v3InsightsDomainsConversationsQuery500Error1Schema },
+        kind: "v3InsightsDomainsConversationsQuery500ErrorModel",
+        decode: { kind: "json", schema: v3InsightsDomainsConversationsQuery500ErrorModelSchema },
       },
     ];
   }

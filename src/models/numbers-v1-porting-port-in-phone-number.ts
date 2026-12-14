@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type NumbersV1PortingPortInPhoneNumber = {
   /** The unique identifier for the port in request that this phone number is associated with. */
@@ -70,43 +70,69 @@ export type NumbersV1PortingPortInPhoneNumber = {
    * confirmation on when a port has actually been completed.
    */
   portDate?: Date | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV1PortingPortInPhoneNumberSchema: Schema<NumbersV1PortingPortInPhoneNumber> =
-  s.object<NumbersV1PortingPortInPhoneNumber>({
-    portInRequestSid: s.optionalNullable(s.string()),
-    phoneNumberSid: s.optionalNullable(s.string()),
-    url: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    phoneNumberType: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    country: s.optionalNullable(s.string()),
-    missingRequiredFields: s.optionalNullable(s.boolean()),
-    lastUpdated: s.optionalNullable(s.dateTime()),
-    phoneNumber: s.optionalNullable(s.string()),
-    portable: s.optionalNullable(s.boolean()),
-    notPortabilityReason: s.optionalNullable(s.string()),
-    notPortabilityReasonCode: s.optionalNullable(s.int()),
-    portInPhoneNumberStatus: s.optionalNullable(s.string()),
-    portOutPin: s.optionalNullable(s.int()),
-    rejectionReason: s.optionalNullable(s.string()),
-    rejectionReasonCode: s.optionalNullable(s.int()),
-    portDate: s.optionalNullable(s.dateTime()),
-    _keysMap: {
-      portInRequestSid: "port_in_request_sid",
-      phoneNumberSid: "phone_number_sid",
-      accountSid: "account_sid",
-      phoneNumberType: "phone_number_type",
-      dateCreated: "date_created",
-      missingRequiredFields: "missing_required_fields",
-      lastUpdated: "last_updated",
-      phoneNumber: "phone_number",
-      notPortabilityReason: "not_portability_reason",
-      notPortabilityReasonCode: "not_portability_reason_code",
-      portInPhoneNumberStatus: "port_in_phone_number_status",
-      portOutPin: "port_out_pin",
-      rejectionReason: "rejection_reason",
-      rejectionReasonCode: "rejection_reason_code",
-      portDate: "port_date",
-    },
+const numbersV1PortingPortInPhoneNumberProperties: s.Shape<NumbersV1PortingPortInPhoneNumber> = {
+  portInRequestSid: s.optionalNullable(s.string()),
+  phoneNumberSid: s.optionalNullable(s.string()),
+  url: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  phoneNumberType: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  country: s.optionalNullable(s.string()),
+  missingRequiredFields: s.optionalNullable(s.boolean()),
+  lastUpdated: s.optionalNullable(s.dateTime()),
+  phoneNumber: s.optionalNullable(s.string()),
+  portable: s.optionalNullable(s.boolean()),
+  notPortabilityReason: s.optionalNullable(s.string()),
+  notPortabilityReasonCode: s.optionalNullable(s.int()),
+  portInPhoneNumberStatus: s.optionalNullable(s.string()),
+  portOutPin: s.optionalNullable(s.int()),
+  rejectionReason: s.optionalNullable(s.string()),
+  rejectionReasonCode: s.optionalNullable(s.int()),
+  portDate: s.optionalNullable(s.dateTime()),
+  _keysMap: {
+    portInRequestSid: "port_in_request_sid",
+    phoneNumberSid: "phone_number_sid",
+    accountSid: "account_sid",
+    phoneNumberType: "phone_number_type",
+    dateCreated: "date_created",
+    missingRequiredFields: "missing_required_fields",
+    lastUpdated: "last_updated",
+    phoneNumber: "phone_number",
+    notPortabilityReason: "not_portability_reason",
+    notPortabilityReasonCode: "not_portability_reason_code",
+    portInPhoneNumberStatus: "port_in_phone_number_status",
+    portOutPin: "port_out_pin",
+    rejectionReason: "rejection_reason",
+    rejectionReasonCode: "rejection_reason_code",
+    portDate: "port_date",
+  },
+};
+
+export const numbersV1PortingPortInPhoneNumberInternalSchema: Schema<NumbersV1PortingPortInPhoneNumber> =
+  s.object<NumbersV1PortingPortInPhoneNumber>(numbersV1PortingPortInPhoneNumberProperties, {
+    additionalProperties: s.json(),
   });
+
+export const numbersV1PortingPortInPhoneNumberSchema: Schema<NumbersV1PortingPortInPhoneNumber> =
+  s.lazySchema(() =>
+    s.object<NumbersV1PortingPortInPhoneNumber>(
+      {
+        ...numbersV1PortingPortInPhoneNumberProperties,
+        portInRequestSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KW[0-9a-fA-F]{32}$")),
+        ),
+        phoneNumberSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PU[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

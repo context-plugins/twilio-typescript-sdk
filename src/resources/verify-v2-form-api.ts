@@ -4,7 +4,7 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { formEnumFormTypesSchema, type FormEnumFormTypes } from "../models/form-enum-form-types.js";
-import { verifyV2FormSchema, type VerifyV2Form } from "../models/verify-v2-form.js";
+import { verifyV2FormInternalSchema, type VerifyV2Form } from "../models/verify-v2-form.js";
 import type { Servers } from "../servers.js";
 
 export class VerifyV2FormApi {
@@ -39,7 +39,7 @@ export class VerifyV2FormApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/Forms/{FormType}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Forms/{FormType}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "FormType", value: request.formType, schema: formEnumFormTypesSchema }],
         query: [],
@@ -47,7 +47,7 @@ export class VerifyV2FormApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: verifyV2FormSchema },
+        success: { kind: "json", schema: verifyV2FormInternalSchema },
         errorFactory: ApiError,
       },
       options,

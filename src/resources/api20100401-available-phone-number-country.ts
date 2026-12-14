@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountAvailablePhoneNumberCountrySchema,
+  apiV2010AccountAvailablePhoneNumberCountryInternalSchema,
   type ApiV2010AccountAvailablePhoneNumberCountry,
 } from "../models/api-v2010-account-available-phone-number-country.js";
 import {
-  listAvailablePhoneNumberCountryResponseSchema,
+  listAvailablePhoneNumberCountryResponseInternalSchema,
   type ListAvailablePhoneNumberCountryResponse,
 } from "../models/list-available-phone-number-country-response.js";
 import type { Servers } from "../servers.js";
@@ -56,7 +57,7 @@ export class Api20100401AvailablePhoneNumberCountry {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountAvailablePhoneNumberCountrySchema },
+        success: { kind: "json", schema: apiV2010AccountAvailablePhoneNumberCountryInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -93,7 +94,7 @@ export class Api20100401AvailablePhoneNumberCountry {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listAvailablePhoneNumberCountryResponseSchema },
+        success: { kind: "json", schema: listAvailablePhoneNumberCountryResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -115,6 +116,14 @@ export namespace Api20100401AvailablePhoneNumberCountry {
     countryCode: string;
   };
 
+  export const fetchAvailablePhoneNumberCountryRequestSchema: Schema<FetchAvailablePhoneNumberCountryRequest> =
+    s.lazySchema(() =>
+      s.object<FetchAvailablePhoneNumberCountryRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        countryCode: s.string(),
+      }),
+    );
+
   export type ListAvailablePhoneNumberCountryRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) requesting the
@@ -130,4 +139,14 @@ export namespace Api20100401AvailablePhoneNumberCountry {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listAvailablePhoneNumberCountryRequestSchema: Schema<ListAvailablePhoneNumberCountryRequest> =
+    s.lazySchema(() =>
+      s.object<ListAvailablePhoneNumberCountryRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

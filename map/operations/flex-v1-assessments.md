@@ -8,7 +8,7 @@ Accessor: `client.flexV1Assessments` · Source: `src/resources/flex-v1-assessmen
 
 ### createInsightsAssessments
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createInsightsAssessments(request: FlexV1Assessments.CreateInsightsAssessmentsRequest, options?: RequestOptions): ApiPromise<FlexV1InsightsAssessments, ApiError>`
 - **Wire**: `POST /v1/Insights/QualityManagement/Assessments`
 - **Auth**: `accountSidAuthToken`
@@ -39,8 +39,8 @@ Accessor: `client.flexV1Assessments` · Source: `src/resources/flex-v1-assessmen
 
 ### listInsightsAssessments
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listInsightsAssessments(request: FlexV1Assessments.ListInsightsAssessmentsRequest, options?: RequestOptions): ApiPromise<ListInsightsAssessmentsResponse, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listInsightsAssessments(request?: FlexV1Assessments.ListInsightsAssessmentsRequest, options?: RequestOptions): ApiPromise<ListInsightsAssessmentsResponse, ApiError>`
 - **Wire**: `GET /v1/Insights/QualityManagement/Assessments`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -63,7 +63,7 @@ Accessor: `client.flexV1Assessments` · Source: `src/resources/flex-v1-assessmen
 
 ### updateInsightsAssessments
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateInsightsAssessments(request: FlexV1Assessments.UpdateInsightsAssessmentsRequest, options?: RequestOptions): ApiPromise<FlexV1InsightsAssessments, ApiError>`
 - **Wire**: `POST /v1/Insights/QualityManagement/Assessments/{AssessmentSid}`
 - **Auth**: `accountSidAuthToken`

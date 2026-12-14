@@ -8,7 +8,7 @@ Accessor: `client.conversationsV1Notification` · Source: `src/resources/convers
 
 ### fetchServiceNotification
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchServiceNotification(request: ConversationsV1Notification.FetchServiceNotificationRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceConfigurationServiceNotification, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Configuration/Notifications`
 - **Auth**: `accountSidAuthToken`
@@ -28,7 +28,7 @@ Accessor: `client.conversationsV1Notification` · Source: `src/resources/convers
 
 ### updateServiceNotification
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateServiceNotification(request: ConversationsV1Notification.UpdateServiceNotificationRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceConfigurationServiceNotification, ApiError>`
 - **Wire**: `POST /v1/Services/{ChatServiceSid}/Configuration/Notifications`
 - **Auth**: `accountSidAuthToken`

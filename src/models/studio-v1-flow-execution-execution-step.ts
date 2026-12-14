@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type StudioV1FlowExecutionExecutionStep = {
   /** The unique string that we created to identify the ExecutionStep resource. */
@@ -25,7 +25,7 @@ export type StudioV1FlowExecutionExecutionStep = {
    * context. We save data that your widgets can access as variables in configuration fields or in
    * text areas as variable substitution.
    */
-  context?: Record<string, unknown> | null;
+  context?: unknown;
   /** The Widget that preceded the Widget for the Step. */
   transitionedFrom?: string | null;
   /** The Widget that will follow the Widget for the Step. */
@@ -46,32 +46,64 @@ export type StudioV1FlowExecutionExecutionStep = {
   url?: string | null;
   /** The URLs of related resources. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const studioV1FlowExecutionExecutionStepSchema: Schema<StudioV1FlowExecutionExecutionStep> =
-  s.object<StudioV1FlowExecutionExecutionStep>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    flowSid: s.optionalNullable(s.string()),
-    executionSid: s.optionalNullable(s.string()),
-    parentStepSid: s.optionalNullable(s.string()),
-    name: s.optionalNullable(s.string()),
-    context: s.optionalNullable(s.record(s.string(), s.unknown())),
-    transitionedFrom: s.optionalNullable(s.string()),
-    transitionedTo: s.optionalNullable(s.string()),
-    type: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    url: s.optionalNullable(s.string()),
-    links: s.optionalNullable(s.record(s.string(), s.unknown())),
-    _keysMap: {
-      accountSid: "account_sid",
-      flowSid: "flow_sid",
-      executionSid: "execution_sid",
-      parentStepSid: "parent_step_sid",
-      transitionedFrom: "transitioned_from",
-      transitionedTo: "transitioned_to",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-    },
+const studioV1FlowExecutionExecutionStepProperties: s.Shape<StudioV1FlowExecutionExecutionStep> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  flowSid: s.optionalNullable(s.string()),
+  executionSid: s.optionalNullable(s.string()),
+  parentStepSid: s.optionalNullable(s.string()),
+  name: s.optionalNullable(s.string()),
+  context: s.optional(s.unknown()),
+  transitionedFrom: s.optionalNullable(s.string()),
+  transitionedTo: s.optionalNullable(s.string()),
+  type: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  url: s.optionalNullable(s.string()),
+  links: s.optionalNullable(s.record(s.string(), s.unknown())),
+  _keysMap: {
+    accountSid: "account_sid",
+    flowSid: "flow_sid",
+    executionSid: "execution_sid",
+    parentStepSid: "parent_step_sid",
+    transitionedFrom: "transitioned_from",
+    transitionedTo: "transitioned_to",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+  },
+};
+
+export const studioV1FlowExecutionExecutionStepInternalSchema: Schema<StudioV1FlowExecutionExecutionStep> =
+  s.object<StudioV1FlowExecutionExecutionStep>(studioV1FlowExecutionExecutionStepProperties, {
+    additionalProperties: s.json(),
   });
+
+export const studioV1FlowExecutionExecutionStepSchema: Schema<StudioV1FlowExecutionExecutionStep> =
+  s.lazySchema(() =>
+    s.object<StudioV1FlowExecutionExecutionStep>(
+      {
+        ...studioV1FlowExecutionExecutionStepProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FT[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        flowSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+        ),
+        executionSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FN[0-9a-fA-F]{32}$")),
+        ),
+        parentStepSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FT[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

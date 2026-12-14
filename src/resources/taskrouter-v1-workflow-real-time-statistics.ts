@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  taskrouterV1WorkspaceWorkflowWorkflowRealTimeStatisticsSchema,
+  taskrouterV1WorkspaceWorkflowWorkflowRealTimeStatisticsInternalSchema,
   type TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics,
 } from "../models/taskrouter-v1-workspace-workflow-workflow-real-time-statistics.js";
 import type { Servers } from "../servers.js";
@@ -28,7 +29,7 @@ export class TaskrouterV1WorkflowRealTimeStatistics {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8(
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
           "/v1/Workspaces/{WorkspaceSid}/Workflows/{WorkflowSid}/RealTimeStatistics",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -41,7 +42,10 @@ export class TaskrouterV1WorkflowRealTimeStatistics {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceWorkflowWorkflowRealTimeStatisticsSchema },
+        success: {
+          kind: "json",
+          schema: taskrouterV1WorkspaceWorkflowWorkflowRealTimeStatisticsInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -64,4 +68,13 @@ export namespace TaskrouterV1WorkflowRealTimeStatistics {
      */
     taskChannel?: string;
   };
+
+  export const fetchWorkflowRealTimeStatisticsRequestSchema: Schema<FetchWorkflowRealTimeStatisticsRequest> =
+    s.lazySchema(() =>
+      s.object<FetchWorkflowRealTimeStatisticsRequest>({
+        workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        workflowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WW[0-9a-fA-F]{32}$")),
+        taskChannel: s.optional(s.string()),
+      }),
+    );
 }

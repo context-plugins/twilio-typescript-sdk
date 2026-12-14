@@ -4,7 +4,7 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
-import { lookupResponseSchema, type LookupResponse } from "../models/lookup-response.js";
+import { lookupResponseInternalSchema, type LookupResponse } from "../models/lookup-response.js";
 import type { Servers } from "../servers.js";
 
 export class LookupsV2PhoneNumber {
@@ -40,7 +40,7 @@ export class LookupsV2PhoneNumber {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default4("/v2/PhoneNumbers/{PhoneNumber}"),
+        urlTemplate: this.#servers.defaultTwilioLookups("/v2/PhoneNumbers/{PhoneNumber}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "PhoneNumber", value: request.phoneNumber, schema: s.string() }],
         query: [
@@ -64,7 +64,7 @@ export class LookupsV2PhoneNumber {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: lookupResponseSchema },
+        success: { kind: "json", schema: lookupResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,

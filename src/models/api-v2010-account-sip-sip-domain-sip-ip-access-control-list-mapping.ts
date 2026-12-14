@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ApiV2010AccountSipSipDomainSipIpAccessControlListMapping = {
   /** The unique id of the Account that is responsible for this resource. */
@@ -22,10 +22,12 @@ export type ApiV2010AccountSipSipDomainSipIpAccessControlListMapping = {
   sid?: string | null;
   /** The URI for this resource, relative to `https://api.twilio.com` */
   uri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountSipSipDomainSipIpAccessControlListMappingSchema: Schema<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> =
-  s.object<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>({
+const apiV2010AccountSipSipDomainSipIpAccessControlListMappingProperties: s.Shape<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> =
+  {
     accountSid: s.optionalNullable(s.string()),
     dateCreated: s.optionalNullable(s.string()),
     dateUpdated: s.optionalNullable(s.string()),
@@ -40,4 +42,29 @@ export const apiV2010AccountSipSipDomainSipIpAccessControlListMappingSchema: Sch
       domainSid: "domain_sid",
       friendlyName: "friendly_name",
     },
-  });
+  };
+
+export const apiV2010AccountSipSipDomainSipIpAccessControlListMappingInternalSchema: Schema<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> =
+  s.object<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>(
+    apiV2010AccountSipSipDomainSipIpAccessControlListMappingProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const apiV2010AccountSipSipDomainSipIpAccessControlListMappingSchema: Schema<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>(
+      {
+        ...apiV2010AccountSipSipDomainSipIpAccessControlListMappingProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        domainSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SD[0-9a-fA-F]{32}$")),
+        ),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AL[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

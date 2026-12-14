@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  studioV1FlowEngagementStepStepContextSchema,
+  studioV1FlowEngagementStepStepContextInternalSchema,
   type StudioV1FlowEngagementStepStepContext,
 } from "../models/studio-v1-flow-engagement-step-step-context.js";
 import type { Servers } from "../servers.js";
@@ -42,7 +43,7 @@ export class StudioV1StepContext {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default11(
+        urlTemplate: this.#servers.defaultTwilioStudio(
           "/v1/Flows/{FlowSid}/Engagements/{EngagementSid}/Steps/{StepSid}/Context",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -56,7 +57,7 @@ export class StudioV1StepContext {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: studioV1FlowEngagementStepStepContextSchema },
+        success: { kind: "json", schema: studioV1FlowEngagementStepStepContextInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -73,4 +74,12 @@ export namespace StudioV1StepContext {
     /** The SID of the Step to fetch */
     stepSid: string;
   };
+
+  export const fetchStepContextRequestSchema: Schema<FetchStepContextRequest> = s.lazySchema(() =>
+    s.object<FetchStepContextRequest>({
+      flowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      engagementSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FN[0-9a-fA-F]{32}$")),
+      stepSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FT[0-9a-fA-F]{32}$")),
+    }),
+  );
 }

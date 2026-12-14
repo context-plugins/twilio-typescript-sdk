@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listTollfreeVerificationResponseSchema,
+  listTollfreeVerificationResponseInternalSchema,
   type ListTollfreeVerificationResponse,
 } from "../models/list-tollfree-verification-response.js";
 import {
-  messagingV1TollfreeVerificationSchema,
+  messagingV1TollfreeVerificationInternalSchema,
   type MessagingV1TollfreeVerification,
 } from "../models/messaging-v1-tollfree-verification.js";
 import {
@@ -71,7 +72,7 @@ export class MessagingV1TollfreeVerificationApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/Tollfree/Verifications"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Tollfree/Verifications"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -194,7 +195,7 @@ export class MessagingV1TollfreeVerificationApi {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1TollfreeVerificationSchema },
+        success: { kind: "json", schema: messagingV1TollfreeVerificationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -222,7 +223,7 @@ export class MessagingV1TollfreeVerificationApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default1("/v1/Tollfree/Verifications/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Tollfree/Verifications/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -258,7 +259,7 @@ export class MessagingV1TollfreeVerificationApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Tollfree/Verifications/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Tollfree/Verifications/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -266,7 +267,7 @@ export class MessagingV1TollfreeVerificationApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1TollfreeVerificationSchema },
+        success: { kind: "json", schema: messagingV1TollfreeVerificationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -288,13 +289,13 @@ export class MessagingV1TollfreeVerificationApi {
    * could not be obtained
    */
   listTollfreeVerification(
-    request: MessagingV1TollfreeVerificationApi.ListTollfreeVerificationRequest,
+    request: MessagingV1TollfreeVerificationApi.ListTollfreeVerificationRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListTollfreeVerificationResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Tollfree/Verifications"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Tollfree/Verifications"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -323,7 +324,7 @@ export class MessagingV1TollfreeVerificationApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listTollfreeVerificationResponseSchema },
+        success: { kind: "json", schema: listTollfreeVerificationResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -351,7 +352,7 @@ export class MessagingV1TollfreeVerificationApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/Tollfree/Verifications/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Tollfree/Verifications/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -482,7 +483,7 @@ export class MessagingV1TollfreeVerificationApi {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1TollfreeVerificationSchema },
+        success: { kind: "json", schema: messagingV1TollfreeVerificationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -593,15 +594,78 @@ export namespace MessagingV1TollfreeVerificationApi {
     vettingId?: string;
   };
 
+  export const createTollfreeVerificationRequestSchema: Schema<CreateTollfreeVerificationRequest> =
+    s.lazySchema(() =>
+      s.object<CreateTollfreeVerificationRequest>({
+        businessName: s.string(),
+        businessWebsite: s.string(),
+        notificationEmail: s.string(),
+        useCaseCategories: s.nullable(s.array(s.lazy(() => tollfreeVerificationEnumUseCaseCategorySchema))),
+        useCaseSummary: s.string(),
+        productionMessageSample: s.string(),
+        optInImageUrls: s.array(s.string()),
+        optInType: tollfreeVerificationEnumOptInTypeSchema,
+        messageVolume: s.string(),
+        tollfreePhoneNumberSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        customerProfileSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        ),
+        businessStreetAddress: s.optional(s.string()),
+        businessStreetAddress2: s.optional(s.string()),
+        businessCity: s.optional(s.string()),
+        businessStateProvinceRegion: s.optional(s.string()),
+        businessPostalCode: s.optional(s.string()),
+        businessCountry: s.optional(s.string()),
+        additionalInformation: s.optional(s.string()),
+        businessContactFirstName: s.optional(s.string()),
+        businessContactLastName: s.optional(s.string()),
+        businessContactEmail: s.optional(s.string()),
+        businessContactPhone: s.optional(s.string()),
+        externalReferenceId: s.optional(s.string()),
+        businessRegistrationNumber: s.optional(s.string()),
+        businessRegistrationAuthority: s.optionalNullable(
+          s.lazy(() => tollfreeVerificationEnumBusinessRegistrationAuthoritySchema),
+        ),
+        businessRegistrationCountry: s.optional(s.string()),
+        businessType: s.optionalNullable(s.lazy(() => tollfreeVerificationEnumBusinessTypeSchema)),
+        businessRegistrationPhoneNumber: s.optional(s.string()),
+        doingBusinessAs: s.optional(s.string()),
+        optInConfirmationMessage: s.optional(s.string()),
+        helpMessageSample: s.optional(s.string()),
+        privacyPolicyUrl: s.optional(s.string()),
+        termsAndConditionsUrl: s.optional(s.string()),
+        ageGatedContent: s.optional(s.boolean()),
+        optInKeywords: s.optional(s.array(s.string())),
+        vettingProvider: s.optionalNullable(s.lazy(() => tollfreeVerificationEnumVettingProviderSchema)),
+        vettingId: s.optional(s.string()),
+      }),
+    );
+
   export type DeleteTollfreeVerificationRequest = {
     /** The unique string to identify Tollfree Verification. */
     sid: string;
   };
 
+  export const deleteTollfreeVerificationRequestSchema: Schema<DeleteTollfreeVerificationRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteTollfreeVerificationRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HH[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchTollfreeVerificationRequest = {
     /** A unique string identifying a Tollfree Verification. */
     sid: string;
   };
+
+  export const fetchTollfreeVerificationRequestSchema: Schema<FetchTollfreeVerificationRequest> =
+    s.lazySchema(() =>
+      s.object<FetchTollfreeVerificationRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HH[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type ListTollfreeVerificationRequest = {
     /** The SID of the Phone Number associated with the Tollfree Verification. */
@@ -623,6 +687,22 @@ export namespace MessagingV1TollfreeVerificationApi {
     /** The trust product sids / tollfree bundle sids of tollfree verifications */
     trustProductSid?: string[];
   };
+
+  export const listTollfreeVerificationRequestSchema: Schema<ListTollfreeVerificationRequest> = s.lazySchema(
+    () =>
+      s.object<ListTollfreeVerificationRequest>({
+        tollfreePhoneNumberSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        ),
+        status: s.optional(s.lazy(() => tollfreeVerificationEnumStatusSchema)),
+        externalReferenceId: s.optional(s.string()),
+        includeSubAccounts: s.optional(s.boolean()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+        trustProductSid: s.optional(s.array(s.string())),
+      }),
+  );
 
   export type UpdateTollfreeVerificationRequest = {
     /** The unique string to identify Tollfree Verification. */
@@ -719,4 +799,50 @@ export namespace MessagingV1TollfreeVerificationApi {
     /** The unique ID of the vetting */
     vettingId?: string;
   };
+
+  export const updateTollfreeVerificationRequestSchema: Schema<UpdateTollfreeVerificationRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateTollfreeVerificationRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HH[0-9a-fA-F]{32}$")),
+        businessName: s.optional(s.string()),
+        businessWebsite: s.optional(s.string()),
+        notificationEmail: s.optional(s.string()),
+        useCaseCategories: s.optionalNullable(
+          s.array(s.lazy(() => tollfreeVerificationEnumUseCaseCategorySchema)),
+        ),
+        useCaseSummary: s.optional(s.string()),
+        productionMessageSample: s.optional(s.string()),
+        optInImageUrls: s.optional(s.array(s.string())),
+        optInType: s.optional(s.lazy(() => tollfreeVerificationEnumOptInTypeSchema)),
+        messageVolume: s.optional(s.string()),
+        businessStreetAddress: s.optional(s.string()),
+        businessStreetAddress2: s.optional(s.string()),
+        businessCity: s.optional(s.string()),
+        businessStateProvinceRegion: s.optional(s.string()),
+        businessPostalCode: s.optional(s.string()),
+        businessCountry: s.optional(s.string()),
+        additionalInformation: s.optional(s.string()),
+        businessContactFirstName: s.optional(s.string()),
+        businessContactLastName: s.optional(s.string()),
+        businessContactEmail: s.optional(s.string()),
+        businessContactPhone: s.optional(s.string()),
+        editReason: s.optional(s.string()),
+        businessRegistrationNumber: s.optional(s.string()),
+        businessRegistrationAuthority: s.optionalNullable(
+          s.lazy(() => tollfreeVerificationEnumBusinessRegistrationAuthoritySchema),
+        ),
+        businessRegistrationCountry: s.optional(s.string()),
+        businessType: s.optionalNullable(s.lazy(() => tollfreeVerificationEnumBusinessTypeSchema)),
+        businessRegistrationPhoneNumber: s.optional(s.string()),
+        doingBusinessAs: s.optional(s.string()),
+        optInConfirmationMessage: s.optional(s.string()),
+        helpMessageSample: s.optional(s.string()),
+        privacyPolicyUrl: s.optional(s.string()),
+        termsAndConditionsUrl: s.optional(s.string()),
+        ageGatedContent: s.optional(s.boolean()),
+        optInKeywords: s.optional(s.array(s.string())),
+        vettingProvider: s.optionalNullable(s.lazy(() => tollfreeVerificationEnumVettingProviderSchema)),
+        vettingId: s.optional(s.string()),
+      }),
+    );
 }

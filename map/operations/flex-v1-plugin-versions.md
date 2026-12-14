@@ -8,7 +8,7 @@ Accessor: `client.flexV1PluginVersions` · Source: `src/resources/flex-v1-plugin
 
 ### createPluginVersion
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createPluginVersion(request: FlexV1PluginVersions.CreatePluginVersionRequest, options?: RequestOptions): ApiPromise<FlexV1PluginPluginVersion, ApiError>`
 - **Wire**: `POST /v1/PluginService/Plugins/{PluginSid}/Versions`
 - **Auth**: `accountSidAuthToken`
@@ -36,7 +36,7 @@ Accessor: `client.flexV1PluginVersions` · Source: `src/resources/flex-v1-plugin
 
 ### fetchPluginVersion
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchPluginVersion(request: FlexV1PluginVersions.FetchPluginVersionRequest, options?: RequestOptions): ApiPromise<FlexV1PluginPluginVersion, ApiError>`
 - **Wire**: `GET /v1/PluginService/Plugins/{PluginSid}/Versions/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -58,7 +58,7 @@ Accessor: `client.flexV1PluginVersions` · Source: `src/resources/flex-v1-plugin
 
 ### listPluginVersion
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listPluginVersion(request: FlexV1PluginVersions.ListPluginVersionRequest, options?: RequestOptions): ApiPromise<ListPluginVersionResponse, ApiError>`
 - **Wire**: `GET /v1/PluginService/Plugins/{PluginSid}/Versions`
 - **Auth**: `accountSidAuthToken`

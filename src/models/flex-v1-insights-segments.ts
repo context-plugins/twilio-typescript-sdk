@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type FlexV1InsightsSegments = {
   /** To unique id of the segment */
@@ -37,15 +37,17 @@ export type FlexV1InsightsSegments = {
   /** The offset value for the recording. */
   segmentRecordingOffset?: string | null;
   /** The media identifiers of the conversation. */
-  media?: Record<string, unknown> | null;
+  media?: unknown;
   /** The type of the assessment. */
-  assessmentType?: Record<string, unknown> | null;
+  assessmentType?: unknown;
   /** The percentage scored on the Assessments. */
-  assessmentPercentage?: Record<string, unknown> | null;
+  assessmentPercentage?: unknown;
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const flexV1InsightsSegmentsSchema: Schema<FlexV1InsightsSegments> = s.object<FlexV1InsightsSegments>({
+const flexV1InsightsSegmentsProperties: s.Shape<FlexV1InsightsSegments> = {
   segmentId: s.optionalNullable(s.string()),
   externalId: s.optionalNullable(s.string()),
   queue: s.optionalNullable(s.string()),
@@ -64,9 +66,9 @@ export const flexV1InsightsSegmentsSchema: Schema<FlexV1InsightsSegments> = s.ob
   customerName: s.optionalNullable(s.string()),
   customerLink: s.optionalNullable(s.string()),
   segmentRecordingOffset: s.optionalNullable(s.string()),
-  media: s.optionalNullable(s.record(s.string(), s.unknown())),
-  assessmentType: s.optionalNullable(s.record(s.string(), s.unknown())),
-  assessmentPercentage: s.optionalNullable(s.record(s.string(), s.unknown())),
+  media: s.optional(s.unknown()),
+  assessmentType: s.optional(s.unknown()),
+  assessmentPercentage: s.optional(s.unknown()),
   url: s.optionalNullable(s.string()),
   _keysMap: {
     segmentId: "segment_id",
@@ -88,4 +90,17 @@ export const flexV1InsightsSegmentsSchema: Schema<FlexV1InsightsSegments> = s.ob
     assessmentType: "assessment_type",
     assessmentPercentage: "assessment_percentage",
   },
-});
+};
+
+export const flexV1InsightsSegmentsInternalSchema: Schema<FlexV1InsightsSegments> =
+  s.object<FlexV1InsightsSegments>(flexV1InsightsSegmentsProperties, { additionalProperties: s.json() });
+
+export const flexV1InsightsSegmentsSchema: Schema<FlexV1InsightsSegments> = s.lazySchema(() =>
+  s.object<FlexV1InsightsSegments>(
+    {
+      ...flexV1InsightsSegmentsProperties,
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listCustomerProfileEntityAssignmentResponseSchema,
+  listCustomerProfileEntityAssignmentResponseInternalSchema,
   type ListCustomerProfileEntityAssignmentResponse,
 } from "../models/list-customer-profile-entity-assignment-response.js";
 import {
-  trusthubV1CustomerProfileCustomerProfileEntityAssignmentSchema,
+  trusthubV1CustomerProfileCustomerProfileEntityAssignmentInternalSchema,
   type TrusthubV1CustomerProfileCustomerProfileEntityAssignment,
 } from "../models/trusthub-v1-customer-profile-customer-profile-entity-assignment.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,9 @@ export class TrusthubV1CustomerProfilesEntityAssignments {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9("/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
+          "/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "CustomerProfileSid", value: request.customerProfileSid, schema: s.string() }],
         query: [],
@@ -58,7 +61,10 @@ export class TrusthubV1CustomerProfilesEntityAssignments {
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1CustomerProfileCustomerProfileEntityAssignmentSchema },
+        success: {
+          kind: "json",
+          schema: trusthubV1CustomerProfileCustomerProfileEntityAssignmentInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -86,7 +92,7 @@ export class TrusthubV1CustomerProfilesEntityAssignments {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default9(
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
           "/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -127,7 +133,7 @@ export class TrusthubV1CustomerProfilesEntityAssignments {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9(
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
           "/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -140,7 +146,10 @@ export class TrusthubV1CustomerProfilesEntityAssignments {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: trusthubV1CustomerProfileCustomerProfileEntityAssignmentSchema },
+        success: {
+          kind: "json",
+          schema: trusthubV1CustomerProfileCustomerProfileEntityAssignmentInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -168,7 +177,9 @@ export class TrusthubV1CustomerProfilesEntityAssignments {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
+          "/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "CustomerProfileSid", value: request.customerProfileSid, schema: s.string() }],
         query: [
@@ -181,7 +192,7 @@ export class TrusthubV1CustomerProfilesEntityAssignments {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listCustomerProfileEntityAssignmentResponseSchema },
+        success: { kind: "json", schema: listCustomerProfileEntityAssignmentResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -197,6 +208,18 @@ export namespace TrusthubV1CustomerProfilesEntityAssignments {
     objectSid: string;
   };
 
+  export const createCustomerProfileEntityAssignmentRequestSchema: Schema<CreateCustomerProfileEntityAssignmentRequest> =
+    s.lazySchema(() =>
+      s.object<CreateCustomerProfileEntityAssignmentRequest>({
+        customerProfileSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        objectSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type DeleteCustomerProfileEntityAssignmentRequest = {
     /** The unique string that we created to identify the CustomerProfile resource. */
     customerProfileSid: string;
@@ -204,12 +227,32 @@ export namespace TrusthubV1CustomerProfilesEntityAssignments {
     sid: string;
   };
 
+  export const deleteCustomerProfileEntityAssignmentRequestSchema: Schema<DeleteCustomerProfileEntityAssignmentRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteCustomerProfileEntityAssignmentRequest>({
+        customerProfileSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BV[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchCustomerProfileEntityAssignmentRequest = {
     /** The unique string that we created to identify the CustomerProfile resource. */
     customerProfileSid: string;
     /** The unique string that we created to identify the Identity resource. */
     sid: string;
   };
+
+  export const fetchCustomerProfileEntityAssignmentRequestSchema: Schema<FetchCustomerProfileEntityAssignmentRequest> =
+    s.lazySchema(() =>
+      s.object<FetchCustomerProfileEntityAssignmentRequest>({
+        customerProfileSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BV[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type ListCustomerProfileEntityAssignmentRequest = {
     /** The unique string that we created to identify the CustomerProfile resource. */
@@ -229,4 +272,17 @@ export namespace TrusthubV1CustomerProfilesEntityAssignments {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listCustomerProfileEntityAssignmentRequestSchema: Schema<ListCustomerProfileEntityAssignmentRequest> =
+    s.lazySchema(() =>
+      s.object<ListCustomerProfileEntityAssignmentRequest>({
+        customerProfileSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        objectType: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

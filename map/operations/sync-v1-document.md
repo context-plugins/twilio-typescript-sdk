@@ -8,7 +8,7 @@ Accessor: `client.syncV1Document` · Source: `src/resources/sync-v1-document.ts`
 
 ### createDocument
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createDocument(request: SyncV1Document.CreateDocumentRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceDocument, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Documents`
 - **Auth**: `accountSidAuthToken`
@@ -23,7 +23,7 @@ Accessor: `client.syncV1Document` · Source: `src/resources/sync-v1-document.ts`
 | --- | --- | --- | --- | --- |
 | `serviceSid` | `path` | `ServiceSid` | `string` | yes |
 | `uniqueName` | `form` | `UniqueName` | `string` | no |
-| `data` | `form` | `Data` | `Record<string, unknown>` | no |
+| `data` | `form` | `Data` | `unknown` | no |
 | `ttl` | `form` | `Ttl` | `number` | no |
 
 | Type | Schema value | Source |
@@ -32,7 +32,7 @@ Accessor: `client.syncV1Document` · Source: `src/resources/sync-v1-document.ts`
 
 ### deleteDocument
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteDocument(request: SyncV1Document.DeleteDocumentRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/Documents/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -50,7 +50,7 @@ Accessor: `client.syncV1Document` · Source: `src/resources/sync-v1-document.ts`
 
 ### fetchDocument
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchDocument(request: SyncV1Document.FetchDocumentRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceDocument, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Documents/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -71,7 +71,7 @@ Accessor: `client.syncV1Document` · Source: `src/resources/sync-v1-document.ts`
 
 ### listDocument
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listDocument(request: SyncV1Document.ListDocumentRequest, options?: RequestOptions): ApiPromise<ListDocumentResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Documents`
 - **Auth**: `accountSidAuthToken`
@@ -94,7 +94,7 @@ Accessor: `client.syncV1Document` · Source: `src/resources/sync-v1-document.ts`
 
 ### updateDocument
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateDocument(request: SyncV1Document.UpdateDocumentRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceDocument, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Documents/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -110,7 +110,7 @@ Accessor: `client.syncV1Document` · Source: `src/resources/sync-v1-document.ts`
 | `serviceSid` | `path` | `ServiceSid` | `string` | yes |
 | `sid` | `path` | `Sid` | `string` | yes |
 | `ifMatch` | `header` | `If-Match` | `string` | no |
-| `data` | `form` | `Data` | `Record<string, unknown>` | no |
+| `data` | `form` | `Data` | `unknown` | no |
 | `ttl` | `form` | `Ttl` | `number` | no |
 
 | Type | Schema value | Source |

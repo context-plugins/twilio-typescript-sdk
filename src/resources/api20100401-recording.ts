@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountRecordingSchema,
+  apiV2010AccountRecordingInternalSchema,
   type ApiV2010AccountRecording,
 } from "../models/api-v2010-account-recording.js";
 import {
-  listRecordingResponseSchema,
+  listRecordingResponseInternalSchema,
   type ListRecordingResponse,
 } from "../models/list-recording-response.js";
 import type { Servers } from "../servers.js";
@@ -99,7 +100,7 @@ export class Api20100401Recording {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountRecordingSchema },
+        success: { kind: "json", schema: apiV2010AccountRecordingInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -145,7 +146,7 @@ export class Api20100401Recording {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listRecordingResponseSchema },
+        success: { kind: "json", schema: listRecordingResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -164,6 +165,13 @@ export namespace Api20100401Recording {
     sid: string;
   };
 
+  export const deleteRecordingRequestSchema: Schema<DeleteRecordingRequest> = s.lazySchema(() =>
+    s.object<DeleteRecordingRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchRecordingRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -178,6 +186,14 @@ export namespace Api20100401Recording {
      */
     includeSoftDeleted?: boolean;
   };
+
+  export const fetchRecordingRequestSchema: Schema<FetchRecordingRequest> = s.lazySchema(() =>
+    s.object<FetchRecordingRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RE[0-9a-fA-F]{32}$")),
+      includeSoftDeleted: s.optional(s.boolean()),
+    }),
+  );
 
   export type ListRecordingRequest = {
     /**
@@ -229,4 +245,23 @@ export namespace Api20100401Recording {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listRecordingRequestSchema: Schema<ListRecordingRequest> = s.lazySchema(() =>
+    s.object<ListRecordingRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      dateCreated: s.optional(s.dateTime()),
+      dateCreatedQuery: s.optional(s.dateTime()),
+      dateCreatedQueryQuery: s.optional(s.dateTime()),
+      callSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      ),
+      conferenceSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+      ),
+      includeSoftDeleted: s.optional(s.boolean()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

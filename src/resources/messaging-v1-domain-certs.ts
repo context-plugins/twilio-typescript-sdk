@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  messagingV1DomainCertV4Schema,
+  messagingV1DomainCertV4InternalSchema,
   type MessagingV1DomainCertV4,
 } from "../models/messaging-v1-domain-cert-v4.js";
 import type { Servers } from "../servers.js";
@@ -29,7 +30,9 @@ export class MessagingV1DomainCerts {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default1("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/LinkShortening/Domains/{DomainSid}/Certificate",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "DomainSid", value: request.domainSid, schema: s.string() }],
         query: [],
@@ -51,7 +54,9 @@ export class MessagingV1DomainCerts {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/LinkShortening/Domains/{DomainSid}/Certificate",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "DomainSid", value: request.domainSid, schema: s.string() }],
         query: [],
@@ -59,7 +64,7 @@ export class MessagingV1DomainCerts {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1DomainCertV4Schema },
+        success: { kind: "json", schema: messagingV1DomainCertV4InternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -73,7 +78,9 @@ export class MessagingV1DomainCerts {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/LinkShortening/Domains/{DomainSid}/Certificate",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "DomainSid", value: request.domainSid, schema: s.string() }],
         query: [],
@@ -84,7 +91,7 @@ export class MessagingV1DomainCerts {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1DomainCertV4Schema },
+        success: { kind: "json", schema: messagingV1DomainCertV4InternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -100,12 +107,24 @@ export namespace MessagingV1DomainCerts {
     domainSid: string;
   };
 
+  export const deleteDomainCertV4RequestSchema: Schema<DeleteDomainCertV4Request> = s.lazySchema(() =>
+    s.object<DeleteDomainCertV4Request>({
+      domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DN[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchDomainCertV4Request = {
     /**
      * Unique string used to identify the domain that this certificate should be associated with.
      */
     domainSid: string;
   };
+
+  export const fetchDomainCertV4RequestSchema: Schema<FetchDomainCertV4Request> = s.lazySchema(() =>
+    s.object<FetchDomainCertV4Request>({
+      domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DN[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type UpdateDomainCertV4Request = {
     /**
@@ -119,4 +138,11 @@ export namespace MessagingV1DomainCerts {
      */
     tlsCert: string;
   };
+
+  export const updateDomainCertV4RequestSchema: Schema<UpdateDomainCertV4Request> = s.lazySchema(() =>
+    s.object<UpdateDomainCertV4Request>({
+      domainSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DN[0-9a-fA-F]{32}$")),
+      tlsCert: s.string(),
+    }),
+  );
 }

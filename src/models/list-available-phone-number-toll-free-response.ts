@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   apiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberTollFreeSchema,
   type ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberTollFree,
@@ -15,10 +15,12 @@ export type ListAvailablePhoneNumberTollFreeResponse = {
   start?: number;
   uri?: string;
   availablePhoneNumbers?: ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberTollFree[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const listAvailablePhoneNumberTollFreeResponseSchema: Schema<ListAvailablePhoneNumberTollFreeResponse> =
-  s.object<ListAvailablePhoneNumberTollFreeResponse>({
+const listAvailablePhoneNumberTollFreeResponseProperties: s.Shape<ListAvailablePhoneNumberTollFreeResponse> =
+  {
     end: s.optional(s.int()),
     firstPageUri: s.optional(s.string()),
     nextPageUri: s.optionalNullable(s.string()),
@@ -37,4 +39,23 @@ export const listAvailablePhoneNumberTollFreeResponseSchema: Schema<ListAvailabl
       previousPageUri: "previous_page_uri",
       availablePhoneNumbers: "available_phone_numbers",
     },
+  };
+
+export const listAvailablePhoneNumberTollFreeResponseInternalSchema: Schema<ListAvailablePhoneNumberTollFreeResponse> =
+  s.object<ListAvailablePhoneNumberTollFreeResponse>(listAvailablePhoneNumberTollFreeResponseProperties, {
+    additionalProperties: s.json(),
   });
+
+export const listAvailablePhoneNumberTollFreeResponseSchema: Schema<ListAvailablePhoneNumberTollFreeResponse> =
+  s.lazySchema(() =>
+    s.object<ListAvailablePhoneNumberTollFreeResponse>(
+      {
+        ...listAvailablePhoneNumberTollFreeResponseProperties,
+        firstPageUri: s.optional(s.string().check(s.url())),
+        nextPageUri: s.optionalNullable(s.string().check(s.url())),
+        previousPageUri: s.optionalNullable(s.string().check(s.url())),
+        uri: s.optional(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

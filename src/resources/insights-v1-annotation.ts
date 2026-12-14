@@ -5,6 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   annotationEnumAnsweredBySchema,
   type AnnotationEnumAnsweredBy,
@@ -14,7 +15,7 @@ import {
   type AnnotationEnumConnectivityIssue,
 } from "../models/annotation-enum-connectivity-issue.js";
 import {
-  insightsV1CallAnnotationSchema,
+  insightsV1CallAnnotationInternalSchema,
   type InsightsV1CallAnnotation,
 } from "../models/insights-v1-call-annotation.js";
 import type { Servers } from "../servers.js";
@@ -51,7 +52,7 @@ export class InsightsV1Annotation {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v1/Voice/{CallSid}/Annotation"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v1/Voice/{CallSid}/Annotation"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "CallSid", value: request.callSid, schema: s.string() }],
         query: [],
@@ -59,7 +60,7 @@ export class InsightsV1Annotation {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: insightsV1CallAnnotationSchema },
+        success: { kind: "json", schema: insightsV1CallAnnotationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -87,7 +88,7 @@ export class InsightsV1Annotation {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default14("/v1/Voice/{CallSid}/Annotation"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v1/Voice/{CallSid}/Annotation"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "CallSid", value: request.callSid, schema: s.string() }],
         query: [],
@@ -114,7 +115,7 @@ export class InsightsV1Annotation {
         },
       },
       {
-        success: { kind: "json", schema: insightsV1CallAnnotationSchema },
+        success: { kind: "json", schema: insightsV1CallAnnotationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -127,6 +128,12 @@ export namespace InsightsV1Annotation {
     /** The unique SID identifier of the Call. */
     callSid: string;
   };
+
+  export const fetchAnnotationRequestSchema: Schema<FetchAnnotationRequest> = s.lazySchema(() =>
+    s.object<FetchAnnotationRequest>({
+      callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type UpdateAnnotationRequest = {
     /**
@@ -167,4 +174,17 @@ export namespace InsightsV1Annotation {
      */
     incident?: string;
   };
+
+  export const updateAnnotationRequestSchema: Schema<UpdateAnnotationRequest> = s.lazySchema(() =>
+    s.object<UpdateAnnotationRequest>({
+      callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      answeredBy: s.optional(s.lazy(() => annotationEnumAnsweredBySchema)),
+      connectivityIssue: s.optional(s.lazy(() => annotationEnumConnectivityIssueSchema)),
+      qualityIssues: s.optional(s.string()),
+      spam: s.optional(s.boolean()),
+      callScore: s.optionalNullable(s.int()),
+      comment: s.optional(s.string()),
+      incident: s.optional(s.string()),
+    }),
+  );
 }

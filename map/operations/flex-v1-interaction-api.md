@@ -8,7 +8,7 @@ Accessor: `client.flexV1InteractionApi` · Source: `src/resources/flex-v1-intera
 
 ### createInteraction
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createInteraction(request: FlexV1InteractionApi.CreateInteractionRequest, options?: RequestOptions): ApiPromise<FlexV1Interaction, ApiError>`
 - **Wire**: `POST /v1/Interactions`
 - **Auth**: `accountSidAuthToken`
@@ -21,8 +21,8 @@ Accessor: `client.flexV1InteractionApi` · Source: `src/resources/flex-v1-intera
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `channel` | `form` | `Channel` | `Record<string, unknown>` | yes |
-| `routing` | `form` | `Routing` | `Record<string, unknown>` | no |
+| `channel` | `form` | `Channel` | `unknown` | yes |
+| `routing` | `form` | `Routing` | `unknown` | no |
 | `interactionContextSid` | `form` | `InteractionContextSid` | `string` | no |
 | `webhookTtid` | `form` | `WebhookTtid` | `string` | no |
 
@@ -32,7 +32,7 @@ Accessor: `client.flexV1InteractionApi` · Source: `src/resources/flex-v1-intera
 
 ### fetchInteraction2
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchInteraction2(request: FlexV1InteractionApi.FetchInteraction2Request, options?: RequestOptions): ApiPromise<FlexV1Interaction, ApiError>`
 - **Wire**: `GET /v1/Interactions/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -52,7 +52,7 @@ Accessor: `client.flexV1InteractionApi` · Source: `src/resources/flex-v1-intera
 
 ### updateInteraction
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateInteraction(request: FlexV1InteractionApi.UpdateInteractionRequest, options?: RequestOptions): ApiPromise<FlexV1Interaction, ApiError>`
 - **Wire**: `POST /v1/Interactions/{Sid}`
 - **Auth**: `accountSidAuthToken`

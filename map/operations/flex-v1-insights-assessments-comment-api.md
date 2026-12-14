@@ -8,7 +8,7 @@ Accessor: `client.flexV1InsightsAssessmentsCommentApi` · Source: `src/resources
 
 ### createInsightsAssessmentsComment
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createInsightsAssessmentsComment(request: FlexV1InsightsAssessmentsCommentApi.CreateInsightsAssessmentsCommentRequest, options?: RequestOptions): ApiPromise<FlexV1InsightsAssessmentsComment, ApiError>`
 - **Wire**: `POST /v1/Insights/QualityManagement/Assessments/Comments`
 - **Auth**: `accountSidAuthToken`
@@ -35,8 +35,8 @@ Accessor: `client.flexV1InsightsAssessmentsCommentApi` · Source: `src/resources
 
 ### listInsightsAssessmentsComment
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listInsightsAssessmentsComment(request: FlexV1InsightsAssessmentsCommentApi.ListInsightsAssessmentsCommentRequest, options?: RequestOptions): ApiPromise<ListInsightsAssessmentsCommentResponse, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listInsightsAssessmentsComment(request?: FlexV1InsightsAssessmentsCommentApi.ListInsightsAssessmentsCommentRequest, options?: RequestOptions): ApiPromise<ListInsightsAssessmentsCommentResponse, ApiError>`
 - **Wire**: `GET /v1/Insights/QualityManagement/Assessments/Comments`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

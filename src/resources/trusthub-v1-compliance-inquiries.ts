@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  trusthubV1ComplianceInquirySchema,
+  trusthubV1ComplianceInquiryInternalSchema,
   type TrusthubV1ComplianceInquiry,
 } from "../models/trusthub-v1-compliance-inquiry.js";
 import type { Servers } from "../servers.js";
@@ -39,13 +40,13 @@ export class TrusthubV1ComplianceInquiries {
    * could not be obtained
    */
   createComplianceInquiry(
-    request: TrusthubV1ComplianceInquiries.CreateComplianceInquiryRequest,
+    request: TrusthubV1ComplianceInquiries.CreateComplianceInquiryRequest = {},
     options?: RequestOptions,
   ): ApiPromise<TrusthubV1ComplianceInquiry, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9("/v1/ComplianceInquiries/Customers/Initialize"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub("/v1/ComplianceInquiries/Customers/Initialize"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -60,7 +61,7 @@ export class TrusthubV1ComplianceInquiries {
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1ComplianceInquirySchema },
+        success: { kind: "json", schema: trusthubV1ComplianceInquiryInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -90,7 +91,9 @@ export class TrusthubV1ComplianceInquiries {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9("/v1/ComplianceInquiries/Customers/{CustomerId}/Initialize"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
+          "/v1/ComplianceInquiries/Customers/{CustomerId}/Initialize",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "CustomerId", value: request.customerId, schema: s.string() }],
         query: [],
@@ -104,7 +107,7 @@ export class TrusthubV1ComplianceInquiries {
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1ComplianceInquirySchema },
+        success: { kind: "json", schema: trusthubV1ComplianceInquiryInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -128,6 +131,17 @@ export namespace TrusthubV1ComplianceInquiries {
     primaryProfileSid?: string;
   };
 
+  export const createComplianceInquiryRequestSchema: Schema<CreateComplianceInquiryRequest> = s.lazySchema(
+    () =>
+      s.object<CreateComplianceInquiryRequest>({
+        notificationEmail: s.optional(s.string()),
+        themeSetId: s.optional(s.string()),
+        primaryProfileSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        ),
+      }),
+  );
+
   export type UpdateComplianceInquiryRequest = {
     /**
      * The unique CustomerId matching the Customer Profile/Compliance Inquiry that should be resumed
@@ -143,4 +157,15 @@ export namespace TrusthubV1ComplianceInquiries {
     /** Theme id for styling the inquiry form. */
     themeSetId?: string;
   };
+
+  export const updateComplianceInquiryRequestSchema: Schema<UpdateComplianceInquiryRequest> = s.lazySchema(
+    () =>
+      s.object<UpdateComplianceInquiryRequest>({
+        customerId: s.string(),
+        primaryProfileSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        themeSetId: s.optional(s.string()),
+      }),
+  );
 }

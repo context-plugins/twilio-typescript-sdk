@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  studioV1FlowExecutionExecutionContextSchema,
+  studioV1FlowExecutionExecutionContextInternalSchema,
   type StudioV1FlowExecutionExecutionContext,
 } from "../models/studio-v1-flow-execution-execution-context.js";
 import type { Servers } from "../servers.js";
@@ -42,7 +43,9 @@ export class StudioV1ExecutionContext {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default11("/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Context"),
+        urlTemplate: this.#servers.defaultTwilioStudio(
+          "/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Context",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "FlowSid", value: request.flowSid, schema: s.string() },
@@ -53,7 +56,7 @@ export class StudioV1ExecutionContext {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: studioV1FlowExecutionExecutionContextSchema },
+        success: { kind: "json", schema: studioV1FlowExecutionExecutionContextInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -68,4 +71,11 @@ export namespace StudioV1ExecutionContext {
     /** The SID of the Execution context to fetch. */
     executionSid: string;
   };
+
+  export const fetchExecutionContextRequestSchema: Schema<FetchExecutionContextRequest> = s.lazySchema(() =>
+    s.object<FetchExecutionContextRequest>({
+      flowSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      executionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FN[0-9a-fA-F]{32}$")),
+    }),
+  );
 }

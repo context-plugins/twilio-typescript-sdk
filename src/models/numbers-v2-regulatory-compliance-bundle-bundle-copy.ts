@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { bundleCopyEnumStatusSchema, type BundleCopyEnumStatus } from "./bundle-copy-enum-status.js";
 
 export type NumbersV2RegulatoryComplianceBundleBundleCopy = {
@@ -35,10 +35,12 @@ export type NumbersV2RegulatoryComplianceBundleBundleCopy = {
    * 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
    */
   dateUpdated?: Date | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV2RegulatoryComplianceBundleBundleCopySchema: Schema<NumbersV2RegulatoryComplianceBundleBundleCopy> =
-  s.object<NumbersV2RegulatoryComplianceBundleBundleCopy>({
+const numbersV2RegulatoryComplianceBundleBundleCopyProperties: s.Shape<NumbersV2RegulatoryComplianceBundleBundleCopy> =
+  {
     sid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
     regulationSid: s.optionalNullable(s.string()),
@@ -58,4 +60,30 @@ export const numbersV2RegulatoryComplianceBundleBundleCopySchema: Schema<Numbers
       dateCreated: "date_created",
       dateUpdated: "date_updated",
     },
-  });
+  };
+
+export const numbersV2RegulatoryComplianceBundleBundleCopyInternalSchema: Schema<NumbersV2RegulatoryComplianceBundleBundleCopy> =
+  s.object<NumbersV2RegulatoryComplianceBundleBundleCopy>(
+    numbersV2RegulatoryComplianceBundleBundleCopyProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const numbersV2RegulatoryComplianceBundleBundleCopySchema: Schema<NumbersV2RegulatoryComplianceBundleBundleCopy> =
+  s.lazySchema(() =>
+    s.object<NumbersV2RegulatoryComplianceBundleBundleCopy>(
+      {
+        ...numbersV2RegulatoryComplianceBundleBundleCopyProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        regulationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RN[0-9a-fA-F]{32}$")),
+        ),
+        statusCallback: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

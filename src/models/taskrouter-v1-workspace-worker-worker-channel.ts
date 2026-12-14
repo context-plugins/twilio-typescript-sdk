@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type TaskrouterV1WorkspaceWorkerWorkerChannel = {
   /**
@@ -48,10 +48,12 @@ export type TaskrouterV1WorkspaceWorkerWorkerChannel = {
   workspaceSid?: string | null;
   /** The absolute URL of the WorkerChannel resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const taskrouterV1WorkspaceWorkerWorkerChannelSchema: Schema<TaskrouterV1WorkspaceWorkerWorkerChannel> =
-  s.object<TaskrouterV1WorkspaceWorkerWorkerChannel>({
+const taskrouterV1WorkspaceWorkerWorkerChannelProperties: s.Shape<TaskrouterV1WorkspaceWorkerWorkerChannel> =
+  {
     accountSid: s.optionalNullable(s.string()),
     assignedTasks: s.defaulted(s.int(), 0),
     available: s.optionalNullable(s.boolean()),
@@ -77,4 +79,35 @@ export const taskrouterV1WorkspaceWorkerWorkerChannelSchema: Schema<TaskrouterV1
       workerSid: "worker_sid",
       workspaceSid: "workspace_sid",
     },
+  };
+
+export const taskrouterV1WorkspaceWorkerWorkerChannelInternalSchema: Schema<TaskrouterV1WorkspaceWorkerWorkerChannel> =
+  s.object<TaskrouterV1WorkspaceWorkerWorkerChannel>(taskrouterV1WorkspaceWorkerWorkerChannelProperties, {
+    additionalProperties: s.json(),
   });
+
+export const taskrouterV1WorkspaceWorkerWorkerChannelSchema: Schema<TaskrouterV1WorkspaceWorkerWorkerChannel> =
+  s.lazySchema(() =>
+    s.object<TaskrouterV1WorkspaceWorkerWorkerChannel>(
+      {
+        ...taskrouterV1WorkspaceWorkerWorkerChannelProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WC[0-9a-fA-F]{32}$")),
+        ),
+        taskChannelSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^TC[0-9a-fA-F]{32}$")),
+        ),
+        workerSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WK[0-9a-fA-F]{32}$")),
+        ),
+        workspaceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

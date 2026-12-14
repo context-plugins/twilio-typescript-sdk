@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type FlexV1FlexTeam = {
   teamSid?: string | null;
@@ -17,9 +17,11 @@ export type FlexV1FlexTeam = {
   accountSid?: string | null;
   instanceSid?: string | null;
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const flexV1FlexTeamSchema: Schema<FlexV1FlexTeam> = s.object<FlexV1FlexTeam>({
+const flexV1FlexTeamProperties: s.Shape<FlexV1FlexTeam> = {
   teamSid: s.optionalNullable(s.string()),
   friendlyName: s.optionalNullable(s.string()),
   memberCount: s.defaulted(s.int(), 0),
@@ -42,4 +44,31 @@ export const flexV1FlexTeamSchema: Schema<FlexV1FlexTeam> = s.object<FlexV1FlexT
     accountSid: "account_sid",
     instanceSid: "instance_sid",
   },
-});
+};
+
+export const flexV1FlexTeamInternalSchema: Schema<FlexV1FlexTeam> = s.object<FlexV1FlexTeam>(
+  flexV1FlexTeamProperties,
+  { additionalProperties: s.json() },
+);
+
+export const flexV1FlexTeamSchema: Schema<FlexV1FlexTeam> = s.lazySchema(() =>
+  s.object<FlexV1FlexTeam>(
+    {
+      ...flexV1FlexTeamProperties,
+      teamSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QO[0-9a-fA-F]{32}$")),
+      ),
+      parentTeamSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^QO[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      instanceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^GO[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

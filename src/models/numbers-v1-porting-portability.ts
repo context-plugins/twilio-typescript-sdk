@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   portingPortabilityEnumNumberTypeSchema,
   type PortingPortabilityEnumNumberType,
@@ -41,25 +41,44 @@ export type NumbersV1PortingPortability = {
   country?: string | null;
   /** This is the url of the request that you're trying to reach out to locate the resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV1PortingPortabilitySchema: Schema<NumbersV1PortingPortability> =
-  s.object<NumbersV1PortingPortability>({
-    phoneNumber: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    portable: s.optionalNullable(s.boolean()),
-    pinAndAccountNumberRequired: s.optionalNullable(s.boolean()),
-    notPortableReason: s.optionalNullable(s.string()),
-    notPortableReasonCode: s.optionalNullable(s.int()),
-    numberType: s.optional(s.lazy(() => portingPortabilityEnumNumberTypeSchema)),
-    country: s.optionalNullable(s.string()),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      phoneNumber: "phone_number",
-      accountSid: "account_sid",
-      pinAndAccountNumberRequired: "pin_and_account_number_required",
-      notPortableReason: "not_portable_reason",
-      notPortableReasonCode: "not_portable_reason_code",
-      numberType: "number_type",
-    },
+const numbersV1PortingPortabilityProperties: s.Shape<NumbersV1PortingPortability> = {
+  phoneNumber: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  portable: s.optionalNullable(s.boolean()),
+  pinAndAccountNumberRequired: s.optionalNullable(s.boolean()),
+  notPortableReason: s.optionalNullable(s.string()),
+  notPortableReasonCode: s.optionalNullable(s.int()),
+  numberType: s.optional(s.lazy(() => portingPortabilityEnumNumberTypeSchema)),
+  country: s.optionalNullable(s.string()),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    phoneNumber: "phone_number",
+    accountSid: "account_sid",
+    pinAndAccountNumberRequired: "pin_and_account_number_required",
+    notPortableReason: "not_portable_reason",
+    notPortableReasonCode: "not_portable_reason_code",
+    numberType: "number_type",
+  },
+};
+
+export const numbersV1PortingPortabilityInternalSchema: Schema<NumbersV1PortingPortability> =
+  s.object<NumbersV1PortingPortability>(numbersV1PortingPortabilityProperties, {
+    additionalProperties: s.json(),
   });
+
+export const numbersV1PortingPortabilitySchema: Schema<NumbersV1PortingPortability> = s.lazySchema(() =>
+  s.object<NumbersV1PortingPortability>(
+    {
+      ...numbersV1PortingPortabilityProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

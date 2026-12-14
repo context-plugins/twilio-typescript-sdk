@@ -8,7 +8,7 @@ Accessor: `client.verifyV2NewChallenge` · Source: `src/resources/verify-v2-new-
 
 ### createChallengePasskeys
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createChallengePasskeys(request: VerifyV2NewChallenge.CreateChallengePasskeysRequest, options?: RequestOptions): ApiPromise<V2ServicesPasskeysChallengesResponse, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/Passkeys/Challenges`
 - **Auth**: `accountSidAuthToken`

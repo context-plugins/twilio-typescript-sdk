@@ -8,8 +8,8 @@ Accessor: `client.flexV1InsightsSettingsAnswerSetsApi` · Source: `src/resources
 
 ### fetchInsightsSettingsAnswersets
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `fetchInsightsSettingsAnswersets(request: FlexV1InsightsSettingsAnswerSetsApi.FetchInsightsSettingsAnswersetsRequest, options?: RequestOptions): ApiPromise<FlexV1InsightsSettingsAnswersets, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `fetchInsightsSettingsAnswersets(request?: FlexV1InsightsSettingsAnswerSetsApi.FetchInsightsSettingsAnswersetsRequest, options?: RequestOptions): ApiPromise<FlexV1InsightsSettingsAnswersets, ApiError>`
 - **Wire**: `GET /v1/Insights/QualityManagement/Settings/AnswerSets`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

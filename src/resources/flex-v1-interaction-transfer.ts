@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  flexV1InteractionInteractionChannelInteractionTransferSchema,
+  flexV1InteractionInteractionChannelInteractionTransferInternalSchema,
   type FlexV1InteractionInteractionChannelInteractionTransfer,
 } from "../models/flex-v1-interaction-interaction-channel-interaction-transfer.js";
 import type { Servers } from "../servers.js";
@@ -43,7 +44,7 @@ export class FlexV1InteractionTransfer {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13(
+        urlTemplate: this.#servers.defaultTwilioFlex(
           "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Transfers",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -56,7 +57,10 @@ export class FlexV1InteractionTransfer {
         body: { kind: "json", value: request.body, schema: s.optional(s.record(s.string(), s.unknown())) },
       },
       {
-        success: { kind: "json", schema: flexV1InteractionInteractionChannelInteractionTransferSchema },
+        success: {
+          kind: "json",
+          schema: flexV1InteractionInteractionChannelInteractionTransferInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -84,7 +88,7 @@ export class FlexV1InteractionTransfer {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13(
+        urlTemplate: this.#servers.defaultTwilioFlex(
           "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Transfers/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -98,7 +102,10 @@ export class FlexV1InteractionTransfer {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1InteractionInteractionChannelInteractionTransferSchema },
+        success: {
+          kind: "json",
+          schema: flexV1InteractionInteractionChannelInteractionTransferInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -126,7 +133,7 @@ export class FlexV1InteractionTransfer {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13(
+        urlTemplate: this.#servers.defaultTwilioFlex(
           "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Transfers/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -140,7 +147,10 @@ export class FlexV1InteractionTransfer {
         body: { kind: "json", value: request.body, schema: s.optional(s.record(s.string(), s.unknown())) },
       },
       {
-        success: { kind: "json", schema: flexV1InteractionInteractionChannelInteractionTransferSchema },
+        success: {
+          kind: "json",
+          schema: flexV1InteractionInteractionChannelInteractionTransferInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -157,6 +167,15 @@ export namespace FlexV1InteractionTransfer {
     body?: Record<string, unknown>;
   };
 
+  export const createInteractionTransferRequestSchema: Schema<CreateInteractionTransferRequest> =
+    s.lazySchema(() =>
+      s.object<CreateInteractionTransferRequest>({
+        interactionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KD[0-9a-fA-F]{32}$")),
+        channelSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UO[0-9a-fA-F]{32}$")),
+        body: s.optional(s.record(s.string(), s.unknown())),
+      }),
+    );
+
   export type FetchInteractionTransferRequest = {
     /** The Interaction Sid for this channel. */
     interactionSid: string;
@@ -165,6 +184,15 @@ export namespace FlexV1InteractionTransfer {
     /** The unique string created by Twilio to identify a Transfer resource. */
     sid: string;
   };
+
+  export const fetchInteractionTransferRequestSchema: Schema<FetchInteractionTransferRequest> = s.lazySchema(
+    () =>
+      s.object<FetchInteractionTransferRequest>({
+        interactionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KD[0-9a-fA-F]{32}$")),
+        channelSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UO[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UX[0-9a-fA-F]{32}$")),
+      }),
+  );
 
   export type UpdateInteractionTransferRequest = {
     /** The Interaction Sid for this channel. */
@@ -175,4 +203,14 @@ export namespace FlexV1InteractionTransfer {
     sid: string;
     body?: Record<string, unknown>;
   };
+
+  export const updateInteractionTransferRequestSchema: Schema<UpdateInteractionTransferRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateInteractionTransferRequest>({
+        interactionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KD[0-9a-fA-F]{32}$")),
+        channelSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UO[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UX[0-9a-fA-F]{32}$")),
+        body: s.optional(s.record(s.string(), s.unknown())),
+      }),
+    );
 }

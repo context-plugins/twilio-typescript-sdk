@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   conversationMessageReceiptEnumDeliveryStatusSchema,
   type ConversationMessageReceiptEnumDeliveryStatus,
@@ -54,10 +54,12 @@ export type ConversationsV1ConversationConversationMessageConversationMessageRec
   dateUpdated?: Date | null;
   /** An absolute API resource URL for this delivery receipt. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const conversationsV1ConversationConversationMessageConversationMessageReceiptSchema: Schema<ConversationsV1ConversationConversationMessageConversationMessageReceipt> =
-  s.object<ConversationsV1ConversationConversationMessageConversationMessageReceipt>({
+const conversationsV1ConversationConversationMessageConversationMessageReceiptProperties: s.Shape<ConversationsV1ConversationConversationMessageConversationMessageReceipt> =
+  {
     accountSid: s.optionalNullable(s.string()),
     conversationSid: s.optionalNullable(s.string()),
     sid: s.optionalNullable(s.string()),
@@ -79,4 +81,39 @@ export const conversationsV1ConversationConversationMessageConversationMessageRe
       dateCreated: "date_created",
       dateUpdated: "date_updated",
     },
-  });
+  };
+
+export const conversationsV1ConversationConversationMessageConversationMessageReceiptInternalSchema: Schema<ConversationsV1ConversationConversationMessageConversationMessageReceipt> =
+  s.object<ConversationsV1ConversationConversationMessageConversationMessageReceipt>(
+    conversationsV1ConversationConversationMessageConversationMessageReceiptProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const conversationsV1ConversationConversationMessageConversationMessageReceiptSchema: Schema<ConversationsV1ConversationConversationMessageConversationMessageReceipt> =
+  s.lazySchema(() =>
+    s.object<ConversationsV1ConversationConversationMessageConversationMessageReceipt>(
+      {
+        ...conversationsV1ConversationConversationMessageConversationMessageReceiptProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        conversationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CH[0-9a-fA-F]{32}$")),
+        ),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^DY[0-9a-fA-F]{32}$")),
+        ),
+        messageSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IM[0-9a-fA-F]{32}$")),
+        ),
+        channelMessageSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+        ),
+        participantSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MB[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

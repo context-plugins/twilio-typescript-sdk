@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn = {
   /** The unique string that that we created to identify the resource. */
@@ -16,7 +16,7 @@ export type ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn =
   /** A short description of the functionality that the Add-on provides. */
   description?: string | null;
   /** A JSON string that represents the current configuration of this Add-on installation. */
-  configuration?: Record<string, unknown> | null;
+  configuration?: unknown;
   /**
    * An application-defined string that uniquely identifies the resource. It can be used in place of
    * the resource's `sid` in the URL to address the resource.
@@ -36,16 +36,18 @@ export type ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn =
   uri?: string | null;
   /** A list of related resources identified by their relative URIs. */
   subresourceUris?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnSchema: Schema<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn> =
-  s.object<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>({
+const apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnProperties: s.Shape<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn> =
+  {
     sid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
     resourceSid: s.optionalNullable(s.string()),
     friendlyName: s.optionalNullable(s.string()),
     description: s.optionalNullable(s.string()),
-    configuration: s.optionalNullable(s.record(s.string(), s.unknown())),
+    configuration: s.optional(s.unknown()),
     uniqueName: s.optionalNullable(s.string()),
     dateCreated: s.optionalNullable(s.string()),
     dateUpdated: s.optionalNullable(s.string()),
@@ -60,4 +62,29 @@ export const apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnS
       dateUpdated: "date_updated",
       subresourceUris: "subresource_uris",
     },
-  });
+  };
+
+export const apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnInternalSchema: Schema<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn> =
+  s.object<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>(
+    apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnSchema: Schema<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>(
+      {
+        ...apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        resourceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

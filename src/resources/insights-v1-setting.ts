@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  insightsV1AccountSettingsSchema,
+  insightsV1AccountSettingsInternalSchema,
   type InsightsV1AccountSettings,
 } from "../models/insights-v1-account-settings.js";
 import type { Servers } from "../servers.js";
@@ -37,13 +38,13 @@ export class InsightsV1Setting {
    * could not be obtained
    */
   fetchAccountSettings(
-    request: InsightsV1Setting.FetchAccountSettingsRequest,
+    request: InsightsV1Setting.FetchAccountSettingsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<InsightsV1AccountSettings, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v1/Voice/Settings"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v1/Voice/Settings"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [{ name: "SubaccountSid", value: request.subaccountSid, schema: s.optional(s.string()) }],
@@ -51,7 +52,7 @@ export class InsightsV1Setting {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: insightsV1AccountSettingsSchema },
+        success: { kind: "json", schema: insightsV1AccountSettingsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -73,13 +74,13 @@ export class InsightsV1Setting {
    * could not be obtained
    */
   updateAccountSettings(
-    request: InsightsV1Setting.UpdateAccountSettingsRequest,
+    request: InsightsV1Setting.UpdateAccountSettingsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<InsightsV1AccountSettings, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default14("/v1/Voice/Settings"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v1/Voice/Settings"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -94,7 +95,7 @@ export class InsightsV1Setting {
         },
       },
       {
-        success: { kind: "json", schema: insightsV1AccountSettingsSchema },
+        success: { kind: "json", schema: insightsV1AccountSettingsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -108,6 +109,14 @@ export namespace InsightsV1Setting {
     subaccountSid?: string;
   };
 
+  export const fetchAccountSettingsRequestSchema: Schema<FetchAccountSettingsRequest> = s.lazySchema(() =>
+    s.object<FetchAccountSettingsRequest>({
+      subaccountSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+    }),
+  );
+
   export type UpdateAccountSettingsRequest = {
     /** A boolean flag to enable Advanced Features for Voice Insights. */
     advancedFeatures?: boolean;
@@ -116,4 +125,14 @@ export namespace InsightsV1Setting {
     /** The unique SID identifier of the Subaccount. */
     subaccountSid?: string;
   };
+
+  export const updateAccountSettingsRequestSchema: Schema<UpdateAccountSettingsRequest> = s.lazySchema(() =>
+    s.object<UpdateAccountSettingsRequest>({
+      advancedFeatures: s.optional(s.boolean()),
+      voiceTrace: s.optional(s.boolean()),
+      subaccountSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+    }),
+  );
 }

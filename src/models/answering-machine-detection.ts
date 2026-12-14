@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /** Number of calls made in each answering machine detection. */
 export type AnsweringMachineDetection = {
@@ -12,16 +12,21 @@ export type AnsweringMachineDetection = {
    * `machine_end_beep`, `machine_end_silence`, `machine_end_other`, `fax`
    */
   answeredByMachinePercentage?: number;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const answeringMachineDetectionSchema: Schema<AnsweringMachineDetection> =
-  s.object<AnsweringMachineDetection>({
-    totalCalls: s.optional(s.int()),
-    answeredByHumanPercentage: s.optional(s.float64()),
-    answeredByMachinePercentage: s.optional(s.float64()),
-    _keysMap: {
-      totalCalls: "total_calls",
-      answeredByHumanPercentage: "answered_by_human_percentage",
-      answeredByMachinePercentage: "answered_by_machine_percentage",
+  s.object<AnsweringMachineDetection>(
+    {
+      totalCalls: s.optional(s.int()),
+      answeredByHumanPercentage: s.optional(s.float64()),
+      answeredByMachinePercentage: s.optional(s.float64()),
+      _keysMap: {
+        totalCalls: "total_calls",
+        answeredByHumanPercentage: "answered_by_human_percentage",
+        answeredByMachinePercentage: "answered_by_machine_percentage",
+      },
     },
-  });
+    { additionalProperties: s.json() },
+  );

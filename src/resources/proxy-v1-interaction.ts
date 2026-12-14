@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listInteractionResponseSchema,
+  listInteractionResponseInternalSchema,
   type ListInteractionResponse,
 } from "../models/list-interaction-response.js";
 import {
-  proxyV1ServiceSessionInteractionSchema,
+  proxyV1ServiceSessionInteractionInternalSchema,
   type ProxyV1ServiceSessionInteraction,
 } from "../models/proxy-v1-service-session-interaction.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class ProxyV1Interaction {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default10(
+        urlTemplate: this.#servers.defaultTwilioProxy(
           "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -91,7 +92,7 @@ export class ProxyV1Interaction {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default10(
+        urlTemplate: this.#servers.defaultTwilioProxy(
           "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions/{Sid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -105,7 +106,7 @@ export class ProxyV1Interaction {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: proxyV1ServiceSessionInteractionSchema },
+        success: { kind: "json", schema: proxyV1ServiceSessionInteractionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -135,7 +136,9 @@ export class ProxyV1Interaction {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions"),
+        urlTemplate: this.#servers.defaultTwilioProxy(
+          "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -150,7 +153,7 @@ export class ProxyV1Interaction {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listInteractionResponseSchema },
+        success: { kind: "json", schema: listInteractionResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -174,6 +177,14 @@ export namespace ProxyV1Interaction {
     sid: string;
   };
 
+  export const deleteInteractionRequestSchema: Schema<DeleteInteractionRequest> = s.lazySchema(() =>
+    s.object<DeleteInteractionRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sessionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KI[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchInteractionRequest = {
     /**
      * The SID of the parent [Service](https://www.twilio.com/docs/proxy/api/service) of the
@@ -188,6 +199,14 @@ export namespace ProxyV1Interaction {
     /** The Twilio-provided string that uniquely identifies the Interaction resource to fetch. */
     sid: string;
   };
+
+  export const fetchInteractionRequestSchema: Schema<FetchInteractionRequest> = s.lazySchema(() =>
+    s.object<FetchInteractionRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sessionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KI[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListInteractionRequest = {
     /**
@@ -209,4 +228,14 @@ export namespace ProxyV1Interaction {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listInteractionRequestSchema: Schema<ListInteractionRequest> = s.lazySchema(() =>
+    s.object<ListInteractionRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+      sessionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KC[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

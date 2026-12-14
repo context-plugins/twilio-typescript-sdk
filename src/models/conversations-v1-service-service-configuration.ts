@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ConversationsV1ServiceServiceConfiguration = {
   /** The unique string that we created to identify the Service configuration resource. */
@@ -33,10 +33,12 @@ export type ConversationsV1ServiceServiceConfiguration = {
    * enabled for this Conversations Service. The default is `false`.
    */
   reachabilityEnabled?: boolean | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const conversationsV1ServiceServiceConfigurationSchema: Schema<ConversationsV1ServiceServiceConfiguration> =
-  s.object<ConversationsV1ServiceServiceConfiguration>({
+const conversationsV1ServiceServiceConfigurationProperties: s.Shape<ConversationsV1ServiceServiceConfiguration> =
+  {
     chatServiceSid: s.optionalNullable(s.string()),
     defaultConversationCreatorRoleSid: s.optionalNullable(s.string()),
     defaultConversationRoleSid: s.optionalNullable(s.string()),
@@ -51,4 +53,32 @@ export const conversationsV1ServiceServiceConfigurationSchema: Schema<Conversati
       defaultChatServiceRoleSid: "default_chat_service_role_sid",
       reachabilityEnabled: "reachability_enabled",
     },
+  };
+
+export const conversationsV1ServiceServiceConfigurationInternalSchema: Schema<ConversationsV1ServiceServiceConfiguration> =
+  s.object<ConversationsV1ServiceServiceConfiguration>(conversationsV1ServiceServiceConfigurationProperties, {
+    additionalProperties: s.json(),
   });
+
+export const conversationsV1ServiceServiceConfigurationSchema: Schema<ConversationsV1ServiceServiceConfiguration> =
+  s.lazySchema(() =>
+    s.object<ConversationsV1ServiceServiceConfiguration>(
+      {
+        ...conversationsV1ServiceServiceConfigurationProperties,
+        chatServiceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        ),
+        defaultConversationCreatorRoleSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+        ),
+        defaultConversationRoleSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+        ),
+        defaultChatServiceRoleSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RL[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

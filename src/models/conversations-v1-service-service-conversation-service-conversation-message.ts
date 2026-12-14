@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ConversationsV1ServiceServiceConversationServiceConversationMessage = {
   /**
@@ -38,7 +38,7 @@ export type ConversationsV1ServiceServiceConversationServiceConversationMessage 
    * the name of the media, `sid` with the SID of the Media resource, and `size` with the media
    * object's file size in bytes. If the Message has no media, this value is `null`.
    */
-  media?: Record<string, unknown>[] | null;
+  media?: unknown[] | null;
   /**
    * A string metadata field you can use to store any data you wish. The string value must contain
    * structurally valid JSON if specified. **Note** that if the attributes are not set "{}" will be
@@ -55,7 +55,7 @@ export type ConversationsV1ServiceServiceConversationServiceConversationMessage 
    * An object that contains the summary of delivery statuses for the message to non-chat
    * participants.
    */
-  delivery?: Record<string, unknown> | null;
+  delivery?: unknown;
   /** An absolute API resource URL for this message. */
   url?: string | null;
   /**
@@ -67,10 +67,12 @@ export type ConversationsV1ServiceServiceConversationServiceConversationMessage 
    * template.
    */
   contentSid?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const conversationsV1ServiceServiceConversationServiceConversationMessageSchema: Schema<ConversationsV1ServiceServiceConversationServiceConversationMessage> =
-  s.object<ConversationsV1ServiceServiceConversationServiceConversationMessage>({
+const conversationsV1ServiceServiceConversationServiceConversationMessageProperties: s.Shape<ConversationsV1ServiceServiceConversationServiceConversationMessage> =
+  {
     accountSid: s.optionalNullable(s.string()),
     chatServiceSid: s.optionalNullable(s.string()),
     conversationSid: s.optionalNullable(s.string()),
@@ -78,12 +80,12 @@ export const conversationsV1ServiceServiceConversationServiceConversationMessage
     index: s.defaulted(s.int(), 0),
     author: s.optionalNullable(s.string()),
     body: s.optionalNullable(s.string()),
-    media: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
+    media: s.optionalNullable(s.array(s.unknown())),
     attributes: s.optionalNullable(s.string()),
     participantSid: s.optionalNullable(s.string()),
     dateCreated: s.optionalNullable(s.dateTime()),
     dateUpdated: s.optionalNullable(s.dateTime()),
-    delivery: s.optionalNullable(s.record(s.string(), s.unknown())),
+    delivery: s.optional(s.unknown()),
     url: s.optionalNullable(s.string()),
     links: s.optionalNullable(s.record(s.string(), s.unknown())),
     contentSid: s.optionalNullable(s.string()),
@@ -96,4 +98,39 @@ export const conversationsV1ServiceServiceConversationServiceConversationMessage
       dateUpdated: "date_updated",
       contentSid: "content_sid",
     },
-  });
+  };
+
+export const conversationsV1ServiceServiceConversationServiceConversationMessageInternalSchema: Schema<ConversationsV1ServiceServiceConversationServiceConversationMessage> =
+  s.object<ConversationsV1ServiceServiceConversationServiceConversationMessage>(
+    conversationsV1ServiceServiceConversationServiceConversationMessageProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const conversationsV1ServiceServiceConversationServiceConversationMessageSchema: Schema<ConversationsV1ServiceServiceConversationServiceConversationMessage> =
+  s.lazySchema(() =>
+    s.object<ConversationsV1ServiceServiceConversationServiceConversationMessage>(
+      {
+        ...conversationsV1ServiceServiceConversationServiceConversationMessageProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        chatServiceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        ),
+        conversationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CH[0-9a-fA-F]{32}$")),
+        ),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IM[0-9a-fA-F]{32}$")),
+        ),
+        participantSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MB[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+        contentSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HX[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

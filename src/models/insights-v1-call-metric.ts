@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   metricEnumStreamDirectionSchema,
   type MetricEnumStreamDirection,
@@ -19,28 +19,30 @@ export type InsightsV1CallMetric = {
   edge?: MetricEnumTwilioEdge;
   direction?: MetricEnumStreamDirection;
   /** Contains metrics and properties for the Twilio media gateway of a PSTN call. */
-  carrierEdge?: Record<string, unknown> | null;
+  carrierEdge?: unknown;
   /**
    * Contains metrics and properties for the Twilio media gateway of a SIP Interface or Trunking
    * call.
    */
-  sipEdge?: Record<string, unknown> | null;
+  sipEdge?: unknown;
   /** Contains metrics and properties for the SDK sensor library for Client calls. */
-  sdkEdge?: Record<string, unknown> | null;
+  sdkEdge?: unknown;
   /** Contains metrics and properties for the Twilio media gateway of a Client call. */
-  clientEdge?: Record<string, unknown> | null;
+  clientEdge?: unknown;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const insightsV1CallMetricSchema: Schema<InsightsV1CallMetric> = s.object<InsightsV1CallMetric>({
+const insightsV1CallMetricProperties: s.Shape<InsightsV1CallMetric> = {
   timestamp: s.optionalNullable(s.string()),
   callSid: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
   edge: s.optional(s.lazy(() => metricEnumTwilioEdgeSchema)),
   direction: s.optional(s.lazy(() => metricEnumStreamDirectionSchema)),
-  carrierEdge: s.optionalNullable(s.record(s.string(), s.unknown())),
-  sipEdge: s.optionalNullable(s.record(s.string(), s.unknown())),
-  sdkEdge: s.optionalNullable(s.record(s.string(), s.unknown())),
-  clientEdge: s.optionalNullable(s.record(s.string(), s.unknown())),
+  carrierEdge: s.optional(s.unknown()),
+  sipEdge: s.optional(s.unknown()),
+  sdkEdge: s.optional(s.unknown()),
+  clientEdge: s.optional(s.unknown()),
   _keysMap: {
     callSid: "call_sid",
     accountSid: "account_sid",
@@ -49,4 +51,22 @@ export const insightsV1CallMetricSchema: Schema<InsightsV1CallMetric> = s.object
     sdkEdge: "sdk_edge",
     clientEdge: "client_edge",
   },
-});
+};
+
+export const insightsV1CallMetricInternalSchema: Schema<InsightsV1CallMetric> =
+  s.object<InsightsV1CallMetric>(insightsV1CallMetricProperties, { additionalProperties: s.json() });
+
+export const insightsV1CallMetricSchema: Schema<InsightsV1CallMetric> = s.lazySchema(() =>
+  s.object<InsightsV1CallMetric>(
+    {
+      ...insightsV1CallMetricProperties,
+      callSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

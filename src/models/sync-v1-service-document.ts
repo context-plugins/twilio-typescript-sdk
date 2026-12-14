@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type SyncV1ServiceDocument = {
   /** The unique string that we created to identify the Document resource. */
@@ -31,7 +31,7 @@ export type SyncV1ServiceDocument = {
   /**
    * An arbitrary, schema-less object that the Sync Document stores. Can be up to 16 KiB in length.
    */
-  data?: Record<string, unknown> | null;
+  data?: unknown;
   /**
    * The date and time in GMT when the Sync Document expires and will be deleted, specified in [ISO
    * 8601](https://en.wikipedia.org/wiki/ISO_8601) format. If the Sync Document does not expire,
@@ -54,9 +54,11 @@ export type SyncV1ServiceDocument = {
    * from the REST API, the value is `system`.
    */
   createdBy?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const syncV1ServiceDocumentSchema: Schema<SyncV1ServiceDocument> = s.object<SyncV1ServiceDocument>({
+const syncV1ServiceDocumentProperties: s.Shape<SyncV1ServiceDocument> = {
   sid: s.optionalNullable(s.string()),
   uniqueName: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
@@ -64,7 +66,7 @@ export const syncV1ServiceDocumentSchema: Schema<SyncV1ServiceDocument> = s.obje
   url: s.optionalNullable(s.string()),
   links: s.optionalNullable(s.record(s.string(), s.unknown())),
   revision: s.optionalNullable(s.string()),
-  data: s.optionalNullable(s.record(s.string(), s.unknown())),
+  data: s.optional(s.unknown()),
   dateExpires: s.optionalNullable(s.dateTime()),
   dateCreated: s.optionalNullable(s.dateTime()),
   dateUpdated: s.optionalNullable(s.dateTime()),
@@ -78,4 +80,26 @@ export const syncV1ServiceDocumentSchema: Schema<SyncV1ServiceDocument> = s.obje
     dateUpdated: "date_updated",
     createdBy: "created_by",
   },
-});
+};
+
+export const syncV1ServiceDocumentInternalSchema: Schema<SyncV1ServiceDocument> =
+  s.object<SyncV1ServiceDocument>(syncV1ServiceDocumentProperties, { additionalProperties: s.json() });
+
+export const syncV1ServiceDocumentSchema: Schema<SyncV1ServiceDocument> = s.lazySchema(() =>
+  s.object<SyncV1ServiceDocument>(
+    {
+      ...syncV1ServiceDocumentProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^ET[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      serviceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

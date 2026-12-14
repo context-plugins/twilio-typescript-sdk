@@ -32,7 +32,7 @@ export class MessagingV1UsecaseApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/Usecases"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/Usecases"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],

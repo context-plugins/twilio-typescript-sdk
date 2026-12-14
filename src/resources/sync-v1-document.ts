@@ -5,9 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { listDocumentResponseSchema, type ListDocumentResponse } from "../models/list-document-response.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  syncV1ServiceDocumentSchema,
+  listDocumentResponseInternalSchema,
+  type ListDocumentResponse,
+} from "../models/list-document-response.js";
+import {
+  syncV1ServiceDocumentInternalSchema,
   type SyncV1ServiceDocument,
 } from "../models/sync-v1-service-document.js";
 import type { Servers } from "../servers.js";
@@ -41,7 +45,7 @@ export class SyncV1Document {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Documents"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Documents"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -50,13 +54,13 @@ export class SyncV1Document {
           kind: "formUrlEncoded",
           value: [
             { name: "UniqueName", value: request.uniqueName, schema: s.optional(s.string()) },
-            { name: "Data", value: request.data, schema: s.optional(s.record(s.string(), s.unknown())) },
+            { name: "Data", value: request.data, schema: s.optional(s.unknown()) },
             { name: "Ttl", value: request.ttl, schema: s.optional(s.int()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceDocumentSchema },
+        success: { kind: "json", schema: syncV1ServiceDocumentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -81,7 +85,7 @@ export class SyncV1Document {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Documents/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Documents/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -117,7 +121,7 @@ export class SyncV1Document {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Documents/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Documents/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -128,7 +132,7 @@ export class SyncV1Document {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceDocumentSchema },
+        success: { kind: "json", schema: syncV1ServiceDocumentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -153,7 +157,7 @@ export class SyncV1Document {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Documents"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Documents"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [
@@ -165,7 +169,7 @@ export class SyncV1Document {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listDocumentResponseSchema },
+        success: { kind: "json", schema: listDocumentResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -190,7 +194,7 @@ export class SyncV1Document {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Documents/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioSync("/v1/Services/{ServiceSid}/Documents/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -204,13 +208,13 @@ export class SyncV1Document {
         body: {
           kind: "formUrlEncoded",
           value: [
-            { name: "Data", value: request.data, schema: s.optional(s.record(s.string(), s.unknown())) },
+            { name: "Data", value: request.data, schema: s.optional(s.unknown()) },
             { name: "Ttl", value: request.ttl, schema: s.optional(s.int()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceDocumentSchema },
+        success: { kind: "json", schema: syncV1ServiceDocumentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -231,7 +235,7 @@ export namespace SyncV1Document {
      * A JSON string that represents an arbitrary, schema-less object that the Sync Document stores.
      * Can be up to 16 KiB in length.
      */
-    data?: Record<string, unknown>;
+    data?: unknown;
     /**
      * How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before
      * the Sync Document expires and is deleted (the Sync Document's time-to-live).
@@ -281,6 +285,15 @@ export namespace SyncV1Document {
     pageToken?: string;
   };
 
+  export const listDocumentRequestSchema: Schema<ListDocumentRequest> = s.lazySchema(() =>
+    s.object<ListDocumentRequest>({
+      serviceSid: s.string(),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(100))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateDocumentRequest = {
     /**
      * The SID of the [Sync Service](https://www.twilio.com/docs/sync/api/service) with the Document
@@ -298,7 +311,7 @@ export namespace SyncV1Document {
      * A JSON string that represents an arbitrary, schema-less object that the Sync Document stores.
      * Can be up to 16 KiB in length.
      */
-    data?: Record<string, unknown>;
+    data?: unknown;
     /**
      * How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before
      * the Sync Document expires and is deleted (time-to-live).

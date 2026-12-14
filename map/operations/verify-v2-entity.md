@@ -8,7 +8,7 @@ Accessor: `client.verifyV2Entity` · Source: `src/resources/verify-v2-entity.ts`
 
 ### createEntity
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createEntity(request: VerifyV2Entity.CreateEntityRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceEntity, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/Entities`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.verifyV2Entity` · Source: `src/resources/verify-v2-entity.ts`
 
 ### deleteEntity
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteEntity(request: VerifyV2Entity.DeleteEntityRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/Services/{ServiceSid}/Entities/{Identity}`
 - **Auth**: `accountSidAuthToken`
@@ -48,7 +48,7 @@ Accessor: `client.verifyV2Entity` · Source: `src/resources/verify-v2-entity.ts`
 
 ### fetchEntity
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchEntity(request: VerifyV2Entity.FetchEntityRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceEntity, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/Entities/{Identity}`
 - **Auth**: `accountSidAuthToken`
@@ -69,7 +69,7 @@ Accessor: `client.verifyV2Entity` · Source: `src/resources/verify-v2-entity.ts`
 
 ### listEntity
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listEntity(request: VerifyV2Entity.ListEntityRequest, options?: RequestOptions): ApiPromise<ListEntityResponse, ApiError>`
 - **Wire**: `GET /v2/Services/{ServiceSid}/Entities`
 - **Auth**: `accountSidAuthToken`

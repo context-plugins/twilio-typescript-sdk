@@ -8,7 +8,7 @@ Accessor: `client.numbersV1PortingPortabilityApi` · Source: `src/resources/numb
 
 ### fetchPortingPortability
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchPortingPortability(request: NumbersV1PortingPortabilityApi.FetchPortingPortabilityRequest, options?: RequestOptions): ApiPromise<NumbersV1PortingPortability, ApiError>`
 - **Wire**: `GET /v1/Porting/Portability/PhoneNumber/{PhoneNumber}`
 - **Auth**: `accountSidAuthToken`

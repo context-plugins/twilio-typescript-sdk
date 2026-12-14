@@ -8,7 +8,7 @@ Accessor: `client.syncV1SyncStream` · Source: `src/resources/sync-v1-sync-strea
 
 ### createSyncStream
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createSyncStream(request: SyncV1SyncStream.CreateSyncStreamRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncStream, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Streams`
 - **Auth**: `accountSidAuthToken`
@@ -31,7 +31,7 @@ Accessor: `client.syncV1SyncStream` · Source: `src/resources/sync-v1-sync-strea
 
 ### deleteSyncStream
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteSyncStream(request: SyncV1SyncStream.DeleteSyncStreamRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/Streams/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -49,7 +49,7 @@ Accessor: `client.syncV1SyncStream` · Source: `src/resources/sync-v1-sync-strea
 
 ### fetchSyncStream
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchSyncStream(request: SyncV1SyncStream.FetchSyncStreamRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncStream, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Streams/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -70,7 +70,7 @@ Accessor: `client.syncV1SyncStream` · Source: `src/resources/sync-v1-sync-strea
 
 ### listSyncStream
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listSyncStream(request: SyncV1SyncStream.ListSyncStreamRequest, options?: RequestOptions): ApiPromise<ListSyncStreamResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Streams`
 - **Auth**: `accountSidAuthToken`
@@ -93,7 +93,7 @@ Accessor: `client.syncV1SyncStream` · Source: `src/resources/sync-v1-sync-strea
 
 ### updateSyncStream
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateSyncStream(request: SyncV1SyncStream.UpdateSyncStreamRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncStream, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Streams/{Sid}`
 - **Auth**: `accountSidAuthToken`

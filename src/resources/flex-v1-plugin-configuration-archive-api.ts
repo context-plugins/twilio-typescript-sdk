@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  flexV1PluginConfigurationArchiveSchema,
+  flexV1PluginConfigurationArchiveInternalSchema,
   type FlexV1PluginConfigurationArchive,
 } from "../models/flex-v1-plugin-configuration-archive.js";
 import type { Servers } from "../servers.js";
@@ -29,7 +30,7 @@ export class FlexV1PluginConfigurationArchiveApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Configurations/{Sid}/Archive"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Configurations/{Sid}/Archive"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -40,7 +41,7 @@ export class FlexV1PluginConfigurationArchiveApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1PluginConfigurationArchiveSchema },
+        success: { kind: "json", schema: flexV1PluginConfigurationArchiveInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -55,4 +56,12 @@ export namespace FlexV1PluginConfigurationArchiveApi {
     /** The Flex-Metadata HTTP request header */
     flexMetadata?: string;
   };
+
+  export const updatePluginConfigurationArchiveRequestSchema: Schema<UpdatePluginConfigurationArchiveRequest> =
+    s.lazySchema(() =>
+      s.object<UpdatePluginConfigurationArchiveRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FJ[0-9a-fA-F]{32}$")),
+        flexMetadata: s.optional(s.string()),
+      }),
+    );
 }

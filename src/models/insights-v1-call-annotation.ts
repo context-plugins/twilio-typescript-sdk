@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   annotationEnumAnsweredBySchema,
   type AnnotationEnumAnsweredBy,
@@ -46,26 +46,46 @@ export type InsightsV1CallAnnotation = {
    */
   incident?: string | null;
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const insightsV1CallAnnotationSchema: Schema<InsightsV1CallAnnotation> =
-  s.object<InsightsV1CallAnnotation>({
-    callSid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    answeredBy: s.optional(s.lazy(() => annotationEnumAnsweredBySchema)),
-    connectivityIssue: s.optional(s.lazy(() => annotationEnumConnectivityIssueSchema)),
-    qualityIssues: s.optionalNullable(s.array(s.string())),
-    spam: s.optionalNullable(s.boolean()),
-    callScore: s.optionalNullable(s.int()),
-    comment: s.optionalNullable(s.string()),
-    incident: s.optionalNullable(s.string()),
-    url: s.optionalNullable(s.string()),
-    _keysMap: {
-      callSid: "call_sid",
-      accountSid: "account_sid",
-      answeredBy: "answered_by",
-      connectivityIssue: "connectivity_issue",
-      qualityIssues: "quality_issues",
-      callScore: "call_score",
+const insightsV1CallAnnotationProperties: s.Shape<InsightsV1CallAnnotation> = {
+  callSid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  answeredBy: s.optional(s.lazy(() => annotationEnumAnsweredBySchema)),
+  connectivityIssue: s.optional(s.lazy(() => annotationEnumConnectivityIssueSchema)),
+  qualityIssues: s.optionalNullable(s.array(s.string())),
+  spam: s.optionalNullable(s.boolean()),
+  callScore: s.optionalNullable(s.int()),
+  comment: s.optionalNullable(s.string()),
+  incident: s.optionalNullable(s.string()),
+  url: s.optionalNullable(s.string()),
+  _keysMap: {
+    callSid: "call_sid",
+    accountSid: "account_sid",
+    answeredBy: "answered_by",
+    connectivityIssue: "connectivity_issue",
+    qualityIssues: "quality_issues",
+    callScore: "call_score",
+  },
+};
+
+export const insightsV1CallAnnotationInternalSchema: Schema<InsightsV1CallAnnotation> =
+  s.object<InsightsV1CallAnnotation>(insightsV1CallAnnotationProperties, { additionalProperties: s.json() });
+
+export const insightsV1CallAnnotationSchema: Schema<InsightsV1CallAnnotation> = s.lazySchema(() =>
+  s.object<InsightsV1CallAnnotation>(
+    {
+      ...insightsV1CallAnnotationProperties,
+      callSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
     },
-  });
+    { additionalProperties: s.json() },
+  ),
+);

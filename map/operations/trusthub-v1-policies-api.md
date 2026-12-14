@@ -8,7 +8,7 @@ Accessor: `client.trusthubV1PoliciesApi` · Source: `src/resources/trusthub-v1-p
 
 ### fetchPolicies
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchPolicies(request: TrusthubV1PoliciesApi.FetchPoliciesRequest, options?: RequestOptions): ApiPromise<TrusthubV1Policies, ApiError>`
 - **Wire**: `GET /v1/Policies/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -28,8 +28,8 @@ Accessor: `client.trusthubV1PoliciesApi` · Source: `src/resources/trusthub-v1-p
 
 ### listPolicies
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listPolicies(request: TrusthubV1PoliciesApi.ListPoliciesRequest, options?: RequestOptions): ApiPromise<ListPoliciesResponse, ApiError>`
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listPolicies(request?: TrusthubV1PoliciesApi.ListPoliciesRequest, options?: RequestOptions): ApiPromise<ListPoliciesResponse, ApiError>`
 - **Wire**: `GET /v1/Policies`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

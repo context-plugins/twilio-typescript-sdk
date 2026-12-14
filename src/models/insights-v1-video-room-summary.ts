@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { amdStatusCallbackMethodSchema, type AmdStatusCallbackMethod } from "./amd-status-callback-method.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  statusCallbackMethodTwilioInsightsSchema,
+  type StatusCallbackMethodTwilioInsights,
+} from "./status-callback-method-twilio-insights.js";
 import {
   videoRoomSummaryEnumCodecSchema,
   type VideoRoomSummaryEnumCodec,
@@ -50,7 +53,7 @@ export type InsightsV1VideoRoomSummary = {
   /** Webhook provided for status callbacks. */
   statusCallback?: string | null;
   /** HTTP method provided for status callback URL. */
-  statusCallbackMethod?: AmdStatusCallbackMethod | null;
+  statusCallbackMethod?: StatusCallbackMethodTwilioInsights | null;
   createdMethod?: VideoRoomSummaryEnumCreatedMethod;
   endReason?: VideoRoomSummaryEnumEndReason;
   /** Max number of total participants allowed by the application settings. */
@@ -86,59 +89,82 @@ export type InsightsV1VideoRoomSummary = {
   url?: string | null;
   /** Room subresources. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const insightsV1VideoRoomSummarySchema: Schema<InsightsV1VideoRoomSummary> =
-  s.object<InsightsV1VideoRoomSummary>({
-    accountSid: s.optionalNullable(s.string()),
-    roomSid: s.optionalNullable(s.string()),
-    roomName: s.optionalNullable(s.string()),
-    createTime: s.optionalNullable(s.dateTime()),
-    endTime: s.optionalNullable(s.dateTime()),
-    roomType: s.optional(s.lazy(() => videoRoomSummaryEnumRoomTypeSchema)),
-    roomStatus: s.optional(s.lazy(() => videoRoomSummaryEnumRoomStatusSchema)),
-    statusCallback: s.optionalNullable(s.string()),
-    statusCallbackMethod: s.optionalNullable(s.lazy(() => amdStatusCallbackMethodSchema)),
-    createdMethod: s.optional(s.lazy(() => videoRoomSummaryEnumCreatedMethodSchema)),
-    endReason: s.optional(s.lazy(() => videoRoomSummaryEnumEndReasonSchema)),
-    maxParticipants: s.optionalNullable(s.int()),
-    uniqueParticipants: s.optionalNullable(s.int()),
-    uniqueParticipantIdentities: s.optionalNullable(s.int()),
-    concurrentParticipants: s.optionalNullable(s.int()),
-    maxConcurrentParticipants: s.optionalNullable(s.int()),
-    codecs: s.optionalNullable(s.array(s.lazy(() => videoRoomSummaryEnumCodecSchema))),
-    mediaRegion: s.optional(s.lazy(() => videoRoomSummaryEnumTwilioRealmSchema)),
-    durationSec: s.optionalNullable(s.int()),
-    totalParticipantDurationSec: s.optionalNullable(s.int()),
-    totalRecordingDurationSec: s.optionalNullable(s.int()),
-    processingState: s.optional(s.lazy(() => videoRoomSummaryEnumProcessingStateSchema)),
-    recordingEnabled: s.optionalNullable(s.boolean()),
-    edgeLocation: s.optional(s.lazy(() => videoRoomSummaryEnumEdgeLocationSchema)),
-    url: s.optionalNullable(s.string()),
-    links: s.optionalNullable(s.record(s.string(), s.unknown())),
-    _keysMap: {
-      accountSid: "account_sid",
-      roomSid: "room_sid",
-      roomName: "room_name",
-      createTime: "create_time",
-      endTime: "end_time",
-      roomType: "room_type",
-      roomStatus: "room_status",
-      statusCallback: "status_callback",
-      statusCallbackMethod: "status_callback_method",
-      createdMethod: "created_method",
-      endReason: "end_reason",
-      maxParticipants: "max_participants",
-      uniqueParticipants: "unique_participants",
-      uniqueParticipantIdentities: "unique_participant_identities",
-      concurrentParticipants: "concurrent_participants",
-      maxConcurrentParticipants: "max_concurrent_participants",
-      mediaRegion: "media_region",
-      durationSec: "duration_sec",
-      totalParticipantDurationSec: "total_participant_duration_sec",
-      totalRecordingDurationSec: "total_recording_duration_sec",
-      processingState: "processing_state",
-      recordingEnabled: "recording_enabled",
-      edgeLocation: "edge_location",
-    },
+const insightsV1VideoRoomSummaryProperties: s.Shape<InsightsV1VideoRoomSummary> = {
+  accountSid: s.optionalNullable(s.string()),
+  roomSid: s.optionalNullable(s.string()),
+  roomName: s.optionalNullable(s.string()),
+  createTime: s.optionalNullable(s.dateTime()),
+  endTime: s.optionalNullable(s.dateTime()),
+  roomType: s.optional(s.lazy(() => videoRoomSummaryEnumRoomTypeSchema)),
+  roomStatus: s.optional(s.lazy(() => videoRoomSummaryEnumRoomStatusSchema)),
+  statusCallback: s.optionalNullable(s.string()),
+  statusCallbackMethod: s.optionalNullable(s.lazy(() => statusCallbackMethodTwilioInsightsSchema)),
+  createdMethod: s.optional(s.lazy(() => videoRoomSummaryEnumCreatedMethodSchema)),
+  endReason: s.optional(s.lazy(() => videoRoomSummaryEnumEndReasonSchema)),
+  maxParticipants: s.optionalNullable(s.int()),
+  uniqueParticipants: s.optionalNullable(s.int()),
+  uniqueParticipantIdentities: s.optionalNullable(s.int()),
+  concurrentParticipants: s.optionalNullable(s.int()),
+  maxConcurrentParticipants: s.optionalNullable(s.int()),
+  codecs: s.optionalNullable(s.array(s.lazy(() => videoRoomSummaryEnumCodecSchema))),
+  mediaRegion: s.optional(s.lazy(() => videoRoomSummaryEnumTwilioRealmSchema)),
+  durationSec: s.optionalNullable(s.int()),
+  totalParticipantDurationSec: s.optionalNullable(s.int()),
+  totalRecordingDurationSec: s.optionalNullable(s.int()),
+  processingState: s.optional(s.lazy(() => videoRoomSummaryEnumProcessingStateSchema)),
+  recordingEnabled: s.optionalNullable(s.boolean()),
+  edgeLocation: s.optional(s.lazy(() => videoRoomSummaryEnumEdgeLocationSchema)),
+  url: s.optionalNullable(s.string()),
+  links: s.optionalNullable(s.record(s.string(), s.unknown())),
+  _keysMap: {
+    accountSid: "account_sid",
+    roomSid: "room_sid",
+    roomName: "room_name",
+    createTime: "create_time",
+    endTime: "end_time",
+    roomType: "room_type",
+    roomStatus: "room_status",
+    statusCallback: "status_callback",
+    statusCallbackMethod: "status_callback_method",
+    createdMethod: "created_method",
+    endReason: "end_reason",
+    maxParticipants: "max_participants",
+    uniqueParticipants: "unique_participants",
+    uniqueParticipantIdentities: "unique_participant_identities",
+    concurrentParticipants: "concurrent_participants",
+    maxConcurrentParticipants: "max_concurrent_participants",
+    mediaRegion: "media_region",
+    durationSec: "duration_sec",
+    totalParticipantDurationSec: "total_participant_duration_sec",
+    totalRecordingDurationSec: "total_recording_duration_sec",
+    processingState: "processing_state",
+    recordingEnabled: "recording_enabled",
+    edgeLocation: "edge_location",
+  },
+};
+
+export const insightsV1VideoRoomSummaryInternalSchema: Schema<InsightsV1VideoRoomSummary> =
+  s.object<InsightsV1VideoRoomSummary>(insightsV1VideoRoomSummaryProperties, {
+    additionalProperties: s.json(),
   });
+
+export const insightsV1VideoRoomSummarySchema: Schema<InsightsV1VideoRoomSummary> = s.lazySchema(() =>
+  s.object<InsightsV1VideoRoomSummary>(
+    {
+      ...insightsV1VideoRoomSummaryProperties,
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      roomSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RM[0-9a-fA-F]{32}$")),
+      ),
+      statusCallback: s.optionalNullable(s.string().check(s.url())),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

@@ -5,20 +5,21 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  conversationsV1ServiceServiceUserServiceUserConversationSchema,
+  conversationsV1ServiceServiceUserServiceUserConversationInternalSchema,
   type ConversationsV1ServiceServiceUserServiceUserConversation,
 } from "../models/conversations-v1-service-service-user-service-user-conversation.js";
 import {
-  conversationsV1UserUserConversationSchema,
+  conversationsV1UserUserConversationInternalSchema,
   type ConversationsV1UserUserConversation,
 } from "../models/conversations-v1-user-user-conversation.js";
 import {
-  listServiceUserConversationResponseSchema,
+  listServiceUserConversationResponseInternalSchema,
   type ListServiceUserConversationResponse,
 } from "../models/list-service-user-conversation-response.js";
 import {
-  listUserConversationResponseSchema,
+  listUserConversationResponseInternalSchema,
   type ListUserConversationResponse,
 } from "../models/list-user-conversation-response.js";
 import {
@@ -63,7 +64,7 @@ export class ConversationsV1UserConversation {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -105,7 +106,9 @@ export class ConversationsV1UserConversation {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default7("/v1/Users/{UserSid}/Conversations/{ConversationSid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Users/{UserSid}/Conversations/{ConversationSid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "UserSid", value: request.userSid, schema: s.string() },
@@ -144,7 +147,7 @@ export class ConversationsV1UserConversation {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -158,7 +161,10 @@ export class ConversationsV1UserConversation {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: conversationsV1ServiceServiceUserServiceUserConversationSchema },
+        success: {
+          kind: "json",
+          schema: conversationsV1ServiceServiceUserServiceUserConversationInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -186,7 +192,9 @@ export class ConversationsV1UserConversation {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Users/{UserSid}/Conversations/{ConversationSid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Users/{UserSid}/Conversations/{ConversationSid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "UserSid", value: request.userSid, schema: s.string() },
@@ -197,7 +205,7 @@ export class ConversationsV1UserConversation {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: conversationsV1UserUserConversationSchema },
+        success: { kind: "json", schema: conversationsV1UserUserConversationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -225,7 +233,9 @@ export class ConversationsV1UserConversation {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ChatServiceSid", value: request.chatServiceSid, schema: s.string() },
@@ -240,7 +250,7 @@ export class ConversationsV1UserConversation {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listServiceUserConversationResponseSchema },
+        success: { kind: "json", schema: listServiceUserConversationResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -268,7 +278,7 @@ export class ConversationsV1UserConversation {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Users/{UserSid}/Conversations"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Users/{UserSid}/Conversations"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "UserSid", value: request.userSid, schema: s.string() }],
         query: [
@@ -280,7 +290,7 @@ export class ConversationsV1UserConversation {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listUserConversationResponseSchema },
+        success: { kind: "json", schema: listUserConversationResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -308,7 +318,7 @@ export class ConversationsV1UserConversation {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7(
+        urlTemplate: this.#servers.defaultTwilioConversations(
           "/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -337,7 +347,10 @@ export class ConversationsV1UserConversation {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ServiceServiceUserServiceUserConversationSchema },
+        success: {
+          kind: "json",
+          schema: conversationsV1ServiceServiceUserServiceUserConversationInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -365,7 +378,9 @@ export class ConversationsV1UserConversation {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Users/{UserSid}/Conversations/{ConversationSid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations(
+          "/v1/Users/{UserSid}/Conversations/{ConversationSid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "UserSid", value: request.userSid, schema: s.string() },
@@ -391,7 +406,7 @@ export class ConversationsV1UserConversation {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1UserUserConversationSchema },
+        success: { kind: "json", schema: conversationsV1UserUserConversationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -420,6 +435,15 @@ export namespace ConversationsV1UserConversation {
      */
     conversationSid: string;
   };
+
+  export const deleteServiceUserConversationRequestSchema: Schema<DeleteServiceUserConversationRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteServiceUserConversationRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        userSid: s.string(),
+        conversationSid: s.string(),
+      }),
+    );
 
   export type DeleteUserConversationRequest = {
     /**
@@ -457,6 +481,15 @@ export namespace ConversationsV1UserConversation {
     conversationSid: string;
   };
 
+  export const fetchServiceUserConversationRequestSchema: Schema<FetchServiceUserConversationRequest> =
+    s.lazySchema(() =>
+      s.object<FetchServiceUserConversationRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        userSid: s.string(),
+        conversationSid: s.string(),
+      }),
+    );
+
   export type FetchUserConversationRequest = {
     /**
      * The unique SID identifier of the [User
@@ -493,6 +526,17 @@ export namespace ConversationsV1UserConversation {
     pageToken?: string;
   };
 
+  export const listServiceUserConversationRequestSchema: Schema<ListServiceUserConversationRequest> =
+    s.lazySchema(() =>
+      s.object<ListServiceUserConversationRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        userSid: s.string(),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(50))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
+
   export type ListUserConversationRequest = {
     /**
      * The unique SID identifier of the [User
@@ -507,6 +551,15 @@ export namespace ConversationsV1UserConversation {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listUserConversationRequestSchema: Schema<ListUserConversationRequest> = s.lazySchema(() =>
+    s.object<ListUserConversationRequest>({
+      userSid: s.string(),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(50))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateServiceUserConversationRequest = {
     /**
@@ -534,6 +587,18 @@ export namespace ConversationsV1UserConversation {
     /** The index of the last Message in the Conversation that the Participant has read. */
     lastReadMessageIndex?: number | null;
   };
+
+  export const updateServiceUserConversationRequestSchema: Schema<UpdateServiceUserConversationRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateServiceUserConversationRequest>({
+        chatServiceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        userSid: s.string(),
+        conversationSid: s.string(),
+        notificationLevel: s.optional(s.lazy(() => serviceUserConversationEnumNotificationLevelSchema)),
+        lastReadTimestamp: s.optional(s.dateTime()),
+        lastReadMessageIndex: s.optionalNullable(s.int()),
+      }),
+    );
 
   export type UpdateUserConversationRequest = {
     /**

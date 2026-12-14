@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  flexV1PluginPluginVersionSchema,
+  flexV1PluginPluginVersionInternalSchema,
   type FlexV1PluginPluginVersion,
 } from "../models/flex-v1-plugin-plugin-version.js";
 import {
-  listPluginVersionResponseSchema,
+  listPluginVersionResponseInternalSchema,
   type ListPluginVersionResponse,
 } from "../models/list-plugin-version-response.js";
 import type { Servers } from "../servers.js";
@@ -33,7 +34,7 @@ export class FlexV1PluginVersions {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Plugins/{PluginSid}/Versions"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Plugins/{PluginSid}/Versions"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "PluginSid", value: request.pluginSid, schema: s.string() }],
         query: [],
@@ -54,7 +55,7 @@ export class FlexV1PluginVersions {
         },
       },
       {
-        success: { kind: "json", schema: flexV1PluginPluginVersionSchema },
+        success: { kind: "json", schema: flexV1PluginPluginVersionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -68,7 +69,7 @@ export class FlexV1PluginVersions {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Plugins/{PluginSid}/Versions/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Plugins/{PluginSid}/Versions/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "PluginSid", value: request.pluginSid, schema: s.string() },
@@ -79,7 +80,7 @@ export class FlexV1PluginVersions {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1PluginPluginVersionSchema },
+        success: { kind: "json", schema: flexV1PluginPluginVersionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -93,7 +94,7 @@ export class FlexV1PluginVersions {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/PluginService/Plugins/{PluginSid}/Versions"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/PluginService/Plugins/{PluginSid}/Versions"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "PluginSid", value: request.pluginSid, schema: s.string() }],
         query: [
@@ -105,7 +106,7 @@ export class FlexV1PluginVersions {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listPluginVersionResponseSchema },
+        success: { kind: "json", schema: listPluginVersionResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -133,6 +134,19 @@ export namespace FlexV1PluginVersions {
     validateStatus?: string;
   };
 
+  export const createPluginVersionRequestSchema: Schema<CreatePluginVersionRequest> = s.lazySchema(() =>
+    s.object<CreatePluginVersionRequest>({
+      pluginSid: s.string(),
+      flexMetadata: s.optional(s.string()),
+      version: s.string(),
+      pluginUrl: s.string().check(s.url()),
+      changelog: s.optional(s.string()),
+      private: s.optional(s.boolean()),
+      cliVersion: s.optional(s.string()),
+      validateStatus: s.optional(s.string()),
+    }),
+  );
+
   export type FetchPluginVersionRequest = {
     /** The SID of the Flex Plugin the resource to belongs to. */
     pluginSid: string;
@@ -156,4 +170,14 @@ export namespace FlexV1PluginVersions {
     /** The Flex-Metadata HTTP request header */
     flexMetadata?: string;
   };
+
+  export const listPluginVersionRequestSchema: Schema<ListPluginVersionRequest> = s.lazySchema(() =>
+    s.object<ListPluginVersionRequest>({
+      pluginSid: s.string(),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+      flexMetadata: s.optional(s.string()),
+    }),
+  );
 }

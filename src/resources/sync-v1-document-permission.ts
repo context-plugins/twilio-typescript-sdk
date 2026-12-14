@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listDocumentPermissionResponseSchema,
+  listDocumentPermissionResponseInternalSchema,
   type ListDocumentPermissionResponse,
 } from "../models/list-document-permission-response.js";
 import {
-  syncV1ServiceDocumentDocumentPermissionSchema,
+  syncV1ServiceDocumentDocumentPermissionInternalSchema,
   type SyncV1ServiceDocumentDocumentPermission,
 } from "../models/sync-v1-service-document-document-permission.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class SyncV1DocumentPermission {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default12(
+        urlTemplate: this.#servers.defaultTwilioSync(
           "/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions/{Identity}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -89,7 +90,7 @@ export class SyncV1DocumentPermission {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default12(
+        urlTemplate: this.#servers.defaultTwilioSync(
           "/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions/{Identity}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -103,7 +104,7 @@ export class SyncV1DocumentPermission {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceDocumentDocumentPermissionSchema },
+        success: { kind: "json", schema: syncV1ServiceDocumentDocumentPermissionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -131,7 +132,9 @@ export class SyncV1DocumentPermission {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default12("/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions"),
+        urlTemplate: this.#servers.defaultTwilioSync(
+          "/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -146,7 +149,7 @@ export class SyncV1DocumentPermission {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listDocumentPermissionResponseSchema },
+        success: { kind: "json", schema: listDocumentPermissionResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -174,7 +177,7 @@ export class SyncV1DocumentPermission {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default12(
+        urlTemplate: this.#servers.defaultTwilioSync(
           "/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions/{Identity}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -195,7 +198,7 @@ export class SyncV1DocumentPermission {
         },
       },
       {
-        success: { kind: "json", schema: syncV1ServiceDocumentDocumentPermissionSchema },
+        success: { kind: "json", schema: syncV1ServiceDocumentDocumentPermissionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -260,6 +263,16 @@ export namespace SyncV1DocumentPermission {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listDocumentPermissionRequestSchema: Schema<ListDocumentPermissionRequest> = s.lazySchema(() =>
+    s.object<ListDocumentPermissionRequest>({
+      serviceSid: s.string(),
+      documentSid: s.string(),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(100))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateDocumentPermissionRequest = {
     /**

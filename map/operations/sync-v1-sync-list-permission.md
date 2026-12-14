@@ -8,7 +8,7 @@ Accessor: `client.syncV1SyncListPermission` · Source: `src/resources/sync-v1-sy
 
 ### deleteSyncListPermission
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteSyncListPermission(request: SyncV1SyncListPermission.DeleteSyncListPermissionRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}`
 - **Auth**: `accountSidAuthToken`
@@ -27,7 +27,7 @@ Accessor: `client.syncV1SyncListPermission` · Source: `src/resources/sync-v1-sy
 
 ### fetchSyncListPermission
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchSyncListPermission(request: SyncV1SyncListPermission.FetchSyncListPermissionRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncListSyncListPermission, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}`
 - **Auth**: `accountSidAuthToken`
@@ -49,7 +49,7 @@ Accessor: `client.syncV1SyncListPermission` · Source: `src/resources/sync-v1-sy
 
 ### listSyncListPermission
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listSyncListPermission(request: SyncV1SyncListPermission.ListSyncListPermissionRequest, options?: RequestOptions): ApiPromise<ListSyncListPermissionResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions`
 - **Auth**: `accountSidAuthToken`
@@ -73,7 +73,7 @@ Accessor: `client.syncV1SyncListPermission` · Source: `src/resources/sync-v1-sy
 
 ### updateSyncListPermission
 
-- **Server**: `default12` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioSync` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateSyncListPermission(request: SyncV1SyncListPermission.UpdateSyncListPermissionRequest, options?: RequestOptions): ApiPromise<SyncV1ServiceSyncListSyncListPermission, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}`
 - **Auth**: `accountSidAuthToken`

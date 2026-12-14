@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  videoV1RecordingSettingsSchema,
+  videoV1RecordingSettingsInternalSchema,
   type VideoV1RecordingSettings,
 } from "../models/video-v1-recording-settings.js";
 import type { Servers } from "../servers.js";
@@ -40,7 +41,7 @@ export class VideoV1RecordingSettingsApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default6("/v1/RecordingSettings/Default"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/RecordingSettings/Default"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -58,7 +59,7 @@ export class VideoV1RecordingSettingsApi {
         },
       },
       {
-        success: { kind: "json", schema: videoV1RecordingSettingsSchema },
+        success: { kind: "json", schema: videoV1RecordingSettingsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -80,7 +81,7 @@ export class VideoV1RecordingSettingsApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6("/v1/RecordingSettings/Default"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/RecordingSettings/Default"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -88,7 +89,7 @@ export class VideoV1RecordingSettingsApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: videoV1RecordingSettingsSchema },
+        success: { kind: "json", schema: videoV1RecordingSettingsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -123,4 +124,20 @@ export namespace VideoV1RecordingSettingsApi {
     /** Whether all recordings should be stored in an encrypted form. The default is `false`. */
     encryptionEnabled?: boolean;
   };
+
+  export const createRecordingSettingsRequestSchema: Schema<CreateRecordingSettingsRequest> = s.lazySchema(
+    () =>
+      s.object<CreateRecordingSettingsRequest>({
+        friendlyName: s.string(),
+        awsCredentialsSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+        ),
+        encryptionKeySid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+        ),
+        awsS3Url: s.optional(s.string().check(s.url())),
+        awsStorageEnabled: s.optional(s.boolean()),
+        encryptionEnabled: s.optional(s.boolean()),
+      }),
+  );
 }

@@ -1,10 +1,13 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { channel1Schema, type Channel1 } from "./channel1.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  channelConversationOrchestratorSchema,
+  type ChannelConversationOrchestrator,
+} from "./channel-conversation-orchestrator.js";
 
 export type ConversationsV2Address = {
   /** The channel for Communication. */
-  channel: Channel1;
+  channel: ChannelConversationOrchestrator;
   /**
    * The address value formatted according to channel type:
    * - SMS/VOICE: E.164 phone number (such as "+18005550100")
@@ -16,10 +19,15 @@ export type ConversationsV2Address = {
   address: string;
   /** Channel-specific ID for correlating Communications. */
   channelId?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const conversationsV2AddressSchema: Schema<ConversationsV2Address> = s.object<ConversationsV2Address>({
-  channel: channel1Schema,
-  address: s.string(),
-  channelId: s.optional(s.string()),
-});
+export const conversationsV2AddressSchema: Schema<ConversationsV2Address> = s.object<ConversationsV2Address>(
+  {
+    channel: channelConversationOrchestratorSchema,
+    address: s.string(),
+    channelId: s.optional(s.string()),
+  },
+  { additionalProperties: s.json() },
+);

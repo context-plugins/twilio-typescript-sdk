@@ -8,8 +8,8 @@ Accessor: `client.numbersV1EligibilityApi` · Source: `src/resources/numbers-v1-
 
 ### createEligibility
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createEligibility(request: NumbersV1EligibilityApi.CreateEligibilityRequest, options?: RequestOptions): ApiPromise<NumbersV1Eligibility, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createEligibility(request?: NumbersV1EligibilityApi.CreateEligibilityRequest, options?: RequestOptions): ApiPromise<NumbersV1Eligibility, ApiError>`
 - **Wire**: `POST /v1/HostedNumber/Eligibility`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/json` — the `body` field, a bare top-level JSON map with no fixed keys. **Optional**: omit it and the request carries no body and no `Content-Type` header at all

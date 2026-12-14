@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listChannelSenderResponseSchema,
+  listChannelSenderResponseInternalSchema,
   type ListChannelSenderResponse,
 } from "../models/list-channel-sender-response.js";
 import {
-  messagingV1ServiceChannelSenderSchema,
+  messagingV1ServiceChannelSenderInternalSchema,
   type MessagingV1ServiceChannelSender,
 } from "../models/messaging-v1-service-channel-sender.js";
 import type { Servers } from "../servers.js";
@@ -45,7 +46,9 @@ export class MessagingV1ChannelSender {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/Services/{MessagingServiceSid}/ChannelSenders"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/Services/{MessagingServiceSid}/ChannelSenders",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "MessagingServiceSid", value: request.messagingServiceSid, schema: s.string() }],
         query: [],
@@ -53,7 +56,7 @@ export class MessagingV1ChannelSender {
         body: { kind: "formUrlEncoded", value: [{ name: "Sid", value: request.sid, schema: s.string() }] },
       },
       {
-        success: { kind: "json", schema: messagingV1ServiceChannelSenderSchema },
+        success: { kind: "json", schema: messagingV1ServiceChannelSenderInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -79,7 +82,9 @@ export class MessagingV1ChannelSender {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default1("/v1/Services/{MessagingServiceSid}/ChannelSenders/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/Services/{MessagingServiceSid}/ChannelSenders/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "MessagingServiceSid", value: request.messagingServiceSid, schema: s.string() },
@@ -116,7 +121,9 @@ export class MessagingV1ChannelSender {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/{MessagingServiceSid}/ChannelSenders/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/Services/{MessagingServiceSid}/ChannelSenders/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "MessagingServiceSid", value: request.messagingServiceSid, schema: s.string() },
@@ -127,7 +134,7 @@ export class MessagingV1ChannelSender {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1ServiceChannelSenderSchema },
+        success: { kind: "json", schema: messagingV1ServiceChannelSenderInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -153,7 +160,9 @@ export class MessagingV1ChannelSender {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/{MessagingServiceSid}/ChannelSenders"),
+        urlTemplate: this.#servers.defaultTwilioMessaging(
+          "/v1/Services/{MessagingServiceSid}/ChannelSenders",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "MessagingServiceSid", value: request.messagingServiceSid, schema: s.string() }],
         query: [
@@ -165,7 +174,7 @@ export class MessagingV1ChannelSender {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listChannelSenderResponseSchema },
+        success: { kind: "json", schema: listChannelSenderResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -184,6 +193,15 @@ export namespace MessagingV1ChannelSender {
     sid: string;
   };
 
+  export const createChannelSenderRequestSchema: Schema<CreateChannelSenderRequest> = s.lazySchema(() =>
+    s.object<CreateChannelSenderRequest>({
+      messagingServiceSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type DeleteChannelSenderRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/chat/rest/service-resource) to delete
@@ -194,6 +212,15 @@ export namespace MessagingV1ChannelSender {
     sid: string;
   };
 
+  export const deleteChannelSenderRequestSchema: Schema<DeleteChannelSenderRequest> = s.lazySchema(() =>
+    s.object<DeleteChannelSenderRequest>({
+      messagingServiceSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+    }),
+  );
+
   export type FetchChannelSenderRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/chat/rest/service-resource) to fetch the
@@ -203,6 +230,15 @@ export namespace MessagingV1ChannelSender {
     /** The SID of the ChannelSender resource to fetch. */
     sid: string;
   };
+
+  export const fetchChannelSenderRequestSchema: Schema<FetchChannelSenderRequest> = s.lazySchema(() =>
+    s.object<FetchChannelSenderRequest>({
+      messagingServiceSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+    }),
+  );
 
   export type ListChannelSenderRequest = {
     /**
@@ -219,4 +255,15 @@ export namespace MessagingV1ChannelSender {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listChannelSenderRequestSchema: Schema<ListChannelSenderRequest> = s.lazySchema(() =>
+    s.object<ListChannelSenderRequest>({
+      messagingServiceSid: s
+        .string()
+        .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

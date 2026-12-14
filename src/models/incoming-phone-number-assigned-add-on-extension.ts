@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type IncomingPhoneNumberAssignedAddOnExtension = {
   /** The unique string that that we created to identify the resource. */
@@ -26,10 +26,12 @@ export type IncomingPhoneNumberAssignedAddOnExtension = {
   uri?: string | null;
   /** Whether the Extension will be invoked. */
   enabled?: boolean | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const incomingPhoneNumberAssignedAddOnExtensionSchema: Schema<IncomingPhoneNumberAssignedAddOnExtension> =
-  s.object<IncomingPhoneNumberAssignedAddOnExtension>({
+const incomingPhoneNumberAssignedAddOnExtensionProperties: s.Shape<IncomingPhoneNumberAssignedAddOnExtension> =
+  {
     sid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
     resourceSid: s.optionalNullable(s.string()),
@@ -47,4 +49,31 @@ export const incomingPhoneNumberAssignedAddOnExtensionSchema: Schema<IncomingPho
       productName: "product_name",
       uniqueName: "unique_name",
     },
+  };
+
+export const incomingPhoneNumberAssignedAddOnExtensionInternalSchema: Schema<IncomingPhoneNumberAssignedAddOnExtension> =
+  s.object<IncomingPhoneNumberAssignedAddOnExtension>(incomingPhoneNumberAssignedAddOnExtensionProperties, {
+    additionalProperties: s.json(),
   });
+
+export const incomingPhoneNumberAssignedAddOnExtensionSchema: Schema<IncomingPhoneNumberAssignedAddOnExtension> =
+  s.lazySchema(() =>
+    s.object<IncomingPhoneNumberAssignedAddOnExtension>(
+      {
+        ...incomingPhoneNumberAssignedAddOnExtensionProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XF[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        resourceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        ),
+        assignedAddOnSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

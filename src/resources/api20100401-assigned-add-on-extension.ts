@@ -4,12 +4,13 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  incomingPhoneNumberAssignedAddOnExtensionSchema,
+  incomingPhoneNumberAssignedAddOnExtensionInternalSchema,
   type IncomingPhoneNumberAssignedAddOnExtension,
 } from "../models/incoming-phone-number-assigned-add-on-extension.js";
 import {
-  listIncomingPhoneNumberAssignedAddOnExtensionResponseSchema,
+  listIncomingPhoneNumberAssignedAddOnExtensionResponseInternalSchema,
   type ListIncomingPhoneNumberAssignedAddOnExtensionResponse,
 } from "../models/list-incoming-phone-number-assigned-add-on-extension-response.js";
 import type { Servers } from "../servers.js";
@@ -61,7 +62,7 @@ export class Api20100401AssignedAddOnExtension {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: incomingPhoneNumberAssignedAddOnExtensionSchema },
+        success: { kind: "json", schema: incomingPhoneNumberAssignedAddOnExtensionInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -107,7 +108,10 @@ export class Api20100401AssignedAddOnExtension {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listIncomingPhoneNumberAssignedAddOnExtensionResponseSchema },
+        success: {
+          kind: "json",
+          schema: listIncomingPhoneNumberAssignedAddOnExtensionResponseInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -130,6 +134,18 @@ export namespace Api20100401AssignedAddOnExtension {
     sid: string;
   };
 
+  export const fetchIncomingPhoneNumberAssignedAddOnExtensionRequestSchema: Schema<FetchIncomingPhoneNumberAssignedAddOnExtensionRequest> =
+    s.lazySchema(() =>
+      s.object<FetchIncomingPhoneNumberAssignedAddOnExtensionRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        resourceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        assignedAddOnSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^XF[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type ListIncomingPhoneNumberAssignedAddOnExtensionRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -149,4 +165,18 @@ export namespace Api20100401AssignedAddOnExtension {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listIncomingPhoneNumberAssignedAddOnExtensionRequestSchema: Schema<ListIncomingPhoneNumberAssignedAddOnExtensionRequest> =
+    s.lazySchema(() =>
+      s.object<ListIncomingPhoneNumberAssignedAddOnExtensionRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        resourceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        assignedAddOnSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^XE[0-9a-fA-F]{32}$")),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

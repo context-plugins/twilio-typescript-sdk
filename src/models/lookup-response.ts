@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { callForwardingInfoSchema, type CallForwardingInfo } from "./call-forwarding-info.js";
 import { callerNameInfoSchema, type CallerNameInfo } from "./caller-name-info.js";
 import { identityMatchInfoSchema, type IdentityMatchInfo } from "./identity-match-info.js";
@@ -50,18 +50,20 @@ export type LookupResponse = {
    * An object that contains information of a mobile phone number quality score. Quality score will
    * return a risk score about the phone number.
    */
-  phoneNumberQualityScore?: Record<string, unknown>;
+  phoneNumberQualityScore?: unknown;
   /**
    * An object that contains pre fill information. pre_fill will return PII information associated
    * with the phone number like first name, last name, address line, country code, state and postal
    * code.
    */
-  preFill?: Record<string, unknown>;
+  preFill?: unknown;
   /** The absolute URL of the resource. */
   url?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const lookupResponseSchema: Schema<LookupResponse> = s.object<LookupResponse>({
+const lookupResponseProperties: s.Shape<LookupResponse> = {
   callingCountryCode: s.optionalNullable(s.string()),
   countryCode: s.optionalNullable(s.string()),
   phoneNumber: s.optionalNullable(s.string()),
@@ -76,8 +78,8 @@ export const lookupResponseSchema: Schema<LookupResponse> = s.object<LookupRespo
   identityMatch: s.optional(s.lazy(() => identityMatchInfoSchema)),
   reassignedNumber: s.optional(s.lazy(() => reassignedNumberInfoSchema)),
   smsPumpingRisk: s.optional(s.lazy(() => smsPumpingRiskInfoSchema)),
-  phoneNumberQualityScore: s.optional(s.record(s.string(), s.unknown())),
-  preFill: s.optional(s.record(s.string(), s.unknown())),
+  phoneNumberQualityScore: s.optional(s.unknown()),
+  preFill: s.optional(s.unknown()),
   url: s.optional(s.string()),
   _keysMap: {
     callingCountryCode: "calling_country_code",
@@ -96,4 +98,19 @@ export const lookupResponseSchema: Schema<LookupResponse> = s.object<LookupRespo
     phoneNumberQualityScore: "phone_number_quality_score",
     preFill: "pre_fill",
   },
-});
+};
+
+export const lookupResponseInternalSchema: Schema<LookupResponse> = s.object<LookupResponse>(
+  lookupResponseProperties,
+  { additionalProperties: s.json() },
+);
+
+export const lookupResponseSchema: Schema<LookupResponse> = s.lazySchema(() =>
+  s.object<LookupResponse>(
+    {
+      ...lookupResponseProperties,
+      url: s.optional(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

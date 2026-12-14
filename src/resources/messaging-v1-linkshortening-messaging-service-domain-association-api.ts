@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  messagingV1LinkshorteningMessagingServiceDomainAssociationSchema,
+  messagingV1LinkshorteningMessagingServiceDomainAssociationInternalSchema,
   type MessagingV1LinkshorteningMessagingServiceDomainAssociation,
 } from "../models/messaging-v1-linkshortening-messaging-service-domain-association.js";
 import type { Servers } from "../servers.js";
@@ -28,7 +29,7 @@ export class MessagingV1LinkshorteningMessagingServiceDomainAssociationApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1(
+        urlTemplate: this.#servers.defaultTwilioMessaging(
           "/v1/LinkShortening/MessagingServices/{MessagingServiceSid}/Domain",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -38,7 +39,10 @@ export class MessagingV1LinkshorteningMessagingServiceDomainAssociationApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1LinkshorteningMessagingServiceDomainAssociationSchema },
+        success: {
+          kind: "json",
+          schema: messagingV1LinkshorteningMessagingServiceDomainAssociationInternalSchema,
+        },
         errorFactory: ApiError,
       },
       options,
@@ -54,4 +58,13 @@ export namespace MessagingV1LinkshorteningMessagingServiceDomainAssociationApi {
      */
     messagingServiceSid: string;
   };
+
+  export const fetchLinkshorteningMessagingServiceDomainAssociationRequestSchema: Schema<FetchLinkshorteningMessagingServiceDomainAssociationRequest> =
+    s.lazySchema(() =>
+      s.object<FetchLinkshorteningMessagingServiceDomainAssociationRequest>({
+        messagingServiceSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      }),
+    );
 }

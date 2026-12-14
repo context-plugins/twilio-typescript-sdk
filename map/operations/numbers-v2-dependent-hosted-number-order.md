@@ -8,7 +8,7 @@ Accessor: `client.numbersV2DependentHostedNumberOrder` · Source: `src/resources
 
 ### listDependentHostedNumberOrder
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listDependentHostedNumberOrder(request: NumbersV2DependentHostedNumberOrder.ListDependentHostedNumberOrderRequest, options?: RequestOptions): ApiPromise<ListDependentHostedNumberOrderResponse, ApiError>`
 - **Wire**: `GET /v2/HostedNumber/AuthorizationDocuments/{SigningDocumentSid}/DependentHostedNumberOrders`
 - **Auth**: `accountSidAuthToken`

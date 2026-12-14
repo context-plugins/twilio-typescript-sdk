@@ -8,8 +8,8 @@ Accessor: `client.flexV1InsightsConversationsApi` · Source: `src/resources/flex
 
 ### listInsightsConversations
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listInsightsConversations(request: FlexV1InsightsConversationsApi.ListInsightsConversationsRequest, options?: RequestOptions): ApiPromise<ListInsightsConversationsResponse, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listInsightsConversations(request?: FlexV1InsightsConversationsApi.ListInsightsConversationsRequest, options?: RequestOptions): ApiPromise<ListInsightsConversationsResponse, ApiError>`
 - **Wire**: `GET /v1/Insights/Conversations`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

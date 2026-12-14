@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   apiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostSchema,
   type ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost,
@@ -15,10 +15,12 @@ export type ListAvailablePhoneNumberSharedCostResponse = {
   start?: number;
   uri?: string;
   availablePhoneNumbers?: ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const listAvailablePhoneNumberSharedCostResponseSchema: Schema<ListAvailablePhoneNumberSharedCostResponse> =
-  s.object<ListAvailablePhoneNumberSharedCostResponse>({
+const listAvailablePhoneNumberSharedCostResponseProperties: s.Shape<ListAvailablePhoneNumberSharedCostResponse> =
+  {
     end: s.optional(s.int()),
     firstPageUri: s.optional(s.string()),
     nextPageUri: s.optionalNullable(s.string()),
@@ -37,4 +39,23 @@ export const listAvailablePhoneNumberSharedCostResponseSchema: Schema<ListAvaila
       previousPageUri: "previous_page_uri",
       availablePhoneNumbers: "available_phone_numbers",
     },
+  };
+
+export const listAvailablePhoneNumberSharedCostResponseInternalSchema: Schema<ListAvailablePhoneNumberSharedCostResponse> =
+  s.object<ListAvailablePhoneNumberSharedCostResponse>(listAvailablePhoneNumberSharedCostResponseProperties, {
+    additionalProperties: s.json(),
   });
+
+export const listAvailablePhoneNumberSharedCostResponseSchema: Schema<ListAvailablePhoneNumberSharedCostResponse> =
+  s.lazySchema(() =>
+    s.object<ListAvailablePhoneNumberSharedCostResponse>(
+      {
+        ...listAvailablePhoneNumberSharedCostResponseProperties,
+        firstPageUri: s.optional(s.string().check(s.url())),
+        nextPageUri: s.optionalNullable(s.string().check(s.url())),
+        previousPageUri: s.optionalNullable(s.string().check(s.url())),
+        uri: s.optional(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

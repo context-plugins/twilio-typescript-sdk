@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listSigningRequestConfigurationResponseSchema,
+  listSigningRequestConfigurationResponseInternalSchema,
   type ListSigningRequestConfigurationResponse,
 } from "../models/list-signing-request-configuration-response.js";
 import {
-  numbersV1SigningRequestConfigurationSchema,
+  numbersV1SigningRequestConfigurationInternalSchema,
   type NumbersV1SigningRequestConfiguration,
 } from "../models/numbers-v1-signing-request-configuration.js";
 import type { Servers } from "../servers.js";
@@ -41,13 +42,13 @@ export class NumbersV1SigningRequestConfigurationApi {
    * could not be obtained
    */
   createSigningRequestConfiguration(
-    request: NumbersV1SigningRequestConfigurationApi.CreateSigningRequestConfigurationRequest,
+    request: NumbersV1SigningRequestConfigurationApi.CreateSigningRequestConfigurationRequest = {},
     options?: RequestOptions,
   ): ApiPromise<NumbersV1SigningRequestConfiguration, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v1/SigningRequest/Configuration"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v1/SigningRequest/Configuration"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -55,7 +56,7 @@ export class NumbersV1SigningRequestConfigurationApi {
         body: { kind: "json", value: request.body, schema: s.optional(s.record(s.string(), s.unknown())) },
       },
       {
-        success: { kind: "json", schema: numbersV1SigningRequestConfigurationSchema },
+        success: { kind: "json", schema: numbersV1SigningRequestConfigurationInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -77,13 +78,13 @@ export class NumbersV1SigningRequestConfigurationApi {
    * could not be obtained
    */
   listSigningRequestConfiguration(
-    request: NumbersV1SigningRequestConfigurationApi.ListSigningRequestConfigurationRequest,
+    request: NumbersV1SigningRequestConfigurationApi.ListSigningRequestConfigurationRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListSigningRequestConfigurationResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v1/SigningRequest/Configuration"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v1/SigningRequest/Configuration"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -97,7 +98,7 @@ export class NumbersV1SigningRequestConfigurationApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSigningRequestConfigurationResponseSchema },
+        success: { kind: "json", schema: listSigningRequestConfigurationResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -129,4 +130,15 @@ export namespace NumbersV1SigningRequestConfigurationApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listSigningRequestConfigurationRequestSchema: Schema<ListSigningRequestConfigurationRequest> =
+    s.lazySchema(() =>
+      s.object<ListSigningRequestConfigurationRequest>({
+        country: s.optional(s.string()),
+        product: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

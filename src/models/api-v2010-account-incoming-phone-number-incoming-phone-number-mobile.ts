@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { capabilities7Schema, type Capabilities7 } from "./capabilities7.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  capabilitiesVariantPbfouhSchema,
+  type CapabilitiesVariantPbfouh,
+} from "./capabilities-variant-pbfouh.js";
 import {
   incomingPhoneNumberMobileEnumAddressRequirementSchema,
   type IncomingPhoneNumberMobileEnumAddressRequirement,
@@ -45,7 +48,7 @@ export type ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile = {
    * messages. Capabilities are `Voice`, `SMS`, and `MMS` and each capability can be: `true` or
    * `false`.
    */
-  capabilities?: Capabilities7 | null;
+  capabilities?: CapabilitiesVariantPbfouh | null;
   /**
    * The date and time in GMT that the resource was created specified in [RFC
    * 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
@@ -153,16 +156,18 @@ export type ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile = {
    */
   bundleSid?: string | null;
   status?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobileSchema: Schema<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile> =
-  s.object<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>({
+const apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobileProperties: s.Shape<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile> =
+  {
     accountSid: s.optionalNullable(s.string()),
     addressSid: s.optionalNullable(s.string()),
     addressRequirements: s.optional(s.lazy(() => incomingPhoneNumberMobileEnumAddressRequirementSchema)),
     apiVersion: s.optionalNullable(s.string()),
     beta: s.optionalNullable(s.boolean()),
-    capabilities: s.optionalNullable(s.lazy(() => capabilities7Schema)),
+    capabilities: s.optionalNullable(s.lazy(() => capabilitiesVariantPbfouhSchema)),
     dateCreated: s.optionalNullable(s.string()),
     dateUpdated: s.optionalNullable(s.string()),
     friendlyName: s.optionalNullable(s.string()),
@@ -223,4 +228,52 @@ export const apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobileSchema: 
       emergencyAddressStatus: "emergency_address_status",
       bundleSid: "bundle_sid",
     },
-  });
+  };
+
+export const apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobileInternalSchema: Schema<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile> =
+  s.object<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>(
+    apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobileProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobileSchema: Schema<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>(
+      {
+        ...apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobileProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        addressSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+        ),
+        identitySid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RI[0-9a-fA-F]{32}$")),
+        ),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        ),
+        smsApplicationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+        ),
+        smsFallbackUrl: s.optionalNullable(s.string().check(s.url())),
+        smsUrl: s.optionalNullable(s.string().check(s.url())),
+        statusCallback: s.optionalNullable(s.string().check(s.url())),
+        trunkSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^TK[0-9a-fA-F]{32}$")),
+        ),
+        voiceApplicationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+        ),
+        voiceFallbackUrl: s.optionalNullable(s.string().check(s.url())),
+        voiceUrl: s.optionalNullable(s.string().check(s.url())),
+        emergencyAddressSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+        ),
+        bundleSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

@@ -26,7 +26,7 @@ Accessor: `client.api20100401Stream` · Source: `src/resources/api20100401-strea
 | `name` | `form` | `Name` | `string` | no |
 | `track` | `form` | `Track` | `StreamEnumTrack` | no |
 | `statusCallback` | `form` | `StatusCallback` | `string` | no |
-| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethod19` | no |
+| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethodCreateStream` | no |
 | `parameter1Name` | `form` | `Parameter1.Name` | `string` | no |
 | `parameter1Value` | `form` | `Parameter1.Value` | `string` | no |
 | `parameter2Name` | `form` | `Parameter2.Name` | `string` | no |
@@ -229,7 +229,7 @@ Accessor: `client.api20100401Stream` · Source: `src/resources/api20100401-strea
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `StreamEnumTrack` | `streamEnumTrackSchema` | `src/models/stream-enum-track.ts` |
-| `StatusCallbackMethod19` | `statusCallbackMethod19Schema` | `src/models/status-callback-method19.ts` |
+| `StatusCallbackMethodCreateStream` | `statusCallbackMethodCreateStreamSchema` | `src/models/status-callback-method-create-stream.ts` |
 | `ApiV2010AccountCallStream` | `apiV2010AccountCallStreamSchema` | `src/models/api-v2010-account-call-stream.ts` |
 
 ### updateStream

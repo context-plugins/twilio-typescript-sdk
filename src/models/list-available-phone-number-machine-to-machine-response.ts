@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   apiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMachineToMachineSchema,
   type ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMachineToMachine,
@@ -15,10 +15,12 @@ export type ListAvailablePhoneNumberMachineToMachineResponse = {
   start?: number;
   uri?: string;
   availablePhoneNumbers?: ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMachineToMachine[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const listAvailablePhoneNumberMachineToMachineResponseSchema: Schema<ListAvailablePhoneNumberMachineToMachineResponse> =
-  s.object<ListAvailablePhoneNumberMachineToMachineResponse>({
+const listAvailablePhoneNumberMachineToMachineResponseProperties: s.Shape<ListAvailablePhoneNumberMachineToMachineResponse> =
+  {
     end: s.optional(s.int()),
     firstPageUri: s.optional(s.string()),
     nextPageUri: s.optionalNullable(s.string()),
@@ -39,4 +41,24 @@ export const listAvailablePhoneNumberMachineToMachineResponseSchema: Schema<List
       previousPageUri: "previous_page_uri",
       availablePhoneNumbers: "available_phone_numbers",
     },
-  });
+  };
+
+export const listAvailablePhoneNumberMachineToMachineResponseInternalSchema: Schema<ListAvailablePhoneNumberMachineToMachineResponse> =
+  s.object<ListAvailablePhoneNumberMachineToMachineResponse>(
+    listAvailablePhoneNumberMachineToMachineResponseProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const listAvailablePhoneNumberMachineToMachineResponseSchema: Schema<ListAvailablePhoneNumberMachineToMachineResponse> =
+  s.lazySchema(() =>
+    s.object<ListAvailablePhoneNumberMachineToMachineResponse>(
+      {
+        ...listAvailablePhoneNumberMachineToMachineResponseProperties,
+        firstPageUri: s.optional(s.string().check(s.url())),
+        nextPageUri: s.optionalNullable(s.string().check(s.url())),
+        previousPageUri: s.optionalNullable(s.string().check(s.url())),
+        uri: s.optional(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

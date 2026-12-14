@@ -5,9 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { listWorkflowResponseSchema, type ListWorkflowResponse } from "../models/list-workflow-response.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  taskrouterV1WorkspaceWorkflowSchema,
+  listWorkflowResponseInternalSchema,
+  type ListWorkflowResponse,
+} from "../models/list-workflow-response.js";
+import {
+  taskrouterV1WorkspaceWorkflowInternalSchema,
   type TaskrouterV1WorkspaceWorkflow,
 } from "../models/taskrouter-v1-workspace-workflow.js";
 import type { Servers } from "../servers.js";
@@ -30,7 +34,7 @@ export class TaskrouterV1Workflow {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Workflows"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [],
@@ -59,7 +63,7 @@ export class TaskrouterV1Workflow {
         },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceWorkflowSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceWorkflowInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -73,7 +77,7 @@ export class TaskrouterV1Workflow {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -98,7 +102,7 @@ export class TaskrouterV1Workflow {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -109,7 +113,7 @@ export class TaskrouterV1Workflow {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceWorkflowSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceWorkflowInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -123,7 +127,7 @@ export class TaskrouterV1Workflow {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Workflows"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [
@@ -136,7 +140,7 @@ export class TaskrouterV1Workflow {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listWorkflowResponseSchema },
+        success: { kind: "json", schema: listWorkflowResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -150,7 +154,7 @@ export class TaskrouterV1Workflow {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -183,7 +187,7 @@ export class TaskrouterV1Workflow {
         },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceWorkflowSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceWorkflowInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -221,6 +225,17 @@ export namespace TaskrouterV1Workflow {
     taskReservationTimeout?: number;
   };
 
+  export const createWorkflowRequestSchema: Schema<CreateWorkflowRequest> = s.lazySchema(() =>
+    s.object<CreateWorkflowRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      friendlyName: s.string(),
+      configuration: s.string(),
+      assignmentCallbackUrl: s.optional(s.string().check(s.url())),
+      fallbackAssignmentCallbackUrl: s.optional(s.string().check(s.url())),
+      taskReservationTimeout: s.optional(s.int()),
+    }),
+  );
+
   export type DeleteWorkflowRequest = {
     /** The SID of the Workspace with the Workflow to delete. */
     workspaceSid: string;
@@ -228,12 +243,26 @@ export namespace TaskrouterV1Workflow {
     sid: string;
   };
 
+  export const deleteWorkflowRequestSchema: Schema<DeleteWorkflowRequest> = s.lazySchema(() =>
+    s.object<DeleteWorkflowRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WW[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchWorkflowRequest = {
     /** The SID of the Workspace with the Workflow to fetch. */
     workspaceSid: string;
     /** The SID of the Workflow resource to fetch. */
     sid: string;
   };
+
+  export const fetchWorkflowRequestSchema: Schema<FetchWorkflowRequest> = s.lazySchema(() =>
+    s.object<FetchWorkflowRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WW[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListWorkflowRequest = {
     /** The SID of the Workspace with the Workflow to read. */
@@ -249,6 +278,16 @@ export namespace TaskrouterV1Workflow {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listWorkflowRequestSchema: Schema<ListWorkflowRequest> = s.lazySchema(() =>
+    s.object<ListWorkflowRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateWorkflowRequest = {
     /** The SID of the Workspace with the Workflow to update. */
@@ -285,4 +324,17 @@ export namespace TaskrouterV1Workflow {
      */
     reEvaluateTasks?: string;
   };
+
+  export const updateWorkflowRequestSchema: Schema<UpdateWorkflowRequest> = s.lazySchema(() =>
+    s.object<UpdateWorkflowRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WW[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      assignmentCallbackUrl: s.optional(s.string().check(s.url())),
+      fallbackAssignmentCallbackUrl: s.optional(s.string().check(s.url())),
+      configuration: s.optional(s.string()),
+      taskReservationTimeout: s.optional(s.int()),
+      reEvaluateTasks: s.optional(s.string()),
+    }),
+  );
 }

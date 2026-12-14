@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listSupportingDocumentResponseSchema,
+  listSupportingDocumentResponseInternalSchema,
   type ListSupportingDocumentResponse,
 } from "../models/list-supporting-document-response.js";
 import {
-  numbersV2RegulatoryComplianceSupportingDocumentSchema,
+  numbersV2RegulatoryComplianceSupportingDocumentInternalSchema,
   type NumbersV2RegulatoryComplianceSupportingDocument,
 } from "../models/numbers-v2-regulatory-compliance-supporting-document.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class NumbersV2SupportingDocument {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/SupportingDocuments"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/SupportingDocuments"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -57,16 +58,12 @@ export class NumbersV2SupportingDocument {
           value: [
             { name: "FriendlyName", value: request.friendlyName, schema: s.string() },
             { name: "Type", value: request.type, schema: s.string() },
-            {
-              name: "Attributes",
-              value: request.attributes,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Attributes", value: request.attributes, schema: s.optional(s.unknown()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceSupportingDocumentSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceSupportingDocumentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -94,7 +91,7 @@ export class NumbersV2SupportingDocument {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -130,7 +127,7 @@ export class NumbersV2SupportingDocument {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -138,7 +135,7 @@ export class NumbersV2SupportingDocument {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceSupportingDocumentSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceSupportingDocumentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -160,13 +157,13 @@ export class NumbersV2SupportingDocument {
    * could not be obtained
    */
   listSupportingDocument(
-    request: NumbersV2SupportingDocument.ListSupportingDocumentRequest,
+    request: NumbersV2SupportingDocument.ListSupportingDocumentRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListSupportingDocumentResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/SupportingDocuments"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/SupportingDocuments"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -178,7 +175,7 @@ export class NumbersV2SupportingDocument {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listSupportingDocumentResponseSchema },
+        success: { kind: "json", schema: listSupportingDocumentResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -206,7 +203,7 @@ export class NumbersV2SupportingDocument {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -215,16 +212,12 @@ export class NumbersV2SupportingDocument {
           kind: "formUrlEncoded",
           value: [
             { name: "FriendlyName", value: request.friendlyName, schema: s.optional(s.string()) },
-            {
-              name: "Attributes",
-              value: request.attributes,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Attributes", value: request.attributes, schema: s.optional(s.unknown()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: numbersV2RegulatoryComplianceSupportingDocumentSchema },
+        success: { kind: "json", schema: numbersV2RegulatoryComplianceSupportingDocumentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -242,7 +235,7 @@ export namespace NumbersV2SupportingDocument {
      * The set of parameters that are the attributes of the Supporting Documents resource which are
      * derived Supporting Document Types.
      */
-    attributes?: Record<string, unknown>;
+    attributes?: unknown;
   };
 
   export type DeleteSupportingDocumentRequest = {
@@ -250,10 +243,24 @@ export namespace NumbersV2SupportingDocument {
     sid: string;
   };
 
+  export const deleteSupportingDocumentRequestSchema: Schema<DeleteSupportingDocumentRequest> = s.lazySchema(
+    () =>
+      s.object<DeleteSupportingDocumentRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RD[0-9a-fA-F]{32}$")),
+      }),
+  );
+
   export type FetchSupportingDocumentRequest = {
     /** The unique string created by Twilio to identify the Supporting Document resource. */
     sid: string;
   };
+
+  export const fetchSupportingDocumentRequestSchema: Schema<FetchSupportingDocumentRequest> = s.lazySchema(
+    () =>
+      s.object<FetchSupportingDocumentRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RD[0-9a-fA-F]{32}$")),
+      }),
+  );
 
   export type ListSupportingDocumentRequest = {
     /**
@@ -266,6 +273,14 @@ export namespace NumbersV2SupportingDocument {
     pageToken?: string;
   };
 
+  export const listSupportingDocumentRequestSchema: Schema<ListSupportingDocumentRequest> = s.lazySchema(() =>
+    s.object<ListSupportingDocumentRequest>({
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateSupportingDocumentRequest = {
     /** The unique string created by Twilio to identify the Supporting Document resource. */
     sid: string;
@@ -275,6 +290,15 @@ export namespace NumbersV2SupportingDocument {
      * The set of parameters that are the attributes of the Supporting Document resource which are
      * derived Supporting Document Types.
      */
-    attributes?: Record<string, unknown>;
+    attributes?: unknown;
   };
+
+  export const updateSupportingDocumentRequestSchema: Schema<UpdateSupportingDocumentRequest> = s.lazySchema(
+    () =>
+      s.object<UpdateSupportingDocumentRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RD[0-9a-fA-F]{32}$")),
+        friendlyName: s.optional(s.string()),
+        attributes: s.optional(s.unknown()),
+      }),
+  );
 }

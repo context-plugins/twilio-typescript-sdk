@@ -8,7 +8,7 @@ Accessor: `client.proxyV1Participant` · Source: `src/resources/proxy-v1-partici
 
 ### createParticipant2
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createParticipant2(request: ProxyV1Participant.CreateParticipant2Request, options?: RequestOptions): ApiPromise<ProxyV1ServiceSessionParticipant, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants`
 - **Auth**: `accountSidAuthToken`
@@ -34,7 +34,7 @@ Accessor: `client.proxyV1Participant` · Source: `src/resources/proxy-v1-partici
 
 ### deleteParticipant2
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteParticipant2(request: ProxyV1Participant.DeleteParticipant2Request, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -53,7 +53,7 @@ Accessor: `client.proxyV1Participant` · Source: `src/resources/proxy-v1-partici
 
 ### fetchParticipant3
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchParticipant3(request: ProxyV1Participant.FetchParticipant3Request, options?: RequestOptions): ApiPromise<ProxyV1ServiceSessionParticipant, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -75,12 +75,12 @@ Accessor: `client.proxyV1Participant` · Source: `src/resources/proxy-v1-partici
 
 ### listParticipant2
 
-- **Server**: `default10` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listParticipant2(request: ProxyV1Participant.ListParticipant2Request, options?: RequestOptions): ApiPromise<ListParticipantResponse1, ApiError>`
+- **Server**: `defaultTwilioProxy` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listParticipant2(request: ProxyV1Participant.ListParticipant2Request, options?: RequestOptions): ApiPromise<ListParticipantResponseTwilioProxy, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListParticipantResponse1`
+- **Returns**: `ListParticipantResponseTwilioProxy`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `ProxyV1Participant.ListParticipant2Request` (5):
@@ -95,5 +95,5 @@ Accessor: `client.proxyV1Participant` · Source: `src/resources/proxy-v1-partici
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ListParticipantResponse1` | `listParticipantResponse1Schema` | `src/models/list-participant-response1.ts` |
+| `ListParticipantResponseTwilioProxy` | `listParticipantResponseTwilioProxySchema` | `src/models/list-participant-response-twilio-proxy.ts` |
 

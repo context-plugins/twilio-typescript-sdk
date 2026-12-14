@@ -5,16 +5,17 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   brandVettingEnumVettingProviderSchema,
   type BrandVettingEnumVettingProvider,
 } from "../models/brand-vetting-enum-vetting-provider.js";
 import {
-  listBrandVettingResponseSchema,
+  listBrandVettingResponseInternalSchema,
   type ListBrandVettingResponse,
 } from "../models/list-brand-vetting-response.js";
 import {
-  messagingV1BrandRegistrationsBrandVettingSchema,
+  messagingV1BrandRegistrationsBrandVettingInternalSchema,
   type MessagingV1BrandRegistrationsBrandVetting,
 } from "../models/messaging-v1-brand-registrations-brand-vetting.js";
 import type { Servers } from "../servers.js";
@@ -48,7 +49,7 @@ export class MessagingV1BrandVetting {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "BrandSid", value: request.brandSid, schema: s.string() }],
         query: [],
@@ -66,7 +67,7 @@ export class MessagingV1BrandVetting {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1BrandRegistrationsBrandVettingSchema },
+        success: { kind: "json", schema: messagingV1BrandRegistrationsBrandVettingInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -91,7 +92,7 @@ export class MessagingV1BrandVetting {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1(
+        urlTemplate: this.#servers.defaultTwilioMessaging(
           "/v1/a2p/BrandRegistrations/{BrandSid}/Vettings/{BrandVettingSid}",
         ),
         auth: this.#auth.accountSidAuthToken,
@@ -104,7 +105,7 @@ export class MessagingV1BrandVetting {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1BrandRegistrationsBrandVettingSchema },
+        success: { kind: "json", schema: messagingV1BrandRegistrationsBrandVettingInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -129,7 +130,7 @@ export class MessagingV1BrandVetting {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "BrandSid", value: request.brandSid, schema: s.string() }],
         query: [
@@ -143,7 +144,7 @@ export class MessagingV1BrandVetting {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listBrandVettingResponseSchema },
+        success: { kind: "json", schema: listBrandVettingResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -164,6 +165,14 @@ export namespace MessagingV1BrandVetting {
     vettingId?: string;
   };
 
+  export const createBrandVettingRequestSchema: Schema<CreateBrandVettingRequest> = s.lazySchema(() =>
+    s.object<CreateBrandVettingRequest>({
+      brandSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BN[0-9a-fA-F]{32}$")),
+      vettingProvider: brandVettingEnumVettingProviderSchema,
+      vettingId: s.optional(s.string()),
+    }),
+  );
+
   export type FetchBrandVettingRequest = {
     /** The SID of the Brand Registration resource of the vettings to read . */
     brandSid: string;
@@ -171,10 +180,24 @@ export namespace MessagingV1BrandVetting {
     brandVettingSid: string;
   };
 
+  export const fetchBrandVettingRequestSchema: Schema<FetchBrandVettingRequest> = s.lazySchema(() =>
+    s.object<FetchBrandVettingRequest>({
+      brandSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BN[0-9a-fA-F]{32}$")),
+      brandVettingSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VT[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type ListBrandVettingRequest = {
     /** The SID of the Brand Registration resource of the vettings to read . */
     brandSid: string;
     /** The third-party provider of the vettings to read */
     vettingProvider?: BrandVettingEnumVettingProvider;
   };
+
+  export const listBrandVettingRequestSchema: Schema<ListBrandVettingRequest> = s.lazySchema(() =>
+    s.object<ListBrandVettingRequest>({
+      brandSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BN[0-9a-fA-F]{32}$")),
+      vettingProvider: s.optional(s.lazy(() => brandVettingEnumVettingProviderSchema)),
+    }),
+  );
 }

@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   participantConversationEnumStateSchema,
   type ParticipantConversationEnumState,
@@ -38,7 +38,7 @@ export type ConversationsV1ParticipantConversation = {
    * Information about how this participant exchanges messages with the conversation. A JSON
    * parameter consisting of type and address fields of the participant.
    */
-  participantMessagingBinding?: Record<string, unknown> | null;
+  participantMessagingBinding?: unknown;
   /**
    * The unique ID of the
    * [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) this
@@ -64,7 +64,7 @@ export type ConversationsV1ParticipantConversation = {
   /** The current state of this User Conversation. One of `inactive`, `active` or `closed`. */
   conversationState?: ParticipantConversationEnumState;
   /** Timer date values representing state update for this conversation. */
-  conversationTimers?: Record<string, unknown> | null;
+  conversationTimers?: unknown;
   /**
    * Contains absolute URLs to access the
    * [participant](https://www.twilio.com/docs/conversations/api/conversation-participant-resource)
@@ -72,41 +72,72 @@ export type ConversationsV1ParticipantConversation = {
    * conversation.
    */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const conversationsV1ParticipantConversationSchema: Schema<ConversationsV1ParticipantConversation> =
-  s.object<ConversationsV1ParticipantConversation>({
-    accountSid: s.optionalNullable(s.string()),
-    chatServiceSid: s.optionalNullable(s.string()),
-    participantSid: s.optionalNullable(s.string()),
-    participantUserSid: s.optionalNullable(s.string()),
-    participantIdentity: s.optionalNullable(s.string()),
-    participantMessagingBinding: s.optionalNullable(s.record(s.string(), s.unknown())),
-    conversationSid: s.optionalNullable(s.string()),
-    conversationUniqueName: s.optionalNullable(s.string()),
-    conversationFriendlyName: s.optionalNullable(s.string()),
-    conversationAttributes: s.optionalNullable(s.string()),
-    conversationDateCreated: s.optionalNullable(s.dateTime()),
-    conversationDateUpdated: s.optionalNullable(s.dateTime()),
-    conversationCreatedBy: s.optionalNullable(s.string()),
-    conversationState: s.optional(s.lazy(() => participantConversationEnumStateSchema)),
-    conversationTimers: s.optionalNullable(s.record(s.string(), s.unknown())),
-    links: s.optionalNullable(s.record(s.string(), s.unknown())),
-    _keysMap: {
-      accountSid: "account_sid",
-      chatServiceSid: "chat_service_sid",
-      participantSid: "participant_sid",
-      participantUserSid: "participant_user_sid",
-      participantIdentity: "participant_identity",
-      participantMessagingBinding: "participant_messaging_binding",
-      conversationSid: "conversation_sid",
-      conversationUniqueName: "conversation_unique_name",
-      conversationFriendlyName: "conversation_friendly_name",
-      conversationAttributes: "conversation_attributes",
-      conversationDateCreated: "conversation_date_created",
-      conversationDateUpdated: "conversation_date_updated",
-      conversationCreatedBy: "conversation_created_by",
-      conversationState: "conversation_state",
-      conversationTimers: "conversation_timers",
-    },
+const conversationsV1ParticipantConversationProperties: s.Shape<ConversationsV1ParticipantConversation> = {
+  accountSid: s.optionalNullable(s.string()),
+  chatServiceSid: s.optionalNullable(s.string()),
+  participantSid: s.optionalNullable(s.string()),
+  participantUserSid: s.optionalNullable(s.string()),
+  participantIdentity: s.optionalNullable(s.string()),
+  participantMessagingBinding: s.optional(s.unknown()),
+  conversationSid: s.optionalNullable(s.string()),
+  conversationUniqueName: s.optionalNullable(s.string()),
+  conversationFriendlyName: s.optionalNullable(s.string()),
+  conversationAttributes: s.optionalNullable(s.string()),
+  conversationDateCreated: s.optionalNullable(s.dateTime()),
+  conversationDateUpdated: s.optionalNullable(s.dateTime()),
+  conversationCreatedBy: s.optionalNullable(s.string()),
+  conversationState: s.optional(s.lazy(() => participantConversationEnumStateSchema)),
+  conversationTimers: s.optional(s.unknown()),
+  links: s.optionalNullable(s.record(s.string(), s.unknown())),
+  _keysMap: {
+    accountSid: "account_sid",
+    chatServiceSid: "chat_service_sid",
+    participantSid: "participant_sid",
+    participantUserSid: "participant_user_sid",
+    participantIdentity: "participant_identity",
+    participantMessagingBinding: "participant_messaging_binding",
+    conversationSid: "conversation_sid",
+    conversationUniqueName: "conversation_unique_name",
+    conversationFriendlyName: "conversation_friendly_name",
+    conversationAttributes: "conversation_attributes",
+    conversationDateCreated: "conversation_date_created",
+    conversationDateUpdated: "conversation_date_updated",
+    conversationCreatedBy: "conversation_created_by",
+    conversationState: "conversation_state",
+    conversationTimers: "conversation_timers",
+  },
+};
+
+export const conversationsV1ParticipantConversationInternalSchema: Schema<ConversationsV1ParticipantConversation> =
+  s.object<ConversationsV1ParticipantConversation>(conversationsV1ParticipantConversationProperties, {
+    additionalProperties: s.json(),
   });
+
+export const conversationsV1ParticipantConversationSchema: Schema<ConversationsV1ParticipantConversation> =
+  s.lazySchema(() =>
+    s.object<ConversationsV1ParticipantConversation>(
+      {
+        ...conversationsV1ParticipantConversationProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        chatServiceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        ),
+        participantSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MB[0-9a-fA-F]{32}$")),
+        ),
+        participantUserSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^US[0-9a-fA-F]{32}$")),
+        ),
+        conversationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CH[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

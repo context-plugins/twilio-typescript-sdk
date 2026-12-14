@@ -8,7 +8,7 @@ Accessor: `client.numbersV2SupportingDocumentType` · Source: `src/resources/num
 
 ### fetchSupportingDocumentType
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchSupportingDocumentType(request: NumbersV2SupportingDocumentType.FetchSupportingDocumentTypeRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceSupportingDocumentType, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/SupportingDocumentTypes/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -28,8 +28,8 @@ Accessor: `client.numbersV2SupportingDocumentType` · Source: `src/resources/num
 
 ### listSupportingDocumentType
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listSupportingDocumentType(request: NumbersV2SupportingDocumentType.ListSupportingDocumentTypeRequest, options?: RequestOptions): ApiPromise<ListSupportingDocumentTypeResponse, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listSupportingDocumentType(request?: NumbersV2SupportingDocumentType.ListSupportingDocumentTypeRequest, options?: RequestOptions): ApiPromise<ListSupportingDocumentTypeResponse, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/SupportingDocumentTypes`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

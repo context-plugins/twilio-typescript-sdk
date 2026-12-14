@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { bundleEnumStatusSchema, type BundleEnumStatus } from "./bundle-enum-status.js";
 
 export type NumbersV2RegulatoryComplianceBundle = {
@@ -39,29 +39,56 @@ export type NumbersV2RegulatoryComplianceBundle = {
   url?: string | null;
   /** The URLs of the Assigned Items of the Bundle resource. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV2RegulatoryComplianceBundleSchema: Schema<NumbersV2RegulatoryComplianceBundle> =
-  s.object<NumbersV2RegulatoryComplianceBundle>({
-    sid: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    regulationSid: s.optionalNullable(s.string()),
-    friendlyName: s.optionalNullable(s.string()),
-    status: s.optional(s.lazy(() => bundleEnumStatusSchema)),
-    validUntil: s.optionalNullable(s.dateTime()),
-    email: s.optionalNullable(s.string()),
-    statusCallback: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    url: s.optionalNullable(s.string()),
-    links: s.optionalNullable(s.record(s.string(), s.unknown())),
-    _keysMap: {
-      accountSid: "account_sid",
-      regulationSid: "regulation_sid",
-      friendlyName: "friendly_name",
-      validUntil: "valid_until",
-      statusCallback: "status_callback",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-    },
+const numbersV2RegulatoryComplianceBundleProperties: s.Shape<NumbersV2RegulatoryComplianceBundle> = {
+  sid: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  regulationSid: s.optionalNullable(s.string()),
+  friendlyName: s.optionalNullable(s.string()),
+  status: s.optional(s.lazy(() => bundleEnumStatusSchema)),
+  validUntil: s.optionalNullable(s.dateTime()),
+  email: s.optionalNullable(s.string()),
+  statusCallback: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  url: s.optionalNullable(s.string()),
+  links: s.optionalNullable(s.record(s.string(), s.unknown())),
+  _keysMap: {
+    accountSid: "account_sid",
+    regulationSid: "regulation_sid",
+    friendlyName: "friendly_name",
+    validUntil: "valid_until",
+    statusCallback: "status_callback",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+  },
+};
+
+export const numbersV2RegulatoryComplianceBundleInternalSchema: Schema<NumbersV2RegulatoryComplianceBundle> =
+  s.object<NumbersV2RegulatoryComplianceBundle>(numbersV2RegulatoryComplianceBundleProperties, {
+    additionalProperties: s.json(),
   });
+
+export const numbersV2RegulatoryComplianceBundleSchema: Schema<NumbersV2RegulatoryComplianceBundle> =
+  s.lazySchema(() =>
+    s.object<NumbersV2RegulatoryComplianceBundle>(
+      {
+        ...numbersV2RegulatoryComplianceBundleProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        regulationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RN[0-9a-fA-F]{32}$")),
+        ),
+        statusCallback: s.optionalNullable(s.string().check(s.url())),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

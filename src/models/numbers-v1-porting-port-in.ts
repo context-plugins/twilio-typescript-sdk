@@ -1,10 +1,15 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
+  losingCarrierInformationInternalSchema,
   losingCarrierInformationSchema,
   type LosingCarrierInformation,
 } from "./losing-carrier-information.js";
-import { phoneNumberResultSchema, type PhoneNumberResult } from "./phone-number-result.js";
+import {
+  phoneNumberResultInternalSchema,
+  phoneNumberResultSchema,
+  type PhoneNumberResult,
+} from "./phone-number-result.js";
 
 export type NumbersV1PortingPortIn = {
   /** The SID of the Port In request. This is a unique identifier of the port in request. */
@@ -73,9 +78,11 @@ export type NumbersV1PortingPortIn = {
   /** Unique ID of the request's support ticket */
   supportTicketId?: number;
   signatureRequestUrl?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV1PortingPortInSchema: Schema<NumbersV1PortingPortIn> = s.object<NumbersV1PortingPortIn>({
+const numbersV1PortingPortInProperties: s.Shape<NumbersV1PortingPortIn> = {
   portInRequestSid: s.optionalNullable(s.string()),
   url: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
@@ -85,8 +92,8 @@ export const numbersV1PortingPortInSchema: Schema<NumbersV1PortingPortIn> = s.ob
   targetPortInTimeRangeEnd: s.optionalNullable(s.string()),
   portInRequestStatus: s.optionalNullable(s.string()),
   orderCancellationReason: s.optionalNullable(s.string()),
-  losingCarrierInformation: s.optional(s.lazy(() => losingCarrierInformationSchema)),
-  phoneNumbers: s.optionalNullable(s.array(s.lazy(() => phoneNumberResultSchema))),
+  losingCarrierInformation: s.optional(s.lazy(() => losingCarrierInformationInternalSchema)),
+  phoneNumbers: s.optionalNullable(s.array(s.lazy(() => phoneNumberResultInternalSchema))),
   bundleSid: s.optionalNullable(s.string()),
   portabilityAdvanceCarrier: s.optionalNullable(s.string()),
   autoCancelApprovalNumbers: s.optionalNullable(s.string()),
@@ -112,4 +119,26 @@ export const numbersV1PortingPortInSchema: Schema<NumbersV1PortingPortIn> = s.ob
     supportTicketId: "support_ticket_id",
     signatureRequestUrl: "signature_request_url",
   },
-});
+};
+
+export const numbersV1PortingPortInInternalSchema: Schema<NumbersV1PortingPortIn> =
+  s.object<NumbersV1PortingPortIn>(numbersV1PortingPortInProperties, { additionalProperties: s.json() });
+
+export const numbersV1PortingPortInSchema: Schema<NumbersV1PortingPortIn> = s.lazySchema(() =>
+  s.object<NumbersV1PortingPortIn>(
+    {
+      ...numbersV1PortingPortInProperties,
+      portInRequestSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KW[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      losingCarrierInformation: s.optional(s.lazy(() => losingCarrierInformationSchema)),
+      phoneNumbers: s.optionalNullable(s.array(s.lazy(() => phoneNumberResultSchema))),
+      signatureRequestUrl: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

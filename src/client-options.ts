@@ -10,6 +10,10 @@ type SdkClientOptions = ServerOptions & {
    * key](https://www.twilio.com/docs/iam/api-keys) as the username and the API key secret as the
    * password. You can also use your account SID and auth token, but limit their use to local
    * testing.
+   *
+   * @remarks
+   * Unset, it is read from `TWILIO_SDK_ACCOUNT_SID_AUTH_TOKEN_USERNAME` and
+   * `TWILIO_SDK_ACCOUNT_SID_AUTH_TOKEN_PASSWORD`.
    */
   readonly accountSidAuthToken?: BasicAuthCredentials | undefined;
 };
@@ -19,46 +23,46 @@ type ServerOptions = {
     default?: {
       baseUrl?: string;
     };
-    default1?: {
+    defaultTwilioMessaging?: {
       baseUrl?: string;
     };
-    default2?: {
+    defaultTwilioContent?: {
       baseUrl?: string;
     };
-    default3?: {
+    defaultTwilioVerify?: {
       baseUrl?: string;
     };
-    default4?: {
+    defaultTwilioLookups?: {
       baseUrl?: string;
     };
-    default5?: {
+    defaultTwilioNumbers?: {
       baseUrl?: string;
     };
-    default6?: {
+    defaultTwilioVideo?: {
       baseUrl?: string;
     };
-    default7?: {
+    defaultTwilioConversations?: {
       baseUrl?: string;
     };
-    default8?: {
+    defaultTwilioTaskrouter?: {
       baseUrl?: string;
     };
-    default9?: {
+    defaultTwilioTrusthub?: {
       baseUrl?: string;
     };
-    default10?: {
+    defaultTwilioProxy?: {
       baseUrl?: string;
     };
-    default11?: {
+    defaultTwilioStudio?: {
       baseUrl?: string;
     };
-    default12?: {
+    defaultTwilioSync?: {
       baseUrl?: string;
     };
-    default13?: {
+    defaultTwilioFlex?: {
       baseUrl?: string;
     };
-    default14?: {
+    defaultTwilioInsights?: {
       baseUrl?: string;
     };
   };

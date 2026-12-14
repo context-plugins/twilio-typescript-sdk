@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { queryDefinitionSchema, type QueryDefinition } from "./query-definition.js";
 
 export type InsightsQueryRequest = {
@@ -10,9 +10,14 @@ export type InsightsQueryRequest = {
    * order it
    */
   query: QueryDefinition;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const insightsQueryRequestSchema: Schema<InsightsQueryRequest> = s.object<InsightsQueryRequest>({
-  domain: s.optional(s.string()),
-  query: queryDefinitionSchema,
-});
+export const insightsQueryRequestSchema: Schema<InsightsQueryRequest> = s.object<InsightsQueryRequest>(
+  {
+    domain: s.optional(s.string()),
+    query: queryDefinitionSchema,
+  },
+  { additionalProperties: s.json() },
+);

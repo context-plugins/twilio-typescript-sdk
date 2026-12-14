@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type VerifyV2ServiceEntityChallengeNotification = {
   /** A 34 character string that uniquely identifies this Notification. */
@@ -31,10 +31,12 @@ export type VerifyV2ServiceEntityChallengeNotification = {
    * 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
    */
   dateCreated?: Date | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const verifyV2ServiceEntityChallengeNotificationSchema: Schema<VerifyV2ServiceEntityChallengeNotification> =
-  s.object<VerifyV2ServiceEntityChallengeNotification>({
+const verifyV2ServiceEntityChallengeNotificationProperties: s.Shape<VerifyV2ServiceEntityChallengeNotification> =
+  {
     sid: s.optionalNullable(s.string()),
     accountSid: s.optionalNullable(s.string()),
     serviceSid: s.optionalNullable(s.string()),
@@ -51,4 +53,34 @@ export const verifyV2ServiceEntityChallengeNotificationSchema: Schema<VerifyV2Se
       challengeSid: "challenge_sid",
       dateCreated: "date_created",
     },
+  };
+
+export const verifyV2ServiceEntityChallengeNotificationInternalSchema: Schema<VerifyV2ServiceEntityChallengeNotification> =
+  s.object<VerifyV2ServiceEntityChallengeNotification>(verifyV2ServiceEntityChallengeNotificationProperties, {
+    additionalProperties: s.json(),
   });
+
+export const verifyV2ServiceEntityChallengeNotificationSchema: Schema<VerifyV2ServiceEntityChallengeNotification> =
+  s.lazySchema(() =>
+    s.object<VerifyV2ServiceEntityChallengeNotification>(
+      {
+        ...verifyV2ServiceEntityChallengeNotificationProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^NT[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        serviceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        ),
+        entitySid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YE[0-9a-fA-F]{32}$")),
+        ),
+        challengeSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YC[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

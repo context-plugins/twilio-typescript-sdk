@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics = {
   /**
@@ -15,12 +15,12 @@ export type TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics = {
    * The number of Tasks by priority. For example: `{"0": "10", "99": "5"}` shows 10 Tasks at
    * priority 0 and 5 at priority 99.
    */
-  tasksByPriority?: Record<string, unknown> | null;
+  tasksByPriority?: unknown;
   /**
    * The number of Tasks by their current status. For example: `{"pending": "1", "reserved": "3",
    * "assigned": "2", "completed": "5"}`.
    */
-  tasksByStatus?: Record<string, unknown> | null;
+  tasksByStatus?: unknown;
   /** The total number of Tasks. @default 0 */
   totalTasks?: number;
   /**
@@ -32,15 +32,17 @@ export type TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics = {
   workspaceSid?: string | null;
   /** The absolute URL of the Workflow statistics resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const taskrouterV1WorkspaceWorkflowWorkflowRealTimeStatisticsSchema: Schema<TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics> =
-  s.object<TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics>({
+const taskrouterV1WorkspaceWorkflowWorkflowRealTimeStatisticsProperties: s.Shape<TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics> =
+  {
     accountSid: s.optionalNullable(s.string()),
     longestTaskWaitingAge: s.defaulted(s.int(), 0),
     longestTaskWaitingSid: s.optionalNullable(s.string()),
-    tasksByPriority: s.optionalNullable(s.record(s.string(), s.unknown())),
-    tasksByStatus: s.optionalNullable(s.record(s.string(), s.unknown())),
+    tasksByPriority: s.optional(s.unknown()),
+    tasksByStatus: s.optional(s.unknown()),
     totalTasks: s.defaulted(s.int(), 0),
     workflowSid: s.optionalNullable(s.string()),
     workspaceSid: s.optionalNullable(s.string()),
@@ -55,4 +57,33 @@ export const taskrouterV1WorkspaceWorkflowWorkflowRealTimeStatisticsSchema: Sche
       workflowSid: "workflow_sid",
       workspaceSid: "workspace_sid",
     },
-  });
+  };
+
+export const taskrouterV1WorkspaceWorkflowWorkflowRealTimeStatisticsInternalSchema: Schema<TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics> =
+  s.object<TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics>(
+    taskrouterV1WorkspaceWorkflowWorkflowRealTimeStatisticsProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const taskrouterV1WorkspaceWorkflowWorkflowRealTimeStatisticsSchema: Schema<TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics> =
+  s.lazySchema(() =>
+    s.object<TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics>(
+      {
+        ...taskrouterV1WorkspaceWorkflowWorkflowRealTimeStatisticsProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        longestTaskWaitingSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WT[0-9a-fA-F]{32}$")),
+        ),
+        workflowSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WW[0-9a-fA-F]{32}$")),
+        ),
+        workspaceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

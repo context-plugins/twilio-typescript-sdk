@@ -8,7 +8,7 @@ Accessor: `client.verifyV2ServiceApi` · Source: `src/resources/verify-v2-servic
 
 ### createService2
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createService2(request: VerifyV2ServiceApi.CreateService2Request, options?: RequestOptions): ApiPromise<VerifyV2Service, ApiError>`
 - **Wire**: `POST /v2/Services`
 - **Auth**: `accountSidAuthToken`
@@ -54,7 +54,7 @@ Accessor: `client.verifyV2ServiceApi` · Source: `src/resources/verify-v2-servic
 
 ### deleteService2
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteService2(request: VerifyV2ServiceApi.DeleteService2Request, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/Services/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -71,7 +71,7 @@ Accessor: `client.verifyV2ServiceApi` · Source: `src/resources/verify-v2-servic
 
 ### fetchService2
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchService2(request: VerifyV2ServiceApi.FetchService2Request, options?: RequestOptions): ApiPromise<VerifyV2Service, ApiError>`
 - **Wire**: `GET /v2/Services/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -91,12 +91,12 @@ Accessor: `client.verifyV2ServiceApi` · Source: `src/resources/verify-v2-servic
 
 ### listService2
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listService2(request: VerifyV2ServiceApi.ListService2Request, options?: RequestOptions): ApiPromise<ListServiceResponse1, ApiError>`
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listService2(request?: VerifyV2ServiceApi.ListService2Request, options?: RequestOptions): ApiPromise<ListServiceResponseTwilioVerify, ApiError>`
 - **Wire**: `GET /v2/Services`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListServiceResponse1`
+- **Returns**: `ListServiceResponseTwilioVerify`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `VerifyV2ServiceApi.ListService2Request` (3):
@@ -109,11 +109,11 @@ Accessor: `client.verifyV2ServiceApi` · Source: `src/resources/verify-v2-servic
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ListServiceResponse1` | `listServiceResponse1Schema` | `src/models/list-service-response1.ts` |
+| `ListServiceResponseTwilioVerify` | `listServiceResponseTwilioVerifySchema` | `src/models/list-service-response-twilio-verify.ts` |
 
 ### updateService2
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateService2(request: VerifyV2ServiceApi.UpdateService2Request, options?: RequestOptions): ApiPromise<VerifyV2Service, ApiError>`
 - **Wire**: `POST /v2/Services/{Sid}`
 - **Auth**: `accountSidAuthToken`

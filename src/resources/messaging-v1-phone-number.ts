@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listPhoneNumberResponseSchema,
+  listPhoneNumberResponseInternalSchema,
   type ListPhoneNumberResponse,
 } from "../models/list-phone-number-response.js";
 import {
-  messagingV1ServicePhoneNumberSchema,
+  messagingV1ServicePhoneNumberInternalSchema,
   type MessagingV1ServicePhoneNumber,
 } from "../models/messaging-v1-service-phone-number.js";
 import type { Servers } from "../servers.js";
@@ -44,7 +45,7 @@ export class MessagingV1PhoneNumber {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/PhoneNumbers"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{ServiceSid}/PhoneNumbers"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -55,7 +56,7 @@ export class MessagingV1PhoneNumber {
         },
       },
       {
-        success: { kind: "json", schema: messagingV1ServicePhoneNumberSchema },
+        success: { kind: "json", schema: messagingV1ServicePhoneNumberInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -80,7 +81,7 @@ export class MessagingV1PhoneNumber {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -116,7 +117,7 @@ export class MessagingV1PhoneNumber {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "ServiceSid", value: request.serviceSid, schema: s.string() },
@@ -127,7 +128,7 @@ export class MessagingV1PhoneNumber {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: messagingV1ServicePhoneNumberSchema },
+        success: { kind: "json", schema: messagingV1ServicePhoneNumberInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -152,7 +153,7 @@ export class MessagingV1PhoneNumber {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Services/{ServiceSid}/PhoneNumbers"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Services/{ServiceSid}/PhoneNumbers"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [
@@ -164,7 +165,7 @@ export class MessagingV1PhoneNumber {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listPhoneNumberResponseSchema },
+        success: { kind: "json", schema: listPhoneNumberResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -183,6 +184,13 @@ export namespace MessagingV1PhoneNumber {
     phoneNumberSid: string;
   };
 
+  export const createPhoneNumberRequestSchema: Schema<CreatePhoneNumberRequest> = s.lazySchema(() =>
+    s.object<CreatePhoneNumberRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      phoneNumberSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type DeletePhoneNumberRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/chat/rest/service-resource) to delete
@@ -193,6 +201,13 @@ export namespace MessagingV1PhoneNumber {
     sid: string;
   };
 
+  export const deletePhoneNumberRequestSchema: Schema<DeletePhoneNumberRequest> = s.lazySchema(() =>
+    s.object<DeletePhoneNumberRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+    }),
+  );
+
   export type FetchPhoneNumberRequest = {
     /**
      * The SID of the [Service](https://www.twilio.com/docs/chat/rest/service-resource) to fetch the
@@ -202,6 +217,13 @@ export namespace MessagingV1PhoneNumber {
     /** The SID of the PhoneNumber resource to fetch. */
     sid: string;
   };
+
+  export const fetchPhoneNumberRequestSchema: Schema<FetchPhoneNumberRequest> = s.lazySchema(() =>
+    s.object<FetchPhoneNumberRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+    }),
+  );
 
   export type ListPhoneNumberRequest = {
     /**
@@ -218,4 +240,13 @@ export namespace MessagingV1PhoneNumber {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listPhoneNumberRequestSchema: Schema<ListPhoneNumberRequest> = s.lazySchema(() =>
+    s.object<ListPhoneNumberRequest>({
+      serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

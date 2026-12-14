@@ -1,11 +1,16 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /** Content examples for the application. */
 export type ContentExamples = {
   examples?: string[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const contentExamplesSchema: Schema<ContentExamples> = s.object<ContentExamples>({
-  examples: s.optional(s.array(s.string())),
-});
+export const contentExamplesSchema: Schema<ContentExamples> = s.object<ContentExamples>(
+  {
+    examples: s.optional(s.array(s.string())),
+  },
+  { additionalProperties: s.json() },
+);

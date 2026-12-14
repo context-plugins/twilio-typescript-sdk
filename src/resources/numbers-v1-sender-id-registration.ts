@@ -1,22 +1,27 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
-  accountsCallsRecordingsSidJson201041408Error1Schema,
-  type AccountsCallsRecordingsSidJson201041408Error1,
-} from "../models/accounts-calls-recordings-sid-json201041408-error1.js";
-import {
-  numbersV1CreateEmbeddedRegistrationRequestSchema,
+  numbersV1CreateEmbeddedRegistrationRequestInternalSchema,
   type NumbersV1CreateEmbeddedRegistrationRequest,
 } from "../models/numbers-v1-create-embedded-registration-request.js";
 import {
-  numbersV1CreateEmbeddedRegistrationResponseSchema,
+  numbersV1CreateEmbeddedRegistrationResponseInternalSchema,
   type NumbersV1CreateEmbeddedRegistrationResponse,
 } from "../models/numbers-v1-create-embedded-registration-response.js";
+import {
+  v1SenderIdRegistrations400ErrorCreateSenderIdRegistrationSchema,
+  type V1SenderIdRegistrations400ErrorCreateSenderIdRegistration,
+} from "../models/v1-sender-id-registrations400-error-create-sender-id-registration.js";
+import {
+  v1SenderIdRegistrations500ErrorCreateSenderIdRegistrationSchema,
+  type V1SenderIdRegistrations500ErrorCreateSenderIdRegistration,
+} from "../models/v1-sender-id-registrations500-error-create-sender-id-registration.js";
 import type { Servers } from "../servers.js";
 
 export class NumbersV1SenderIdRegistration {
@@ -57,15 +62,19 @@ export class NumbersV1SenderIdRegistration {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v1/SenderIdRegistrations"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v1/SenderIdRegistrations"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: numbersV1CreateEmbeddedRegistrationRequestSchema },
+        body: {
+          kind: "json",
+          value: request.body,
+          schema: numbersV1CreateEmbeddedRegistrationRequestInternalSchema,
+        },
       },
       {
-        success: { kind: "json", schema: numbersV1CreateEmbeddedRegistrationResponseSchema },
+        success: { kind: "json", schema: numbersV1CreateEmbeddedRegistrationResponseInternalSchema },
         errorFactory: NumbersV1SenderIdRegistration.CreateSenderIdRegistrationError,
       },
       options,
@@ -79,27 +88,27 @@ export namespace NumbersV1SenderIdRegistration {
   };
 
   export class CreateSenderIdRegistrationError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
+          "v1SenderIdRegistrations400ErrorCreateSenderIdRegistration",
+          V1SenderIdRegistrations400ErrorCreateSenderIdRegistration
         >
       | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
+          "v1SenderIdRegistrations500ErrorCreateSenderIdRegistration",
+          V1SenderIdRegistrations500ErrorCreateSenderIdRegistration
         >
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateSenderIdRegistrationError> = [
       {
         on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v1SenderIdRegistrations400ErrorCreateSenderIdRegistration",
+        decode: { kind: "json", schema: v1SenderIdRegistrations400ErrorCreateSenderIdRegistrationSchema },
       },
       {
         on: 500,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "v1SenderIdRegistrations500ErrorCreateSenderIdRegistration",
+        decode: { kind: "json", schema: v1SenderIdRegistrations500ErrorCreateSenderIdRegistrationSchema },
       },
     ];
   }

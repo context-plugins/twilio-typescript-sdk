@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { flowEnumStatusSchema, type FlowEnumStatus } from "./flow-enum-status.js";
 
 export type StudioV2Flow = {
@@ -15,7 +15,7 @@ export type StudioV2Flow = {
   /** The string that you assigned to describe the Flow. */
   friendlyName?: string | null;
   /** JSON representation of flow definition. */
-  definition?: Record<string, unknown> | null;
+  definition?: unknown;
   /** The status of the Flow. Can be: `draft` or `published`. */
   status?: FlowEnumStatus;
   /** The latest revision number of the Flow's definition. @default 0 */
@@ -25,9 +25,9 @@ export type StudioV2Flow = {
   /** Boolean if the flow definition is valid. */
   valid?: boolean | null;
   /** List of error in the flow definition. */
-  errors?: Record<string, unknown>[] | null;
+  errors?: unknown[] | null;
   /** List of warnings in the flow definition. */
-  warnings?: Record<string, unknown>[] | null;
+  warnings?: unknown[] | null;
   /**
    * The date and time in GMT when the resource was created specified in [ISO
    * 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -43,20 +43,22 @@ export type StudioV2Flow = {
   url?: string | null;
   /** The URLs of the Flow's nested resources. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const studioV2FlowSchema: Schema<StudioV2Flow> = s.object<StudioV2Flow>({
+const studioV2FlowProperties: s.Shape<StudioV2Flow> = {
   sid: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
   authorSid: s.optionalNullable(s.string()),
   friendlyName: s.optionalNullable(s.string()),
-  definition: s.optionalNullable(s.record(s.string(), s.unknown())),
+  definition: s.optional(s.unknown()),
   status: s.optional(s.lazy(() => flowEnumStatusSchema)),
   revision: s.defaulted(s.int(), 0),
   commitMessage: s.optionalNullable(s.string()),
   valid: s.optionalNullable(s.boolean()),
-  errors: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
-  warnings: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
+  errors: s.optionalNullable(s.array(s.unknown())),
+  warnings: s.optionalNullable(s.array(s.unknown())),
   dateCreated: s.optionalNullable(s.dateTime()),
   dateUpdated: s.optionalNullable(s.dateTime()),
   webhookUrl: s.optionalNullable(s.string()),
@@ -71,4 +73,29 @@ export const studioV2FlowSchema: Schema<StudioV2Flow> = s.object<StudioV2Flow>({
     dateUpdated: "date_updated",
     webhookUrl: "webhook_url",
   },
-});
+};
+
+export const studioV2FlowInternalSchema: Schema<StudioV2Flow> = s.object<StudioV2Flow>(
+  studioV2FlowProperties,
+  { additionalProperties: s.json() },
+);
+
+export const studioV2FlowSchema: Schema<StudioV2Flow> = s.lazySchema(() =>
+  s.object<StudioV2Flow>(
+    {
+      ...studioV2FlowProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      authorSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^US[0-9a-fA-F]{32}$")),
+      ),
+      webhookUrl: s.optionalNullable(s.string().check(s.url())),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

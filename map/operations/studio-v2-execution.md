@@ -8,7 +8,7 @@ Accessor: `client.studioV2Execution` · Source: `src/resources/studio-v2-executi
 
 ### createExecution2
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createExecution2(request: StudioV2Execution.CreateExecution2Request, options?: RequestOptions): ApiPromise<StudioV2FlowExecution, ApiError>`
 - **Wire**: `POST /v2/Flows/{FlowSid}/Executions`
 - **Auth**: `accountSidAuthToken`
@@ -24,7 +24,7 @@ Accessor: `client.studioV2Execution` · Source: `src/resources/studio-v2-executi
 | `flowSid` | `path` | `FlowSid` | `string` | yes |
 | `to` | `form` | `To` | `string` | yes |
 | `from` | `form` | `From` | `string` | yes |
-| `parameters` | `form` | `Parameters` | `Record<string, unknown>` | no |
+| `parameters` | `form` | `Parameters` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Accessor: `client.studioV2Execution` · Source: `src/resources/studio-v2-executi
 
 ### deleteExecution2
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteExecution2(request: StudioV2Execution.DeleteExecution2Request, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v2/Flows/{FlowSid}/Executions/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -50,7 +50,7 @@ Accessor: `client.studioV2Execution` · Source: `src/resources/studio-v2-executi
 
 ### fetchExecution2
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchExecution2(request: StudioV2Execution.FetchExecution2Request, options?: RequestOptions): ApiPromise<StudioV2FlowExecution, ApiError>`
 - **Wire**: `GET /v2/Flows/{FlowSid}/Executions/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -71,12 +71,12 @@ Accessor: `client.studioV2Execution` · Source: `src/resources/studio-v2-executi
 
 ### listExecution2
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listExecution2(request: StudioV2Execution.ListExecution2Request, options?: RequestOptions): ApiPromise<ListExecutionResponse1, ApiError>`
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listExecution2(request: StudioV2Execution.ListExecution2Request, options?: RequestOptions): ApiPromise<ListExecutionResponseTwilioStudio, ApiError>`
 - **Wire**: `GET /v2/Flows/{FlowSid}/Executions`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListExecutionResponse1`
+- **Returns**: `ListExecutionResponseTwilioStudio`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `StudioV2Execution.ListExecution2Request` (7):
@@ -84,7 +84,7 @@ Accessor: `client.studioV2Execution` · Source: `src/resources/studio-v2-executi
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `flowSid` | `path` | `FlowSid` | `string` | yes |
-| `status` | `query` | — | `EngagementEnumStatus` | no |
+| `status` | `query` | — | `ExecutionEnumStatus` | no |
 | `dateCreatedFrom` | `query` | `DateCreatedFrom` | `Date` (date-time) | no |
 | `dateCreatedTo` | `query` | `DateCreatedTo` | `Date` (date-time) | no |
 | `pageSize` | `query` | `PageSize` | `number` | no |
@@ -93,12 +93,12 @@ Accessor: `client.studioV2Execution` · Source: `src/resources/studio-v2-executi
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `EngagementEnumStatus` | `engagementEnumStatusSchema` | `src/models/engagement-enum-status.ts` |
-| `ListExecutionResponse1` | `listExecutionResponse1Schema` | `src/models/list-execution-response1.ts` |
+| `ExecutionEnumStatus` | `executionEnumStatusSchema` | `src/models/execution-enum-status.ts` |
+| `ListExecutionResponseTwilioStudio` | `listExecutionResponseTwilioStudioSchema` | `src/models/list-execution-response-twilio-studio.ts` |
 
 ### updateExecution2
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateExecution2(request: StudioV2Execution.UpdateExecution2Request, options?: RequestOptions): ApiPromise<StudioV2FlowExecution, ApiError>`
 - **Wire**: `POST /v2/Flows/{FlowSid}/Executions/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -113,10 +113,10 @@ Accessor: `client.studioV2Execution` · Source: `src/resources/studio-v2-executi
 | --- | --- | --- | --- | --- |
 | `flowSid` | `path` | `FlowSid` | `string` | yes |
 | `sid` | `path` | `Sid` | `string` | yes |
-| `status` | `form` | `Status` | `EngagementEnumStatus` | yes |
+| `status` | `form` | `Status` | `ExecutionEnumStatus` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `EngagementEnumStatus` | `engagementEnumStatusSchema` | `src/models/engagement-enum-status.ts` |
+| `ExecutionEnumStatus` | `executionEnumStatusSchema` | `src/models/execution-enum-status.ts` |
 | `StudioV2FlowExecution` | `studioV2FlowExecutionSchema` | `src/models/studio-v2-flow-execution.ts` |
 

@@ -10,13 +10,13 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 
 ### createBulkLookup
 
-- **Server**: `default4` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createBulkLookup(request: TwilioSdkClient.CreateBulkLookupRequest, options?: RequestOptions): ApiPromise<LookupResponse1, ApiError>`
+- **Server**: `defaultTwilioLookups` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createBulkLookup(request?: TwilioSdkClient.CreateBulkLookupRequest, options?: RequestOptions): ApiPromise<LookupResponseCreateBulkLookup, ApiError>`
 - **Wire**: `POST /v2/batch/query`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `LookupResponse1`
+- **Returns**: `LookupResponseCreateBulkLookup`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `TwilioSdkClient.CreateBulkLookupRequest` (1):
@@ -28,11 +28,11 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `LookupRequest` | `lookupRequestSchema` | `src/models/lookup-request.ts` |
-| `LookupResponse1` | `lookupResponse1Schema` | `src/models/lookup-response1.ts` |
+| `LookupResponseCreateBulkLookup` | `lookupResponseCreateBulkLookupSchema` | `src/models/lookup-response-create-bulk-lookup.ts` |
 
 ### createLookupPhoneNumberOverrides
 
-- **Server**: `default4` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioLookups` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createLookupPhoneNumberOverrides(request: TwilioSdkClient.CreateLookupPhoneNumberOverridesRequest, options?: RequestOptions): ApiPromise<OverridesResponse, TwilioSdkClient.CreateLookupPhoneNumberOverridesError>`
 - **Wire**: `POST /v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}`
 - **Auth**: `accountSidAuthToken`
@@ -40,7 +40,7 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `OverridesResponse`
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `TwilioSdkClient.CreateLookupPhoneNumberOverridesError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [400] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"v2PhoneNumbersOverrides400ErrorModel"` [400] `V2PhoneNumbersOverrides400ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `TwilioSdkClient.CreateLookupPhoneNumberOverridesRequest` (3):
 
@@ -54,11 +54,11 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 | --- | --- | --- |
 | `OverridesRequest` | `overridesRequestSchema` | `src/models/overrides-request.ts` |
 | `OverridesResponse` | `overridesResponseSchema` | `src/models/overrides-response.ts` |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `V2PhoneNumbersOverrides400ErrorModel` | `v2PhoneNumbersOverrides400ErrorModelSchema` | `src/models/v2-phone-numbers-overrides400-error-model.ts` |
 
 ### deleteLookupPhoneNumberOverrides
 
-- **Server**: `default4` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioLookups` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteLookupPhoneNumberOverrides(request: TwilioSdkClient.DeleteLookupPhoneNumberOverridesRequest, options?: RequestOptions): ApiPromise<undefined, TwilioSdkClient.DeleteLookupPhoneNumberOverridesError>`
 - **Wire**: `DELETE /v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}`
 - **Auth**: `accountSidAuthToken`
@@ -66,7 +66,7 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `undefined` — the operation resolves to nothing
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `TwilioSdkClient.DeleteLookupPhoneNumberOverridesError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [400] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"v2PhoneNumbersOverrides400ErrorModel"` [400] `V2PhoneNumbersOverrides400ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `TwilioSdkClient.DeleteLookupPhoneNumberOverridesRequest` (2):
 
@@ -77,11 +77,11 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `V2PhoneNumbersOverrides400ErrorModel` | `v2PhoneNumbersOverrides400ErrorModelSchema` | `src/models/v2-phone-numbers-overrides400-error-model.ts` |
 
 ### deleteLookupRateLimit
 
-- **Server**: `default4` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioLookups` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteLookupRateLimit(request: TwilioSdkClient.DeleteLookupRateLimitRequest, options?: RequestOptions): ApiPromise<undefined, TwilioSdkClient.DeleteLookupRateLimitError>`
 - **Wire**: `DELETE /v2/RateLimits/Fields/{Field}/Bucket/{Bucket}`
 - **Auth**: `accountSidAuthToken`
@@ -89,7 +89,7 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `undefined` — the operation resolves to nothing
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `TwilioSdkClient.DeleteLookupRateLimitError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [400] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"v2RateLimitsFieldsBucket400ErrorModel"` [400] `V2RateLimitsFieldsBucket400ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `TwilioSdkClient.DeleteLookupRateLimitRequest` (2):
 
@@ -100,18 +100,18 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `V2RateLimitsFieldsBucket400ErrorModel` | `v2RateLimitsFieldsBucket400ErrorModelSchema` | `src/models/v2-rate-limits-fields-bucket400-error-model.ts` |
 
 ### fetchLookupAccountRateLimits
 
-- **Server**: `default4` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `fetchLookupAccountRateLimits(request: TwilioSdkClient.FetchLookupAccountRateLimitsRequest, options?: RequestOptions): ApiPromise<RateLimitListResponse, TwilioSdkClient.FetchLookupAccountRateLimitsError>`
+- **Server**: `defaultTwilioLookups` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `fetchLookupAccountRateLimits(request?: TwilioSdkClient.FetchLookupAccountRateLimitsRequest, options?: RequestOptions): ApiPromise<RateLimitListResponse, TwilioSdkClient.FetchLookupAccountRateLimitsError>`
 - **Wire**: `GET /v2/RateLimits`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `RateLimitListResponse`
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `TwilioSdkClient.FetchLookupAccountRateLimitsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [400] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"v2RateLimits400ErrorFetchLookupAccountRateLimits"` [400] `V2RateLimits400ErrorFetchLookupAccountRateLimits` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `TwilioSdkClient.FetchLookupAccountRateLimitsRequest` (1):
 
@@ -122,18 +122,18 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `RateLimitListResponse` | `rateLimitListResponseSchema` | `src/models/rate-limit-list-response.ts` |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `V2RateLimits400ErrorFetchLookupAccountRateLimits` | `v2RateLimits400ErrorFetchLookupAccountRateLimitsSchema` | `src/models/v2-rate-limits400-error-fetch-lookup-account-rate-limits.ts` |
 
 ### fetchLookupPhoneNumberOverrides
 
-- **Server**: `default4` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioLookups` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchLookupPhoneNumberOverrides(request: TwilioSdkClient.FetchLookupPhoneNumberOverridesRequest, options?: RequestOptions): ApiPromise<OverridesResponse, TwilioSdkClient.FetchLookupPhoneNumberOverridesError>`
 - **Wire**: `GET /v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `OverridesResponse`
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `TwilioSdkClient.FetchLookupPhoneNumberOverridesError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [400] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error12"` [404] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"v2PhoneNumbersOverrides400ErrorModel"` [400] `V2PhoneNumbersOverrides400ErrorModel` · `"v2PhoneNumbersOverrides404ErrorModel"` [404] `V2PhoneNumbersOverrides404ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `TwilioSdkClient.FetchLookupPhoneNumberOverridesRequest` (2):
 
@@ -145,18 +145,19 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `OverridesResponse` | `overridesResponseSchema` | `src/models/overrides-response.ts` |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `V2PhoneNumbersOverrides400ErrorModel` | `v2PhoneNumbersOverrides400ErrorModelSchema` | `src/models/v2-phone-numbers-overrides400-error-model.ts` |
+| `V2PhoneNumbersOverrides404ErrorModel` | `v2PhoneNumbersOverrides404ErrorModelSchema` | `src/models/v2-phone-numbers-overrides404-error-model.ts` |
 
 ### fetchLookupRateLimit
 
-- **Server**: `default4` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioLookups` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchLookupRateLimit(request: TwilioSdkClient.FetchLookupRateLimitRequest, options?: RequestOptions): ApiPromise<RateLimitResponse, TwilioSdkClient.FetchLookupRateLimitError>`
 - **Wire**: `GET /v2/RateLimits/Fields/{Field}/Bucket/{Bucket}`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `RateLimitResponse`
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `TwilioSdkClient.FetchLookupRateLimitError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [400] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error12"` [404] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"v2RateLimitsFieldsBucket400ErrorModel"` [400] `V2RateLimitsFieldsBucket400ErrorModel` · `"v2RateLimitsFieldsBucket404ErrorFetchLookupRateLimit"` [404] `V2RateLimitsFieldsBucket404ErrorFetchLookupRateLimit` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `TwilioSdkClient.FetchLookupRateLimitRequest` (2):
 
@@ -168,11 +169,12 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `RateLimitResponse` | `rateLimitResponseSchema` | `src/models/rate-limit-response.ts` |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `V2RateLimitsFieldsBucket400ErrorModel` | `v2RateLimitsFieldsBucket400ErrorModelSchema` | `src/models/v2-rate-limits-fields-bucket400-error-model.ts` |
+| `V2RateLimitsFieldsBucket404ErrorFetchLookupRateLimit` | `v2RateLimitsFieldsBucket404ErrorFetchLookupRateLimitSchema` | `src/models/v2-rate-limits-fields-bucket404-error-fetch-lookup-rate-limit.ts` |
 
 ### updateChallengePasskeys
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateChallengePasskeys(request: TwilioSdkClient.UpdateChallengePasskeysRequest, options?: RequestOptions): ApiPromise<V2ServicesPasskeysApproveChallengeResponse, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/Passkeys/ApproveChallenge`
 - **Auth**: `accountSidAuthToken`
@@ -195,7 +197,7 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 
 ### updateLookupPhoneNumberOverrides
 
-- **Server**: `default4` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioLookups` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateLookupPhoneNumberOverrides(request: TwilioSdkClient.UpdateLookupPhoneNumberOverridesRequest, options?: RequestOptions): ApiPromise<OverridesResponse, TwilioSdkClient.UpdateLookupPhoneNumberOverridesError>`
 - **Wire**: `PUT /v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}`
 - **Auth**: `accountSidAuthToken`
@@ -203,7 +205,7 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `OverridesResponse`
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `TwilioSdkClient.UpdateLookupPhoneNumberOverridesError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [400] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error12"` [404] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"v2PhoneNumbersOverrides400ErrorModel"` [400] `V2PhoneNumbersOverrides400ErrorModel` · `"v2PhoneNumbersOverrides404ErrorModel"` [404] `V2PhoneNumbersOverrides404ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `TwilioSdkClient.UpdateLookupPhoneNumberOverridesRequest` (3):
 
@@ -217,11 +219,12 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 | --- | --- | --- |
 | `OverridesRequest` | `overridesRequestSchema` | `src/models/overrides-request.ts` |
 | `OverridesResponse` | `overridesResponseSchema` | `src/models/overrides-response.ts` |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `V2PhoneNumbersOverrides400ErrorModel` | `v2PhoneNumbersOverrides400ErrorModelSchema` | `src/models/v2-phone-numbers-overrides400-error-model.ts` |
+| `V2PhoneNumbersOverrides404ErrorModel` | `v2PhoneNumbersOverrides404ErrorModelSchema` | `src/models/v2-phone-numbers-overrides404-error-model.ts` |
 
 ### updateLookupRateLimit
 
-- **Server**: `default4` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioLookups` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateLookupRateLimit(request: TwilioSdkClient.UpdateLookupRateLimitRequest, options?: RequestOptions): ApiPromise<RateLimitResponse, TwilioSdkClient.UpdateLookupRateLimitError>`
 - **Wire**: `PUT /v2/RateLimits/Fields/{Field}/Bucket/{Bucket}`
 - **Auth**: `accountSidAuthToken`
@@ -229,7 +232,7 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `RateLimitResponse`
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `TwilioSdkClient.UpdateLookupRateLimitError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [400] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"v2RateLimitsFieldsBucket400ErrorModel"` [400] `V2RateLimitsFieldsBucket400ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `TwilioSdkClient.UpdateLookupRateLimitRequest` (3):
 
@@ -243,11 +246,11 @@ Operations the spec leaves untagged are methods on the client rather than on a r
 | --- | --- | --- |
 | `RateLimitRequest` | `rateLimitRequestSchema` | `src/models/rate-limit-request.ts` |
 | `RateLimitResponse` | `rateLimitResponseSchema` | `src/models/rate-limit-response.ts` |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `V2RateLimitsFieldsBucket400ErrorModel` | `v2RateLimitsFieldsBucket400ErrorModelSchema` | `src/models/v2-rate-limits-fields-bucket400-error-model.ts` |
 
 ### updatePasskeysFactor
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updatePasskeysFactor(request: TwilioSdkClient.UpdatePasskeysFactorRequest, options?: RequestOptions): ApiPromise<V2ServicesPasskeysVerifyFactorResponse, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/Passkeys/VerifyFactor`
 - **Auth**: `accountSidAuthToken`

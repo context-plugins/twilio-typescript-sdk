@@ -8,7 +8,7 @@ Accessor: `client.contentv1ContentApi` · Source: `src/resources/contentv1-conte
 
 ### createContent
 
-- **Server**: `default2` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioContent` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createContent(request: Contentv1ContentApi.CreateContentRequest, options?: RequestOptions): ApiPromise<ContentV1Content, ApiError>`
 - **Wire**: `POST /v1/Content`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.contentv1ContentApi` · Source: `src/resources/contentv1-conte
 
 ### deleteContent
 
-- **Server**: `default2` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioContent` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteContent(request: Contentv1ContentApi.DeleteContentRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Content/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -47,7 +47,7 @@ Accessor: `client.contentv1ContentApi` · Source: `src/resources/contentv1-conte
 
 ### fetchContent
 
-- **Server**: `default2` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioContent` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchContent(request: Contentv1ContentApi.FetchContentRequest, options?: RequestOptions): ApiPromise<ContentV1Content, ApiError>`
 - **Wire**: `GET /v1/Content/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -67,8 +67,8 @@ Accessor: `client.contentv1ContentApi` · Source: `src/resources/contentv1-conte
 
 ### listContent
 
-- **Server**: `default2` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listContent(request: Contentv1ContentApi.ListContentRequest, options?: RequestOptions): ApiPromise<ListContentResponse, ApiError>`
+- **Server**: `defaultTwilioContent` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listContent(request?: Contentv1ContentApi.ListContentRequest, options?: RequestOptions): ApiPromise<ListContentResponse, ApiError>`
 - **Wire**: `GET /v1/Content`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -89,7 +89,7 @@ Accessor: `client.contentv1ContentApi` · Source: `src/resources/contentv1-conte
 
 ### updateContent
 
-- **Server**: `default2` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioContent` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateContent(request: Contentv1ContentApi.UpdateContentRequest, options?: RequestOptions): ApiPromise<ContentV1Content, ApiError>`
 - **Wire**: `PUT /v1/Content/{Sid}`
 - **Auth**: `accountSidAuthToken`

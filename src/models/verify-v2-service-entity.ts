@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type VerifyV2ServiceEntity = {
   /** A 34 character string that uniquely identifies this Entity. */
@@ -29,9 +29,11 @@ export type VerifyV2ServiceEntity = {
   url?: string | null;
   /** Contains a dictionary of URL links to nested resources of this Entity. */
   links?: Record<string, unknown> | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const verifyV2ServiceEntitySchema: Schema<VerifyV2ServiceEntity> = s.object<VerifyV2ServiceEntity>({
+const verifyV2ServiceEntityProperties: s.Shape<VerifyV2ServiceEntity> = {
   sid: s.optionalNullable(s.string()),
   identity: s.optionalNullable(s.string()),
   accountSid: s.optionalNullable(s.string()),
@@ -46,4 +48,26 @@ export const verifyV2ServiceEntitySchema: Schema<VerifyV2ServiceEntity> = s.obje
     dateCreated: "date_created",
     dateUpdated: "date_updated",
   },
-});
+};
+
+export const verifyV2ServiceEntityInternalSchema: Schema<VerifyV2ServiceEntity> =
+  s.object<VerifyV2ServiceEntity>(verifyV2ServiceEntityProperties, { additionalProperties: s.json() });
+
+export const verifyV2ServiceEntitySchema: Schema<VerifyV2ServiceEntity> = s.lazySchema(() =>
+  s.object<VerifyV2ServiceEntity>(
+    {
+      ...verifyV2ServiceEntityProperties,
+      sid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^YE[0-9a-fA-F]{32}$")),
+      ),
+      accountSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      serviceSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

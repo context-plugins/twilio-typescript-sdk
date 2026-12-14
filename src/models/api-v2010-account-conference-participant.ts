@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { participantEnumStatusSchema, type ParticipantEnumStatus } from "./participant-enum-status.js";
 
 export type ApiV2010AccountConferenceParticipant = {
@@ -70,34 +70,62 @@ export type ApiV2010AccountConferenceParticipant = {
   queueTime?: string | null;
   /** The URI of the resource, relative to `https://api.twilio.com`. */
   uri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountConferenceParticipantSchema: Schema<ApiV2010AccountConferenceParticipant> =
-  s.object<ApiV2010AccountConferenceParticipant>({
-    accountSid: s.optionalNullable(s.string()),
-    callSid: s.optionalNullable(s.string()),
-    label: s.optionalNullable(s.string()),
-    callSidToCoach: s.optionalNullable(s.string()),
-    coaching: s.optionalNullable(s.boolean()),
-    conferenceSid: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.string()),
-    dateUpdated: s.optionalNullable(s.string()),
-    endConferenceOnExit: s.optionalNullable(s.boolean()),
-    muted: s.optionalNullable(s.boolean()),
-    hold: s.optionalNullable(s.boolean()),
-    startConferenceOnEnter: s.optionalNullable(s.boolean()),
-    status: s.optional(s.lazy(() => participantEnumStatusSchema)),
-    queueTime: s.optionalNullable(s.string()),
-    uri: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      callSid: "call_sid",
-      callSidToCoach: "call_sid_to_coach",
-      conferenceSid: "conference_sid",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      endConferenceOnExit: "end_conference_on_exit",
-      startConferenceOnEnter: "start_conference_on_enter",
-      queueTime: "queue_time",
-    },
+const apiV2010AccountConferenceParticipantProperties: s.Shape<ApiV2010AccountConferenceParticipant> = {
+  accountSid: s.optionalNullable(s.string()),
+  callSid: s.optionalNullable(s.string()),
+  label: s.optionalNullable(s.string()),
+  callSidToCoach: s.optionalNullable(s.string()),
+  coaching: s.optionalNullable(s.boolean()),
+  conferenceSid: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.string()),
+  dateUpdated: s.optionalNullable(s.string()),
+  endConferenceOnExit: s.optionalNullable(s.boolean()),
+  muted: s.optionalNullable(s.boolean()),
+  hold: s.optionalNullable(s.boolean()),
+  startConferenceOnEnter: s.optionalNullable(s.boolean()),
+  status: s.optional(s.lazy(() => participantEnumStatusSchema)),
+  queueTime: s.optionalNullable(s.string()),
+  uri: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    callSid: "call_sid",
+    callSidToCoach: "call_sid_to_coach",
+    conferenceSid: "conference_sid",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    endConferenceOnExit: "end_conference_on_exit",
+    startConferenceOnEnter: "start_conference_on_enter",
+    queueTime: "queue_time",
+  },
+};
+
+export const apiV2010AccountConferenceParticipantInternalSchema: Schema<ApiV2010AccountConferenceParticipant> =
+  s.object<ApiV2010AccountConferenceParticipant>(apiV2010AccountConferenceParticipantProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountConferenceParticipantSchema: Schema<ApiV2010AccountConferenceParticipant> =
+  s.lazySchema(() =>
+    s.object<ApiV2010AccountConferenceParticipant>(
+      {
+        ...apiV2010AccountConferenceParticipantProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        callSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+        ),
+        callSidToCoach: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+        ),
+        conferenceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

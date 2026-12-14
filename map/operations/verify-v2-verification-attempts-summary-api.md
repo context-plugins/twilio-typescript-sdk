@@ -8,8 +8,8 @@ Accessor: `client.verifyV2VerificationAttemptsSummaryApi` · Source: `src/resour
 
 ### fetchVerificationAttemptsSummary
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `fetchVerificationAttemptsSummary(request: VerifyV2VerificationAttemptsSummaryApi.FetchVerificationAttemptsSummaryRequest, options?: RequestOptions): ApiPromise<VerifyV2VerificationAttemptsSummary, ApiError>`
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `fetchVerificationAttemptsSummary(request?: VerifyV2VerificationAttemptsSummaryApi.FetchVerificationAttemptsSummaryRequest, options?: RequestOptions): ApiPromise<VerifyV2VerificationAttemptsSummary, ApiError>`
 - **Wire**: `GET /v2/Attempts/Summary`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

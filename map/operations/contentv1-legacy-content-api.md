@@ -8,8 +8,8 @@ Accessor: `client.contentv1LegacyContentApi` · Source: `src/resources/contentv1
 
 ### listLegacyContent
 
-- **Server**: `default2` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listLegacyContent(request: Contentv1LegacyContentApi.ListLegacyContentRequest, options?: RequestOptions): ApiPromise<ListLegacyContentResponse, ApiError>`
+- **Server**: `defaultTwilioContent` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listLegacyContent(request?: Contentv1LegacyContentApi.ListLegacyContentRequest, options?: RequestOptions): ApiPromise<ListLegacyContentResponse, ApiError>`
 - **Wire**: `GET /v1/LegacyContent`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

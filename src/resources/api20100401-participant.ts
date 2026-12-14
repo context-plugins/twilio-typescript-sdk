@@ -5,13 +5,17 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   amdStatusCallbackMethodSchema,
   type AmdStatusCallbackMethod,
 } from "../models/amd-status-callback-method.js";
-import { announceMethod1Schema, type AnnounceMethod1 } from "../models/announce-method1.js";
 import {
-  apiV2010AccountConferenceParticipantSchema,
+  announceMethodUpdateParticipantSchema,
+  type AnnounceMethodUpdateParticipant,
+} from "../models/announce-method-update-participant.js";
+import {
+  apiV2010AccountConferenceParticipantInternalSchema,
   type ApiV2010AccountConferenceParticipant,
 } from "../models/api-v2010-account-conference-participant.js";
 import {
@@ -24,17 +28,17 @@ import {
 } from "../models/conference-status-callback-method.js";
 import { holdMethodSchema, type HoldMethod } from "../models/hold-method.js";
 import {
-  listParticipantResponseSchema,
+  listParticipantResponseInternalSchema,
   type ListParticipantResponse,
 } from "../models/list-participant-response.js";
 import {
-  recordingStatusCallbackMethod2Schema,
-  type RecordingStatusCallbackMethod2,
-} from "../models/recording-status-callback-method2.js";
+  recordingStatusCallbackMethodCreateParticipantSchema,
+  type RecordingStatusCallbackMethodCreateParticipant,
+} from "../models/recording-status-callback-method-create-participant.js";
 import {
-  statusCallbackMethod16Schema,
-  type StatusCallbackMethod16,
-} from "../models/status-callback-method16.js";
+  statusCallbackMethodCreateParticipantSchema,
+  type StatusCallbackMethodCreateParticipant,
+} from "../models/status-callback-method-create-participant.js";
 import { waitMethodSchema, type WaitMethod } from "../models/wait-method.js";
 import type { Servers } from "../servers.js";
 
@@ -86,7 +90,7 @@ export class Api20100401Participant {
             {
               name: "StatusCallbackMethod",
               value: request.statusCallbackMethod,
-              schema: s.optional(s.lazy(() => statusCallbackMethod16Schema)),
+              schema: s.optional(s.lazy(() => statusCallbackMethodCreateParticipantSchema)),
             },
             {
               name: "StatusCallbackEvent",
@@ -142,7 +146,7 @@ export class Api20100401Participant {
             {
               name: "RecordingStatusCallbackMethod",
               value: request.recordingStatusCallbackMethod,
-              schema: s.optional(s.lazy(() => recordingStatusCallbackMethod2Schema)),
+              schema: s.optional(s.lazy(() => recordingStatusCallbackMethodCreateParticipantSchema)),
             },
             { name: "SipAuthUsername", value: request.sipAuthUsername, schema: s.optional(s.string()) },
             { name: "SipAuthPassword", value: request.sipAuthPassword, schema: s.optional(s.string()) },
@@ -219,7 +223,7 @@ export class Api20100401Participant {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountConferenceParticipantSchema },
+        success: { kind: "json", schema: apiV2010AccountConferenceParticipantInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -303,7 +307,7 @@ export class Api20100401Participant {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountConferenceParticipantSchema },
+        success: { kind: "json", schema: apiV2010AccountConferenceParticipantInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -351,7 +355,7 @@ export class Api20100401Participant {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listParticipantResponseSchema },
+        success: { kind: "json", schema: listParticipantResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -405,7 +409,7 @@ export class Api20100401Participant {
             {
               name: "AnnounceMethod",
               value: request.announceMethod,
-              schema: s.optional(s.lazy(() => announceMethod1Schema)),
+              schema: s.optional(s.lazy(() => announceMethodUpdateParticipantSchema)),
             },
             { name: "WaitUrl", value: request.waitUrl, schema: s.optional(s.string()) },
             {
@@ -425,7 +429,7 @@ export class Api20100401Participant {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountConferenceParticipantSchema },
+        success: { kind: "json", schema: apiV2010AccountConferenceParticipantInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -471,7 +475,7 @@ export namespace Api20100401Participant {
      * The HTTP method we should use to call `status_callback`. Can be: `GET` and `POST` and
      * defaults to `POST`.
      */
-    statusCallbackMethod?: StatusCallbackMethod16;
+    statusCallbackMethod?: StatusCallbackMethodCreateParticipant;
     /**
      * The conference state changes that should generate a call to `status_callback`. Can be:
      * `initiated`, `ringing`, `answered`, and `completed`. Separate multiple values with a space.
@@ -583,7 +587,7 @@ export namespace Api20100401Participant {
      * The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or
      * `POST` and defaults to `POST`.
      */
-    recordingStatusCallbackMethod?: RecordingStatusCallbackMethod2;
+    recordingStatusCallbackMethod?: RecordingStatusCallbackMethodCreateParticipant;
     /** The SIP username used for authentication. */
     sipAuthUsername?: string;
     /** The SIP password for authentication. */
@@ -728,6 +732,70 @@ export namespace Api20100401Participant {
     callerDisplayName?: string;
   };
 
+  export const createParticipantRequestSchema: Schema<CreateParticipantRequest> = s.lazySchema(() =>
+    s.object<CreateParticipantRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      conferenceSid: s.string(),
+      from: s.string(),
+      to: s.string(),
+      statusCallback: s.optional(s.string().check(s.url())),
+      statusCallbackMethod: s.optional(s.lazy(() => statusCallbackMethodCreateParticipantSchema)),
+      statusCallbackEvent: s.optional(s.array(s.string())),
+      label: s.optional(s.string()),
+      timeout: s.optional(s.int()),
+      record: s.optional(s.boolean()),
+      muted: s.optional(s.boolean()),
+      beep: s.optional(s.string()),
+      startConferenceOnEnter: s.optional(s.boolean()),
+      endConferenceOnExit: s.optional(s.boolean()),
+      waitUrl: s.optional(s.string().check(s.url())),
+      waitMethod: s.optional(s.lazy(() => waitMethodSchema)),
+      earlyMedia: s.optional(s.boolean()),
+      maxParticipants: s.optional(s.int()),
+      conferenceRecord: s.optional(s.string()),
+      conferenceTrim: s.optional(s.string()),
+      conferenceStatusCallback: s.optional(s.string().check(s.url())),
+      conferenceStatusCallbackMethod: s.optional(s.lazy(() => conferenceStatusCallbackMethodSchema)),
+      conferenceStatusCallbackEvent: s.optional(s.array(s.string())),
+      recordingChannels: s.optional(s.string()),
+      recordingStatusCallback: s.optional(s.string().check(s.url())),
+      recordingStatusCallbackMethod: s.optional(
+        s.lazy(() => recordingStatusCallbackMethodCreateParticipantSchema),
+      ),
+      sipAuthUsername: s.optional(s.string()),
+      sipAuthPassword: s.optional(s.string()),
+      region: s.optional(s.string()),
+      conferenceRecordingStatusCallback: s.optional(s.string().check(s.url())),
+      conferenceRecordingStatusCallbackMethod: s.optional(
+        s.lazy(() => conferenceRecordingStatusCallbackMethodSchema),
+      ),
+      recordingStatusCallbackEvent: s.optional(s.array(s.string())),
+      conferenceRecordingStatusCallbackEvent: s.optional(s.array(s.string())),
+      coaching: s.optional(s.boolean()),
+      callSidToCoach: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      ),
+      jitterBufferSize: s.optional(s.string()),
+      byoc: s.optional(s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BY[0-9a-fA-F]{32}$"))),
+      callerId: s.optional(s.string()),
+      callReason: s.optional(s.string()),
+      recordingTrack: s.optional(s.string()),
+      recordingConfigurationId: s.optional(s.string()),
+      timeLimit: s.optional(s.int()),
+      machineDetection: s.optional(s.string()),
+      machineDetectionTimeout: s.optional(s.int()),
+      machineDetectionSpeechThreshold: s.optional(s.int()),
+      machineDetectionSpeechEndThreshold: s.optional(s.int()),
+      machineDetectionSilenceTimeout: s.optional(s.int()),
+      amdStatusCallback: s.optional(s.string().check(s.url())),
+      amdStatusCallbackMethod: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+      trim: s.optional(s.string()),
+      callToken: s.optional(s.string()),
+      clientNotificationUrl: s.optional(s.string().check(s.url())),
+      callerDisplayName: s.optional(s.string()),
+    }),
+  );
+
   export type DeleteParticipantRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -744,6 +812,14 @@ export namespace Api20100401Participant {
     callSid: string;
   };
 
+  export const deleteParticipantRequestSchema: Schema<DeleteParticipantRequest> = s.lazySchema(() =>
+    s.object<DeleteParticipantRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      conferenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+      callSid: s.string(),
+    }),
+  );
+
   export type FetchParticipantRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -759,6 +835,14 @@ export namespace Api20100401Participant {
      */
     callSid: string;
   };
+
+  export const fetchParticipantRequestSchema: Schema<FetchParticipantRequest> = s.lazySchema(() =>
+    s.object<FetchParticipantRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      conferenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+      callSid: s.string(),
+    }),
+  );
 
   export type ListParticipantRequest = {
     /**
@@ -785,6 +869,19 @@ export namespace Api20100401Participant {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listParticipantRequestSchema: Schema<ListParticipantRequest> = s.lazySchema(() =>
+    s.object<ListParticipantRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      conferenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+      muted: s.optional(s.boolean()),
+      hold: s.optional(s.boolean()),
+      coaching: s.optional(s.boolean()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateParticipantRequest = {
     /**
@@ -832,7 +929,7 @@ export namespace Api20100401Participant {
      * The HTTP method we should use to call `announce_url`. Can be: `GET` or `POST` and defaults to
      * `POST`.
      */
-    announceMethod?: AnnounceMethod1;
+    announceMethod?: AnnounceMethodUpdateParticipant;
     /**
      * The URL that Twilio calls using the `wait_method` before the conference has started. The URL
      * may return an MP3 file, a WAV file, or a TwiML document. The default value is the URL of our
@@ -869,4 +966,26 @@ export namespace Api20100401Participant {
      */
     callSidToCoach?: string;
   };
+
+  export const updateParticipantRequestSchema: Schema<UpdateParticipantRequest> = s.lazySchema(() =>
+    s.object<UpdateParticipantRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      conferenceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CF[0-9a-fA-F]{32}$")),
+      callSid: s.string(),
+      muted: s.optional(s.boolean()),
+      hold: s.optional(s.boolean()),
+      holdUrl: s.optional(s.string().check(s.url())),
+      holdMethod: s.optional(s.lazy(() => holdMethodSchema)),
+      announceUrl: s.optional(s.string().check(s.url())),
+      announceMethod: s.optional(s.lazy(() => announceMethodUpdateParticipantSchema)),
+      waitUrl: s.optional(s.string().check(s.url())),
+      waitMethod: s.optional(s.lazy(() => waitMethodSchema)),
+      beepOnExit: s.optional(s.boolean()),
+      endConferenceOnExit: s.optional(s.boolean()),
+      coaching: s.optional(s.boolean()),
+      callSidToCoach: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      ),
+    }),
+  );
 }

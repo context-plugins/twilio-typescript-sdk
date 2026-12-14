@@ -8,7 +8,7 @@ Accessor: `client.videoV1PublishedTrack` · Source: `src/resources/video-v1-publ
 
 ### fetchRoomParticipantPublishedTrack
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchRoomParticipantPublishedTrack(request: VideoV1PublishedTrack.FetchRoomParticipantPublishedTrackRequest, options?: RequestOptions): ApiPromise<VideoV1RoomRoomParticipantRoomParticipantPublishedTrack, ApiError>`
 - **Wire**: `GET /v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/PublishedTracks/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.videoV1PublishedTrack` · Source: `src/resources/video-v1-publ
 
 ### listRoomParticipantPublishedTrack
 
-- **Server**: `default6` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVideo` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listRoomParticipantPublishedTrack(request: VideoV1PublishedTrack.ListRoomParticipantPublishedTrackRequest, options?: RequestOptions): ApiPromise<ListRoomParticipantPublishedTrackResponse, ApiError>`
 - **Wire**: `GET /v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/PublishedTracks`
 - **Auth**: `accountSidAuthToken`

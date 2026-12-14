@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   createPasskeysChallengeRequestSchema,
   type CreatePasskeysChallengeRequest,
 } from "../models/create-passkeys-challenge-request.js";
 import {
-  v2ServicesPasskeysChallengesResponseSchema,
+  v2ServicesPasskeysChallengesResponseInternalSchema,
   type V2ServicesPasskeysChallengesResponse,
 } from "../models/v2-services-passkeys-challenges-response.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,7 @@ export class VerifyV2NewChallenge {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/Passkeys/Challenges"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/Passkeys/Challenges"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -55,7 +56,7 @@ export class VerifyV2NewChallenge {
         body: { kind: "json", value: request.body, schema: createPasskeysChallengeRequestSchema },
       },
       {
-        success: { kind: "json", schema: v2ServicesPasskeysChallengesResponseSchema },
+        success: { kind: "json", schema: v2ServicesPasskeysChallengesResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -69,4 +70,12 @@ export namespace VerifyV2NewChallenge {
     serviceSid: string;
     body: CreatePasskeysChallengeRequest;
   };
+
+  export const createChallengePasskeysRequestSchema: Schema<CreateChallengePasskeysRequest> = s.lazySchema(
+    () =>
+      s.object<CreateChallengePasskeysRequest>({
+        serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        body: createPasskeysChallengeRequestSchema,
+      }),
+  );
 }

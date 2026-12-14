@@ -8,7 +8,7 @@ Accessor: `client.insightsV1ConferenceParticipant` · Source: `src/resources/ins
 
 ### fetchConferenceParticipant
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchConferenceParticipant(request: InsightsV1ConferenceParticipant.FetchConferenceParticipantRequest, options?: RequestOptions): ApiPromise<InsightsV1ConferenceConferenceParticipant, ApiError>`
 - **Wire**: `GET /v1/Conferences/{ConferenceSid}/Participants/{ParticipantSid}`
 - **Auth**: `accountSidAuthToken`
@@ -31,7 +31,7 @@ Accessor: `client.insightsV1ConferenceParticipant` · Source: `src/resources/ins
 
 ### listConferenceParticipant
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listConferenceParticipant(request: InsightsV1ConferenceParticipant.ListConferenceParticipantRequest, options?: RequestOptions): ApiPromise<ListConferenceParticipantResponse, ApiError>`
 - **Wire**: `GET /v1/Conferences/{ConferenceSid}/Participants`
 - **Auth**: `accountSidAuthToken`

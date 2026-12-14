@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { channel4Schema, type Channel4 } from "./channel4.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  channelConversationsV2CommunicationEndpointSchema,
+  type ChannelConversationsV2CommunicationEndpoint,
+} from "./channel-conversations-v2-communication-endpoint.js";
 
 /**
  * Endpoint for a communication participant. Supports three resolution modes:
@@ -28,12 +31,17 @@ export type ConversationsV2CommunicationEndpoint = {
    * Channel type. Required when participantId has multiple addresses or when using explicit
    * address.
    */
-  channel?: Channel4;
+  channel?: ChannelConversationsV2CommunicationEndpoint;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const conversationsV2CommunicationEndpointSchema: Schema<ConversationsV2CommunicationEndpoint> =
-  s.object<ConversationsV2CommunicationEndpoint>({
-    participantId: s.optional(s.string()),
-    address: s.optional(s.string()),
-    channel: s.optional(s.lazy(() => channel4Schema)),
-  });
+  s.object<ConversationsV2CommunicationEndpoint>(
+    {
+      participantId: s.optional(s.string()),
+      address: s.optional(s.string()),
+      channel: s.optional(s.lazy(() => channelConversationsV2CommunicationEndpointSchema)),
+    },
+    { additionalProperties: s.json() },
+  );

@@ -4,6 +4,7 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   callSummariesEnumAnsweredBySchema,
   type CallSummariesEnumAnsweredBy,
@@ -17,7 +18,7 @@ import {
   type CallSummariesEnumSortBy,
 } from "../models/call-summaries-enum-sort-by.js";
 import {
-  listCallSummariesResponseSchema,
+  listCallSummariesResponseInternalSchema,
   type ListCallSummariesResponse,
 } from "../models/list-call-summaries-response.js";
 import type { Servers } from "../servers.js";
@@ -48,13 +49,13 @@ export class InsightsV1CallSummariesApi {
    * could not be obtained
    */
   listCallSummaries(
-    request: InsightsV1CallSummariesApi.ListCallSummariesRequest,
+    request: InsightsV1CallSummariesApi.ListCallSummariesRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListCallSummariesResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default14("/v1/Voice/Summaries"),
+        urlTemplate: this.#servers.defaultTwilioInsights("/v1/Voice/Summaries"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -150,7 +151,7 @@ export class InsightsV1CallSummariesApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listCallSummariesResponseSchema },
+        success: { kind: "json", schema: listCallSummariesResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -315,4 +316,50 @@ export namespace InsightsV1CallSummariesApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listCallSummariesRequestSchema: Schema<ListCallSummariesRequest> = s.lazySchema(() =>
+    s.object<ListCallSummariesRequest>({
+      from: s.optional(s.string()),
+      to: s.optional(s.string()),
+      fromCarrier: s.optional(s.string()),
+      toCarrier: s.optional(s.string()),
+      fromCountryCode: s.optional(s.string()),
+      toCountryCode: s.optional(s.string()),
+      verifiedCaller: s.optional(s.boolean()),
+      hasTag: s.optional(s.boolean()),
+      startTime: s.optional(s.string()),
+      endTime: s.optional(s.string()),
+      callType: s.optional(s.string()),
+      callState: s.optional(s.string()),
+      direction: s.optional(s.string()),
+      processingState: s.optional(s.lazy(() => callSummariesEnumProcessingStateRequestSchema)),
+      sortBy: s.optional(s.lazy(() => callSummariesEnumSortBySchema)),
+      subaccount: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      ),
+      abnormalSession: s.optional(s.boolean()),
+      answeredBy: s.optional(s.lazy(() => callSummariesEnumAnsweredBySchema)),
+      answeredByAnnotation: s.optional(s.string()),
+      connectivityIssueAnnotation: s.optional(s.string()),
+      qualityIssueAnnotation: s.optional(s.string()),
+      spamAnnotation: s.optional(s.boolean()),
+      callScoreAnnotation: s.optional(s.string()),
+      brandedEnabled: s.optional(s.boolean()),
+      voiceIntegrityEnabled: s.optional(s.boolean()),
+      brandedBundleSid: s.optional(s.string()),
+      brandedLogo: s.optional(s.boolean()),
+      brandedType: s.optional(s.string()),
+      brandedUseCase: s.optional(s.string()),
+      brandedCallReason: s.optional(s.string()),
+      voiceIntegrityBundleSid: s.optional(s.string()),
+      voiceIntegrityUseCase: s.optional(s.string()),
+      businessProfileIdentity: s.optional(s.string()),
+      businessProfileIndustry: s.optional(s.string()),
+      businessProfileBundleSid: s.optional(s.string()),
+      businessProfileType: s.optional(s.string()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

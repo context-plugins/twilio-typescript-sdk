@@ -5,22 +5,31 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  amdStatusCallbackMethodSchema,
-  type AmdStatusCallbackMethod,
-} from "../models/amd-status-callback-method.js";
+  hostedNumberOrderEnumStatusTwilioNumbersSchema,
+  type HostedNumberOrderEnumStatusTwilioNumbers,
+} from "../models/hosted-number-order-enum-status-twilio-numbers.js";
 import {
-  dependentOrderEnumStatusSchema,
-  type DependentOrderEnumStatus,
-} from "../models/dependent-order-enum-status.js";
-import {
-  listHostedNumberOrderResponseSchema,
+  listHostedNumberOrderResponseInternalSchema,
   type ListHostedNumberOrderResponse,
 } from "../models/list-hosted-number-order-response.js";
 import {
-  numbersV2HostedNumberOrderSchema,
+  numbersV2HostedNumberOrderInternalSchema,
   type NumbersV2HostedNumberOrder,
 } from "../models/numbers-v2-hosted-number-order.js";
+import {
+  smsFallbackMethodTwilioNumbersSchema,
+  type SmsFallbackMethodTwilioNumbers,
+} from "../models/sms-fallback-method-twilio-numbers.js";
+import {
+  smsMethodTwilioNumbersSchema,
+  type SmsMethodTwilioNumbers,
+} from "../models/sms-method-twilio-numbers.js";
+import {
+  statusCallbackMethodTwilioNumbersSchema,
+  type StatusCallbackMethodTwilioNumbers,
+} from "../models/status-callback-method-twilio-numbers.js";
 import type { Servers } from "../servers.js";
 
 export class NumbersV2HostedNumberOrderApi {
@@ -55,7 +64,7 @@ export class NumbersV2HostedNumberOrderApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/HostedNumber/Orders"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/HostedNumber/Orders"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -74,20 +83,20 @@ export class NumbersV2HostedNumberOrderApi {
             {
               name: "SmsMethod",
               value: request.smsMethod,
-              schema: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+              schema: s.optional(s.lazy(() => smsMethodTwilioNumbersSchema)),
             },
             { name: "SmsFallbackUrl", value: request.smsFallbackUrl, schema: s.optional(s.string()) },
             { name: "SmsCapability", value: request.smsCapability, schema: s.optional(s.boolean()) },
             {
               name: "SmsFallbackMethod",
               value: request.smsFallbackMethod,
-              schema: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+              schema: s.optional(s.lazy(() => smsFallbackMethodTwilioNumbersSchema)),
             },
             { name: "StatusCallbackUrl", value: request.statusCallbackUrl, schema: s.optional(s.string()) },
             {
               name: "StatusCallbackMethod",
               value: request.statusCallbackMethod,
-              schema: s.optional(s.lazy(() => amdStatusCallbackMethodSchema)),
+              schema: s.optional(s.lazy(() => statusCallbackMethodTwilioNumbersSchema)),
             },
             { name: "SmsApplicationSid", value: request.smsApplicationSid, schema: s.optional(s.string()) },
             { name: "ContactTitle", value: request.contactTitle, schema: s.optional(s.string()) },
@@ -95,7 +104,7 @@ export class NumbersV2HostedNumberOrderApi {
         },
       },
       {
-        success: { kind: "json", schema: numbersV2HostedNumberOrderSchema },
+        success: { kind: "json", schema: numbersV2HostedNumberOrderInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -123,7 +132,7 @@ export class NumbersV2HostedNumberOrderApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default5("/v2/HostedNumber/Orders/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/HostedNumber/Orders/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -159,7 +168,7 @@ export class NumbersV2HostedNumberOrderApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/HostedNumber/Orders/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/HostedNumber/Orders/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -167,7 +176,7 @@ export class NumbersV2HostedNumberOrderApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: numbersV2HostedNumberOrderSchema },
+        success: { kind: "json", schema: numbersV2HostedNumberOrderInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -189,20 +198,20 @@ export class NumbersV2HostedNumberOrderApi {
    * could not be obtained
    */
   listHostedNumberOrder(
-    request: NumbersV2HostedNumberOrderApi.ListHostedNumberOrderRequest,
+    request: NumbersV2HostedNumberOrderApi.ListHostedNumberOrderRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListHostedNumberOrderResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default5("/v2/HostedNumber/Orders"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/HostedNumber/Orders"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
           {
             name: "Status",
             value: request.status,
-            schema: s.optional(s.lazy(() => dependentOrderEnumStatusSchema)),
+            schema: s.optional(s.lazy(() => hostedNumberOrderEnumStatusTwilioNumbersSchema)),
           },
           { name: "SmsCapability", value: request.smsCapability, schema: s.optional(s.boolean()) },
           { name: "PhoneNumber", value: request.phoneNumber, schema: s.optional(s.string()) },
@@ -220,7 +229,7 @@ export class NumbersV2HostedNumberOrderApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listHostedNumberOrderResponseSchema },
+        success: { kind: "json", schema: listHostedNumberOrderResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -248,7 +257,7 @@ export class NumbersV2HostedNumberOrderApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default5("/v2/HostedNumber/Orders/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioNumbers("/v2/HostedNumber/Orders/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -256,7 +265,7 @@ export class NumbersV2HostedNumberOrderApi {
         body: {
           kind: "formUrlEncoded",
           value: [
-            { name: "Status", value: request.status, schema: dependentOrderEnumStatusSchema },
+            { name: "Status", value: request.status, schema: hostedNumberOrderEnumStatusTwilioNumbersSchema },
             {
               name: "VerificationCallDelay",
               value: request.verificationCallDelay,
@@ -271,7 +280,7 @@ export class NumbersV2HostedNumberOrderApi {
         },
       },
       {
-        success: { kind: "json", schema: numbersV2HostedNumberOrderSchema },
+        success: { kind: "json", schema: numbersV2HostedNumberOrderInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -313,7 +322,7 @@ export namespace NumbersV2HostedNumberOrderApi {
      * The HTTP method that should be used to request the SmsUrl. Must be either `GET` or `POST`.
      * This will be copied onto the IncomingPhoneNumber resource.
      */
-    smsMethod?: AmdStatusCallbackMethod;
+    smsMethod?: SmsMethodTwilioNumbers;
     /**
      * A URL that Twilio will request if an error occurs requesting or executing the TwiML defined
      * by SmsUrl. This will be copied onto the IncomingPhoneNumber resource.
@@ -325,11 +334,11 @@ export namespace NumbersV2HostedNumberOrderApi {
      * The HTTP method that should be used to request the SmsFallbackUrl. Must be either `GET` or
      * `POST`. This will be copied onto the IncomingPhoneNumber resource.
      */
-    smsFallbackMethod?: AmdStatusCallbackMethod;
+    smsFallbackMethod?: SmsFallbackMethodTwilioNumbers;
     /** Optional. The Status Callback URL attached to the IncomingPhoneNumber resource. */
     statusCallbackUrl?: string;
     /** Optional. The Status Callback Method attached to the IncomingPhoneNumber resource. */
-    statusCallbackMethod?: AmdStatusCallbackMethod;
+    statusCallbackMethod?: StatusCallbackMethodTwilioNumbers;
     /**
      * Optional. The 34 character sid of the application Twilio should use to handle SMS messages
      * sent to this number. If a `SmsApplicationSid` is present, Twilio will ignore all of the SMS
@@ -342,22 +351,61 @@ export namespace NumbersV2HostedNumberOrderApi {
     contactTitle?: string;
   };
 
+  export const createHostedNumberOrderRequestSchema: Schema<CreateHostedNumberOrderRequest> = s.lazySchema(
+    () =>
+      s.object<CreateHostedNumberOrderRequest>({
+        phoneNumber: s.string(),
+        contactPhoneNumber: s.string(),
+        addressSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+        email: s.string(),
+        accountSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        friendlyName: s.optional(s.string()),
+        ccEmails: s.optional(s.array(s.string())),
+        smsUrl: s.optional(s.string().check(s.url())),
+        smsMethod: s.optional(s.lazy(() => smsMethodTwilioNumbersSchema)),
+        smsFallbackUrl: s.optional(s.string().check(s.url())),
+        smsCapability: s.optional(s.boolean()),
+        smsFallbackMethod: s.optional(s.lazy(() => smsFallbackMethodTwilioNumbersSchema)),
+        statusCallbackUrl: s.optional(s.string().check(s.url())),
+        statusCallbackMethod: s.optional(s.lazy(() => statusCallbackMethodTwilioNumbersSchema)),
+        smsApplicationSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+        ),
+        contactTitle: s.optional(s.string()),
+      }),
+  );
+
   export type DeleteHostedNumberOrderRequest = {
     /** A 34 character string that uniquely identifies this HostedNumberOrder. */
     sid: string;
   };
+
+  export const deleteHostedNumberOrderRequestSchema: Schema<DeleteHostedNumberOrderRequest> = s.lazySchema(
+    () =>
+      s.object<DeleteHostedNumberOrderRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HR[0-9a-fA-F]{32}$")),
+      }),
+  );
 
   export type FetchHostedNumberOrderRequest = {
     /** A 34 character string that uniquely identifies this HostedNumberOrder. */
     sid: string;
   };
 
+  export const fetchHostedNumberOrderRequestSchema: Schema<FetchHostedNumberOrderRequest> = s.lazySchema(() =>
+    s.object<FetchHostedNumberOrderRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HR[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type ListHostedNumberOrderRequest = {
     /**
      * The Status of this HostedNumberOrder. One of `received`, `pending-verification`, `verified`,
      * `pending-loa`, `carrier-processing`, `testing`, `completed`, `failed`, or `action-required`.
      */
-    status?: DependentOrderEnumStatus;
+    status?: HostedNumberOrderEnumStatusTwilioNumbers;
     /** Whether the SMS capability will be hosted on our platform. Can be `true` of `false`. */
     smsCapability?: boolean;
     /** An E164 formatted phone number hosted by this HostedNumberOrder. */
@@ -379,6 +427,21 @@ export namespace NumbersV2HostedNumberOrderApi {
     pageToken?: string;
   };
 
+  export const listHostedNumberOrderRequestSchema: Schema<ListHostedNumberOrderRequest> = s.lazySchema(() =>
+    s.object<ListHostedNumberOrderRequest>({
+      status: s.optional(s.lazy(() => hostedNumberOrderEnumStatusTwilioNumbersSchema)),
+      smsCapability: s.optional(s.boolean()),
+      phoneNumber: s.optional(s.string()),
+      incomingPhoneNumberSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+      ),
+      friendlyName: s.optional(s.string()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateHostedNumberOrderRequest = {
     /** The SID of the HostedNumberOrder resource to update. */
     sid: string;
@@ -389,7 +452,7 @@ export namespace NumbersV2HostedNumberOrderApi {
      * Values](https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/hosted-number-order-resource#status-values)
      * section for more information on each of these statuses.
      */
-    status: DependentOrderEnumStatus;
+    status: HostedNumberOrderEnumStatusTwilioNumbers;
     /**
      * The number of seconds to wait before initiating the ownership verification call. Can be a
      * value between 0 and 60, inclusive.
@@ -398,4 +461,14 @@ export namespace NumbersV2HostedNumberOrderApi {
     /** The numerical extension to dial when making the ownership verification call. */
     verificationCallExtension?: string;
   };
+
+  export const updateHostedNumberOrderRequestSchema: Schema<UpdateHostedNumberOrderRequest> = s.lazySchema(
+    () =>
+      s.object<UpdateHostedNumberOrderRequest>({
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^HR[0-9a-fA-F]{32}$")),
+        status: hostedNumberOrderEnumStatusTwilioNumbersSchema,
+        verificationCallDelay: s.optional(s.int()),
+        verificationCallExtension: s.optional(s.string()),
+      }),
+  );
 }

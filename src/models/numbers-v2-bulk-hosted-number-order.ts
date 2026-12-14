@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   bulkHostedNumberOrderEnumRequestStatusSchema,
   type BulkHostedNumberOrderEnumRequestStatus,
@@ -37,27 +37,46 @@ export type NumbersV2BulkHostedNumberOrder = {
    * status, please check
    * 'https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/hosted-number-order-resource#status-values'.
    */
-  results?: Record<string, unknown>[] | null;
+  results?: unknown[] | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV2BulkHostedNumberOrderSchema: Schema<NumbersV2BulkHostedNumberOrder> =
-  s.object<NumbersV2BulkHostedNumberOrder>({
-    bulkHostingSid: s.optionalNullable(s.string()),
-    requestStatus: s.optional(s.lazy(() => bulkHostedNumberOrderEnumRequestStatusSchema)),
-    friendlyName: s.optionalNullable(s.string()),
-    notificationEmail: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateCompleted: s.optionalNullable(s.dateTime()),
-    url: s.optionalNullable(s.string()),
-    totalCount: s.defaulted(s.int(), 0),
-    results: s.optionalNullable(s.array(s.record(s.string(), s.unknown()))),
-    _keysMap: {
-      bulkHostingSid: "bulk_hosting_sid",
-      requestStatus: "request_status",
-      friendlyName: "friendly_name",
-      notificationEmail: "notification_email",
-      dateCreated: "date_created",
-      dateCompleted: "date_completed",
-      totalCount: "total_count",
-    },
+const numbersV2BulkHostedNumberOrderProperties: s.Shape<NumbersV2BulkHostedNumberOrder> = {
+  bulkHostingSid: s.optionalNullable(s.string()),
+  requestStatus: s.optional(s.lazy(() => bulkHostedNumberOrderEnumRequestStatusSchema)),
+  friendlyName: s.optionalNullable(s.string()),
+  notificationEmail: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateCompleted: s.optionalNullable(s.dateTime()),
+  url: s.optionalNullable(s.string()),
+  totalCount: s.defaulted(s.int(), 0),
+  results: s.optionalNullable(s.array(s.unknown())),
+  _keysMap: {
+    bulkHostingSid: "bulk_hosting_sid",
+    requestStatus: "request_status",
+    friendlyName: "friendly_name",
+    notificationEmail: "notification_email",
+    dateCreated: "date_created",
+    dateCompleted: "date_completed",
+    totalCount: "total_count",
+  },
+};
+
+export const numbersV2BulkHostedNumberOrderInternalSchema: Schema<NumbersV2BulkHostedNumberOrder> =
+  s.object<NumbersV2BulkHostedNumberOrder>(numbersV2BulkHostedNumberOrderProperties, {
+    additionalProperties: s.json(),
   });
+
+export const numbersV2BulkHostedNumberOrderSchema: Schema<NumbersV2BulkHostedNumberOrder> = s.lazySchema(() =>
+  s.object<NumbersV2BulkHostedNumberOrder>(
+    {
+      ...numbersV2BulkHostedNumberOrderProperties,
+      bulkHostingSid: s.optionalNullable(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BH[0-9a-fA-F]{32}$")),
+      ),
+      url: s.optionalNullable(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

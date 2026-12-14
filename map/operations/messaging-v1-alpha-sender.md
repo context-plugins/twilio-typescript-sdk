@@ -8,7 +8,7 @@ Accessor: `client.messagingV1AlphaSender` · Source: `src/resources/messaging-v1
 
 ### createAlphaSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createAlphaSender(request: MessagingV1AlphaSender.CreateAlphaSenderRequest, options?: RequestOptions): ApiPromise<MessagingV1ServiceAlphaSender, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/AlphaSenders`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.messagingV1AlphaSender` · Source: `src/resources/messaging-v1
 
 ### deleteAlphaSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteAlphaSender(request: MessagingV1AlphaSender.DeleteAlphaSenderRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/AlphaSenders/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -48,7 +48,7 @@ Accessor: `client.messagingV1AlphaSender` · Source: `src/resources/messaging-v1
 
 ### fetchAlphaSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchAlphaSender(request: MessagingV1AlphaSender.FetchAlphaSenderRequest, options?: RequestOptions): ApiPromise<MessagingV1ServiceAlphaSender, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/AlphaSenders/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -69,7 +69,7 @@ Accessor: `client.messagingV1AlphaSender` · Source: `src/resources/messaging-v1
 
 ### listAlphaSender
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listAlphaSender(request: MessagingV1AlphaSender.ListAlphaSenderRequest, options?: RequestOptions): ApiPromise<ListAlphaSenderResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/AlphaSenders`
 - **Auth**: `accountSidAuthToken`

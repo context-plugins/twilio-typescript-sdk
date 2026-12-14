@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   messageInteractionEnumResourceStatusSchema,
   type MessageInteractionEnumResourceStatus,
@@ -68,10 +68,12 @@ export type ProxyV1ServiceSessionParticipantMessageInteraction = {
   dateUpdated?: Date | null;
   /** The absolute URL of the MessageInteraction resource. */
   url?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const proxyV1ServiceSessionParticipantMessageInteractionSchema: Schema<ProxyV1ServiceSessionParticipantMessageInteraction> =
-  s.object<ProxyV1ServiceSessionParticipantMessageInteraction>({
+const proxyV1ServiceSessionParticipantMessageInteractionProperties: s.Shape<ProxyV1ServiceSessionParticipantMessageInteraction> =
+  {
     sid: s.optionalNullable(s.string()),
     sessionSid: s.optionalNullable(s.string()),
     serviceSid: s.optionalNullable(s.string()),
@@ -110,4 +112,50 @@ export const proxyV1ServiceSessionParticipantMessageInteractionSchema: Schema<Pr
       dateCreated: "date_created",
       dateUpdated: "date_updated",
     },
-  });
+  };
+
+export const proxyV1ServiceSessionParticipantMessageInteractionInternalSchema: Schema<ProxyV1ServiceSessionParticipantMessageInteraction> =
+  s.object<ProxyV1ServiceSessionParticipantMessageInteraction>(
+    proxyV1ServiceSessionParticipantMessageInteractionProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const proxyV1ServiceSessionParticipantMessageInteractionSchema: Schema<ProxyV1ServiceSessionParticipantMessageInteraction> =
+  s.lazySchema(() =>
+    s.object<ProxyV1ServiceSessionParticipantMessageInteraction>(
+      {
+        ...proxyV1ServiceSessionParticipantMessageInteractionProperties,
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KI[0-9a-fA-F]{32}$")),
+        ),
+        sessionSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KC[0-9a-fA-F]{32}$")),
+        ),
+        serviceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KS[0-9a-fA-F]{32}$")),
+        ),
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        participantSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KP[0-9a-fA-F]{32}$")),
+        ),
+        inboundParticipantSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KP[0-9a-fA-F]{32}$")),
+        ),
+        inboundResourceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+        ),
+        inboundResourceUrl: s.optionalNullable(s.string().check(s.url())),
+        outboundParticipantSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KP[0-9a-fA-F]{32}$")),
+        ),
+        outboundResourceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+        ),
+        outboundResourceUrl: s.optionalNullable(s.string().check(s.url())),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

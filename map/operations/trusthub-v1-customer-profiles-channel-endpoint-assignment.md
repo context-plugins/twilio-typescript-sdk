@@ -8,7 +8,7 @@ Accessor: `client.trusthubV1CustomerProfilesChannelEndpointAssignment` · Source
 
 ### createCustomerProfileChannelEndpointAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createCustomerProfileChannelEndpointAssignment(request: TrusthubV1CustomerProfilesChannelEndpointAssignment.CreateCustomerProfileChannelEndpointAssignmentRequest, options?: RequestOptions): ApiPromise<TrusthubV1CustomerProfileCustomerProfileChannelEndpointAssignment, ApiError>`
 - **Wire**: `POST /v1/CustomerProfiles/{CustomerProfileSid}/ChannelEndpointAssignments`
 - **Auth**: `accountSidAuthToken`
@@ -31,7 +31,7 @@ Accessor: `client.trusthubV1CustomerProfilesChannelEndpointAssignment` · Source
 
 ### deleteCustomerProfileChannelEndpointAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteCustomerProfileChannelEndpointAssignment(request: TrusthubV1CustomerProfilesChannelEndpointAssignment.DeleteCustomerProfileChannelEndpointAssignmentRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/CustomerProfiles/{CustomerProfileSid}/ChannelEndpointAssignments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -49,7 +49,7 @@ Accessor: `client.trusthubV1CustomerProfilesChannelEndpointAssignment` · Source
 
 ### fetchCustomerProfileChannelEndpointAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchCustomerProfileChannelEndpointAssignment(request: TrusthubV1CustomerProfilesChannelEndpointAssignment.FetchCustomerProfileChannelEndpointAssignmentRequest, options?: RequestOptions): ApiPromise<TrusthubV1CustomerProfileCustomerProfileChannelEndpointAssignment, ApiError>`
 - **Wire**: `GET /v1/CustomerProfiles/{CustomerProfileSid}/ChannelEndpointAssignments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -70,7 +70,7 @@ Accessor: `client.trusthubV1CustomerProfilesChannelEndpointAssignment` · Source
 
 ### listCustomerProfileChannelEndpointAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listCustomerProfileChannelEndpointAssignment(request: TrusthubV1CustomerProfilesChannelEndpointAssignment.ListCustomerProfileChannelEndpointAssignmentRequest, options?: RequestOptions): ApiPromise<ListCustomerProfileChannelEndpointAssignmentResponse, ApiError>`
 - **Wire**: `GET /v1/CustomerProfiles/{CustomerProfileSid}/ChannelEndpointAssignments`
 - **Auth**: `accountSidAuthToken`

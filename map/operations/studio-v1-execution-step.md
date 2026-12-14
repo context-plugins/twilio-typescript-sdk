@@ -8,7 +8,7 @@ Accessor: `client.studioV1ExecutionStep` · Source: `src/resources/studio-v1-exe
 
 ### fetchExecutionStep
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchExecutionStep(request: StudioV1ExecutionStep.FetchExecutionStepRequest, options?: RequestOptions): ApiPromise<StudioV1FlowExecutionExecutionStep, ApiError>`
 - **Wire**: `GET /v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.studioV1ExecutionStep` · Source: `src/resources/studio-v1-exe
 
 ### listExecutionStep
 
-- **Server**: `default11` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioStudio` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listExecutionStep(request: StudioV1ExecutionStep.ListExecutionStepRequest, options?: RequestOptions): ApiPromise<ListExecutionStepResponse, ApiError>`
 - **Wire**: `GET /v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps`
 - **Auth**: `accountSidAuthToken`

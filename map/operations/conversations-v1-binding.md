@@ -8,7 +8,7 @@ Accessor: `client.conversationsV1Binding` · Source: `src/resources/conversation
 
 ### deleteServiceBinding
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteServiceBinding(request: ConversationsV1Binding.DeleteServiceBindingRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ChatServiceSid}/Bindings/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -26,7 +26,7 @@ Accessor: `client.conversationsV1Binding` · Source: `src/resources/conversation
 
 ### fetchServiceBinding
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchServiceBinding(request: ConversationsV1Binding.FetchServiceBindingRequest, options?: RequestOptions): ApiPromise<ConversationsV1ServiceServiceBinding, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Bindings/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -47,7 +47,7 @@ Accessor: `client.conversationsV1Binding` · Source: `src/resources/conversation
 
 ### listServiceBinding
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listServiceBinding(request: ConversationsV1Binding.ListServiceBindingRequest, options?: RequestOptions): ApiPromise<ListServiceBindingResponse, ApiError>`
 - **Wire**: `GET /v1/Services/{ChatServiceSid}/Bindings`
 - **Auth**: `accountSidAuthToken`

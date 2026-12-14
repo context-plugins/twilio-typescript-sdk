@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFreeSchema,
+  apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFreeInternalSchema,
   type ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree,
 } from "../models/api-v2010-account-incoming-phone-number-incoming-phone-number-toll-free.js";
 import {
@@ -18,17 +19,29 @@ import {
   type IncomingPhoneNumberTollFreeEnumVoiceReceiveMode,
 } from "../models/incoming-phone-number-toll-free-enum-voice-receive-mode.js";
 import {
-  listIncomingPhoneNumberTollFreeResponseSchema,
+  listIncomingPhoneNumberTollFreeResponseInternalSchema,
   type ListIncomingPhoneNumberTollFreeResponse,
 } from "../models/list-incoming-phone-number-toll-free-response.js";
-import { smsFallbackMethod9Schema, type SmsFallbackMethod9 } from "../models/sms-fallback-method9.js";
-import { smsMethod9Schema, type SmsMethod9 } from "../models/sms-method9.js";
 import {
-  statusCallbackMethod10Schema,
-  type StatusCallbackMethod10,
-} from "../models/status-callback-method10.js";
-import { voiceFallbackMethod9Schema, type VoiceFallbackMethod9 } from "../models/voice-fallback-method9.js";
-import { voiceMethod9Schema, type VoiceMethod9 } from "../models/voice-method9.js";
+  smsFallbackMethodVariantUfzvvcSchema,
+  type SmsFallbackMethodVariantUfzvvc,
+} from "../models/sms-fallback-method-variant-ufzvvc.js";
+import {
+  smsMethodVariantEemfnwSchema,
+  type SmsMethodVariantEemfnw,
+} from "../models/sms-method-variant-eemfnw.js";
+import {
+  statusCallbackMethodVariantSsrqoeSchema,
+  type StatusCallbackMethodVariantSsrqoe,
+} from "../models/status-callback-method-variant-ssrqoe.js";
+import {
+  voiceFallbackMethodVariantVdnibmSchema,
+  type VoiceFallbackMethodVariantVdnibm,
+} from "../models/voice-fallback-method-variant-vdnibm.js";
+import {
+  voiceMethodVariantUymmjmSchema,
+  type VoiceMethodVariantUymmjm,
+} from "../models/voice-method-variant-uymmjm.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401IncomingPhoneNumberTollFree {
@@ -77,20 +90,20 @@ export class Api20100401IncomingPhoneNumberTollFree {
             {
               name: "SmsFallbackMethod",
               value: request.smsFallbackMethod,
-              schema: s.optional(s.lazy(() => smsFallbackMethod9Schema)),
+              schema: s.optional(s.lazy(() => smsFallbackMethodVariantUfzvvcSchema)),
             },
             { name: "SmsFallbackUrl", value: request.smsFallbackUrl, schema: s.optional(s.string()) },
             {
               name: "SmsMethod",
               value: request.smsMethod,
-              schema: s.optional(s.lazy(() => smsMethod9Schema)),
+              schema: s.optional(s.lazy(() => smsMethodVariantEemfnwSchema)),
             },
             { name: "SmsUrl", value: request.smsUrl, schema: s.optional(s.string()) },
             { name: "StatusCallback", value: request.statusCallback, schema: s.optional(s.string()) },
             {
               name: "StatusCallbackMethod",
               value: request.statusCallbackMethod,
-              schema: s.optional(s.lazy(() => statusCallbackMethod10Schema)),
+              schema: s.optional(s.lazy(() => statusCallbackMethodVariantSsrqoeSchema)),
             },
             {
               name: "VoiceApplicationSid",
@@ -105,13 +118,13 @@ export class Api20100401IncomingPhoneNumberTollFree {
             {
               name: "VoiceFallbackMethod",
               value: request.voiceFallbackMethod,
-              schema: s.optional(s.lazy(() => voiceFallbackMethod9Schema)),
+              schema: s.optional(s.lazy(() => voiceFallbackMethodVariantVdnibmSchema)),
             },
             { name: "VoiceFallbackUrl", value: request.voiceFallbackUrl, schema: s.optional(s.string()) },
             {
               name: "VoiceMethod",
               value: request.voiceMethod,
-              schema: s.optional(s.lazy(() => voiceMethod9Schema)),
+              schema: s.optional(s.lazy(() => voiceMethodVariantUymmjmSchema)),
             },
             { name: "VoiceUrl", value: request.voiceUrl, schema: s.optional(s.string()) },
             { name: "IdentitySid", value: request.identitySid, schema: s.optional(s.string()) },
@@ -139,7 +152,7 @@ export class Api20100401IncomingPhoneNumberTollFree {
       {
         success: {
           kind: "json",
-          schema: apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFreeSchema,
+          schema: apiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFreeInternalSchema,
         },
         errorFactory: ApiError,
       },
@@ -183,7 +196,7 @@ export class Api20100401IncomingPhoneNumberTollFree {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listIncomingPhoneNumberTollFreeResponseSchema },
+        success: { kind: "json", schema: listIncomingPhoneNumberTollFreeResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -225,7 +238,7 @@ export namespace Api20100401IncomingPhoneNumberTollFree {
      * The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and
      * defaults to `POST`.
      */
-    smsFallbackMethod?: SmsFallbackMethod9;
+    smsFallbackMethod?: SmsFallbackMethodVariantUfzvvc;
     /**
      * The URL that we should call when an error occurs while requesting or executing the TwiML
      * defined by `sms_url`.
@@ -235,7 +248,7 @@ export namespace Api20100401IncomingPhoneNumberTollFree {
      * The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to
      * `POST`.
      */
-    smsMethod?: SmsMethod9;
+    smsMethod?: SmsMethodVariantEemfnw;
     /** The URL we should call when the new phone number receives an incoming SMS message. */
     smsUrl?: string;
     /**
@@ -247,7 +260,7 @@ export namespace Api20100401IncomingPhoneNumberTollFree {
      * The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults
      * to `POST`.
      */
-    statusCallbackMethod?: StatusCallbackMethod10;
+    statusCallbackMethod?: StatusCallbackMethodVariantSsrqoe;
     /**
      * The SID of the application we should use to handle calls to the new phone number. If a
      * `voice_application_sid` is present, we ignore all of the voice urls and use those set on the
@@ -264,7 +277,7 @@ export namespace Api20100401IncomingPhoneNumberTollFree {
      * The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and
      * defaults to `POST`.
      */
-    voiceFallbackMethod?: VoiceFallbackMethod9;
+    voiceFallbackMethod?: VoiceFallbackMethodVariantVdnibm;
     /**
      * The URL that we should call when an error occurs retrieving or executing the TwiML requested
      * by `url`.
@@ -274,7 +287,7 @@ export namespace Api20100401IncomingPhoneNumberTollFree {
      * The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults
      * to `POST`.
      */
-    voiceMethod?: VoiceMethod9;
+    voiceMethod?: VoiceMethodVariantUymmjm;
     /**
      * The URL that we should call to answer a call to the new phone number. The `voice_url` will
      * not be called if a `voice_application_sid` or a `trunk_sid` is set.
@@ -315,6 +328,50 @@ export namespace Api20100401IncomingPhoneNumberTollFree {
     bundleSid?: string;
   };
 
+  export const createIncomingPhoneNumberTollFreeRequestSchema: Schema<CreateIncomingPhoneNumberTollFreeRequest> =
+    s.lazySchema(() =>
+      s.object<CreateIncomingPhoneNumberTollFreeRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        phoneNumber: s.string(),
+        apiVersion: s.optional(s.string()),
+        friendlyName: s.optional(s.string()),
+        smsApplicationSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+        ),
+        smsFallbackMethod: s.optional(s.lazy(() => smsFallbackMethodVariantUfzvvcSchema)),
+        smsFallbackUrl: s.optional(s.string().check(s.url())),
+        smsMethod: s.optional(s.lazy(() => smsMethodVariantEemfnwSchema)),
+        smsUrl: s.optional(s.string().check(s.url())),
+        statusCallback: s.optional(s.string().check(s.url())),
+        statusCallbackMethod: s.optional(s.lazy(() => statusCallbackMethodVariantSsrqoeSchema)),
+        voiceApplicationSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$")),
+        ),
+        voiceCallerIdLookup: s.optional(s.boolean()),
+        voiceFallbackMethod: s.optional(s.lazy(() => voiceFallbackMethodVariantVdnibmSchema)),
+        voiceFallbackUrl: s.optional(s.string().check(s.url())),
+        voiceMethod: s.optional(s.lazy(() => voiceMethodVariantUymmjmSchema)),
+        voiceUrl: s.optional(s.string().check(s.url())),
+        identitySid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RI[0-9a-fA-F]{32}$")),
+        ),
+        addressSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+        ),
+        emergencyStatus: s.optional(s.lazy(() => incomingPhoneNumberTollFreeEnumEmergencyStatusSchema)),
+        emergencyAddressSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AD[0-9a-fA-F]{32}$")),
+        ),
+        trunkSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^TK[0-9a-fA-F]{32}$")),
+        ),
+        voiceReceiveMode: s.optional(s.lazy(() => incomingPhoneNumberTollFreeEnumVoiceReceiveModeSchema)),
+        bundleSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        ),
+      }),
+    );
+
   export type ListIncomingPhoneNumberTollFreeRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -347,4 +404,18 @@ export namespace Api20100401IncomingPhoneNumberTollFree {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listIncomingPhoneNumberTollFreeRequestSchema: Schema<ListIncomingPhoneNumberTollFreeRequest> =
+    s.lazySchema(() =>
+      s.object<ListIncomingPhoneNumberTollFreeRequest>({
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        beta: s.optional(s.boolean()),
+        friendlyName: s.optional(s.string()),
+        phoneNumber: s.optional(s.string()),
+        origin: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

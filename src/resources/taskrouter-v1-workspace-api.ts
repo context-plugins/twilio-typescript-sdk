@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listWorkspaceResponseSchema,
+  listWorkspaceResponseInternalSchema,
   type ListWorkspaceResponse,
 } from "../models/list-workspace-response.js";
 import {
-  taskrouterV1WorkspaceSchema,
+  taskrouterV1WorkspaceInternalSchema,
   type TaskrouterV1Workspace,
 } from "../models/taskrouter-v1-workspace.js";
 import {
@@ -37,7 +38,7 @@ export class TaskrouterV1WorkspaceApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8("/v1/Workspaces"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -59,7 +60,7 @@ export class TaskrouterV1WorkspaceApi {
         },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -73,7 +74,7 @@ export class TaskrouterV1WorkspaceApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -95,7 +96,7 @@ export class TaskrouterV1WorkspaceApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -103,7 +104,7 @@ export class TaskrouterV1WorkspaceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -111,13 +112,13 @@ export class TaskrouterV1WorkspaceApi {
   }
 
   listWorkspace(
-    request: TaskrouterV1WorkspaceApi.ListWorkspaceRequest,
+    request: TaskrouterV1WorkspaceApi.ListWorkspaceRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListWorkspaceResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -130,7 +131,7 @@ export class TaskrouterV1WorkspaceApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listWorkspaceResponseSchema },
+        success: { kind: "json", schema: listWorkspaceResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -144,7 +145,7 @@ export class TaskrouterV1WorkspaceApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -167,7 +168,7 @@ export class TaskrouterV1WorkspaceApi {
         },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -222,15 +223,38 @@ export namespace TaskrouterV1WorkspaceApi {
     prioritizeQueueOrder?: WorkspaceEnumQueueOrder;
   };
 
+  export const createWorkspaceRequestSchema: Schema<CreateWorkspaceRequest> = s.lazySchema(() =>
+    s.object<CreateWorkspaceRequest>({
+      friendlyName: s.string(),
+      eventCallbackUrl: s.optional(s.string().check(s.url())),
+      eventsFilter: s.optional(s.string()),
+      multiTaskEnabled: s.optional(s.boolean()),
+      template: s.optional(s.string()),
+      prioritizeQueueOrder: s.optional(s.lazy(() => workspaceEnumQueueOrderSchema)),
+    }),
+  );
+
   export type DeleteWorkspaceRequest = {
     /** The SID of the Workspace resource to delete. */
     sid: string;
   };
 
+  export const deleteWorkspaceRequestSchema: Schema<DeleteWorkspaceRequest> = s.lazySchema(() =>
+    s.object<DeleteWorkspaceRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchWorkspaceRequest = {
     /** The SID of the Workspace resource to fetch. */
     sid: string;
   };
+
+  export const fetchWorkspaceRequestSchema: Schema<FetchWorkspaceRequest> = s.lazySchema(() =>
+    s.object<FetchWorkspaceRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListWorkspaceRequest = {
     /**
@@ -247,6 +271,15 @@ export namespace TaskrouterV1WorkspaceApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listWorkspaceRequestSchema: Schema<ListWorkspaceRequest> = s.lazySchema(() =>
+    s.object<ListWorkspaceRequest>({
+      friendlyName: s.optional(s.string()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateWorkspaceRequest = {
     /** The SID of the Workspace resource to update. */
@@ -295,4 +328,21 @@ export namespace TaskrouterV1WorkspaceApi {
      */
     prioritizeQueueOrder?: WorkspaceEnumQueueOrder;
   };
+
+  export const updateWorkspaceRequestSchema: Schema<UpdateWorkspaceRequest> = s.lazySchema(() =>
+    s.object<UpdateWorkspaceRequest>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      defaultActivitySid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      eventCallbackUrl: s.optional(s.string().check(s.url())),
+      eventsFilter: s.optional(s.string()),
+      friendlyName: s.optional(s.string()),
+      multiTaskEnabled: s.optional(s.boolean()),
+      timeoutActivitySid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WA[0-9a-fA-F]{32}$")),
+      ),
+      prioritizeQueueOrder: s.optional(s.lazy(() => workspaceEnumQueueOrderSchema)),
+    }),
+  );
 }

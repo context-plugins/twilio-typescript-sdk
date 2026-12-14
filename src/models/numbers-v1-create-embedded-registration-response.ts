@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
   numbersV1EmbeddedSessionSchema,
   type NumbersV1EmbeddedSession,
@@ -29,10 +29,12 @@ export type NumbersV1CreateEmbeddedRegistrationResponse = {
   dateCreated: Date;
   /** Timestamp of last update. */
   dateUpdated: Date;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV1CreateEmbeddedRegistrationResponseSchema: Schema<NumbersV1CreateEmbeddedRegistrationResponse> =
-  s.object<NumbersV1CreateEmbeddedRegistrationResponse>({
+const numbersV1CreateEmbeddedRegistrationResponseProperties: s.Shape<NumbersV1CreateEmbeddedRegistrationResponse> =
+  {
     id: s.string(),
     regulationId: s.string(),
     regulationVersion: s.int(),
@@ -45,4 +47,22 @@ export const numbersV1CreateEmbeddedRegistrationResponseSchema: Schema<NumbersV1
     data: s.record(s.string(), s.unknown()),
     dateCreated: s.dateTime(),
     dateUpdated: s.dateTime(),
-  });
+  };
+
+export const numbersV1CreateEmbeddedRegistrationResponseInternalSchema: Schema<NumbersV1CreateEmbeddedRegistrationResponse> =
+  s.object<NumbersV1CreateEmbeddedRegistrationResponse>(
+    numbersV1CreateEmbeddedRegistrationResponseProperties,
+    { additionalProperties: s.json() },
+  );
+
+export const numbersV1CreateEmbeddedRegistrationResponseSchema: Schema<NumbersV1CreateEmbeddedRegistrationResponse> =
+  s.lazySchema(() =>
+    s.object<NumbersV1CreateEmbeddedRegistrationResponse>(
+      {
+        ...numbersV1CreateEmbeddedRegistrationResponseProperties,
+        id: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        statusNotificationEmail: s.optionalNullable(s.string().check(s.email())),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

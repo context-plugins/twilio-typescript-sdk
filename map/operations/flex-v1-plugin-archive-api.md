@@ -8,7 +8,7 @@ Accessor: `client.flexV1PluginArchiveApi` · Source: `src/resources/flex-v1-plug
 
 ### updatePluginArchive
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updatePluginArchive(request: FlexV1PluginArchiveApi.UpdatePluginArchiveRequest, options?: RequestOptions): ApiPromise<FlexV1PluginArchive, ApiError>`
 - **Wire**: `POST /v1/PluginService/Plugins/{Sid}/Archive`
 - **Auth**: `accountSidAuthToken`

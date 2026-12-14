@@ -5,6 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
   configurationAddressEnumAutoCreationTypeSchema,
   type ConfigurationAddressEnumAutoCreationType,
@@ -18,11 +19,11 @@ import {
   type ConfigurationAddressEnumType,
 } from "../models/configuration-address-enum-type.js";
 import {
-  conversationsV1ConfigurationAddressSchema,
+  conversationsV1ConfigurationAddressInternalSchema,
   type ConversationsV1ConfigurationAddress,
 } from "../models/conversations-v1-configuration-address.js";
 import {
-  listConfigurationAddressResponseSchema,
+  listConfigurationAddressResponseInternalSchema,
   type ListConfigurationAddressResponse,
 } from "../models/list-configuration-address-response.js";
 import type { Servers } from "../servers.js";
@@ -59,7 +60,7 @@ export class ConversationsV1AddressConfiguration {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Configuration/Addresses"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Configuration/Addresses"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -115,7 +116,7 @@ export class ConversationsV1AddressConfiguration {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ConfigurationAddressSchema },
+        success: { kind: "json", schema: conversationsV1ConfigurationAddressInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -143,7 +144,7 @@ export class ConversationsV1AddressConfiguration {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default7("/v1/Configuration/Addresses/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Configuration/Addresses/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -179,7 +180,7 @@ export class ConversationsV1AddressConfiguration {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Configuration/Addresses/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Configuration/Addresses/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -187,7 +188,7 @@ export class ConversationsV1AddressConfiguration {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: conversationsV1ConfigurationAddressSchema },
+        success: { kind: "json", schema: conversationsV1ConfigurationAddressInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -209,13 +210,13 @@ export class ConversationsV1AddressConfiguration {
    * could not be obtained
    */
   listConfigurationAddress(
-    request: ConversationsV1AddressConfiguration.ListConfigurationAddressRequest,
+    request: ConversationsV1AddressConfiguration.ListConfigurationAddressRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ListConfigurationAddressResponse, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v1/Configuration/Addresses"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Configuration/Addresses"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -228,7 +229,7 @@ export class ConversationsV1AddressConfiguration {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listConfigurationAddressResponseSchema },
+        success: { kind: "json", schema: listConfigurationAddressResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -256,7 +257,7 @@ export class ConversationsV1AddressConfiguration {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v1/Configuration/Addresses/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v1/Configuration/Addresses/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -309,7 +310,7 @@ export class ConversationsV1AddressConfiguration {
         },
       },
       {
-        success: { kind: "json", schema: conversationsV1ConfigurationAddressSchema },
+        success: { kind: "json", schema: conversationsV1ConfigurationAddressInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -356,6 +357,28 @@ export namespace ConversationsV1AddressConfiguration {
     addressCountry?: string;
   };
 
+  export const createConfigurationAddressRequestSchema: Schema<CreateConfigurationAddressRequest> =
+    s.lazySchema(() =>
+      s.object<CreateConfigurationAddressRequest>({
+        type: configurationAddressEnumTypeSchema,
+        address: s.string(),
+        friendlyName: s.optional(s.string()),
+        autoCreationEnabled: s.optional(s.boolean()),
+        autoCreationType: s.optional(s.lazy(() => configurationAddressEnumAutoCreationTypeSchema)),
+        autoCreationConversationServiceSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        ),
+        autoCreationWebhookUrl: s.optional(s.string()),
+        autoCreationWebhookMethod: s.optional(s.lazy(() => configurationAddressEnumMethodSchema)),
+        autoCreationWebhookFilters: s.optional(s.array(s.string())),
+        autoCreationStudioFlowSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+        ),
+        autoCreationStudioRetryCount: s.optional(s.int()),
+        addressCountry: s.optional(s.string()),
+      }),
+    );
+
   export type DeleteConfigurationAddressRequest = {
     /**
      * The SID of the Address Configuration resource. This value can be either the `sid` or the
@@ -384,6 +407,16 @@ export namespace ConversationsV1AddressConfiguration {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listConfigurationAddressRequestSchema: Schema<ListConfigurationAddressRequest> = s.lazySchema(
+    () =>
+      s.object<ListConfigurationAddressRequest>({
+        type: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(50))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+  );
 
   export type UpdateConfigurationAddressRequest = {
     /**
@@ -416,4 +449,24 @@ export namespace ConversationsV1AddressConfiguration {
     /** For type `studio`, number of times to retry the webhook request */
     autoCreationStudioRetryCount?: number;
   };
+
+  export const updateConfigurationAddressRequestSchema: Schema<UpdateConfigurationAddressRequest> =
+    s.lazySchema(() =>
+      s.object<UpdateConfigurationAddressRequest>({
+        sid: s.string(),
+        friendlyName: s.optional(s.string()),
+        autoCreationEnabled: s.optional(s.boolean()),
+        autoCreationType: s.optional(s.lazy(() => configurationAddressEnumAutoCreationTypeSchema)),
+        autoCreationConversationServiceSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        ),
+        autoCreationWebhookUrl: s.optional(s.string()),
+        autoCreationWebhookMethod: s.optional(s.lazy(() => configurationAddressEnumMethodSchema)),
+        autoCreationWebhookFilters: s.optional(s.array(s.string())),
+        autoCreationStudioFlowSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^FW[0-9a-fA-F]{32}$")),
+        ),
+        autoCreationStudioRetryCount: s.optional(s.int()),
+      }),
+    );
 }

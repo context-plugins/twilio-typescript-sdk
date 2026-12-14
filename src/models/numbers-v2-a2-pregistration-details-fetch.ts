@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /** Single A2P registration details response including brand and campaign identifiers */
 export type NumbersV2A2PRegistrationDetailsFetch = {
@@ -24,18 +24,45 @@ export type NumbersV2A2PRegistrationDetailsFetch = {
   brandRegistrationSid?: string | null;
   /** The external brand identifier (e.g., TCR Brand ID) */
   externalBrandId?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const numbersV2A2PRegistrationDetailsFetchSchema: Schema<NumbersV2A2PRegistrationDetailsFetch> =
-  s.object<NumbersV2A2PRegistrationDetailsFetch>({
-    accountSid: s.string(),
-    phoneNumberSid: s.string(),
-    phoneNumber: s.string(),
-    externalPhoneNumberStatus: s.string(),
-    campaignSid: s.optionalNullable(s.string()),
-    messagingServiceSid: s.optionalNullable(s.string()),
-    externalCampaignId: s.optionalNullable(s.string()),
-    lastUpdated: s.optionalNullable(s.dateTime()),
-    brandRegistrationSid: s.optionalNullable(s.string()),
-    externalBrandId: s.optionalNullable(s.string()),
+const numbersV2A2PRegistrationDetailsFetchProperties: s.Shape<NumbersV2A2PRegistrationDetailsFetch> = {
+  accountSid: s.string(),
+  phoneNumberSid: s.string(),
+  phoneNumber: s.string(),
+  externalPhoneNumberStatus: s.string(),
+  campaignSid: s.optionalNullable(s.string()),
+  messagingServiceSid: s.optionalNullable(s.string()),
+  externalCampaignId: s.optionalNullable(s.string()),
+  lastUpdated: s.optionalNullable(s.dateTime()),
+  brandRegistrationSid: s.optionalNullable(s.string()),
+  externalBrandId: s.optionalNullable(s.string()),
+};
+
+export const numbersV2A2PRegistrationDetailsFetchInternalSchema: Schema<NumbersV2A2PRegistrationDetailsFetch> =
+  s.object<NumbersV2A2PRegistrationDetailsFetch>(numbersV2A2PRegistrationDetailsFetchProperties, {
+    additionalProperties: s.json(),
   });
+
+export const numbersV2A2PRegistrationDetailsFetchSchema: Schema<NumbersV2A2PRegistrationDetailsFetch> =
+  s.lazySchema(() =>
+    s.object<NumbersV2A2PRegistrationDetailsFetch>(
+      {
+        ...numbersV2A2PRegistrationDetailsFetchProperties,
+        accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        phoneNumberSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^PN[0-9a-fA-F]{32}$")),
+        campaignSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CM[0-9a-fA-F]{32}$")),
+        ),
+        messagingServiceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MG[0-9a-fA-F]{32}$")),
+        ),
+        brandRegistrationSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BN[0-9a-f]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+  );

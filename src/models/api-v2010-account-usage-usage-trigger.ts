@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { callbackMethodSchema, type CallbackMethod } from "./callback-method.js";
 import {
   usageTriggerEnumRecurringSchema,
@@ -69,39 +69,62 @@ export type ApiV2010AccountUsageUsageTrigger = {
    * trigger watches, relative to `https://api.twilio.com`.
    */
   usageRecordUri?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const apiV2010AccountUsageUsageTriggerSchema: Schema<ApiV2010AccountUsageUsageTrigger> =
-  s.object<ApiV2010AccountUsageUsageTrigger>({
-    accountSid: s.optionalNullable(s.string()),
-    apiVersion: s.optionalNullable(s.string()),
-    callbackMethod: s.optionalNullable(s.lazy(() => callbackMethodSchema)),
-    callbackUrl: s.optionalNullable(s.string()),
-    currentValue: s.optionalNullable(s.string()),
-    dateCreated: s.optionalNullable(s.string()),
-    dateFired: s.optionalNullable(s.string()),
-    dateUpdated: s.optionalNullable(s.string()),
-    friendlyName: s.optionalNullable(s.string()),
-    recurring: s.optional(s.lazy(() => usageTriggerEnumRecurringSchema)),
-    sid: s.optionalNullable(s.string()),
-    triggerBy: s.optional(s.lazy(() => usageTriggerEnumTriggerFieldSchema)),
-    triggerValue: s.optionalNullable(s.string()),
-    uri: s.optionalNullable(s.string()),
-    usageCategory: s.optionalNullable(s.string()),
-    usageRecordUri: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      apiVersion: "api_version",
-      callbackMethod: "callback_method",
-      callbackUrl: "callback_url",
-      currentValue: "current_value",
-      dateCreated: "date_created",
-      dateFired: "date_fired",
-      dateUpdated: "date_updated",
-      friendlyName: "friendly_name",
-      triggerBy: "trigger_by",
-      triggerValue: "trigger_value",
-      usageCategory: "usage_category",
-      usageRecordUri: "usage_record_uri",
-    },
+const apiV2010AccountUsageUsageTriggerProperties: s.Shape<ApiV2010AccountUsageUsageTrigger> = {
+  accountSid: s.optionalNullable(s.string()),
+  apiVersion: s.optionalNullable(s.string()),
+  callbackMethod: s.optionalNullable(s.lazy(() => callbackMethodSchema)),
+  callbackUrl: s.optionalNullable(s.string()),
+  currentValue: s.optionalNullable(s.string()),
+  dateCreated: s.optionalNullable(s.string()),
+  dateFired: s.optionalNullable(s.string()),
+  dateUpdated: s.optionalNullable(s.string()),
+  friendlyName: s.optionalNullable(s.string()),
+  recurring: s.optional(s.lazy(() => usageTriggerEnumRecurringSchema)),
+  sid: s.optionalNullable(s.string()),
+  triggerBy: s.optional(s.lazy(() => usageTriggerEnumTriggerFieldSchema)),
+  triggerValue: s.optionalNullable(s.string()),
+  uri: s.optionalNullable(s.string()),
+  usageCategory: s.optionalNullable(s.string()),
+  usageRecordUri: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    apiVersion: "api_version",
+    callbackMethod: "callback_method",
+    callbackUrl: "callback_url",
+    currentValue: "current_value",
+    dateCreated: "date_created",
+    dateFired: "date_fired",
+    dateUpdated: "date_updated",
+    friendlyName: "friendly_name",
+    triggerBy: "trigger_by",
+    triggerValue: "trigger_value",
+    usageCategory: "usage_category",
+    usageRecordUri: "usage_record_uri",
+  },
+};
+
+export const apiV2010AccountUsageUsageTriggerInternalSchema: Schema<ApiV2010AccountUsageUsageTrigger> =
+  s.object<ApiV2010AccountUsageUsageTrigger>(apiV2010AccountUsageUsageTriggerProperties, {
+    additionalProperties: s.json(),
   });
+
+export const apiV2010AccountUsageUsageTriggerSchema: Schema<ApiV2010AccountUsageUsageTrigger> = s.lazySchema(
+  () =>
+    s.object<ApiV2010AccountUsageUsageTrigger>(
+      {
+        ...apiV2010AccountUsageUsageTriggerProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        callbackUrl: s.optionalNullable(s.string().check(s.url())),
+        sid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UT[0-9a-fA-F]{32}$")),
+        ),
+      },
+      { additionalProperties: s.json() },
+    ),
+);

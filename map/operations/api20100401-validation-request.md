@@ -26,10 +26,10 @@ Accessor: `client.api20100401ValidationRequest` · Source: `src/resources/api201
 | `callDelay` | `form` | `CallDelay` | `number` | no |
 | `extension` | `form` | `Extension` | `string` | no |
 | `statusCallback` | `form` | `StatusCallback` | `string` | no |
-| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethod15` | no |
+| `statusCallbackMethod` | `form` | `StatusCallbackMethod` | `StatusCallbackMethodCreateValidationRequest` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `StatusCallbackMethod15` | `statusCallbackMethod15Schema` | `src/models/status-callback-method15.ts` |
+| `StatusCallbackMethodCreateValidationRequest` | `statusCallbackMethodCreateValidationRequestSchema` | `src/models/status-callback-method-create-validation-request.ts` |
 | `ApiV2010AccountValidationRequest` | `apiV2010AccountValidationRequestSchema` | `src/models/api-v2010-account-validation-request.ts` |
 

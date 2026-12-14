@@ -8,7 +8,7 @@ Accessor: `client.flexV1WebChannelApi` · Source: `src/resources/flex-v1-web-cha
 
 ### createWebChannel
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createWebChannel(request: FlexV1WebChannelApi.CreateWebChannelRequest, options?: RequestOptions): ApiPromise<FlexV1WebChannel, ApiError>`
 - **Wire**: `POST /v1/WebChannels`
 - **Auth**: `accountSidAuthToken`
@@ -34,7 +34,7 @@ Accessor: `client.flexV1WebChannelApi` · Source: `src/resources/flex-v1-web-cha
 
 ### deleteWebChannel
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteWebChannel(request: FlexV1WebChannelApi.DeleteWebChannelRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/WebChannels/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -51,7 +51,7 @@ Accessor: `client.flexV1WebChannelApi` · Source: `src/resources/flex-v1-web-cha
 
 ### fetchWebChannel
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchWebChannel(request: FlexV1WebChannelApi.FetchWebChannelRequest, options?: RequestOptions): ApiPromise<FlexV1WebChannel, ApiError>`
 - **Wire**: `GET /v1/WebChannels/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -71,8 +71,8 @@ Accessor: `client.flexV1WebChannelApi` · Source: `src/resources/flex-v1-web-cha
 
 ### listWebChannel
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listWebChannel(request: FlexV1WebChannelApi.ListWebChannelRequest, options?: RequestOptions): ApiPromise<ListWebChannelResponse, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listWebChannel(request?: FlexV1WebChannelApi.ListWebChannelRequest, options?: RequestOptions): ApiPromise<ListWebChannelResponse, ApiError>`
 - **Wire**: `GET /v1/WebChannels`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -93,7 +93,7 @@ Accessor: `client.flexV1WebChannelApi` · Source: `src/resources/flex-v1-web-cha
 
 ### updateWebChannel
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateWebChannel(request: FlexV1WebChannelApi.UpdateWebChannelRequest, options?: RequestOptions): ApiPromise<FlexV1WebChannel, ApiError>`
 - **Wire**: `POST /v1/WebChannels/{Sid}`
 - **Auth**: `accountSidAuthToken`

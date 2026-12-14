@@ -8,7 +8,7 @@ Accessor: `client.messagingV1ShortCode` · Source: `src/resources/messaging-v1-s
 
 ### createShortCode
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createShortCode(request: MessagingV1ShortCode.CreateShortCodeRequest, options?: RequestOptions): ApiPromise<MessagingV1ServiceShortCode, ApiError>`
 - **Wire**: `POST /v1/Services/{ServiceSid}/ShortCodes`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.messagingV1ShortCode` · Source: `src/resources/messaging-v1-s
 
 ### deleteShortCode
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteShortCode(request: MessagingV1ShortCode.DeleteShortCodeRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Services/{ServiceSid}/ShortCodes/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -48,7 +48,7 @@ Accessor: `client.messagingV1ShortCode` · Source: `src/resources/messaging-v1-s
 
 ### fetchShortCode2
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchShortCode2(request: MessagingV1ShortCode.FetchShortCode2Request, options?: RequestOptions): ApiPromise<MessagingV1ServiceShortCode, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/ShortCodes/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -69,12 +69,12 @@ Accessor: `client.messagingV1ShortCode` · Source: `src/resources/messaging-v1-s
 
 ### listShortCode2
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listShortCode2(request: MessagingV1ShortCode.ListShortCode2Request, options?: RequestOptions): ApiPromise<ListShortCodeResponse1, ApiError>`
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listShortCode2(request: MessagingV1ShortCode.ListShortCode2Request, options?: RequestOptions): ApiPromise<ListShortCodeResponseTwilioMessaging, ApiError>`
 - **Wire**: `GET /v1/Services/{ServiceSid}/ShortCodes`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListShortCodeResponse1`
+- **Returns**: `ListShortCodeResponseTwilioMessaging`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `MessagingV1ShortCode.ListShortCode2Request` (4):
@@ -88,5 +88,5 @@ Accessor: `client.messagingV1ShortCode` · Source: `src/resources/messaging-v1-s
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ListShortCodeResponse1` | `listShortCodeResponse1Schema` | `src/models/list-short-code-response1.ts` |
+| `ListShortCodeResponseTwilioMessaging` | `listShortCodeResponseTwilioMessagingSchema` | `src/models/list-short-code-response-twilio-messaging.ts` |
 

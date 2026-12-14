@@ -8,7 +8,7 @@ Accessor: `client.conversationsV1AddressConfiguration` · Source: `src/resources
 
 ### createConfigurationAddress
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createConfigurationAddress(request: ConversationsV1AddressConfiguration.CreateConfigurationAddressRequest, options?: RequestOptions): ApiPromise<ConversationsV1ConfigurationAddress, ApiError>`
 - **Wire**: `POST /v1/Configuration/Addresses`
 - **Auth**: `accountSidAuthToken`
@@ -43,7 +43,7 @@ Accessor: `client.conversationsV1AddressConfiguration` · Source: `src/resources
 
 ### deleteConfigurationAddress
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteConfigurationAddress(request: ConversationsV1AddressConfiguration.DeleteConfigurationAddressRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Configuration/Addresses/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -60,7 +60,7 @@ Accessor: `client.conversationsV1AddressConfiguration` · Source: `src/resources
 
 ### fetchConfigurationAddress
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchConfigurationAddress(request: ConversationsV1AddressConfiguration.FetchConfigurationAddressRequest, options?: RequestOptions): ApiPromise<ConversationsV1ConfigurationAddress, ApiError>`
 - **Wire**: `GET /v1/Configuration/Addresses/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -80,8 +80,8 @@ Accessor: `client.conversationsV1AddressConfiguration` · Source: `src/resources
 
 ### listConfigurationAddress
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listConfigurationAddress(request: ConversationsV1AddressConfiguration.ListConfigurationAddressRequest, options?: RequestOptions): ApiPromise<ListConfigurationAddressResponse, ApiError>`
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listConfigurationAddress(request?: ConversationsV1AddressConfiguration.ListConfigurationAddressRequest, options?: RequestOptions): ApiPromise<ListConfigurationAddressResponse, ApiError>`
 - **Wire**: `GET /v1/Configuration/Addresses`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
@@ -103,7 +103,7 @@ Accessor: `client.conversationsV1AddressConfiguration` · Source: `src/resources
 
 ### updateConfigurationAddress
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateConfigurationAddress(request: ConversationsV1AddressConfiguration.UpdateConfigurationAddressRequest, options?: RequestOptions): ApiPromise<ConversationsV1ConfigurationAddress, ApiError>`
 - **Wire**: `POST /v1/Configuration/Addresses/{Sid}`
 - **Auth**: `accountSidAuthToken`

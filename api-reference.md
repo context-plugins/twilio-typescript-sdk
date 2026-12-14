@@ -3,7 +3,7 @@
 > Source: [TwilioSdkClient](src/client.ts)
 
 <details>
-<summary><code>createBulkLookup(request: TwilioSdkClient.CreateBulkLookupRequest, options?: RequestOptions): ApiPromise&lt;LookupResponse1, ApiError&gt;</code></summary>
+<summary><code>createBulkLookup(request?: TwilioSdkClient.CreateBulkLookupRequest, options?: RequestOptions): ApiPromise&lt;LookupResponseCreateBulkLookup, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -29,7 +29,7 @@ Discussions made regarding how to help the customer to correlation request and r
 ```ts
 try {
   const response = await client.createBulkLookup();
-  // TODO: Handle 'response' of type LookupResponse1
+  // TODO: Handle 'response' of type LookupResponseCreateBulkLookup
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -47,7 +47,7 @@ try {
 const result = await client.createBulkLookup().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type LookupResponse1
+  // TODO: Use 'result.value' of type LookupResponseCreateBulkLookup
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -75,12 +75,12 @@ if (result.ok) {
 
 **Direct**: `await client.createBulkLookup(request)`
 
-- **OnSuccess**: <code>[LookupResponse1](src/models/lookup-response1.ts)</code>
+- **OnSuccess**: <code>[LookupResponseCreateBulkLookup](src/models/lookup-response-create-bulk-lookup.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.createBulkLookup(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;LookupResponse1, ApiError&gt;</code>, with `result.value` of type <code>[LookupResponse1](src/models/lookup-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;LookupResponseCreateBulkLookup, ApiError&gt;</code>, with `result.value` of type <code>[LookupResponseCreateBulkLookup](src/models/lookup-response-create-bulk-lookup.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -135,10 +135,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.createLookupPhoneNumberOverrides({
-  field: "some example string",
-  phoneNumber: "some example string",
-}).asApiResult();
+const result = await client
+  .createLookupPhoneNumberOverrides({ field: "some example string", phoneNumber: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type OverridesResponse
@@ -230,10 +229,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.deleteLookupPhoneNumberOverrides({
-  field: "some example string",
-  phoneNumber: "some example string",
-}).asApiResult();
+const result = await client
+  .deleteLookupPhoneNumberOverrides({ field: "some example string", phoneNumber: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -311,10 +309,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.deleteLookupRateLimit({
-  field: "some example string",
-  bucket: "some example string",
-}).asApiResult();
+const result = await client
+  .deleteLookupRateLimit({ field: "some example string", bucket: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -365,7 +362,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>fetchLookupAccountRateLimits(request: TwilioSdkClient.FetchLookupAccountRateLimitsRequest, options?: RequestOptions): ApiPromise&lt;RateLimitListResponse, TwilioSdkClient.FetchLookupAccountRateLimitsError&gt;</code></summary>
+<summary><code>fetchLookupAccountRateLimits(request?: TwilioSdkClient.FetchLookupAccountRateLimitsRequest, options?: RequestOptions): ApiPromise&lt;RateLimitListResponse, TwilioSdkClient.FetchLookupAccountRateLimitsError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -495,10 +492,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.fetchLookupPhoneNumberOverrides({
-  field: "some example string",
-  phoneNumber: "some example string",
-}).asApiResult();
+const result = await client
+  .fetchLookupPhoneNumberOverrides({ field: "some example string", phoneNumber: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type OverridesResponse
@@ -580,10 +576,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.fetchLookupRateLimit({
-  field: "some example string",
-  bucket: "some example string",
-}).asApiResult();
+const result = await client
+  .fetchLookupRateLimit({ field: "some example string", bucket: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type RateLimitResponse
@@ -661,8 +656,8 @@ try {
     body: {
       id: "6ySmhJd6qGUMCthiqszyb4Od4U6TFn0v3DLz-1EZrNQ",
       rawId: "eb24a684977aa8650c0ad862aaccf26f839de14e93167d2fdc32f3fb5119acd4",
-      authenticatorAttachment: AuthenticatorAttachment2.Platform,
-      type: Type1.PublicKey,
+      authenticatorAttachment: AuthenticatorAttachmentApprovePasskeysChallengeRequest.Platform,
+      type: TypeApprovePasskeysChallengeRequest.PublicKey,
       response: {
         authenticatorData: "o3mm9u6vuaVeN4wRgDTid",
         clientDataJson:
@@ -687,22 +682,24 @@ try {
 <dd>
 
 ```ts
-const result = await client.updateChallengePasskeys({
-  serviceSid: "some example string",
-  body: {
-    id: "6ySmhJd6qGUMCthiqszyb4Od4U6TFn0v3DLz-1EZrNQ",
-    rawId: "eb24a684977aa8650c0ad862aaccf26f839de14e93167d2fdc32f3fb5119acd4",
-    authenticatorAttachment: AuthenticatorAttachment2.Platform,
-    type: Type1.PublicKey,
-    response: {
-      authenticatorData: "o3mm9u6vuaVeN4wRgDTid",
-      clientDataJson:
-        "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiV1VZd05EaGtNV0UzWldNellUSmhOamszTURBMU9XTXlOelkyWW1Kak4yVXdaZyIsIm9yaWdpbiI6Imh0dHBzOi8vZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
-      signature: "MEYCIQDDs662ykELzpmxkQaOR6HY5GwO7n",
-      userHandle: "WUU0ZmQzYWFmNGU0NT",
+const result = await client
+  .updateChallengePasskeys({
+    serviceSid: "some example string",
+    body: {
+      id: "6ySmhJd6qGUMCthiqszyb4Od4U6TFn0v3DLz-1EZrNQ",
+      rawId: "eb24a684977aa8650c0ad862aaccf26f839de14e93167d2fdc32f3fb5119acd4",
+      authenticatorAttachment: AuthenticatorAttachmentApprovePasskeysChallengeRequest.Platform,
+      type: TypeApprovePasskeysChallengeRequest.PublicKey,
+      response: {
+        authenticatorData: "o3mm9u6vuaVeN4wRgDTid",
+        clientDataJson:
+          "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiV1VZd05EaGtNV0UzWldNellUSmhOamszTURBMU9XTXlOelkyWW1Kak4yVXdaZyIsIm9yaWdpbiI6Imh0dHBzOi8vZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        signature: "MEYCIQDDs662ykELzpmxkQaOR6HY5GwO7n",
+        userHandle: "WUU0ZmQzYWFmNGU0NT",
+      },
     },
-  },
-}).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type V2ServicesPasskeysApproveChallengeResponse
@@ -794,10 +791,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.updateLookupPhoneNumberOverrides({
-  field: "some example string",
-  phoneNumber: "some example string",
-}).asApiResult();
+const result = await client
+  .updateLookupPhoneNumberOverrides({ field: "some example string", phoneNumber: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type OverridesResponse
@@ -880,10 +876,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.updateLookupRateLimit({
-  field: "some example string",
-  bucket: "some example string",
-}).asApiResult();
+const result = await client
+  .updateLookupRateLimit({ field: "some example string", bucket: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type RateLimitResponse
@@ -988,22 +983,24 @@ try {
 <dd>
 
 ```ts
-const result = await client.updatePasskeysFactor({
-  serviceSid: "some example string",
-  body: {
-    id: "6ySmhJd6qGUMCthiqszyb4Od4U6TFn0v3DLz-1EZrNQ",
-    rawId: "eb24a684977aa8650c0ad862aaccf26f839de14e93167d2fdc32f3fb5119acd4",
-    authenticatorAttachment: AuthenticatorAttachment.Platform,
-    type: Type.PublicKey,
-    response: {
-      attestationObject:
-        "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YViko3mm9u6vuaVeN4wRgDTidR5oL6ufLTCrE9ISVYbOGUdFAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOskpoSXeqhlDArYYqrM8m-DneFOkxZ9L9wy8_tRGazUpQECAyYgASFYIOP8op-6gZJ1H0wHNLe2k7cgBqaSUR4pdcBqtOHPaYUhIlggsXZWuWfZS-6YpbeU9dsB2UoroACSKXJOrdE_auaUIf4",
-      clientDataJson:
-        "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiV1VZd05EaGtNV0UzWldNellUSmhOamszTURBMU9XTXlOelkyWW1Kak4yVXdaZyIsIm9yaWdpbiI6Imh0dHBzOi8vZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
-      transports: [Transport.Internal],
+const result = await client
+  .updatePasskeysFactor({
+    serviceSid: "some example string",
+    body: {
+      id: "6ySmhJd6qGUMCthiqszyb4Od4U6TFn0v3DLz-1EZrNQ",
+      rawId: "eb24a684977aa8650c0ad862aaccf26f839de14e93167d2fdc32f3fb5119acd4",
+      authenticatorAttachment: AuthenticatorAttachment.Platform,
+      type: Type.PublicKey,
+      response: {
+        attestationObject:
+          "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YViko3mm9u6vuaVeN4wRgDTidR5oL6ufLTCrE9ISVYbOGUdFAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOskpoSXeqhlDArYYqrM8m-DneFOkxZ9L9wy8_tRGazUpQECAyYgASFYIOP8op-6gZJ1H0wHNLe2k7cgBqaSUR4pdcBqtOHPaYUhIlggsXZWuWfZS-6YpbeU9dsB2UoroACSKXJOrdE_auaUIf4",
+        clientDataJson:
+          "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiV1VZd05EaGtNV0UzWldNellUSmhOamszTURBMU9XTXlOelkyWW1Kak4yVXdaZyIsIm9yaWdpbiI6Imh0dHBzOi8vZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        transports: [Transport.Internal],
+      },
     },
-  },
-}).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type V2ServicesPasskeysVerifyFactorResponse
@@ -1058,7 +1055,7 @@ if (result.ok) {
 > Source: [Api20100401Account](src/resources/api20100401-account.ts)
 
 <details>
-<summary><code>createAccount(request: Api20100401Account.CreateAccountRequest, options?: RequestOptions): ApiPromise&lt;ApiV2010Account, ApiError&gt;</code></summary>
+<summary><code>createAccount(request?: Api20100401Account.CreateAccountRequest, options?: RequestOptions): ApiPromise&lt;ApiV2010Account, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1234,7 +1231,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listAccount(request: Api20100401Account.ListAccountRequest, options?: RequestOptions): ApiPromise&lt;ListAccountResponse, ApiError&gt;</code></summary>
+<summary><code>listAccount(request?: Api20100401Account.ListAccountRequest, options?: RequestOptions): ApiPromise&lt;ListAccountResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1275,10 +1272,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Account.listAccount({
-  friendlyName: "friendly_name",
-  status: AccountEnumStatus.Active,
-}).asApiResult();
+const result = await client.api20100401Account
+  .listAccount({ friendlyName: "friendly_name", status: AccountEnumStatus.Active })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListAccountResponse
@@ -1374,11 +1370,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Account.updateAccount({
-  sid: "some example string",
-  friendlyName: "friendly_name",
-  status: AccountEnumStatus.Active,
-}).asApiResult();
+const result = await client.api20100401Account
+  .updateAccount({
+    sid: "some example string",
+    friendlyName: "friendly_name",
+    status: AccountEnumStatus.Active,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010Account
@@ -1475,11 +1473,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AddOnResult.deleteRecordingAddOnResult({
-  accountSid: "some example string",
-  referenceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401AddOnResult
+  .deleteRecordingAddOnResult({
+    accountSid: "some example string",
+    referenceSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -1573,11 +1573,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AddOnResult.fetchRecordingAddOnResult({
-  accountSid: "some example string",
-  referenceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401AddOnResult
+  .fetchRecordingAddOnResult({
+    accountSid: "some example string",
+    referenceSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountRecordingRecordingAddOnResult
@@ -1670,10 +1672,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AddOnResult.listRecordingAddOnResult({
-  accountSid: "some example string",
-  referenceSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401AddOnResult
+  .listRecordingAddOnResult({ accountSid: "some example string", referenceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListRecordingAddOnResultResponse
@@ -1778,16 +1779,18 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Address.createAddress({
-  accountSid: "some example string",
-  customerName: "customer_name",
-  street: "street",
-  city: "city",
-  region: "region",
-  postalCode: "postal_code",
-  isoCountry: "US",
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.api20100401Address
+  .createAddress({
+    accountSid: "some example string",
+    customerName: "customer_name",
+    street: "street",
+    city: "city",
+    region: "region",
+    postalCode: "postal_code",
+    isoCountry: "US",
+    friendlyName: "friendly_name",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountAddress
@@ -1887,10 +1890,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Address.deleteAddress({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Address
+  .deleteAddress({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -1982,10 +1984,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Address.fetchAddress({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Address
+  .fetchAddress({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountAddress
@@ -2079,12 +2080,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Address.listAddress({
-  accountSid: "some example string",
-  customerName: "customer_name",
-  friendlyName: "friendly_name",
-  isoCountry: "US",
-}).asApiResult();
+const result = await client.api20100401Address
+  .listAddress({
+    accountSid: "some example string",
+    customerName: "customer_name",
+    friendlyName: "friendly_name",
+    isoCountry: "US",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListAddressResponse
@@ -2188,16 +2191,18 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Address.updateAddress({
-  accountSid: "some example string",
-  sid: "some example string",
-  friendlyName: "friendly_name",
-  customerName: "customer_name",
-  street: "street",
-  city: "city",
-  region: "region",
-  postalCode: "postal_code",
-}).asApiResult();
+const result = await client.api20100401Address
+  .updateAddress({
+    accountSid: "some example string",
+    sid: "some example string",
+    friendlyName: "friendly_name",
+    customerName: "customer_name",
+    street: "street",
+    city: "city",
+    region: "region",
+    postalCode: "postal_code",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountAddress
@@ -2301,9 +2306,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AllTime.listUsageRecordAllTime({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401AllTime
+  .listUsageRecordAllTime({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListUsageRecordAllTimeResponse
@@ -2389,16 +2394,16 @@ try {
   const response = await client.api20100401Application.createApplication({
     accountSid: "some example string",
     voiceUrl: "https://example.com",
-    voiceMethod: VoiceMethod7.Get,
+    voiceMethod: VoiceMethodVariantVtdubx.Get,
     voiceFallbackUrl: "https://example.com",
-    voiceFallbackMethod: VoiceFallbackMethod7.Get,
+    voiceFallbackMethod: VoiceFallbackMethodVariantSsuqwc.Get,
     statusCallback: "https://example.com",
-    statusCallbackMethod: StatusCallbackMethod6.Get,
+    statusCallbackMethod: StatusCallbackMethodVariantHhlcbj.Get,
     voiceCallerIdLookup: true,
     smsUrl: "https://example.com",
-    smsMethod: SmsMethod7.Get,
+    smsMethod: SmsMethodVariantHmqdym.Get,
     smsFallbackUrl: "https://example.com",
-    smsFallbackMethod: SmsFallbackMethod7.Get,
+    smsFallbackMethod: SmsFallbackMethodVariantNwcssz.Get,
     smsStatusCallback: "https://example.com",
     messageStatusCallback: "https://example.com",
     friendlyName: "friendly_name",
@@ -2419,24 +2424,26 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Application.createApplication({
-  accountSid: "some example string",
-  voiceUrl: "https://example.com",
-  voiceMethod: VoiceMethod7.Get,
-  voiceFallbackUrl: "https://example.com",
-  voiceFallbackMethod: VoiceFallbackMethod7.Get,
-  statusCallback: "https://example.com",
-  statusCallbackMethod: StatusCallbackMethod6.Get,
-  voiceCallerIdLookup: true,
-  smsUrl: "https://example.com",
-  smsMethod: SmsMethod7.Get,
-  smsFallbackUrl: "https://example.com",
-  smsFallbackMethod: SmsFallbackMethod7.Get,
-  smsStatusCallback: "https://example.com",
-  messageStatusCallback: "https://example.com",
-  friendlyName: "friendly_name",
-  publicApplicationConnectEnabled: true,
-}).asApiResult();
+const result = await client.api20100401Application
+  .createApplication({
+    accountSid: "some example string",
+    voiceUrl: "https://example.com",
+    voiceMethod: VoiceMethodVariantVtdubx.Get,
+    voiceFallbackUrl: "https://example.com",
+    voiceFallbackMethod: VoiceFallbackMethodVariantSsuqwc.Get,
+    statusCallback: "https://example.com",
+    statusCallbackMethod: StatusCallbackMethodVariantHhlcbj.Get,
+    voiceCallerIdLookup: true,
+    smsUrl: "https://example.com",
+    smsMethod: SmsMethodVariantHmqdym.Get,
+    smsFallbackUrl: "https://example.com",
+    smsFallbackMethod: SmsFallbackMethodVariantNwcssz.Get,
+    smsStatusCallback: "https://example.com",
+    messageStatusCallback: "https://example.com",
+    friendlyName: "friendly_name",
+    publicApplicationConnectEnabled: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountApplication
@@ -2458,16 +2465,16 @@ if (result.ok) {
 | <code>accountSid</code> | <code>string</code> | The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that will create the resource. |
 | <code>apiVersion?</code> | <code>string</code> | The API version to use to start a new TwiML session. Can be: `2010-04-01` or `2008-08-01`. The default value is the account's default API version. |
 | <code>voiceUrl?</code> | <code>string</code> | The URL we should call when the phone number assigned to this application receives a call. |
-| <code>voiceMethod?</code> | <code>[VoiceMethod7](src/models/voice-method7.ts)</code> | The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`. |
+| <code>voiceMethod?</code> | <code>[VoiceMethodVariantVtdubx](src/models/voice-method-variant-vtdubx.ts)</code> | The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`. |
 | <code>voiceFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`. |
-| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethod7](src/models/voice-fallback-method7.ts)</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`. |
+| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethodVariantSsuqwc](src/models/voice-fallback-method-variant-ssuqwc.ts)</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application. |
-| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethod6](src/models/status-callback-method6.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodVariantHhlcbj](src/models/status-callback-method-variant-hhlcbj.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`. |
 | <code>voiceCallerIdLookup?</code> | <code>boolean</code> | Whether we should look up the caller's caller-ID name from the CNAM database (additional charges apply). Can be: `true` or `false`. |
 | <code>smsUrl?</code> | <code>string</code> | The URL we should call when the phone number receives an incoming SMS message. |
-| <code>smsMethod?</code> | <code>[SmsMethod7](src/models/sms-method7.ts)</code> | The HTTP method we should use to call `sms_url`. Can be: `GET` or `POST`. |
+| <code>smsMethod?</code> | <code>[SmsMethodVariantHmqdym](src/models/sms-method-variant-hmqdym.ts)</code> | The HTTP method we should use to call `sms_url`. Can be: `GET` or `POST`. |
 | <code>smsFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs while retrieving or executing the TwiML from `sms_url`. |
-| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethod7](src/models/sms-fallback-method7.ts)</code> | The HTTP method we should use to call `sms_fallback_url`. Can be: `GET` or `POST`. |
+| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethodVariantNwcssz](src/models/sms-fallback-method-variant-nwcssz.ts)</code> | The HTTP method we should use to call `sms_fallback_url`. Can be: `GET` or `POST`. |
 | <code>smsStatusCallback?</code> | <code>string</code> | The URL we should call using a POST method to send status information about SMS messages sent by the application. |
 | <code>messageStatusCallback?</code> | <code>string</code> | The URL we should call using a POST method to send message status information to your application. |
 | <code>friendlyName?</code> | <code>string</code> | A descriptive string that you create to describe the new application. It can be up to 64 characters long. |
@@ -2542,10 +2549,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Application.deleteApplication({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Application
+  .deleteApplication({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -2637,10 +2643,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Application.fetchApplication({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Application
+  .fetchApplication({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountApplication
@@ -2732,10 +2737,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Application.listApplication({
-  accountSid: "some example string",
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.api20100401Application
+  .listApplication({ accountSid: "some example string", friendlyName: "friendly_name" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListApplicationResponse
@@ -2816,16 +2820,16 @@ try {
     sid: "some example string",
     friendlyName: "friendly_name",
     voiceUrl: "https://example.com",
-    voiceMethod: VoiceMethod7.Get,
+    voiceMethod: VoiceMethodVariantVtdubx.Get,
     voiceFallbackUrl: "https://example.com",
-    voiceFallbackMethod: VoiceFallbackMethod7.Get,
+    voiceFallbackMethod: VoiceFallbackMethodVariantSsuqwc.Get,
     statusCallback: "https://example.com",
-    statusCallbackMethod: StatusCallbackMethod6.Get,
+    statusCallbackMethod: StatusCallbackMethodVariantHhlcbj.Get,
     voiceCallerIdLookup: true,
     smsUrl: "https://example.com",
-    smsMethod: SmsMethod7.Get,
+    smsMethod: SmsMethodVariantHmqdym.Get,
     smsFallbackUrl: "https://example.com",
-    smsFallbackMethod: SmsFallbackMethod7.Get,
+    smsFallbackMethod: SmsFallbackMethodVariantNwcssz.Get,
     smsStatusCallback: "https://example.com",
     messageStatusCallback: "https://example.com",
     publicApplicationConnectEnabled: true,
@@ -2845,25 +2849,27 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Application.updateApplication({
-  accountSid: "some example string",
-  sid: "some example string",
-  friendlyName: "friendly_name",
-  voiceUrl: "https://example.com",
-  voiceMethod: VoiceMethod7.Get,
-  voiceFallbackUrl: "https://example.com",
-  voiceFallbackMethod: VoiceFallbackMethod7.Get,
-  statusCallback: "https://example.com",
-  statusCallbackMethod: StatusCallbackMethod6.Get,
-  voiceCallerIdLookup: true,
-  smsUrl: "https://example.com",
-  smsMethod: SmsMethod7.Get,
-  smsFallbackUrl: "https://example.com",
-  smsFallbackMethod: SmsFallbackMethod7.Get,
-  smsStatusCallback: "https://example.com",
-  messageStatusCallback: "https://example.com",
-  publicApplicationConnectEnabled: true,
-}).asApiResult();
+const result = await client.api20100401Application
+  .updateApplication({
+    accountSid: "some example string",
+    sid: "some example string",
+    friendlyName: "friendly_name",
+    voiceUrl: "https://example.com",
+    voiceMethod: VoiceMethodVariantVtdubx.Get,
+    voiceFallbackUrl: "https://example.com",
+    voiceFallbackMethod: VoiceFallbackMethodVariantSsuqwc.Get,
+    statusCallback: "https://example.com",
+    statusCallbackMethod: StatusCallbackMethodVariantHhlcbj.Get,
+    voiceCallerIdLookup: true,
+    smsUrl: "https://example.com",
+    smsMethod: SmsMethodVariantHmqdym.Get,
+    smsFallbackUrl: "https://example.com",
+    smsFallbackMethod: SmsFallbackMethodVariantNwcssz.Get,
+    smsStatusCallback: "https://example.com",
+    messageStatusCallback: "https://example.com",
+    publicApplicationConnectEnabled: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountApplication
@@ -2887,16 +2893,16 @@ if (result.ok) {
 | <code>friendlyName?</code> | <code>string</code> | A descriptive string that you create to describe the resource. It can be up to 64 characters long. |
 | <code>apiVersion?</code> | <code>string</code> | The API version to use to start a new TwiML session. Can be: `2010-04-01` or `2008-08-01`. The default value is your account's default API version. |
 | <code>voiceUrl?</code> | <code>string</code> | The URL we should call when the phone number assigned to this application receives a call. |
-| <code>voiceMethod?</code> | <code>[VoiceMethod7](src/models/voice-method7.ts)</code> | The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`. |
+| <code>voiceMethod?</code> | <code>[VoiceMethodVariantVtdubx](src/models/voice-method-variant-vtdubx.ts)</code> | The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`. |
 | <code>voiceFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`. |
-| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethod7](src/models/voice-fallback-method7.ts)</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`. |
+| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethodVariantSsuqwc](src/models/voice-fallback-method-variant-ssuqwc.ts)</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application. |
-| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethod6](src/models/status-callback-method6.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodVariantHhlcbj](src/models/status-callback-method-variant-hhlcbj.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`. |
 | <code>voiceCallerIdLookup?</code> | <code>boolean</code> | Whether we should look up the caller's caller-ID name from the CNAM database (additional charges apply). Can be: `true` or `false`. |
 | <code>smsUrl?</code> | <code>string</code> | The URL we should call when the phone number receives an incoming SMS message. |
-| <code>smsMethod?</code> | <code>[SmsMethod7](src/models/sms-method7.ts)</code> | The HTTP method we should use to call `sms_url`. Can be: `GET` or `POST`. |
+| <code>smsMethod?</code> | <code>[SmsMethodVariantHmqdym](src/models/sms-method-variant-hmqdym.ts)</code> | The HTTP method we should use to call `sms_url`. Can be: `GET` or `POST`. |
 | <code>smsFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs while retrieving or executing the TwiML from `sms_url`. |
-| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethod7](src/models/sms-fallback-method7.ts)</code> | The HTTP method we should use to call `sms_fallback_url`. Can be: `GET` or `POST`. |
+| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethodVariantNwcssz](src/models/sms-fallback-method-variant-nwcssz.ts)</code> | The HTTP method we should use to call `sms_fallback_url`. Can be: `GET` or `POST`. |
 | <code>smsStatusCallback?</code> | <code>string</code> | Same as message_status_callback: The URL we should call using a POST method to send status information about SMS messages sent by the application. Deprecated, included for backwards compatibility. |
 | <code>messageStatusCallback?</code> | <code>string</code> | The URL we should call using a POST method to send message status information to your application. |
 | <code>publicApplicationConnectEnabled?</code> | <code>boolean</code> | Whether to allow other Twilio accounts to dial this applicaton using Dial verb. Can be: `true` or `false`. |
@@ -2976,11 +2982,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AssignedAddOn.createIncomingPhoneNumberAssignedAddOn({
-  accountSid: "some example string",
-  resourceSid: "some example string",
-  installedAddOnSid: "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.api20100401AssignedAddOn
+  .createIncomingPhoneNumberAssignedAddOn({
+    accountSid: "some example string",
+    resourceSid: "some example string",
+    installedAddOnSid: "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn
@@ -3073,11 +3081,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AssignedAddOn.deleteIncomingPhoneNumberAssignedAddOn({
-  accountSid: "some example string",
-  resourceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401AssignedAddOn
+  .deleteIncomingPhoneNumberAssignedAddOn({
+    accountSid: "some example string",
+    resourceSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -3171,11 +3181,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AssignedAddOn.fetchIncomingPhoneNumberAssignedAddOn({
-  accountSid: "some example string",
-  resourceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401AssignedAddOn
+  .fetchIncomingPhoneNumberAssignedAddOn({
+    accountSid: "some example string",
+    resourceSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn
@@ -3268,10 +3280,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AssignedAddOn.listIncomingPhoneNumberAssignedAddOn({
-  accountSid: "some example string",
-  resourceSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401AssignedAddOn
+  .listIncomingPhoneNumberAssignedAddOn({
+    accountSid: "some example string",
+    resourceSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListIncomingPhoneNumberAssignedAddOnResponse
@@ -3373,12 +3387,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AssignedAddOnExtension.fetchIncomingPhoneNumberAssignedAddOnExtension({
-  accountSid: "some example string",
-  resourceSid: "some example string",
-  assignedAddOnSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401AssignedAddOnExtension
+  .fetchIncomingPhoneNumberAssignedAddOnExtension({
+    accountSid: "some example string",
+    resourceSid: "some example string",
+    assignedAddOnSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type IncomingPhoneNumberAssignedAddOnExtension
@@ -3474,11 +3490,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AssignedAddOnExtension.listIncomingPhoneNumberAssignedAddOnExtension({
-  accountSid: "some example string",
-  resourceSid: "some example string",
-  assignedAddOnSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401AssignedAddOnExtension
+  .listIncomingPhoneNumberAssignedAddOnExtension({
+    accountSid: "some example string",
+    resourceSid: "some example string",
+    assignedAddOnSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListIncomingPhoneNumberAssignedAddOnExtensionResponse
@@ -3580,13 +3598,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AuthCallsCredentialListMapping.createSipAuthCallsCredentialListMapping(
-  {
+const result = await client.api20100401AuthCallsCredentialListMapping
+  .createSipAuthCallsCredentialListMapping({
     accountSid: "some example string",
     domainSid: "some example string",
     credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  },
-).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping
@@ -3679,9 +3697,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AuthCallsCredentialListMapping.deleteSipAuthCallsCredentialListMapping(
-  { accountSid: "some example string", domainSid: "some example string", sid: "some example string" },
-).asApiResult();
+const result = await client.api20100401AuthCallsCredentialListMapping
+  .deleteSipAuthCallsCredentialListMapping({
+    accountSid: "some example string",
+    domainSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -3776,11 +3798,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AuthCallsCredentialListMapping.fetchSipAuthCallsCredentialListMapping({
-  accountSid: "some example string",
-  domainSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401AuthCallsCredentialListMapping
+  .fetchSipAuthCallsCredentialListMapping({
+    accountSid: "some example string",
+    domainSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping
@@ -3874,10 +3898,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AuthCallsCredentialListMapping.listSipAuthCallsCredentialListMapping({
-  accountSid: "some example string",
-  domainSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401AuthCallsCredentialListMapping
+  .listSipAuthCallsCredentialListMapping({
+    accountSid: "some example string",
+    domainSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSipAuthCallsCredentialListMappingResponse
@@ -3978,12 +4004,13 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.api20100401AuthCallsIpAccessControlListMapping.createSipAuthCallsIpAccessControlListMapping({
+const result = await client.api20100401AuthCallsIpAccessControlListMapping
+  .createSipAuthCallsIpAccessControlListMapping({
     accountSid: "some example string",
     domainSid: "some example string",
     ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  }).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SipAuthCallsIpAccessControlListMapping
@@ -4076,12 +4103,13 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.api20100401AuthCallsIpAccessControlListMapping.deleteSipAuthCallsIpAccessControlListMapping({
+const result = await client.api20100401AuthCallsIpAccessControlListMapping
+  .deleteSipAuthCallsIpAccessControlListMapping({
     accountSid: "some example string",
     domainSid: "some example string",
     sid: "some example string",
-  }).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -4176,12 +4204,13 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.api20100401AuthCallsIpAccessControlListMapping.fetchSipAuthCallsIpAccessControlListMapping({
+const result = await client.api20100401AuthCallsIpAccessControlListMapping
+  .fetchSipAuthCallsIpAccessControlListMapping({
     accountSid: "some example string",
     domainSid: "some example string",
     sid: "some example string",
-  }).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SipAuthCallsIpAccessControlListMapping
@@ -4275,11 +4304,12 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.api20100401AuthCallsIpAccessControlListMapping.listSipAuthCallsIpAccessControlListMapping({
+const result = await client.api20100401AuthCallsIpAccessControlListMapping
+  .listSipAuthCallsIpAccessControlListMapping({
     accountSid: "some example string",
     domainSid: "some example string",
-  }).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSipAuthCallsIpAccessControlListMappingResponse
@@ -4382,14 +4412,13 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.api20100401AuthRegistrationsCredentialListMapping.createSipAuthRegistrationsCredentialListMapping(
-    {
-      accountSid: "some example string",
-      domainSid: "some example string",
-      credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    },
-  ).asApiResult();
+const result = await client.api20100401AuthRegistrationsCredentialListMapping
+  .createSipAuthRegistrationsCredentialListMapping({
+    accountSid: "some example string",
+    domainSid: "some example string",
+    credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SipAuthRegistrationsCredentialListMapping
@@ -4480,10 +4509,13 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.api20100401AuthRegistrationsCredentialListMapping.deleteSipAuthRegistrationsCredentialListMapping(
-    { accountSid: "some example string", domainSid: "some example string", sid: "some example string" },
-  ).asApiResult();
+const result = await client.api20100401AuthRegistrationsCredentialListMapping
+  .deleteSipAuthRegistrationsCredentialListMapping({
+    accountSid: "some example string",
+    domainSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -4576,10 +4608,13 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.api20100401AuthRegistrationsCredentialListMapping.fetchSipAuthRegistrationsCredentialListMapping(
-    { accountSid: "some example string", domainSid: "some example string", sid: "some example string" },
-  ).asApiResult();
+const result = await client.api20100401AuthRegistrationsCredentialListMapping
+  .fetchSipAuthRegistrationsCredentialListMapping({
+    accountSid: "some example string",
+    domainSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SipAuthRegistrationsCredentialListMapping
@@ -4672,10 +4707,12 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.api20100401AuthRegistrationsCredentialListMapping.listSipAuthRegistrationsCredentialListMapping(
-    { accountSid: "some example string", domainSid: "some example string" },
-  ).asApiResult();
+const result = await client.api20100401AuthRegistrationsCredentialListMapping
+  .listSipAuthRegistrationsCredentialListMapping({
+    accountSid: "some example string",
+    domainSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSipAuthRegistrationsCredentialListMappingResponse
@@ -4774,10 +4811,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AuthorizedConnectApp.fetchAuthorizedConnectApp({
-  accountSid: "some example string",
-  connectAppSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401AuthorizedConnectApp
+  .fetchAuthorizedConnectApp({ accountSid: "some example string", connectAppSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountAuthorizedConnectApp
@@ -4868,9 +4904,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AuthorizedConnectApp.listAuthorizedConnectApp({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401AuthorizedConnectApp
+  .listAuthorizedConnectApp({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListAuthorizedConnectAppResponse
@@ -4968,10 +5004,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AvailablePhoneNumberCountry.fetchAvailablePhoneNumberCountry({
-  accountSid: "some example string",
-  countryCode: "some example string",
-}).asApiResult();
+const result = await client.api20100401AvailablePhoneNumberCountry
+  .fetchAvailablePhoneNumberCountry({ accountSid: "some example string", countryCode: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountAvailablePhoneNumberCountry
@@ -5062,9 +5097,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401AvailablePhoneNumberCountry.listAvailablePhoneNumberCountry({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401AvailablePhoneNumberCountry
+  .listAvailablePhoneNumberCountry({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListAvailablePhoneNumberCountryResponse
@@ -5159,9 +5194,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Balance.fetchBalance({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Balance
+  .fetchBalance({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountBalance
@@ -5245,7 +5280,7 @@ try {
     fallbackUrl: "https://example.com",
     fallbackMethod: FallbackMethod.Get,
     statusCallback: "https://example.com",
-    statusCallbackMethod: StatusCallbackMethod8.Get,
+    statusCallbackMethod: StatusCallbackMethodCreateCall.Get,
     sendDigits: "send_digits",
     timeout: 1,
     record: true,
@@ -5284,38 +5319,40 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Call.createCall({
-  accountSid: "some example string",
-  to: "+123456789",
-  from: "+987654321",
-  method: Method.Get,
-  fallbackUrl: "https://example.com",
-  fallbackMethod: FallbackMethod.Get,
-  statusCallback: "https://example.com",
-  statusCallbackMethod: StatusCallbackMethod8.Get,
-  sendDigits: "send_digits",
-  timeout: 1,
-  record: true,
-  machineDetection: "enable",
-  machineDetectionTimeout: 15,
-  trim: "do-not-trim",
-  callerId: "Caller",
-  machineDetectionSpeechThreshold: 3000,
-  machineDetectionSpeechEndThreshold: 3000,
-  machineDetectionSilenceTimeout: 3000,
-  asyncAmd: "true",
-  asyncAmdStatusCallback: "http://statuscallback.com",
-  asyncAmdStatusCallbackMethod: AsyncAmdStatusCallbackMethod.Post,
-  byoc: "BYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  callReason: "Reason for the call (Beta)",
-  callToken: "call-token-string",
-  recordingTrack: "both",
-  timeLimit: 3600,
-  clientNotificationUrl: "https://clientnotification.com",
-  url: "https://example.com",
-  twiml: "<Response><Say>Enjoy</Say></Response>",
-  applicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.api20100401Call
+  .createCall({
+    accountSid: "some example string",
+    to: "+123456789",
+    from: "+987654321",
+    method: Method.Get,
+    fallbackUrl: "https://example.com",
+    fallbackMethod: FallbackMethod.Get,
+    statusCallback: "https://example.com",
+    statusCallbackMethod: StatusCallbackMethodCreateCall.Get,
+    sendDigits: "send_digits",
+    timeout: 1,
+    record: true,
+    machineDetection: "enable",
+    machineDetectionTimeout: 15,
+    trim: "do-not-trim",
+    callerId: "Caller",
+    machineDetectionSpeechThreshold: 3000,
+    machineDetectionSpeechEndThreshold: 3000,
+    machineDetectionSilenceTimeout: 3000,
+    asyncAmd: "true",
+    asyncAmdStatusCallback: "http://statuscallback.com",
+    asyncAmdStatusCallbackMethod: AsyncAmdStatusCallbackMethod.Post,
+    byoc: "BYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    callReason: "Reason for the call (Beta)",
+    callToken: "call-token-string",
+    recordingTrack: "both",
+    timeLimit: 3600,
+    clientNotificationUrl: "https://clientnotification.com",
+    url: "https://example.com",
+    twiml: "<Response><Say>Enjoy</Say></Response>",
+    applicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCall
@@ -5342,7 +5379,7 @@ if (result.ok) {
 | <code>fallbackMethod?</code> | <code>[FallbackMethod](src/models/fallback-method.ts)</code> | The HTTP method that we should use to request the `fallback_url`. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application. If no `status_callback_event` is specified, we will send the `completed` status. If an `application_sid` parameter is present, this parameter is ignored. URLs must contain a valid hostname (underscores are not permitted). |
 | <code>statusCallbackEvent?</code> | <code>string[]</code> | The call progress events that we will send to the `status_callback` URL. Can be: `initiated`, `ringing`, `answered`, and `completed`. If no event is specified, we send the `completed` status. If you want to receive multiple events, specify each one in a separate `status_callback_event` parameter. See the code sample for [monitoring call progress](https://www.twilio.com/docs/voice/api/call-resource?code-sample=code-create-a-call-resource-and-specify-a-statuscallbackevent&code-sdk-version=json). If an `application_sid` is present, this parameter is ignored. |
-| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethod8](src/models/status-callback-method8.ts)</code> | The HTTP method we should use when calling the `status_callback` URL. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodCreateCall](src/models/status-callback-method-create-call.ts)</code> | The HTTP method we should use when calling the `status_callback` URL. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored. |
 | <code>sendDigits?</code> | <code>string</code> | The string of keys to dial after connecting to the number, with a maximum length of 32 digits. Valid digits in the string include any digit (`0`-`9`), '`A`', '`B`', '`C`', '`D`', '`#`', and '`*`'. You can also use '`w`' to insert a half-second pause and '`W`' to insert a one-second pause. For example, to pause for one second after connecting and then dial extension 1234 followed by the # key, set this parameter to `W1234#`. Be sure to URL-encode this string because the '`#`' character has special meaning in a URL. If both `SendDigits` and `MachineDetection` parameters are provided, then `MachineDetection` will be ignored. |
 | <code>timeout?</code> | <code>number</code> | The integer number of seconds that we should allow the phone to ring before assuming there is no answer. The default is `60` seconds and the maximum is `600` seconds. For some call flows, we will add a 5-second buffer to the timeout value you provide. For this reason, a timeout value of 10 seconds could result in an actual timeout closer to 15 seconds. You can set this to a short time, such as `15` seconds, to hang up before reaching an answering machine or voicemail. |
 | <code>record?</code> | <code>boolean</code> | Whether to record the call. Can be `true` to record the phone call, or `false` to not. The default is `false`. The `recording_url` is sent to the `status_callback` URL. |
@@ -5439,10 +5476,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Call.deleteCall({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Call
+  .deleteCall({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -5534,10 +5570,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Call.fetchCall({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Call
+  .fetchCall({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCall
@@ -5638,19 +5673,21 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Call.listCall({
-  accountSid: "some example string",
-  to: "+123456789",
-  from: "+987654321",
-  parentCallSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  status: CallEnumStatus.Completed,
-  startTime: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-  startTimeQuery: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-  startTimeQueryQuery: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-  endTime: new Date(Date.UTC(2009, 0, 2, 0, 0, 0)),
-  endTimeQuery: new Date(Date.UTC(2009, 0, 2, 0, 0, 0)),
-  endTimeQueryQuery: new Date(Date.UTC(2009, 0, 2, 0, 0, 0)),
-}).asApiResult();
+const result = await client.api20100401Call
+  .listCall({
+    accountSid: "some example string",
+    to: "+123456789",
+    from: "+987654321",
+    parentCallSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    status: CallEnumStatus.Completed,
+    startTime: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+    startTimeQuery: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+    startTimeQueryQuery: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+    endTime: new Date(Date.UTC(2009, 0, 2, 0, 0, 0)),
+    endTimeQuery: new Date(Date.UTC(2009, 0, 2, 0, 0, 0)),
+    endTimeQueryQuery: new Date(Date.UTC(2009, 0, 2, 0, 0, 0)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListCallResponse
@@ -5739,12 +5776,12 @@ try {
     accountSid: "some example string",
     sid: "some example string",
     url: "https://example.com",
-    method: Method1.Get,
+    method: MethodUpdateCall.Get,
     status: CallEnumUpdateStatus.Completed,
     fallbackUrl: "https://example.com",
     fallbackMethod: FallbackMethod.Get,
     statusCallback: "https://example.com",
-    statusCallbackMethod: StatusCallbackMethod9.Get,
+    statusCallbackMethod: StatusCallbackMethodUpdateCall.Get,
     twiml: "<Response><Say>Enjoy</Say></Response>",
     timeLimit: 600,
   });
@@ -5763,19 +5800,21 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Call.updateCall({
-  accountSid: "some example string",
-  sid: "some example string",
-  url: "https://example.com",
-  method: Method1.Get,
-  status: CallEnumUpdateStatus.Completed,
-  fallbackUrl: "https://example.com",
-  fallbackMethod: FallbackMethod.Get,
-  statusCallback: "https://example.com",
-  statusCallbackMethod: StatusCallbackMethod9.Get,
-  twiml: "<Response><Say>Enjoy</Say></Response>",
-  timeLimit: 600,
-}).asApiResult();
+const result = await client.api20100401Call
+  .updateCall({
+    accountSid: "some example string",
+    sid: "some example string",
+    url: "https://example.com",
+    method: MethodUpdateCall.Get,
+    status: CallEnumUpdateStatus.Completed,
+    fallbackUrl: "https://example.com",
+    fallbackMethod: FallbackMethod.Get,
+    statusCallback: "https://example.com",
+    statusCallbackMethod: StatusCallbackMethodUpdateCall.Get,
+    twiml: "<Response><Say>Enjoy</Say></Response>",
+    timeLimit: 600,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCall
@@ -5797,12 +5836,12 @@ if (result.ok) {
 | <code>accountSid</code> | <code>string</code> | The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Call resource(s) to update. |
 | <code>sid</code> | <code>string</code> | The Twilio-provided string that uniquely identifies the Call resource to update |
 | <code>url?</code> | <code>string</code> | The absolute URL that returns the TwiML instructions for the call. We will call this URL using the `method` when the call connects. For more information, see the [Url Parameter](https://www.twilio.com/docs/voice/make-calls#specify-a-url-parameter) section in [Making Calls](https://www.twilio.com/docs/voice/make-calls). |
-| <code>method?</code> | <code>[Method1](src/models/method1.ts)</code> | The HTTP method we should use when calling the `url`. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored. |
+| <code>method?</code> | <code>[MethodUpdateCall](src/models/method-update-call.ts)</code> | The HTTP method we should use when calling the `url`. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored. |
 | <code>status?</code> | <code>[CallEnumUpdateStatus](src/models/call-enum-update-status.ts)</code> | - |
 | <code>fallbackUrl?</code> | <code>string</code> | The URL that we call using the `fallback_method` if an error occurs when requesting or executing the TwiML at `url`. If an `application_sid` parameter is present, this parameter is ignored. |
 | <code>fallbackMethod?</code> | <code>[FallbackMethod](src/models/fallback-method.ts)</code> | The HTTP method that we should use to request the `fallback_url`. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application. If no `status_callback_event` is specified, we will send the `completed` status. If an `application_sid` parameter is present, this parameter is ignored. URLs must contain a valid hostname (underscores are not permitted). |
-| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethod9](src/models/status-callback-method9.ts)</code> | The HTTP method we should use when requesting the `status_callback` URL. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodUpdateCall](src/models/status-callback-method-update-call.ts)</code> | The HTTP method we should use when requesting the `status_callback` URL. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored. |
 | <code>twiml?</code> | <code>string</code> | TwiML instructions for the call Twilio will use without fetching Twiml from url. Twiml and url parameters are mutually exclusive |
 | <code>timeLimit?</code> | <code>number</code> | The maximum duration of the call in seconds. Constraints depend on account and configuration. |
 
@@ -5881,11 +5920,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CallNotification.fetchCallNotification({
-  accountSid: "some example string",
-  callSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401CallNotification
+  .fetchCallNotification({
+    accountSid: "some example string",
+    callSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCallCallNotificationInstance
@@ -5980,12 +6021,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CallNotification.listCallNotification({
-  accountSid: "some example string",
-  callSid: "some example string",
-  log: 1,
-  messageDate: "2008-01-02",
-}).asApiResult();
+const result = await client.api20100401CallNotification
+  .listCallNotification({
+    accountSid: "some example string",
+    callSid: "some example string",
+    log: 1,
+    messageDate: "2008-01-02",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListCallNotificationResponse
@@ -6074,7 +6117,7 @@ try {
     callSid: "some example string",
     recordingStatusCallbackEvent: ["in-progress completed failed"],
     recordingStatusCallback: "https://example.com",
-    recordingStatusCallbackMethod: RecordingStatusCallbackMethod1.Get,
+    recordingStatusCallbackMethod: RecordingStatusCallbackMethodCreateCallRecording.Get,
     trim: "do-not-trim",
     recordingChannels: "dual",
     recordingTrack: "both",
@@ -6094,16 +6137,18 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CallRecording.createCallRecording({
-  accountSid: "some example string",
-  callSid: "some example string",
-  recordingStatusCallbackEvent: ["in-progress completed failed"],
-  recordingStatusCallback: "https://example.com",
-  recordingStatusCallbackMethod: RecordingStatusCallbackMethod1.Get,
-  trim: "do-not-trim",
-  recordingChannels: "dual",
-  recordingTrack: "both",
-}).asApiResult();
+const result = await client.api20100401CallRecording
+  .createCallRecording({
+    accountSid: "some example string",
+    callSid: "some example string",
+    recordingStatusCallbackEvent: ["in-progress completed failed"],
+    recordingStatusCallback: "https://example.com",
+    recordingStatusCallbackMethod: RecordingStatusCallbackMethodCreateCallRecording.Get,
+    trim: "do-not-trim",
+    recordingChannels: "dual",
+    recordingTrack: "both",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCallCallRecording
@@ -6126,7 +6171,7 @@ if (result.ok) {
 | <code>callSid</code> | <code>string</code> | The SID of the [Call](https://www.twilio.com/docs/voice/api/call-resource) to associate the resource with. |
 | <code>recordingStatusCallbackEvent?</code> | <code>string[]</code> | The recording status events on which we should call the `recording_status_callback` URL. Can be: `in-progress`, `completed` and `absent` and the default is `completed`. Separate multiple event values with a space. |
 | <code>recordingStatusCallback?</code> | <code>string</code> | The URL we should call using the `recording_status_callback_method` on each recording event specified in  `recording_status_callback_event`. For more information, see [RecordingStatusCallback parameters](https://www.twilio.com/docs/voice/api/recording#recordingstatuscallback). |
-| <code>recordingStatusCallbackMethod?</code> | <code>[RecordingStatusCallbackMethod1](src/models/recording-status-callback-method1.ts)</code> | The HTTP method we should use to call `recording_status_callback`. Can be: `GET` or `POST` and the default is `POST`. |
+| <code>recordingStatusCallbackMethod?</code> | <code>[RecordingStatusCallbackMethodCreateCallRecording](src/models/recording-status-callback-method-create-call-recording.ts)</code> | The HTTP method we should use to call `recording_status_callback`. Can be: `GET` or `POST` and the default is `POST`. |
 | <code>trim?</code> | <code>string</code> | Whether to trim any leading and trailing silence in the recording. Can be: `trim-silence` or `do-not-trim` and the default is `do-not-trim`. `trim-silence` trims the silence from the beginning and end of the recording and `do-not-trim` does not. |
 | <code>recordingChannels?</code> | <code>string</code> | The number of channels used in the recording. Can be: `mono` or `dual` and the default is `mono`. `mono` records all parties of the call into one channel. `dual` records each party of a 2-party call into separate channels. |
 | <code>recordingTrack?</code> | <code>string</code> | The audio track to record for the call. Can be: `inbound`, `outbound` or `both`. The default is `both`. `inbound` records the audio that is received by Twilio. `outbound` records the audio that is generated from Twilio. `both` records the audio that is received and generated by Twilio. |
@@ -6202,11 +6247,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CallRecording.deleteCallRecording({
-  accountSid: "some example string",
-  callSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401CallRecording
+  .deleteCallRecording({
+    accountSid: "some example string",
+    callSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -6300,11 +6347,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CallRecording.fetchCallRecording({
-  accountSid: "some example string",
-  callSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401CallRecording
+  .fetchCallRecording({
+    accountSid: "some example string",
+    callSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCallCallRecording
@@ -6400,13 +6449,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CallRecording.listCallRecording({
-  accountSid: "some example string",
-  callSid: "some example string",
-  dateCreated: "2008-01-02",
-  dateCreatedQuery: "2008-01-01",
-  dateCreatedQueryQuery: "2008-01-03",
-}).asApiResult();
+const result = await client.api20100401CallRecording
+  .listCallRecording({
+    accountSid: "some example string",
+    callSid: "some example string",
+    dateCreated: "2008-01-02",
+    dateCreatedQuery: "2008-01-01",
+    dateCreatedQueryQuery: "2008-01-03",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListCallRecordingResponse
@@ -6507,13 +6558,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CallRecording.updateCallRecording({
-  accountSid: "some example string",
-  callSid: "some example string",
-  sid: "some example string",
-  status: CallRecordingEnumStatus.Paused,
-  pauseBehavior: "skip",
-}).asApiResult();
+const result = await client.api20100401CallRecording
+  .updateCallRecording({
+    accountSid: "some example string",
+    callSid: "some example string",
+    sid: "some example string",
+    status: CallRecordingEnumStatus.Paused,
+    pauseBehavior: "skip",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCallCallRecording
@@ -6629,27 +6682,29 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CallTranscription.createRealtimeTranscription({
-  accountSid: "some example string",
-  callSid: "some example string",
-  name: "myName",
-  track: RealtimeTranscriptionEnumTrack.InboundTrack,
-  statusCallbackUrl: "http://statuscallback.com",
-  inboundTrackLabel: "inbound_track_label",
-  outboundTrackLabel: "outbound_track_label",
-  partialResults: false,
-  languageCode: "en-US",
-  transcriptionEngine: "google",
-  profanityFilter: false,
-  speechModel: "long",
-  hints: "this is a hint",
-  enableAutomaticPunctuation: true,
-  intelligenceService: "GAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  conversationConfiguration: "conv_configuration_01k1etk2y5f1y9fpe2epfdtvv2",
-  conversationId: "conv_01k1etk2y5f1y9fpe2epfdtvv2",
-  transcriptionConfigurationId: "real_time_transcription_7ah86qz6t0nk3s0xcqhn66j0x7",
-  enableProviderData: false,
-}).asApiResult();
+const result = await client.api20100401CallTranscription
+  .createRealtimeTranscription({
+    accountSid: "some example string",
+    callSid: "some example string",
+    name: "myName",
+    track: RealtimeTranscriptionEnumTrack.InboundTrack,
+    statusCallbackUrl: "http://statuscallback.com",
+    inboundTrackLabel: "inbound_track_label",
+    outboundTrackLabel: "outbound_track_label",
+    partialResults: false,
+    languageCode: "en-US",
+    transcriptionEngine: "google",
+    profanityFilter: false,
+    speechModel: "long",
+    hints: "this is a hint",
+    enableAutomaticPunctuation: true,
+    intelligenceService: "GAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    conversationConfiguration: "conv_configuration_01k1etk2y5f1y9fpe2epfdtvv2",
+    conversationId: "conv_01k1etk2y5f1y9fpe2epfdtvv2",
+    transcriptionConfigurationId: "real_time_transcription_7ah86qz6t0nk3s0xcqhn66j0x7",
+    enableProviderData: false,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCallRealtimeTranscription
@@ -6673,7 +6728,7 @@ if (result.ok) {
 | <code>name?</code> | <code>string</code> | The user-specified name of this Transcription, if one was given when the Transcription was created. This may be used to stop the Transcription. |
 | <code>track?</code> | <code>[RealtimeTranscriptionEnumTrack](src/models/realtime-transcription-enum-track.ts)</code> | One of `inbound_track`, `outbound_track`, `both_tracks`. |
 | <code>statusCallbackUrl?</code> | <code>string</code> | Absolute URL of the status callback. |
-| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethod17](src/models/status-callback-method17.ts)</code> | The http method for the status_callback (one of GET, POST). |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodVariantBxqwwo](src/models/status-callback-method-variant-bxqwwo.ts)</code> | The http method for the status_callback (one of GET, POST). |
 | <code>inboundTrackLabel?</code> | <code>string</code> | Friendly name given to the Inbound Track |
 | <code>outboundTrackLabel?</code> | <code>string</code> | Friendly name given to the Outbound Track |
 | <code>partialResults?</code> | <code>boolean</code> | Indicates if partial results are going to be sent to the customer |
@@ -6761,12 +6816,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CallTranscription.updateRealtimeTranscription({
-  accountSid: "some example string",
-  callSid: "some example string",
-  sid: "some example string",
-  status: RealtimeTranscriptionEnumUpdateStatus.Stopped,
-}).asApiResult();
+const result = await client.api20100401CallTranscription
+  .updateRealtimeTranscription({
+    accountSid: "some example string",
+    callSid: "some example string",
+    sid: "some example string",
+    status: RealtimeTranscriptionEnumUpdateStatus.Stopped,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCallRealtimeTranscription
@@ -6864,10 +6921,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Conference.fetchConference({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Conference
+  .fetchConference({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountConference
@@ -6966,17 +7022,19 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Conference.listConference({
-  accountSid: "some example string",
-  dateCreated: "2008-01-03",
-  dateCreatedQuery: "2008-01-01",
-  dateCreatedQueryQuery: "2008-01-02",
-  dateUpdated: "2018-11-13",
-  dateUpdatedQuery: "2018-11-11",
-  dateUpdatedQueryQuery: "2018-11-12",
-  friendlyName: "friendly_name",
-  status: ConferenceEnumStatus.Init,
-}).asApiResult();
+const result = await client.api20100401Conference
+  .listConference({
+    accountSid: "some example string",
+    dateCreated: "2008-01-03",
+    dateCreatedQuery: "2008-01-01",
+    dateCreatedQueryQuery: "2008-01-02",
+    dateUpdated: "2018-11-13",
+    dateUpdatedQuery: "2018-11-11",
+    dateUpdatedQueryQuery: "2018-11-12",
+    friendlyName: "friendly_name",
+    status: ConferenceEnumStatus.Init,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListConferenceResponse
@@ -7080,12 +7138,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Conference.updateConference({
-  accountSid: "some example string",
-  sid: "some example string",
-  status: ConferenceEnumUpdateStatus.Completed,
-  announceUrl: "http://www.myapp.com/announce",
-}).asApiResult();
+const result = await client.api20100401Conference
+  .updateConference({
+    accountSid: "some example string",
+    sid: "some example string",
+    status: ConferenceEnumUpdateStatus.Completed,
+    announceUrl: "http://www.myapp.com/announce",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountConference
@@ -7184,11 +7244,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401ConferenceRecording.deleteConferenceRecording({
-  accountSid: "some example string",
-  conferenceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401ConferenceRecording
+  .deleteConferenceRecording({
+    accountSid: "some example string",
+    conferenceSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -7282,11 +7344,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401ConferenceRecording.fetchConferenceRecording({
-  accountSid: "some example string",
-  conferenceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401ConferenceRecording
+  .fetchConferenceRecording({
+    accountSid: "some example string",
+    conferenceSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountConferenceConferenceRecording
@@ -7382,13 +7446,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401ConferenceRecording.listConferenceRecording({
-  accountSid: "some example string",
-  conferenceSid: "some example string",
-  dateCreated: "2008-01-02",
-  dateCreatedQuery: "2008-01-01",
-  dateCreatedQueryQuery: "2008-01-03",
-}).asApiResult();
+const result = await client.api20100401ConferenceRecording
+  .listConferenceRecording({
+    accountSid: "some example string",
+    conferenceSid: "some example string",
+    dateCreated: "2008-01-02",
+    dateCreatedQuery: "2008-01-01",
+    dateCreatedQueryQuery: "2008-01-03",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListConferenceRecordingResponse
@@ -7489,13 +7555,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401ConferenceRecording.updateConferenceRecording({
-  accountSid: "some example string",
-  conferenceSid: "some example string",
-  sid: "some example string",
-  status: ConferenceRecordingEnumStatus.Paused,
-  pauseBehavior: "skip",
-}).asApiResult();
+const result = await client.api20100401ConferenceRecording
+  .updateConferenceRecording({
+    accountSid: "some example string",
+    conferenceSid: "some example string",
+    sid: "some example string",
+    status: ConferenceRecordingEnumStatus.Paused,
+    pauseBehavior: "skip",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountConferenceConferenceRecording
@@ -7593,10 +7661,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401ConnectApp.deleteConnectApp({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401ConnectApp
+  .deleteConnectApp({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -7688,10 +7755,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401ConnectApp.fetchConnectApp({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401ConnectApp
+  .fetchConnectApp({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountConnectApp
@@ -7780,9 +7846,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401ConnectApp.listConnectApp({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401ConnectApp
+  .listConnectApp({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListConnectAppResponse
@@ -7862,7 +7928,7 @@ try {
     sid: "some example string",
     authorizeRedirectUrl: "https://example.com",
     companyName: "company_name",
-    deauthorizeCallbackMethod: DeauthorizeCallbackMethod1.Get,
+    deauthorizeCallbackMethod: DeauthorizeCallbackMethodUpdateConnectApp.Get,
     deauthorizeCallbackUrl: "https://example.com",
     description: "description",
     friendlyName: "friendly_name",
@@ -7884,18 +7950,20 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401ConnectApp.updateConnectApp({
-  accountSid: "some example string",
-  sid: "some example string",
-  authorizeRedirectUrl: "https://example.com",
-  companyName: "company_name",
-  deauthorizeCallbackMethod: DeauthorizeCallbackMethod1.Get,
-  deauthorizeCallbackUrl: "https://example.com",
-  description: "description",
-  friendlyName: "friendly_name",
-  homepageUrl: "https://example.com",
-  permissions: [ConnectAppEnumPermission.GetAll],
-}).asApiResult();
+const result = await client.api20100401ConnectApp
+  .updateConnectApp({
+    accountSid: "some example string",
+    sid: "some example string",
+    authorizeRedirectUrl: "https://example.com",
+    companyName: "company_name",
+    deauthorizeCallbackMethod: DeauthorizeCallbackMethodUpdateConnectApp.Get,
+    deauthorizeCallbackUrl: "https://example.com",
+    description: "description",
+    friendlyName: "friendly_name",
+    homepageUrl: "https://example.com",
+    permissions: [ConnectAppEnumPermission.GetAll],
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountConnectApp
@@ -7918,7 +7986,7 @@ if (result.ok) {
 | <code>sid</code> | <code>string</code> | The Twilio-provided string that uniquely identifies the ConnectApp resource to update. |
 | <code>authorizeRedirectUrl?</code> | <code>string</code> | The URL to redirect the user to after we authenticate the user and obtain authorization to access the Connect App. |
 | <code>companyName?</code> | <code>string</code> | The company name to set for the Connect App. |
-| <code>deauthorizeCallbackMethod?</code> | <code>[DeauthorizeCallbackMethod1](src/models/deauthorize-callback-method1.ts)</code> | The HTTP method to use when calling `deauthorize_callback_url`. |
+| <code>deauthorizeCallbackMethod?</code> | <code>[DeauthorizeCallbackMethodUpdateConnectApp](src/models/deauthorize-callback-method-update-connect-app.ts)</code> | The HTTP method to use when calling `deauthorize_callback_url`. |
 | <code>deauthorizeCallbackUrl?</code> | <code>string</code> | The URL to call using the `deauthorize_callback_method` to de-authorize the Connect App. |
 | <code>description?</code> | <code>string</code> | A description of the Connect App. |
 | <code>friendlyName?</code> | <code>string</code> | A descriptive string that you create to describe the resource. It can be up to 64 characters long. |
@@ -8001,12 +8069,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Credential.createSipCredential({
-  accountSid: "some example string",
-  credentialListSid: "some example string",
-  username: "username",
-  password: "password",
-}).asApiResult();
+const result = await client.api20100401Credential
+  .createSipCredential({
+    accountSid: "some example string",
+    credentialListSid: "some example string",
+    username: "username",
+    password: "password",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipCredentialListSipCredential
@@ -8100,11 +8170,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Credential.deleteSipCredential({
-  accountSid: "some example string",
-  credentialListSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Credential
+  .deleteSipCredential({
+    accountSid: "some example string",
+    credentialListSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -8198,11 +8270,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Credential.fetchSipCredential({
-  accountSid: "some example string",
-  credentialListSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Credential
+  .fetchSipCredential({
+    accountSid: "some example string",
+    credentialListSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipCredentialListSipCredential
@@ -8295,10 +8369,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Credential.listSipCredential({
-  accountSid: "some example string",
-  credentialListSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Credential
+  .listSipCredential({ accountSid: "some example string", credentialListSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSipCredentialResponse
@@ -8395,12 +8468,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Credential.updateSipCredential({
-  accountSid: "some example string",
-  credentialListSid: "some example string",
-  sid: "some example string",
-  password: "password",
-}).asApiResult();
+const result = await client.api20100401Credential
+  .updateSipCredential({
+    accountSid: "some example string",
+    credentialListSid: "some example string",
+    sid: "some example string",
+    password: "password",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipCredentialListSipCredential
@@ -8498,10 +8573,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CredentialList.createSipCredentialList({
-  accountSid: "some example string",
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.api20100401CredentialList
+  .createSipCredentialList({ accountSid: "some example string", friendlyName: "friendly_name" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipCredentialList
@@ -8592,10 +8666,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CredentialList.deleteSipCredentialList({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401CredentialList
+  .deleteSipCredentialList({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -8687,10 +8760,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CredentialList.fetchSipCredentialList({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401CredentialList
+  .fetchSipCredentialList({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipCredentialList
@@ -8781,9 +8853,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CredentialList.listSipCredentialList({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401CredentialList
+  .listSipCredentialList({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSipCredentialListResponse
@@ -8878,11 +8950,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CredentialList.updateSipCredentialList({
-  accountSid: "some example string",
-  sid: "some example string",
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.api20100401CredentialList
+  .updateSipCredentialList({
+    accountSid: "some example string",
+    sid: "some example string",
+    friendlyName: "friendly_name",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipCredentialList
@@ -8980,11 +9054,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CredentialListMapping.createSipCredentialListMapping({
-  accountSid: "some example string",
-  domainSid: "some example string",
-  credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.api20100401CredentialListMapping
+  .createSipCredentialListMapping({
+    accountSid: "some example string",
+    domainSid: "some example string",
+    credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipDomainSipCredentialListMapping
@@ -9077,11 +9153,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CredentialListMapping.deleteSipCredentialListMapping({
-  accountSid: "some example string",
-  domainSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401CredentialListMapping
+  .deleteSipCredentialListMapping({
+    accountSid: "some example string",
+    domainSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -9175,11 +9253,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CredentialListMapping.fetchSipCredentialListMapping({
-  accountSid: "some example string",
-  domainSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401CredentialListMapping
+  .fetchSipCredentialListMapping({
+    accountSid: "some example string",
+    domainSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipDomainSipCredentialListMapping
@@ -9272,10 +9352,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401CredentialListMapping.listSipCredentialListMapping({
-  accountSid: "some example string",
-  domainSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401CredentialListMapping
+  .listSipCredentialListMapping({ accountSid: "some example string", domainSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSipCredentialListMappingResponse
@@ -9371,9 +9450,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Daily.listUsageRecordDaily({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Daily
+  .listUsageRecordDaily({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListUsageRecordDailyResponse
@@ -9476,12 +9555,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Data.fetchRecordingAddOnResultPayloadData({
-  accountSid: "some example string",
-  referenceSid: "some example string",
-  addOnResultSid: "some example string",
-  payloadSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Data
+  .fetchRecordingAddOnResultPayloadData({
+    accountSid: "some example string",
+    referenceSid: "some example string",
+    addOnResultSid: "some example string",
+    payloadSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -9579,10 +9660,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401DependentPhoneNumber.listDependentPhoneNumber({
-  accountSid: "some example string",
-  addressSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401DependentPhoneNumber
+  .listDependentPhoneNumber({ accountSid: "some example string", addressSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListDependentPhoneNumberResponse
@@ -9667,9 +9747,9 @@ try {
     domainName: "dunder-mifflin-scranton.sip.twilio.com",
     friendlyName: "Scranton Office",
     voiceUrl: "https://dundermifflin.example.com/twilio/app.php",
-    voiceMethod: VoiceMethod7.Post,
-    voiceFallbackMethod: VoiceFallbackMethod7.Post,
-    voiceStatusCallbackMethod: VoiceStatusCallbackMethod1.Post,
+    voiceMethod: VoiceMethodVariantVtdubx.Post,
+    voiceFallbackMethod: VoiceFallbackMethodVariantSsuqwc.Post,
+    voiceStatusCallbackMethod: VoiceStatusCallbackMethodVariantQqkszq.Post,
     sipRegistration: true,
     emergencyCallingEnabled: true,
     secure: true,
@@ -9691,20 +9771,22 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Domain.createSipDomain({
-  accountSid: "some example string",
-  domainName: "dunder-mifflin-scranton.sip.twilio.com",
-  friendlyName: "Scranton Office",
-  voiceUrl: "https://dundermifflin.example.com/twilio/app.php",
-  voiceMethod: VoiceMethod7.Post,
-  voiceFallbackMethod: VoiceFallbackMethod7.Post,
-  voiceStatusCallbackMethod: VoiceStatusCallbackMethod1.Post,
-  sipRegistration: true,
-  emergencyCallingEnabled: true,
-  secure: true,
-  byocTrunkSid: "BYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  emergencyCallerSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.api20100401Domain
+  .createSipDomain({
+    accountSid: "some example string",
+    domainName: "dunder-mifflin-scranton.sip.twilio.com",
+    friendlyName: "Scranton Office",
+    voiceUrl: "https://dundermifflin.example.com/twilio/app.php",
+    voiceMethod: VoiceMethodVariantVtdubx.Post,
+    voiceFallbackMethod: VoiceFallbackMethodVariantSsuqwc.Post,
+    voiceStatusCallbackMethod: VoiceStatusCallbackMethodVariantQqkszq.Post,
+    sipRegistration: true,
+    emergencyCallingEnabled: true,
+    secure: true,
+    byocTrunkSid: "BYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    emergencyCallerSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipDomain
@@ -9727,11 +9809,11 @@ if (result.ok) {
 | <code>domainName</code> | <code>string</code> | The unique address you reserve on Twilio to which you route your SIP traffic. Domain names can contain letters, digits, and "-" and must end with `sip.twilio.com`. |
 | <code>friendlyName?</code> | <code>string</code> | A descriptive string that you created to describe the resource. It can be up to 64 characters long. |
 | <code>voiceUrl?</code> | <code>string</code> | The URL we should when the domain receives a call. |
-| <code>voiceMethod?</code> | <code>[VoiceMethod7](src/models/voice-method7.ts)</code> | The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`. |
+| <code>voiceMethod?</code> | <code>[VoiceMethodVariantVtdubx](src/models/voice-method-variant-vtdubx.ts)</code> | The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`. |
 | <code>voiceFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs while retrieving or executing the TwiML from `voice_url`. |
-| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethod7](src/models/voice-fallback-method7.ts)</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`. |
+| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethodVariantSsuqwc](src/models/voice-fallback-method-variant-ssuqwc.ts)</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`. |
 | <code>voiceStatusCallbackUrl?</code> | <code>string</code> | The URL that we should call to pass status parameters (such as call ended) to your application. |
-| <code>voiceStatusCallbackMethod?</code> | <code>[VoiceStatusCallbackMethod1](src/models/voice-status-callback-method1.ts)</code> | The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`. |
+| <code>voiceStatusCallbackMethod?</code> | <code>[VoiceStatusCallbackMethodVariantQqkszq](src/models/voice-status-callback-method-variant-qqkszq.ts)</code> | The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`. |
 | <code>sipRegistration?</code> | <code>boolean</code> | Whether to allow SIP Endpoints to register with the domain to receive calls. Can be `true` or `false`. `true` allows SIP Endpoints to register with the domain to receive calls, `false` does not. |
 | <code>emergencyCallingEnabled?</code> | <code>boolean</code> | Whether emergency calling is enabled for the domain. If enabled, allows emergency calls on the domain from phone numbers with validated addresses. |
 | <code>secure?</code> | <code>boolean</code> | Whether secure SIP is enabled for the domain. If enabled, TLS will be enforced and SRTP will be negotiated on all incoming calls to this sip domain. |
@@ -9807,10 +9889,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Domain.deleteSipDomain({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Domain
+  .deleteSipDomain({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -9902,10 +9983,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Domain.fetchSipDomain({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Domain
+  .fetchSipDomain({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipDomain
@@ -9994,9 +10074,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Domain.listSipDomain({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Domain
+  .listSipDomain({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSipDomainResponse
@@ -10075,9 +10155,9 @@ try {
     accountSid: "some example string",
     sid: "some example string",
     friendlyName: "Scranton Office",
-    voiceFallbackMethod: VoiceFallbackMethod7.Post,
-    voiceMethod: VoiceMethod15.Post,
-    voiceStatusCallbackMethod: VoiceStatusCallbackMethod1.Post,
+    voiceFallbackMethod: VoiceFallbackMethodVariantSsuqwc.Post,
+    voiceMethod: VoiceMethodUpdateSipDomain.Post,
+    voiceStatusCallbackMethod: VoiceStatusCallbackMethodVariantQqkszq.Post,
     voiceUrl: "https://dundermifflin.example.com/twilio/app.php",
     sipRegistration: true,
     domainName: "dunder-mifflin-scranton.sip.twilio.com",
@@ -10101,21 +10181,23 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Domain.updateSipDomain({
-  accountSid: "some example string",
-  sid: "some example string",
-  friendlyName: "Scranton Office",
-  voiceFallbackMethod: VoiceFallbackMethod7.Post,
-  voiceMethod: VoiceMethod15.Post,
-  voiceStatusCallbackMethod: VoiceStatusCallbackMethod1.Post,
-  voiceUrl: "https://dundermifflin.example.com/twilio/app.php",
-  sipRegistration: true,
-  domainName: "dunder-mifflin-scranton.sip.twilio.com",
-  emergencyCallingEnabled: true,
-  secure: true,
-  byocTrunkSid: "BYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  emergencyCallerSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.api20100401Domain
+  .updateSipDomain({
+    accountSid: "some example string",
+    sid: "some example string",
+    friendlyName: "Scranton Office",
+    voiceFallbackMethod: VoiceFallbackMethodVariantSsuqwc.Post,
+    voiceMethod: VoiceMethodUpdateSipDomain.Post,
+    voiceStatusCallbackMethod: VoiceStatusCallbackMethodVariantQqkszq.Post,
+    voiceUrl: "https://dundermifflin.example.com/twilio/app.php",
+    sipRegistration: true,
+    domainName: "dunder-mifflin-scranton.sip.twilio.com",
+    emergencyCallingEnabled: true,
+    secure: true,
+    byocTrunkSid: "BYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    emergencyCallerSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipDomain
@@ -10137,10 +10219,10 @@ if (result.ok) {
 | <code>accountSid</code> | <code>string</code> | The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the SipDomain resource to update. |
 | <code>sid</code> | <code>string</code> | The Twilio-provided string that uniquely identifies the SipDomain resource to update. |
 | <code>friendlyName?</code> | <code>string</code> | A descriptive string that you created to describe the resource. It can be up to 64 characters long. |
-| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethod7](src/models/voice-fallback-method7.ts)</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`. |
+| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethodVariantSsuqwc](src/models/voice-fallback-method-variant-ssuqwc.ts)</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`. |
 | <code>voiceFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs while retrieving or executing the TwiML requested by `voice_url`. |
-| <code>voiceMethod?</code> | <code>[VoiceMethod15](src/models/voice-method15.ts)</code> | The HTTP method we should use to call `voice_url` |
-| <code>voiceStatusCallbackMethod?</code> | <code>[VoiceStatusCallbackMethod1](src/models/voice-status-callback-method1.ts)</code> | The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`. |
+| <code>voiceMethod?</code> | <code>[VoiceMethodUpdateSipDomain](src/models/voice-method-update-sip-domain.ts)</code> | The HTTP method we should use to call `voice_url` |
+| <code>voiceStatusCallbackMethod?</code> | <code>[VoiceStatusCallbackMethodVariantQqkszq](src/models/voice-status-callback-method-variant-qqkszq.ts)</code> | The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`. |
 | <code>voiceStatusCallbackUrl?</code> | <code>string</code> | The URL that we should call to pass status parameters (such as call ended) to your application. |
 | <code>voiceUrl?</code> | <code>string</code> | The URL we should call when the domain receives a call. |
 | <code>sipRegistration?</code> | <code>boolean</code> | Whether to allow SIP Endpoints to register with the domain to receive calls. Can be `true` or `false`. `true` allows SIP Endpoints to register with the domain to receive calls, `false` does not. |
@@ -10224,10 +10306,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Event.listCallEvent({
-  accountSid: "some example string",
-  callSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Event
+  .listCallEvent({ accountSid: "some example string", callSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListCallEventResponse
@@ -10327,11 +10408,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Feedback.createMessageFeedback({
-  accountSid: "some example string",
-  messageSid: "some example string",
-  outcome: MessageFeedbackEnumOutcome.Confirmed,
-}).asApiResult();
+const result = await client.api20100401Feedback
+  .createMessageFeedback({
+    accountSid: "some example string",
+    messageSid: "some example string",
+    outcome: MessageFeedbackEnumOutcome.Confirmed,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountMessageMessageFeedback
@@ -10414,17 +10497,17 @@ try {
     apiVersion: "api_version",
     friendlyName: "friendly_name",
     smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    smsFallbackMethod: SmsFallbackMethod9.Get,
+    smsFallbackMethod: SmsFallbackMethodVariantUfzvvc.Get,
     smsFallbackUrl: "https://example.com",
-    smsMethod: SmsMethod9.Get,
+    smsMethod: SmsMethodVariantEemfnw.Get,
     smsUrl: "https://example.com",
     statusCallback: "https://example.com",
-    statusCallbackMethod: StatusCallbackMethod10.Get,
+    statusCallbackMethod: StatusCallbackMethodVariantSsrqoe.Get,
     voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voiceCallerIdLookup: true,
-    voiceFallbackMethod: VoiceFallbackMethod9.Get,
+    voiceFallbackMethod: VoiceFallbackMethodVariantVdnibm.Get,
     voiceFallbackUrl: "https://example.com",
-    voiceMethod: VoiceMethod9.Get,
+    voiceMethod: VoiceMethodVariantUymmjm.Get,
     voiceUrl: "https://example.com",
     emergencyStatus: IncomingPhoneNumberEnumEmergencyStatus.Active,
     emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -10449,31 +10532,33 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IncomingPhoneNumber.createIncomingPhoneNumber({
-  accountSid: "some example string",
-  apiVersion: "api_version",
-  friendlyName: "friendly_name",
-  smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  smsFallbackMethod: SmsFallbackMethod9.Get,
-  smsFallbackUrl: "https://example.com",
-  smsMethod: SmsMethod9.Get,
-  smsUrl: "https://example.com",
-  statusCallback: "https://example.com",
-  statusCallbackMethod: StatusCallbackMethod10.Get,
-  voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  voiceCallerIdLookup: true,
-  voiceFallbackMethod: VoiceFallbackMethod9.Get,
-  voiceFallbackUrl: "https://example.com",
-  voiceMethod: VoiceMethod9.Get,
-  voiceUrl: "https://example.com",
-  emergencyStatus: IncomingPhoneNumberEnumEmergencyStatus.Active,
-  emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  phoneNumber: "+18089255327",
-  areaCode: "area_code",
-}).asApiResult();
+const result = await client.api20100401IncomingPhoneNumber
+  .createIncomingPhoneNumber({
+    accountSid: "some example string",
+    apiVersion: "api_version",
+    friendlyName: "friendly_name",
+    smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    smsFallbackMethod: SmsFallbackMethodVariantUfzvvc.Get,
+    smsFallbackUrl: "https://example.com",
+    smsMethod: SmsMethodVariantEemfnw.Get,
+    smsUrl: "https://example.com",
+    statusCallback: "https://example.com",
+    statusCallbackMethod: StatusCallbackMethodVariantSsrqoe.Get,
+    voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    voiceCallerIdLookup: true,
+    voiceFallbackMethod: VoiceFallbackMethodVariantVdnibm.Get,
+    voiceFallbackUrl: "https://example.com",
+    voiceMethod: VoiceMethodVariantUymmjm.Get,
+    voiceUrl: "https://example.com",
+    emergencyStatus: IncomingPhoneNumberEnumEmergencyStatus.Active,
+    emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    phoneNumber: "+18089255327",
+    areaCode: "area_code",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountIncomingPhoneNumber
@@ -10496,17 +10581,17 @@ if (result.ok) {
 | <code>apiVersion?</code> | <code>string</code> | The API version to use for incoming calls made to the new phone number. The default is `2010-04-01`. |
 | <code>friendlyName?</code> | <code>string</code> | A descriptive string that you created to describe the new phone number. It can be up to 64 characters long. By default, this is a formatted version of the new phone number. |
 | <code>smsApplicationSid?</code> | <code>string</code> | The SID of the application that should handle SMS messages sent to the new phone number. If an `sms_application_sid` is present, we ignore all of the `sms_*_url` urls and use those set on the application. |
-| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethod9](src/models/sms-fallback-method9.ts)</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethodVariantUfzvvc](src/models/sms-fallback-method-variant-ufzvvc.ts)</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>smsFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs while requesting or executing the TwiML defined by `sms_url`. |
-| <code>smsMethod?</code> | <code>[SmsMethod9](src/models/sms-method9.ts)</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>smsMethod?</code> | <code>[SmsMethodVariantEemfnw](src/models/sms-method-variant-eemfnw.ts)</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>smsUrl?</code> | <code>string</code> | The URL we should call when the new phone number receives an incoming SMS message. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application. |
-| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethod10](src/models/status-callback-method10.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodVariantSsrqoe](src/models/status-callback-method-variant-ssrqoe.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceApplicationSid?</code> | <code>string</code> | The SID of the application we should use to handle calls to the new phone number. If a `voice_application_sid` is present, we ignore all of the voice urls and use only those set on the application. Setting a `voice_application_sid` will automatically delete your `trunk_sid` and vice versa. |
 | <code>voiceCallerIdLookup?</code> | <code>boolean</code> | Whether to lookup the caller's name from the CNAM database and post it to your app. Can be: `true` or `false` and defaults to `false`. |
-| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethod9](src/models/voice-fallback-method9.ts)</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethodVariantVdnibm](src/models/voice-fallback-method-variant-vdnibm.ts)</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`. |
-| <code>voiceMethod?</code> | <code>[VoiceMethod9](src/models/voice-method9.ts)</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>voiceMethod?</code> | <code>[VoiceMethodVariantUymmjm](src/models/voice-method-variant-uymmjm.ts)</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceUrl?</code> | <code>string</code> | The URL that we should call to answer a call to the new phone number. The `voice_url` will not be called if a `voice_application_sid` or a `trunk_sid` is set. |
 | <code>emergencyStatus?</code> | <code>[IncomingPhoneNumberEnumEmergencyStatus](src/models/incoming-phone-number-enum-emergency-status.ts)</code> | The parameter displays if emergency calling is enabled for this number. Active numbers may place emergency calls by dialing valid emergency numbers for the country. |
 | <code>emergencyAddressSid?</code> | <code>string</code> | The SID of the emergency address configuration to use for emergency calling from the new phone number. |
@@ -10587,10 +10672,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IncomingPhoneNumber.deleteIncomingPhoneNumber({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401IncomingPhoneNumber
+  .deleteIncomingPhoneNumber({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -10682,10 +10766,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IncomingPhoneNumber.fetchIncomingPhoneNumber({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401IncomingPhoneNumber
+  .fetchIncomingPhoneNumber({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountIncomingPhoneNumber
@@ -10779,12 +10862,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IncomingPhoneNumber.listIncomingPhoneNumber({
-  accountSid: "some example string",
-  beta: true,
-  friendlyName: "friendly_name",
-  phoneNumber: "+19876543210",
-}).asApiResult();
+const result = await client.api20100401IncomingPhoneNumber
+  .listIncomingPhoneNumber({
+    accountSid: "some example string",
+    beta: true,
+    friendlyName: "friendly_name",
+    phoneNumber: "+19876543210",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListIncomingPhoneNumberResponse
@@ -10870,17 +10955,17 @@ try {
     apiVersion: "api_version",
     friendlyName: "friendly_name",
     smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    smsFallbackMethod: SmsFallbackMethod9.Get,
+    smsFallbackMethod: SmsFallbackMethodVariantUfzvvc.Get,
     smsFallbackUrl: "https://example.com",
-    smsMethod: SmsMethod9.Get,
+    smsMethod: SmsMethodVariantEemfnw.Get,
     smsUrl: "https://example.com",
     statusCallback: "https://example.com",
-    statusCallbackMethod: StatusCallbackMethod10.Get,
+    statusCallbackMethod: StatusCallbackMethodVariantSsrqoe.Get,
     voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voiceCallerIdLookup: true,
-    voiceFallbackMethod: VoiceFallbackMethod9.Get,
+    voiceFallbackMethod: VoiceFallbackMethodVariantVdnibm.Get,
     voiceFallbackUrl: "https://example.com",
-    voiceMethod: VoiceMethod9.Get,
+    voiceMethod: VoiceMethodVariantUymmjm.Get,
     voiceUrl: "https://example.com",
     emergencyStatus: IncomingPhoneNumberEnumEmergencyStatus.Inactive,
     emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -10904,32 +10989,34 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IncomingPhoneNumber.updateIncomingPhoneNumber({
-  accountSidTemplate: "some example string",
-  sid: "some example string",
-  accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  apiVersion: "api_version",
-  friendlyName: "friendly_name",
-  smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  smsFallbackMethod: SmsFallbackMethod9.Get,
-  smsFallbackUrl: "https://example.com",
-  smsMethod: SmsMethod9.Get,
-  smsUrl: "https://example.com",
-  statusCallback: "https://example.com",
-  statusCallbackMethod: StatusCallbackMethod10.Get,
-  voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  voiceCallerIdLookup: true,
-  voiceFallbackMethod: VoiceFallbackMethod9.Get,
-  voiceFallbackUrl: "https://example.com",
-  voiceMethod: VoiceMethod9.Get,
-  voiceUrl: "https://example.com",
-  emergencyStatus: IncomingPhoneNumberEnumEmergencyStatus.Inactive,
-  emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  voiceReceiveMode: IncomingPhoneNumberEnumVoiceReceiveMode.Voice,
-  identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.api20100401IncomingPhoneNumber
+  .updateIncomingPhoneNumber({
+    accountSidTemplate: "some example string",
+    sid: "some example string",
+    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    apiVersion: "api_version",
+    friendlyName: "friendly_name",
+    smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    smsFallbackMethod: SmsFallbackMethodVariantUfzvvc.Get,
+    smsFallbackUrl: "https://example.com",
+    smsMethod: SmsMethodVariantEemfnw.Get,
+    smsUrl: "https://example.com",
+    statusCallback: "https://example.com",
+    statusCallbackMethod: StatusCallbackMethodVariantSsrqoe.Get,
+    voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    voiceCallerIdLookup: true,
+    voiceFallbackMethod: VoiceFallbackMethodVariantVdnibm.Get,
+    voiceFallbackUrl: "https://example.com",
+    voiceMethod: VoiceMethodVariantUymmjm.Get,
+    voiceUrl: "https://example.com",
+    emergencyStatus: IncomingPhoneNumberEnumEmergencyStatus.Inactive,
+    emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    voiceReceiveMode: IncomingPhoneNumberEnumVoiceReceiveMode.Voice,
+    identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountIncomingPhoneNumber
@@ -10954,17 +11041,17 @@ if (result.ok) {
 | <code>apiVersion?</code> | <code>string</code> | The API version to use for incoming calls made to the phone number. The default is `2010-04-01`. |
 | <code>friendlyName?</code> | <code>string</code> | A descriptive string that you created to describe this phone number. It can be up to 64 characters long. By default, this is a formatted version of the phone number. |
 | <code>smsApplicationSid?</code> | <code>string</code> | The SID of the application that should handle SMS messages sent to the number. If an `sms_application_sid` is present, we ignore all of the `sms_*_url` urls and use those set on the application. |
-| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethod9](src/models/sms-fallback-method9.ts)</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethodVariantUfzvvc](src/models/sms-fallback-method-variant-ufzvvc.ts)</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>smsFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs while requesting or executing the TwiML defined by `sms_url`. |
-| <code>smsMethod?</code> | <code>[SmsMethod9](src/models/sms-method9.ts)</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>smsMethod?</code> | <code>[SmsMethodVariantEemfnw](src/models/sms-method-variant-eemfnw.ts)</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>smsUrl?</code> | <code>string</code> | The URL we should call when the phone number receives an incoming SMS message. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application. |
-| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethod10](src/models/status-callback-method10.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodVariantSsrqoe](src/models/status-callback-method-variant-ssrqoe.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceApplicationSid?</code> | <code>string</code> | The SID of the application we should use to handle phone calls to the phone number. If a `voice_application_sid` is present, we ignore all of the voice urls and use only those set on the application. Setting a `voice_application_sid` will automatically delete your `trunk_sid` and vice versa. |
 | <code>voiceCallerIdLookup?</code> | <code>boolean</code> | Whether to lookup the caller's name from the CNAM database and post it to your app. Can be: `true` or `false` and defaults to `false`. |
-| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethod9](src/models/voice-fallback-method9.ts)</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethodVariantVdnibm](src/models/voice-fallback-method-variant-vdnibm.ts)</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`. |
-| <code>voiceMethod?</code> | <code>[VoiceMethod9](src/models/voice-method9.ts)</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>voiceMethod?</code> | <code>[VoiceMethodVariantUymmjm](src/models/voice-method-variant-uymmjm.ts)</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceUrl?</code> | <code>string</code> | The URL that we should call to answer a call to the phone number. The `voice_url` will not be called if a `voice_application_sid` or a `trunk_sid` is set. |
 | <code>emergencyStatus?</code> | <code>[IncomingPhoneNumberEnumEmergencyStatus](src/models/incoming-phone-number-enum-emergency-status.ts)</code> | The parameter displays if emergency calling is enabled for this number. Active numbers may place emergency calls by dialing valid emergency numbers for the country. |
 | <code>emergencyAddressSid?</code> | <code>string</code> | The SID of the emergency address configuration to use for emergency calling from this phone number. |
@@ -11035,17 +11122,17 @@ try {
     apiVersion: "api_version",
     friendlyName: "friendly_name",
     smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    smsFallbackMethod: SmsFallbackMethod9.Get,
+    smsFallbackMethod: SmsFallbackMethodVariantUfzvvc.Get,
     smsFallbackUrl: "https://example.com",
-    smsMethod: SmsMethod9.Get,
+    smsMethod: SmsMethodVariantEemfnw.Get,
     smsUrl: "https://example.com",
     statusCallback: "https://example.com",
-    statusCallbackMethod: StatusCallbackMethod10.Get,
+    statusCallbackMethod: StatusCallbackMethodVariantSsrqoe.Get,
     voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voiceCallerIdLookup: true,
-    voiceFallbackMethod: VoiceFallbackMethod9.Get,
+    voiceFallbackMethod: VoiceFallbackMethodVariantVdnibm.Get,
     voiceFallbackUrl: "https://example.com",
-    voiceMethod: VoiceMethod9.Get,
+    voiceMethod: VoiceMethodVariantUymmjm.Get,
     voiceUrl: "https://example.com",
     identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -11068,30 +11155,32 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IncomingPhoneNumberLocal.createIncomingPhoneNumberLocal({
-  accountSid: "some example string",
-  phoneNumber: "+18089255327",
-  apiVersion: "api_version",
-  friendlyName: "friendly_name",
-  smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  smsFallbackMethod: SmsFallbackMethod9.Get,
-  smsFallbackUrl: "https://example.com",
-  smsMethod: SmsMethod9.Get,
-  smsUrl: "https://example.com",
-  statusCallback: "https://example.com",
-  statusCallbackMethod: StatusCallbackMethod10.Get,
-  voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  voiceCallerIdLookup: true,
-  voiceFallbackMethod: VoiceFallbackMethod9.Get,
-  voiceFallbackUrl: "https://example.com",
-  voiceMethod: VoiceMethod9.Get,
-  voiceUrl: "https://example.com",
-  identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  emergencyStatus: IncomingPhoneNumberLocalEnumEmergencyStatus.Active,
-  emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.api20100401IncomingPhoneNumberLocal
+  .createIncomingPhoneNumberLocal({
+    accountSid: "some example string",
+    phoneNumber: "+18089255327",
+    apiVersion: "api_version",
+    friendlyName: "friendly_name",
+    smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    smsFallbackMethod: SmsFallbackMethodVariantUfzvvc.Get,
+    smsFallbackUrl: "https://example.com",
+    smsMethod: SmsMethodVariantEemfnw.Get,
+    smsUrl: "https://example.com",
+    statusCallback: "https://example.com",
+    statusCallbackMethod: StatusCallbackMethodVariantSsrqoe.Get,
+    voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    voiceCallerIdLookup: true,
+    voiceFallbackMethod: VoiceFallbackMethodVariantVdnibm.Get,
+    voiceFallbackUrl: "https://example.com",
+    voiceMethod: VoiceMethodVariantUymmjm.Get,
+    voiceUrl: "https://example.com",
+    identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    emergencyStatus: IncomingPhoneNumberLocalEnumEmergencyStatus.Active,
+    emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal
@@ -11115,17 +11204,17 @@ if (result.ok) {
 | <code>apiVersion?</code> | <code>string</code> | The API version to use for incoming calls made to the new phone number. The default is `2010-04-01`. |
 | <code>friendlyName?</code> | <code>string</code> | A descriptive string that you created to describe the new phone number. It can be up to 64 characters long. By default, this is a formatted version of the phone number. |
 | <code>smsApplicationSid?</code> | <code>string</code> | The SID of the application that should handle SMS messages sent to the new phone number. If an `sms_application_sid` is present, we ignore all of the `sms_*_url` urls and use those set on the application. |
-| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethod9](src/models/sms-fallback-method9.ts)</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethodVariantUfzvvc](src/models/sms-fallback-method-variant-ufzvvc.ts)</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>smsFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs while requesting or executing the TwiML defined by `sms_url`. |
-| <code>smsMethod?</code> | <code>[SmsMethod9](src/models/sms-method9.ts)</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>smsMethod?</code> | <code>[SmsMethodVariantEemfnw](src/models/sms-method-variant-eemfnw.ts)</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>smsUrl?</code> | <code>string</code> | The URL we should call when the new phone number receives an incoming SMS message. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application. |
-| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethod10](src/models/status-callback-method10.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodVariantSsrqoe](src/models/status-callback-method-variant-ssrqoe.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceApplicationSid?</code> | <code>string</code> | The SID of the application we should use to handle calls to the new phone number. If a `voice_application_sid` is present, we ignore all of the voice urls and use only those set on the application. Setting a `voice_application_sid` will automatically delete your `trunk_sid` and vice versa. |
 | <code>voiceCallerIdLookup?</code> | <code>boolean</code> | Whether to lookup the caller's name from the CNAM database and post it to your app. Can be: `true` or `false` and defaults to `false`. |
-| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethod9](src/models/voice-fallback-method9.ts)</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethodVariantVdnibm](src/models/voice-fallback-method-variant-vdnibm.ts)</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`. |
-| <code>voiceMethod?</code> | <code>[VoiceMethod9](src/models/voice-method9.ts)</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>voiceMethod?</code> | <code>[VoiceMethodVariantUymmjm](src/models/voice-method-variant-uymmjm.ts)</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceUrl?</code> | <code>string</code> | The URL that we should call to answer a call to the new phone number. The `voice_url` will not be called if a `voice_application_sid` or a `trunk_sid` is set. |
 | <code>identitySid?</code> | <code>string</code> | The SID of the Identity resource that we should associate with the new phone number. Some regions require an identity to meet local regulations. |
 | <code>addressSid?</code> | <code>string</code> | The SID of the Address resource we should associate with the new phone number. Some regions require addresses to meet local regulations. |
@@ -11207,12 +11296,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IncomingPhoneNumberLocal.listIncomingPhoneNumberLocal({
-  accountSid: "some example string",
-  beta: true,
-  friendlyName: "friendly_name",
-  phoneNumber: "+19876543210",
-}).asApiResult();
+const result = await client.api20100401IncomingPhoneNumberLocal
+  .listIncomingPhoneNumberLocal({
+    accountSid: "some example string",
+    beta: true,
+    friendlyName: "friendly_name",
+    phoneNumber: "+19876543210",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListIncomingPhoneNumberLocalResponse
@@ -11301,17 +11392,17 @@ try {
     apiVersion: "api_version",
     friendlyName: "friendly_name",
     smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    smsFallbackMethod: SmsFallbackMethod9.Get,
+    smsFallbackMethod: SmsFallbackMethodVariantUfzvvc.Get,
     smsFallbackUrl: "https://example.com",
-    smsMethod: SmsMethod9.Get,
+    smsMethod: SmsMethodVariantEemfnw.Get,
     smsUrl: "https://example.com",
     statusCallback: "https://example.com",
-    statusCallbackMethod: StatusCallbackMethod10.Get,
+    statusCallbackMethod: StatusCallbackMethodVariantSsrqoe.Get,
     voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voiceCallerIdLookup: true,
-    voiceFallbackMethod: VoiceFallbackMethod9.Get,
+    voiceFallbackMethod: VoiceFallbackMethodVariantVdnibm.Get,
     voiceFallbackUrl: "https://example.com",
-    voiceMethod: VoiceMethod9.Get,
+    voiceMethod: VoiceMethodVariantUymmjm.Get,
     voiceUrl: "https://example.com",
     identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -11334,30 +11425,32 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IncomingPhoneNumberMobile.createIncomingPhoneNumberMobile({
-  accountSid: "some example string",
-  phoneNumber: "+18089255327",
-  apiVersion: "api_version",
-  friendlyName: "friendly_name",
-  smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  smsFallbackMethod: SmsFallbackMethod9.Get,
-  smsFallbackUrl: "https://example.com",
-  smsMethod: SmsMethod9.Get,
-  smsUrl: "https://example.com",
-  statusCallback: "https://example.com",
-  statusCallbackMethod: StatusCallbackMethod10.Get,
-  voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  voiceCallerIdLookup: true,
-  voiceFallbackMethod: VoiceFallbackMethod9.Get,
-  voiceFallbackUrl: "https://example.com",
-  voiceMethod: VoiceMethod9.Get,
-  voiceUrl: "https://example.com",
-  identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  emergencyStatus: IncomingPhoneNumberMobileEnumEmergencyStatus.Active,
-  emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.api20100401IncomingPhoneNumberMobile
+  .createIncomingPhoneNumberMobile({
+    accountSid: "some example string",
+    phoneNumber: "+18089255327",
+    apiVersion: "api_version",
+    friendlyName: "friendly_name",
+    smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    smsFallbackMethod: SmsFallbackMethodVariantUfzvvc.Get,
+    smsFallbackUrl: "https://example.com",
+    smsMethod: SmsMethodVariantEemfnw.Get,
+    smsUrl: "https://example.com",
+    statusCallback: "https://example.com",
+    statusCallbackMethod: StatusCallbackMethodVariantSsrqoe.Get,
+    voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    voiceCallerIdLookup: true,
+    voiceFallbackMethod: VoiceFallbackMethodVariantVdnibm.Get,
+    voiceFallbackUrl: "https://example.com",
+    voiceMethod: VoiceMethodVariantUymmjm.Get,
+    voiceUrl: "https://example.com",
+    identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    emergencyStatus: IncomingPhoneNumberMobileEnumEmergencyStatus.Active,
+    emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile
@@ -11381,17 +11474,17 @@ if (result.ok) {
 | <code>apiVersion?</code> | <code>string</code> | The API version to use for incoming calls made to the new phone number. The default is `2010-04-01`. |
 | <code>friendlyName?</code> | <code>string</code> | A descriptive string that you created to describe the new phone number. It can be up to 64 characters long. By default, the is a formatted version of the phone number. |
 | <code>smsApplicationSid?</code> | <code>string</code> | The SID of the application that should handle SMS messages sent to the new phone number. If an `sms_application_sid` is present, we ignore all of the `sms_*_url` urls and use those of the application. |
-| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethod9](src/models/sms-fallback-method9.ts)</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethodVariantUfzvvc](src/models/sms-fallback-method-variant-ufzvvc.ts)</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>smsFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs while requesting or executing the TwiML defined by `sms_url`. |
-| <code>smsMethod?</code> | <code>[SmsMethod9](src/models/sms-method9.ts)</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>smsMethod?</code> | <code>[SmsMethodVariantEemfnw](src/models/sms-method-variant-eemfnw.ts)</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>smsUrl?</code> | <code>string</code> | The URL we should call when the new phone number receives an incoming SMS message. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application. |
-| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethod10](src/models/status-callback-method10.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodVariantSsrqoe](src/models/status-callback-method-variant-ssrqoe.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceApplicationSid?</code> | <code>string</code> | The SID of the application we should use to handle calls to the new phone number. If a `voice_application_sid` is present, we ignore all of the voice urls and use only those set on the application. Setting a `voice_application_sid` will automatically delete your `trunk_sid` and vice versa. |
 | <code>voiceCallerIdLookup?</code> | <code>boolean</code> | Whether to lookup the caller's name from the CNAM database and post it to your app. Can be: `true` or `false` and defaults to `false`. |
-| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethod9](src/models/voice-fallback-method9.ts)</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethodVariantVdnibm](src/models/voice-fallback-method-variant-vdnibm.ts)</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`. |
-| <code>voiceMethod?</code> | <code>[VoiceMethod9](src/models/voice-method9.ts)</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>voiceMethod?</code> | <code>[VoiceMethodVariantUymmjm](src/models/voice-method-variant-uymmjm.ts)</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceUrl?</code> | <code>string</code> | The URL that we should call to answer a call to the new phone number. The `voice_url` will not be called if a `voice_application_sid` or a `trunk_sid` is set. |
 | <code>identitySid?</code> | <code>string</code> | The SID of the Identity resource that we should associate with the new phone number. Some regions require an identity to meet local regulations. |
 | <code>addressSid?</code> | <code>string</code> | The SID of the Address resource we should associate with the new phone number. Some regions require addresses to meet local regulations. |
@@ -11473,12 +11566,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IncomingPhoneNumberMobile.listIncomingPhoneNumberMobile({
-  accountSid: "some example string",
-  beta: true,
-  friendlyName: "friendly_name",
-  phoneNumber: "+19876543210",
-}).asApiResult();
+const result = await client.api20100401IncomingPhoneNumberMobile
+  .listIncomingPhoneNumberMobile({
+    accountSid: "some example string",
+    beta: true,
+    friendlyName: "friendly_name",
+    phoneNumber: "+19876543210",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListIncomingPhoneNumberMobileResponse
@@ -11567,17 +11662,17 @@ try {
     apiVersion: "api_version",
     friendlyName: "friendly_name",
     smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    smsFallbackMethod: SmsFallbackMethod9.Get,
+    smsFallbackMethod: SmsFallbackMethodVariantUfzvvc.Get,
     smsFallbackUrl: "https://example.com",
-    smsMethod: SmsMethod9.Get,
+    smsMethod: SmsMethodVariantEemfnw.Get,
     smsUrl: "https://example.com",
     statusCallback: "https://example.com",
-    statusCallbackMethod: StatusCallbackMethod10.Get,
+    statusCallbackMethod: StatusCallbackMethodVariantSsrqoe.Get,
     voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voiceCallerIdLookup: true,
-    voiceFallbackMethod: VoiceFallbackMethod9.Get,
+    voiceFallbackMethod: VoiceFallbackMethodVariantVdnibm.Get,
     voiceFallbackUrl: "https://example.com",
-    voiceMethod: VoiceMethod9.Get,
+    voiceMethod: VoiceMethodVariantUymmjm.Get,
     voiceUrl: "https://example.com",
     identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -11600,30 +11695,32 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IncomingPhoneNumberTollFree.createIncomingPhoneNumberTollFree({
-  accountSid: "some example string",
-  phoneNumber: "+18089255327",
-  apiVersion: "api_version",
-  friendlyName: "friendly_name",
-  smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  smsFallbackMethod: SmsFallbackMethod9.Get,
-  smsFallbackUrl: "https://example.com",
-  smsMethod: SmsMethod9.Get,
-  smsUrl: "https://example.com",
-  statusCallback: "https://example.com",
-  statusCallbackMethod: StatusCallbackMethod10.Get,
-  voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  voiceCallerIdLookup: true,
-  voiceFallbackMethod: VoiceFallbackMethod9.Get,
-  voiceFallbackUrl: "https://example.com",
-  voiceMethod: VoiceMethod9.Get,
-  voiceUrl: "https://example.com",
-  identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  emergencyStatus: IncomingPhoneNumberTollFreeEnumEmergencyStatus.Active,
-  emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.api20100401IncomingPhoneNumberTollFree
+  .createIncomingPhoneNumberTollFree({
+    accountSid: "some example string",
+    phoneNumber: "+18089255327",
+    apiVersion: "api_version",
+    friendlyName: "friendly_name",
+    smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    smsFallbackMethod: SmsFallbackMethodVariantUfzvvc.Get,
+    smsFallbackUrl: "https://example.com",
+    smsMethod: SmsMethodVariantEemfnw.Get,
+    smsUrl: "https://example.com",
+    statusCallback: "https://example.com",
+    statusCallbackMethod: StatusCallbackMethodVariantSsrqoe.Get,
+    voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    voiceCallerIdLookup: true,
+    voiceFallbackMethod: VoiceFallbackMethodVariantVdnibm.Get,
+    voiceFallbackUrl: "https://example.com",
+    voiceMethod: VoiceMethodVariantUymmjm.Get,
+    voiceUrl: "https://example.com",
+    identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    emergencyStatus: IncomingPhoneNumberTollFreeEnumEmergencyStatus.Active,
+    emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree
@@ -11647,17 +11744,17 @@ if (result.ok) {
 | <code>apiVersion?</code> | <code>string</code> | The API version to use for incoming calls made to the new phone number. The default is `2010-04-01`. |
 | <code>friendlyName?</code> | <code>string</code> | A descriptive string that you created to describe the new phone number. It can be up to 64 characters long. By default, this is a formatted version of the phone number. |
 | <code>smsApplicationSid?</code> | <code>string</code> | The SID of the application that should handle SMS messages sent to the new phone number. If an `sms_application_sid` is present, we ignore all `sms_*_url` values and use those of the application. |
-| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethod9](src/models/sms-fallback-method9.ts)</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethodVariantUfzvvc](src/models/sms-fallback-method-variant-ufzvvc.ts)</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>smsFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs while requesting or executing the TwiML defined by `sms_url`. |
-| <code>smsMethod?</code> | <code>[SmsMethod9](src/models/sms-method9.ts)</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>smsMethod?</code> | <code>[SmsMethodVariantEemfnw](src/models/sms-method-variant-eemfnw.ts)</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>smsUrl?</code> | <code>string</code> | The URL we should call when the new phone number receives an incoming SMS message. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application. |
-| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethod10](src/models/status-callback-method10.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodVariantSsrqoe](src/models/status-callback-method-variant-ssrqoe.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceApplicationSid?</code> | <code>string</code> | The SID of the application we should use to handle calls to the new phone number. If a `voice_application_sid` is present, we ignore all of the voice urls and use those set on the application. Setting a `voice_application_sid` will automatically delete your `trunk_sid` and vice versa. |
 | <code>voiceCallerIdLookup?</code> | <code>boolean</code> | Whether to lookup the caller's name from the CNAM database and post it to your app. Can be: `true` or `false` and defaults to `false`. |
-| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethod9](src/models/voice-fallback-method9.ts)</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>voiceFallbackMethod?</code> | <code>[VoiceFallbackMethodVariantVdnibm](src/models/voice-fallback-method-variant-vdnibm.ts)</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceFallbackUrl?</code> | <code>string</code> | The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`. |
-| <code>voiceMethod?</code> | <code>[VoiceMethod9](src/models/voice-method9.ts)</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>voiceMethod?</code> | <code>[VoiceMethodVariantUymmjm](src/models/voice-method-variant-uymmjm.ts)</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>voiceUrl?</code> | <code>string</code> | The URL that we should call to answer a call to the new phone number. The `voice_url` will not be called if a `voice_application_sid` or a `trunk_sid` is set. |
 | <code>identitySid?</code> | <code>string</code> | The SID of the Identity resource that we should associate with the new phone number. Some regions require an Identity to meet local regulations. |
 | <code>addressSid?</code> | <code>string</code> | The SID of the Address resource we should associate with the new phone number. Some regions require addresses to meet local regulations. |
@@ -11739,12 +11836,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IncomingPhoneNumberTollFree.listIncomingPhoneNumberTollFree({
-  accountSid: "some example string",
-  beta: true,
-  friendlyName: "friendly_name",
-  phoneNumber: "+19876543210",
-}).asApiResult();
+const result = await client.api20100401IncomingPhoneNumberTollFree
+  .listIncomingPhoneNumberTollFree({
+    accountSid: "some example string",
+    beta: true,
+    friendlyName: "friendly_name",
+    phoneNumber: "+19876543210",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListIncomingPhoneNumberTollFreeResponse
@@ -11846,10 +11945,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IpAccessControlList.createSipIpAccessControlList({
-  accountSid: "some example string",
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.api20100401IpAccessControlList
+  .createSipIpAccessControlList({ accountSid: "some example string", friendlyName: "friendly_name" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipIpAccessControlList
@@ -11940,10 +12038,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IpAccessControlList.deleteSipIpAccessControlList({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401IpAccessControlList
+  .deleteSipIpAccessControlList({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -12035,10 +12132,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IpAccessControlList.fetchSipIpAccessControlList({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401IpAccessControlList
+  .fetchSipIpAccessControlList({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipIpAccessControlList
@@ -12129,9 +12225,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IpAccessControlList.listSipIpAccessControlList({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401IpAccessControlList
+  .listSipIpAccessControlList({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSipIpAccessControlListResponse
@@ -12226,11 +12322,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IpAccessControlList.updateSipIpAccessControlList({
-  accountSid: "some example string",
-  sid: "some example string",
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.api20100401IpAccessControlList
+  .updateSipIpAccessControlList({
+    accountSid: "some example string",
+    sid: "some example string",
+    friendlyName: "friendly_name",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipIpAccessControlList
@@ -12328,11 +12426,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IpAccessControlListMapping.createSipIpAccessControlListMapping({
-  accountSid: "some example string",
-  domainSid: "some example string",
-  ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.api20100401IpAccessControlListMapping
+  .createSipIpAccessControlListMapping({
+    accountSid: "some example string",
+    domainSid: "some example string",
+    ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipDomainSipIpAccessControlListMapping
@@ -12425,11 +12525,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IpAccessControlListMapping.deleteSipIpAccessControlListMapping({
-  accountSid: "some example string",
-  domainSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401IpAccessControlListMapping
+  .deleteSipIpAccessControlListMapping({
+    accountSid: "some example string",
+    domainSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -12523,11 +12625,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IpAccessControlListMapping.fetchSipIpAccessControlListMapping({
-  accountSid: "some example string",
-  domainSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401IpAccessControlListMapping
+  .fetchSipIpAccessControlListMapping({
+    accountSid: "some example string",
+    domainSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipDomainSipIpAccessControlListMapping
@@ -12620,10 +12724,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401IpAccessControlListMapping.listSipIpAccessControlListMapping({
-  accountSid: "some example string",
-  domainSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401IpAccessControlListMapping
+  .listSipIpAccessControlListMapping({ accountSid: "some example string", domainSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSipIpAccessControlListMappingResponse
@@ -12718,10 +12821,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Key.deleteKey({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Key
+  .deleteKey({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -12813,10 +12915,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Key.fetchKey({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Key
+  .fetchKey({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountKey
@@ -13000,11 +13101,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Key.updateKey({
-  accountSid: "some example string",
-  sid: "some example string",
-  friendlyName: "foo",
-}).asApiResult();
+const result = await client.api20100401Key
+  .updateKey({ accountSid: "some example string", sid: "some example string", friendlyName: "foo" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountKey
@@ -13100,9 +13199,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401LastMonth.listUsageRecordLastMonth({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401LastMonth
+  .listUsageRecordLastMonth({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListUsageRecordLastMonthResponse
@@ -13205,11 +13304,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Local.listAvailablePhoneNumberLocal({
-  accountSid: "some example string",
-  countryCode: "some example string",
-  beta: true,
-}).asApiResult();
+const result = await client.api20100401Local
+  .listAvailablePhoneNumberLocal({
+    accountSid: "some example string",
+    countryCode: "some example string",
+    beta: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListAvailablePhoneNumberLocalResponse
@@ -13327,11 +13428,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401MachineToMachine.listAvailablePhoneNumberMachineToMachine({
-  accountSid: "some example string",
-  countryCode: "some example string",
-  beta: true,
-}).asApiResult();
+const result = await client.api20100401MachineToMachine
+  .listAvailablePhoneNumberMachineToMachine({
+    accountSid: "some example string",
+    countryCode: "some example string",
+    beta: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListAvailablePhoneNumberMachineToMachineResponse
@@ -13450,12 +13553,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Media.listMedia({
-  accountSid: "some example string",
-  messageSid: "some example string",
-  dateCreatedQuery: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-  dateCreatedQueryQuery: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-}).asApiResult();
+const result = await client.api20100401Media
+  .listMedia({
+    accountSid: "some example string",
+    messageSid: "some example string",
+    dateCreatedQuery: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+    dateCreatedQueryQuery: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListMediaResponse
@@ -13557,11 +13662,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401MediaInstance.deleteMedia({
-  accountSid: "some example string",
-  messageSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401MediaInstance
+  .deleteMedia({
+    accountSid: "some example string",
+    messageSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -13655,11 +13762,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401MediaInstance.fetchMedia({
-  accountSid: "some example string",
-  messageSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401MediaInstance
+  .fetchMedia({
+    accountSid: "some example string",
+    messageSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountMessageMedia
@@ -13757,11 +13866,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Member.fetchMember({
-  accountSid: "some example string",
-  queueSid: "some example string",
-  callSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Member
+  .fetchMember({
+    accountSid: "some example string",
+    queueSid: "some example string",
+    callSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountQueueMember
@@ -13854,10 +13965,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Member.listMember({
-  accountSid: "some example string",
-  queueSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Member
+  .listMember({ accountSid: "some example string", queueSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListMemberResponse
@@ -13938,7 +14048,7 @@ try {
     queueSid: "some example string",
     callSid: "some example string",
     url: "https://example.com",
-    method: Method2.Get,
+    method: MethodUpdateMember.Get,
   });
   // TODO: Handle 'response' of type ApiV2010AccountQueueMember
 } catch (err) {
@@ -13955,13 +14065,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Member.updateMember({
-  accountSid: "some example string",
-  queueSid: "some example string",
-  callSid: "some example string",
-  url: "https://example.com",
-  method: Method2.Get,
-}).asApiResult();
+const result = await client.api20100401Member
+  .updateMember({
+    accountSid: "some example string",
+    queueSid: "some example string",
+    callSid: "some example string",
+    url: "https://example.com",
+    method: MethodUpdateMember.Get,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountQueueMember
@@ -13984,7 +14096,7 @@ if (result.ok) {
 | <code>queueSid</code> | <code>string</code> | The SID of the Queue in which to find the members to update. |
 | <code>callSid</code> | <code>string</code> | The [Call](https://www.twilio.com/docs/voice/api/call-resource) SID of the resource(s) to update. |
 | <code>url</code> | <code>string</code> | The absolute URL of the Queue resource. |
-| <code>method?</code> | <code>[Method2](src/models/method2.ts)</code> | How to pass the update request data. Can be `GET` or `POST` and the default is `POST`. `POST` sends the data as encoded form data and `GET` sends the data as query parameters. |
+| <code>method?</code> | <code>[MethodUpdateMember](src/models/method-update-member.ts)</code> | How to pass the update request data. Can be `GET` or `POST` and the default is `POST`. `POST` sends the data as encoded form data and `GET` sends the data as query parameters. |
 
 </dd>
 </dl>
@@ -14069,19 +14181,21 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Message.createMessage({
-  accountSid: "some example string",
-  to: "+14155552345",
-  statusCallback: "https://example.com",
-  applicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  persistentAction: ["mailto:test@example.com"],
-  scheduleType: MessageEnumScheduleType.Fixed,
-  from: "+14155552345",
-  messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  body2: "Hello! 👍",
-  mediaUrl: ["https://c1.staticflickr.com/3/2899/14341091933_1e92e62d12_b.jpg"],
-  contentSid: "HXaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.api20100401Message
+  .createMessage({
+    accountSid: "some example string",
+    to: "+14155552345",
+    statusCallback: "https://example.com",
+    applicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    persistentAction: ["mailto:test@example.com"],
+    scheduleType: MessageEnumScheduleType.Fixed,
+    from: "+14155552345",
+    messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    body2: "Hello! 👍",
+    mediaUrl: ["https://c1.staticflickr.com/3/2899/14341091933_1e92e62d12_b.jpg"],
+    contentSid: "HXaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountMessage
@@ -14196,10 +14310,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Message.deleteMessage({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Message
+  .deleteMessage({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -14291,10 +14404,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Message.fetchMessage({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Message
+  .fetchMessage({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountMessage
@@ -14390,14 +14502,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Message.listMessage({
-  accountSid: "some example string",
-  to: "+123456789",
-  from: "+987654321",
-  dateSent: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-  dateSentQuery: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-  dateSentQueryQuery: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-}).asApiResult();
+const result = await client.api20100401Message
+  .listMessage({
+    accountSid: "some example string",
+    to: "+123456789",
+    from: "+987654321",
+    dateSent: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+    dateSentQuery: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+    dateSentQueryQuery: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListMessageResponse
@@ -14497,11 +14611,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Message.updateMessage({
-  accountSid: "some example string",
-  sid: "some example string",
-  status: MessageEnumUpdateStatus.Canceled,
-}).asApiResult();
+const result = await client.api20100401Message
+  .updateMessage({
+    accountSid: "some example string",
+    sid: "some example string",
+    status: MessageEnumUpdateStatus.Canceled,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountMessage
@@ -14600,11 +14716,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Mobile.listAvailablePhoneNumberMobile({
-  accountSid: "some example string",
-  countryCode: "some example string",
-  beta: true,
-}).asApiResult();
+const result = await client.api20100401Mobile
+  .listAvailablePhoneNumberMobile({
+    accountSid: "some example string",
+    countryCode: "some example string",
+    beta: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListAvailablePhoneNumberMobileResponse
@@ -14720,9 +14838,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Monthly.listUsageRecordMonthly({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Monthly
+  .listUsageRecordMonthly({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListUsageRecordMonthlyResponse
@@ -14825,11 +14943,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401National.listAvailablePhoneNumberNational({
-  accountSid: "some example string",
-  countryCode: "some example string",
-  beta: true,
-}).asApiResult();
+const result = await client.api20100401National
+  .listAvailablePhoneNumberNational({
+    accountSid: "some example string",
+    countryCode: "some example string",
+    beta: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListAvailablePhoneNumberNationalResponse
@@ -14946,10 +15066,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401NewKey.createNewKey({
-  accountSid: "some example string",
-  friendlyName: "foo",
-}).asApiResult();
+const result = await client.api20100401NewKey
+  .createNewKey({ accountSid: "some example string", friendlyName: "foo" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountNewKey
@@ -15045,10 +15164,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401NewSigningKey.createNewSigningKey({
-  accountSid: "some example string",
-  friendlyName: "foo",
-}).asApiResult();
+const result = await client.api20100401NewSigningKey
+  .createNewSigningKey({ accountSid: "some example string", friendlyName: "foo" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountNewSigningKey
@@ -15144,10 +15262,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Notification.fetchNotification({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Notification
+  .fetchNotification({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountNotificationInstance
@@ -15240,11 +15357,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Notification.listNotification({
-  accountSid: "some example string",
-  log: 1,
-  messageDate: "2008-01-02",
-}).asApiResult();
+const result = await client.api20100401Notification
+  .listNotification({ accountSid: "some example string", log: 1, messageDate: "2008-01-02" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListNotificationResponse
@@ -15345,10 +15460,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401OutgoingCallerId.deleteOutgoingCallerId({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401OutgoingCallerId
+  .deleteOutgoingCallerId({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -15440,10 +15554,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401OutgoingCallerId.fetchOutgoingCallerId({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401OutgoingCallerId
+  .fetchOutgoingCallerId({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountOutgoingCallerId
@@ -15534,9 +15647,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401OutgoingCallerId.listOutgoingCallerId({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401OutgoingCallerId
+  .listOutgoingCallerId({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListOutgoingCallerIdResponse
@@ -15633,11 +15746,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401OutgoingCallerId.updateOutgoingCallerId({
-  accountSid: "some example string",
-  sid: "some example string",
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.api20100401OutgoingCallerId
+  .updateOutgoingCallerId({
+    accountSid: "some example string",
+    sid: "some example string",
+    friendlyName: "friendly_name",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountOutgoingCallerId
@@ -15721,7 +15836,7 @@ try {
     from: "+17736774757",
     to: "+14157663747",
     statusCallback: "https://myapp.com/events",
-    statusCallbackMethod: StatusCallbackMethod16.Post,
+    statusCallbackMethod: StatusCallbackMethodCreateParticipant.Post,
     statusCallbackEvent: ["ringing"],
     label: "customer",
     record: true,
@@ -15762,38 +15877,40 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Participant.createParticipant({
-  accountSid: "some example string",
-  conferenceSid: "some example string",
-  from: "+17736774757",
-  to: "+14157663747",
-  statusCallback: "https://myapp.com/events",
-  statusCallbackMethod: StatusCallbackMethod16.Post,
-  statusCallbackEvent: ["ringing"],
-  label: "customer",
-  record: true,
-  muted: false,
-  beep: "onEnter",
-  earlyMedia: true,
-  callSidToCoach: "CAbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-  jitterBufferSize: "small",
-  byoc: "BYbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-  callerId: "+17736772737",
-  callReason: "Reason for the call (Beta)",
-  recordingTrack: "inbound",
-  timeLimit: 3600,
-  machineDetection: "enable",
-  machineDetectionTimeout: 15,
-  machineDetectionSpeechThreshold: 3000,
-  machineDetectionSpeechEndThreshold: 3000,
-  machineDetectionSilenceTimeout: 3000,
-  amdStatusCallback: "http://statuscallback.com",
-  amdStatusCallbackMethod: AmdStatusCallbackMethod.Post,
-  trim: "do-not-trim",
-  callToken: "call-token-string",
-  clientNotificationUrl: "https://clientnotification.com",
-  callerDisplayName: "John Doe",
-}).asApiResult();
+const result = await client.api20100401Participant
+  .createParticipant({
+    accountSid: "some example string",
+    conferenceSid: "some example string",
+    from: "+17736774757",
+    to: "+14157663747",
+    statusCallback: "https://myapp.com/events",
+    statusCallbackMethod: StatusCallbackMethodCreateParticipant.Post,
+    statusCallbackEvent: ["ringing"],
+    label: "customer",
+    record: true,
+    muted: false,
+    beep: "onEnter",
+    earlyMedia: true,
+    callSidToCoach: "CAbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    jitterBufferSize: "small",
+    byoc: "BYbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    callerId: "+17736772737",
+    callReason: "Reason for the call (Beta)",
+    recordingTrack: "inbound",
+    timeLimit: 3600,
+    machineDetection: "enable",
+    machineDetectionTimeout: 15,
+    machineDetectionSpeechThreshold: 3000,
+    machineDetectionSpeechEndThreshold: 3000,
+    machineDetectionSilenceTimeout: 3000,
+    amdStatusCallback: "http://statuscallback.com",
+    amdStatusCallbackMethod: AmdStatusCallbackMethod.Post,
+    trim: "do-not-trim",
+    callToken: "call-token-string",
+    clientNotificationUrl: "https://clientnotification.com",
+    callerDisplayName: "John Doe",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountConferenceParticipant
@@ -15817,7 +15934,7 @@ if (result.ok) {
 | <code>from</code> | <code>string</code> | The phone number, Client identifier, or username portion of SIP address that made this call. Phone numbers are in [E.164](https://www.twilio.com/docs/glossary/what-e164) format (e.g., +16175551212). Client identifiers are formatted `client:name`. If using a phone number, it must be a Twilio number or a Verified [outgoing caller id](https://www.twilio.com/docs/voice/api/outgoing-caller-ids) for your account. If the `to` parameter is a phone number, `from` must also be a phone number. If `to` is sip address, this value of `from` should be a username portion to be used to populate the P-Asserted-Identity header that is passed to the SIP endpoint. |
 | <code>to</code> | <code>string</code> | The phone number, SIP address, Client, TwiML App identifier that received this call. Phone numbers are in [E.164](https://www.twilio.com/docs/glossary/what-e164) format (e.g., +16175551212). SIP addresses are formatted as `sip:name@company.com`. Client identifiers are formatted `client:name`. TwiML App identifiers are formatted `app:<APP_SID>`. [Custom parameters](https://www.twilio.com/docs/voice/api/conference-participant-resource#custom-parameters) may also be specified. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application. |
-| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethod16](src/models/status-callback-method16.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` and `POST` and defaults to `POST`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodCreateParticipant](src/models/status-callback-method-create-participant.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` and `POST` and defaults to `POST`. |
 | <code>statusCallbackEvent?</code> | <code>string[]</code> | The conference state changes that should generate a call to `status_callback`. Can be: `initiated`, `ringing`, `answered`, and `completed`. Separate multiple values with a space. The default value is `completed`. |
 | <code>label?</code> | <code>string</code> | A label for this participant. If one is supplied, it may subsequently be used to fetch, update or delete the participant. |
 | <code>timeout?</code> | <code>number</code> | The number of seconds that we should allow the phone to ring before assuming there is no answer. Can be an integer between `5` and `600`, inclusive. The default value is `60`. We always add a 5-second timeout buffer to outgoing calls, so  value of 10 would result in an actual timeout that was closer to 15 seconds. |
@@ -15837,7 +15954,7 @@ if (result.ok) {
 | <code>conferenceStatusCallbackEvent?</code> | <code>string[]</code> | The conference state changes that should generate a call to `conference_status_callback`. Can be: `start`, `end`, `join`, `leave`, `mute`, `hold`, `modify`, `speaker`, and `announcement`. Separate multiple values with a space. Defaults to `start end`. |
 | <code>recordingChannels?</code> | <code>string</code> | The recording channels for the final recording. Can be: `mono` or `dual` and the default is `mono`. |
 | <code>recordingStatusCallback?</code> | <code>string</code> | The URL that we should call using the `recording_status_callback_method` when the recording status changes. |
-| <code>recordingStatusCallbackMethod?</code> | <code>[RecordingStatusCallbackMethod2](src/models/recording-status-callback-method2.ts)</code> | The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>recordingStatusCallbackMethod?</code> | <code>[RecordingStatusCallbackMethodCreateParticipant](src/models/recording-status-callback-method-create-participant.ts)</code> | The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>sipAuthUsername?</code> | <code>string</code> | The SIP username used for authentication. |
 | <code>sipAuthPassword?</code> | <code>string</code> | The SIP password for authentication. |
 | <code>region?</code> | <code>string</code> | The [region](https://support.twilio.com/hc/en-us/articles/223132167-How-global-low-latency-routing-and-region-selection-work-for-conferences-and-Client-calls) where we should mix the recorded audio. Can be:`us1`, `us2`, `ie1`, `de1`, `sg1`, `br1`, `au1`, or `jp1`. |
@@ -15936,11 +16053,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Participant.deleteParticipant({
-  accountSid: "some example string",
-  conferenceSid: "some example string",
-  callSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Participant
+  .deleteParticipant({
+    accountSid: "some example string",
+    conferenceSid: "some example string",
+    callSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -16034,11 +16153,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Participant.fetchParticipant({
-  accountSid: "some example string",
-  conferenceSid: "some example string",
-  callSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Participant
+  .fetchParticipant({
+    accountSid: "some example string",
+    conferenceSid: "some example string",
+    callSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountConferenceParticipant
@@ -16133,12 +16254,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Participant.listParticipant({
-  accountSid: "some example string",
-  conferenceSid: "some example string",
-  muted: true,
-  hold: true,
-}).asApiResult();
+const result = await client.api20100401Participant
+  .listParticipant({
+    accountSid: "some example string",
+    conferenceSid: "some example string",
+    muted: true,
+    hold: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListParticipantResponse
@@ -16243,17 +16366,19 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Participant.updateParticipant({
-  accountSid: "some example string",
-  conferenceSid: "some example string",
-  callSid: "some example string",
-  muted: true,
-  hold: true,
-  holdUrl: "http://www.myapp.com/hold",
-  announceUrl: "http://www.myapp.com/announce",
-  coaching: true,
-  callSidToCoach: "CAbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-}).asApiResult();
+const result = await client.api20100401Participant
+  .updateParticipant({
+    accountSid: "some example string",
+    conferenceSid: "some example string",
+    callSid: "some example string",
+    muted: true,
+    hold: true,
+    holdUrl: "http://www.myapp.com/hold",
+    announceUrl: "http://www.myapp.com/announce",
+    coaching: true,
+    callSidToCoach: "CAbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountConferenceParticipant
@@ -16280,7 +16405,7 @@ if (result.ok) {
 | <code>holdUrl?</code> | <code>string</code> | The URL we call using the `hold_method` for music that plays when the participant is on hold. The URL may return an MP3 file, a WAV file, or a TwiML document that contains `<Play>`, `<Say>`, `<Pause>`, or `<Redirect>` verbs. |
 | <code>holdMethod?</code> | <code>[HoldMethod](src/models/hold-method.ts)</code> | The HTTP method we should use to call `hold_url`. Can be: `GET` or `POST` and the default is `GET`. |
 | <code>announceUrl?</code> | <code>string</code> | The URL we call using the `announce_method` for an announcement to the participant. The URL may return an MP3 file, a WAV file, or a TwiML document that contains `<Play>`, `<Say>`, `<Pause>`, or `<Redirect>` verbs. |
-| <code>announceMethod?</code> | <code>[AnnounceMethod1](src/models/announce-method1.ts)</code> | The HTTP method we should use to call `announce_url`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>announceMethod?</code> | <code>[AnnounceMethodUpdateParticipant](src/models/announce-method-update-participant.ts)</code> | The HTTP method we should use to call `announce_url`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>waitUrl?</code> | <code>string</code> | The URL that Twilio calls using the `wait_method` before the conference has started. The URL may return an MP3 file, a WAV file, or a TwiML document. The default value is the URL of our standard hold music. If you do not want anything to play while waiting for the conference to start, specify an empty string by setting `wait_url` to `''`. For more details on the allowable verbs within the `waitUrl`, see the `waitUrl` attribute in the [<Conference> TwiML instruction](https://www.twilio.com/docs/voice/twiml/conference#attributes-waiturl). |
 | <code>waitMethod?</code> | <code>[WaitMethod](src/models/wait-method.ts)</code> | The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a static audio file, this should be `GET` so that we can cache the file. |
 | <code>beepOnExit?</code> | <code>boolean</code> | Whether to play a notification beep to the conference when the participant exits. Can be: `true` or `false`. |
@@ -16363,12 +16488,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Payload.deleteRecordingAddOnResultPayload({
-  accountSid: "some example string",
-  referenceSid: "some example string",
-  addOnResultSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Payload
+  .deleteRecordingAddOnResultPayload({
+    accountSid: "some example string",
+    referenceSid: "some example string",
+    addOnResultSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -16464,12 +16591,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Payload.fetchRecordingAddOnResultPayload({
-  accountSid: "some example string",
-  referenceSid: "some example string",
-  addOnResultSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Payload
+  .fetchRecordingAddOnResultPayload({
+    accountSid: "some example string",
+    referenceSid: "some example string",
+    addOnResultSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload
@@ -16564,11 +16693,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Payload.listRecordingAddOnResultPayload({
-  accountSid: "some example string",
-  referenceSid: "some example string",
-  addOnResultSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Payload
+  .listRecordingAddOnResultPayload({
+    accountSid: "some example string",
+    referenceSid: "some example string",
+    addOnResultSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListRecordingAddOnResultPayloadResponse
@@ -16680,22 +16811,24 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Payment.createPayments({
-  accountSid: "some example string",
-  callSid: "some example string",
-  idempotencyKey: "abcd",
-  statusCallback: "https://myapp.com/payments",
-  chargeAmount: 12.00,
-  currency: "USD",
-  description: "api testing",
-  input: "dtmf",
-  parameter: "{'name':'foobar'}",
-  paymentConnector: "stripe_connector",
-  paymentMethod: PaymentsEnumPaymentMethod.CreditCard,
-  postalCode: true,
-  securityCode: true,
-  validCardTypes: "visa amex",
-}).asApiResult();
+const result = await client.api20100401Payment
+  .createPayments({
+    accountSid: "some example string",
+    callSid: "some example string",
+    idempotencyKey: "abcd",
+    statusCallback: "https://myapp.com/payments",
+    chargeAmount: 12.00,
+    currency: "USD",
+    description: "api testing",
+    input: "dtmf",
+    parameter: "{'name':'foobar'}",
+    paymentConnector: "stripe_connector",
+    paymentMethod: PaymentsEnumPaymentMethod.CreditCard,
+    postalCode: true,
+    securityCode: true,
+    validCardTypes: "visa amex",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCallPayments
@@ -16724,7 +16857,7 @@ if (result.ok) {
 | <code>description?</code> | <code>string</code> | The description can be used to provide more details regarding the transaction. This information is submitted along with the payment details to the Payment Connector which are then posted on the transactions. |
 | <code>input?</code> | <code>string</code> | A list of inputs that should be accepted. Currently only `dtmf` is supported. All digits captured during a pay session are redacted from the logs. |
 | <code>minPostalCodeLength?</code> | <code>number</code> | A positive integer that is used to validate the length of the `PostalCode` inputted by the user. User must enter this many digits. |
-| <code>parameter?</code> | <code>Record&lt;string, unknown&gt;</code> | A single-level JSON object used to pass custom parameters to payment processors. (Required for ACH payments). The information that has to be included here depends on the <Pay> Connector. [Read more](https://www.twilio.com/console/voice/pay-connectors). |
+| <code>parameter?</code> | <code>unknown</code> | A single-level JSON object used to pass custom parameters to payment processors. (Required for ACH payments). The information that has to be included here depends on the <Pay> Connector. [Read more](https://www.twilio.com/console/voice/pay-connectors). |
 | <code>paymentConnector?</code> | <code>string</code> | This is the unique name corresponding to the Pay Connector installed in the Twilio Add-ons. Learn more about [<Pay> Connectors](https://www.twilio.com/console/voice/pay-connectors). The default value is `Default`. |
 | <code>paymentMethod?</code> | <code>[PaymentsEnumPaymentMethod](src/models/payments-enum-payment-method.ts)</code> | Type of payment being captured. One of `credit-card` or `ach-debit`. The default value is `credit-card`. |
 | <code>postalCode?</code> | <code>boolean</code> | Indicates whether the credit card postal code (zip code) is a required piece of payment information that must be provided by the caller. The default is `true`. |
@@ -16810,15 +16943,17 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Payment.updatePayments({
-  accountSid: "some example string",
-  callSid: "some example string",
-  sid: "some example string",
-  idempotencyKey: "abcd",
-  statusCallback: "https://myapp.com/payments",
-  capture: PaymentsEnumCapture.PaymentCardNumber,
-  status: PaymentsEnumStatus.Complete,
-}).asApiResult();
+const result = await client.api20100401Payment
+  .updatePayments({
+    accountSid: "some example string",
+    callSid: "some example string",
+    sid: "some example string",
+    idempotencyKey: "abcd",
+    statusCallback: "https://myapp.com/payments",
+    capture: PaymentsEnumCapture.PaymentCardNumber,
+    status: PaymentsEnumStatus.Complete,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCallPayments
@@ -16920,11 +17055,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Queue.createQueue({
-  accountSid: "some example string",
-  friendlyName: "friendly_name",
-  maxSize: 1,
-}).asApiResult();
+const result = await client.api20100401Queue
+  .createQueue({ accountSid: "some example string", friendlyName: "friendly_name", maxSize: 1 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountQueue
@@ -17016,10 +17149,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Queue.deleteQueue({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Queue
+  .deleteQueue({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -17111,10 +17243,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Queue.fetchQueue({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Queue
+  .fetchQueue({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountQueue
@@ -17299,12 +17430,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Queue.updateQueue({
-  accountSid: "some example string",
-  sid: "some example string",
-  friendlyName: "friendly_name",
-  maxSize: 1,
-}).asApiResult();
+const result = await client.api20100401Queue
+  .updateQueue({
+    accountSid: "some example string",
+    sid: "some example string",
+    friendlyName: "friendly_name",
+    maxSize: 1,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountQueue
@@ -17404,12 +17537,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Record.listUsageRecord({
-  accountSid: "some example string",
-  category: "calleridlookups",
-  startDate: "2008-01-02",
-  endDate: "2008-01-02",
-}).asApiResult();
+const result = await client.api20100401Record
+  .listUsageRecord({
+    accountSid: "some example string",
+    category: "calleridlookups",
+    startDate: "2008-01-02",
+    endDate: "2008-01-02",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListUsageRecordResponse
@@ -17510,10 +17645,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Recording.deleteRecording({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Recording
+  .deleteRecording({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -17606,11 +17740,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Recording.fetchRecording({
-  accountSid: "some example string",
-  sid: "some example string",
-  includeSoftDeleted: true,
-}).asApiResult();
+const result = await client.api20100401Recording
+  .fetchRecording({ accountSid: "some example string", sid: "some example string", includeSoftDeleted: true })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountRecording
@@ -17706,13 +17838,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Recording.listRecording({
-  accountSid: "some example string",
-  dateCreated: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-  dateCreatedQuery: new Date(Date.UTC(2008, 0, 1, 0, 0, 0)),
-  dateCreatedQueryQuery: new Date(Date.UTC(2008, 0, 3, 0, 0, 0)),
-  includeSoftDeleted: true,
-}).asApiResult();
+const result = await client.api20100401Recording
+  .listRecording({
+    accountSid: "some example string",
+    dateCreated: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+    dateCreatedQuery: new Date(Date.UTC(2008, 0, 1, 0, 0, 0)),
+    dateCreatedQueryQuery: new Date(Date.UTC(2008, 0, 3, 0, 0, 0)),
+    includeSoftDeleted: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListRecordingResponse
@@ -17816,11 +17950,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401RecordingTranscription.deleteRecordingTranscription({
-  accountSid: "some example string",
-  recordingSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401RecordingTranscription
+  .deleteRecordingTranscription({
+    accountSid: "some example string",
+    recordingSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -17914,11 +18050,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401RecordingTranscription.fetchRecordingTranscription({
-  accountSid: "some example string",
-  recordingSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401RecordingTranscription
+  .fetchRecordingTranscription({
+    accountSid: "some example string",
+    recordingSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountRecordingRecordingTranscription
@@ -18011,10 +18149,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401RecordingTranscription.listRecordingTranscription({
-  accountSid: "some example string",
-  recordingSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401RecordingTranscription
+  .listRecordingTranscription({ accountSid: "some example string", recordingSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListRecordingTranscriptionResponse
@@ -18114,11 +18251,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401SharedCost.listAvailablePhoneNumberSharedCost({
-  accountSid: "some example string",
-  countryCode: "some example string",
-  beta: true,
-}).asApiResult();
+const result = await client.api20100401SharedCost
+  .listAvailablePhoneNumberSharedCost({
+    accountSid: "some example string",
+    countryCode: "some example string",
+    beta: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListAvailablePhoneNumberSharedCostResponse
@@ -18235,10 +18374,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401ShortCode.fetchShortCode({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401ShortCode
+  .fetchShortCode({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountShortCode
@@ -18331,11 +18469,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401ShortCode.listShortCode({
-  accountSid: "some example string",
-  friendlyName: "friendly_name",
-  shortCode: "short_code",
-}).asApiResult();
+const result = await client.api20100401ShortCode
+  .listShortCode({
+    accountSid: "some example string",
+    friendlyName: "friendly_name",
+    shortCode: "short_code",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListShortCodeResponse
@@ -18418,9 +18558,9 @@ try {
     friendlyName: "friendly_name",
     apiVersion: "2010-04-01",
     smsUrl: "https://example.com",
-    smsMethod: SmsMethod14.Post,
+    smsMethod: SmsMethodUpdateShortCode.Post,
     smsFallbackUrl: "https://example.com",
-    smsFallbackMethod: SmsFallbackMethod14.Post,
+    smsFallbackMethod: SmsFallbackMethodUpdateShortCode.Post,
   });
   // TODO: Handle 'response' of type ApiV2010AccountShortCode
 } catch (err) {
@@ -18437,16 +18577,18 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401ShortCode.updateShortCode({
-  accountSid: "some example string",
-  sid: "some example string",
-  friendlyName: "friendly_name",
-  apiVersion: "2010-04-01",
-  smsUrl: "https://example.com",
-  smsMethod: SmsMethod14.Post,
-  smsFallbackUrl: "https://example.com",
-  smsFallbackMethod: SmsFallbackMethod14.Post,
-}).asApiResult();
+const result = await client.api20100401ShortCode
+  .updateShortCode({
+    accountSid: "some example string",
+    sid: "some example string",
+    friendlyName: "friendly_name",
+    apiVersion: "2010-04-01",
+    smsUrl: "https://example.com",
+    smsMethod: SmsMethodUpdateShortCode.Post,
+    smsFallbackUrl: "https://example.com",
+    smsFallbackMethod: SmsFallbackMethodUpdateShortCode.Post,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountShortCode
@@ -18470,9 +18612,9 @@ if (result.ok) {
 | <code>friendlyName?</code> | <code>string</code> | A descriptive string that you created to describe this resource. It can be up to 64 characters long. By default, the `FriendlyName` is the short code. |
 | <code>apiVersion?</code> | <code>string</code> | The API version to use to start a new TwiML session. Can be: `2010-04-01` or `2008-08-01`. |
 | <code>smsUrl?</code> | <code>string</code> | The URL we should call when receiving an incoming SMS message to this short code. |
-| <code>smsMethod?</code> | <code>[SmsMethod14](src/models/sms-method14.ts)</code> | The HTTP method we should use when calling the `sms_url`. Can be: `GET` or `POST`. |
+| <code>smsMethod?</code> | <code>[SmsMethodUpdateShortCode](src/models/sms-method-update-short-code.ts)</code> | The HTTP method we should use when calling the `sms_url`. Can be: `GET` or `POST`. |
 | <code>smsFallbackUrl?</code> | <code>string</code> | The URL that we should call if an error occurs while retrieving or executing the TwiML from `sms_url`. |
-| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethod14](src/models/sms-fallback-method14.ts)</code> | The HTTP method that we should use to call the `sms_fallback_url`. Can be: `GET` or `POST`. |
+| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethodUpdateShortCode](src/models/sms-fallback-method-update-short-code.ts)</code> | The HTTP method that we should use to call the `sms_fallback_url`. Can be: `GET` or `POST`. |
 
 </dd>
 </dl>
@@ -18537,10 +18679,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401SigningKey.deleteSigningKey({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401SigningKey
+  .deleteSigningKey({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -18622,10 +18763,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401SigningKey.fetchSigningKey({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401SigningKey
+  .fetchSigningKey({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSigningKey
@@ -18714,9 +18854,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401SigningKey.listSigningKey({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401SigningKey
+  .listSigningKey({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSigningKeyResponse
@@ -18801,11 +18941,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401SigningKey.updateSigningKey({
-  accountSid: "some example string",
-  sid: "some example string",
-  friendlyName: "foo",
-}).asApiResult();
+const result = await client.api20100401SigningKey
+  .updateSigningKey({ accountSid: "some example string", sid: "some example string", friendlyName: "foo" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSigningKey
@@ -18905,13 +19043,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401SipIpAddress.createSipIpAddress({
-  accountSid: "some example string",
-  ipAccessControlListSid: "some example string",
-  friendlyName: "friendly_name",
-  ipAddress: "192.168.1.1",
-  cidrPrefixLength: 32,
-}).asApiResult();
+const result = await client.api20100401SipIpAddress
+  .createSipIpAddress({
+    accountSid: "some example string",
+    ipAccessControlListSid: "some example string",
+    friendlyName: "friendly_name",
+    ipAddress: "192.168.1.1",
+    cidrPrefixLength: 32,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipIpAccessControlListSipIpAddress
@@ -19006,11 +19146,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401SipIpAddress.deleteSipIpAddress({
-  accountSid: "some example string",
-  ipAccessControlListSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401SipIpAddress
+  .deleteSipIpAddress({
+    accountSid: "some example string",
+    ipAccessControlListSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -19104,11 +19246,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401SipIpAddress.fetchSipIpAddress({
-  accountSid: "some example string",
-  ipAccessControlListSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401SipIpAddress
+  .fetchSipIpAddress({
+    accountSid: "some example string",
+    ipAccessControlListSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipIpAccessControlListSipIpAddress
@@ -19201,10 +19345,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401SipIpAddress.listSipIpAddress({
-  accountSid: "some example string",
-  ipAccessControlListSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401SipIpAddress
+  .listSipIpAddress({ accountSid: "some example string", ipAccessControlListSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSipIpAddressResponse
@@ -19303,14 +19446,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401SipIpAddress.updateSipIpAddress({
-  accountSid: "some example string",
-  ipAccessControlListSid: "some example string",
-  sid: "some example string",
-  ipAddress: "192.168.1.1",
-  friendlyName: "friendly_name",
-  cidrPrefixLength: 32,
-}).asApiResult();
+const result = await client.api20100401SipIpAddress
+  .updateSipIpAddress({
+    accountSid: "some example string",
+    ipAccessControlListSid: "some example string",
+    sid: "some example string",
+    ipAddress: "192.168.1.1",
+    friendlyName: "friendly_name",
+    cidrPrefixLength: 32,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountSipSipIpAccessControlListSipIpAddress
@@ -19420,20 +19565,22 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Siprec.createSiprec({
-  accountSid: "some example string",
-  callSid: "some example string",
-  name: "myName",
-  connectorName: "myConnectorName",
-  track: SiprecEnumTrack.InboundTrack,
-  statusCallback: "http://statuscallback.com",
-  parameter1Name: "name1",
-  parameter1Value: "value1",
-  parameter2Name: "name2",
-  parameter2Value: "value2",
-  parameter3Name: "name3",
-  parameter3Value: "value3",
-}).asApiResult();
+const result = await client.api20100401Siprec
+  .createSiprec({
+    accountSid: "some example string",
+    callSid: "some example string",
+    name: "myName",
+    connectorName: "myConnectorName",
+    track: SiprecEnumTrack.InboundTrack,
+    statusCallback: "http://statuscallback.com",
+    parameter1Name: "name1",
+    parameter1Value: "value1",
+    parameter2Name: "name2",
+    parameter2Value: "value2",
+    parameter3Name: "name3",
+    parameter3Value: "value3",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCallSiprec
@@ -19458,7 +19605,7 @@ if (result.ok) {
 | <code>connectorName?</code> | <code>string</code> | Unique name used when configuring the connector via Marketplace Add-on. |
 | <code>track?</code> | <code>[SiprecEnumTrack](src/models/siprec-enum-track.ts)</code> | One of `inbound_track`, `outbound_track`, `both_tracks`. |
 | <code>statusCallback?</code> | <code>string</code> | Absolute URL of the status callback. |
-| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethod17](src/models/status-callback-method17.ts)</code> | The http method for the status_callback (one of GET, POST). |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodVariantBxqwwo](src/models/status-callback-method-variant-bxqwwo.ts)</code> | The http method for the status_callback (one of GET, POST). |
 | <code>parameter1Name?</code> | <code>string</code> | Parameter name |
 | <code>parameter1Value?</code> | <code>string</code> | Parameter value |
 | <code>parameter2Name?</code> | <code>string</code> | Parameter name |
@@ -19730,12 +19877,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Siprec.updateSiprec({
-  accountSid: "some example string",
-  callSid: "some example string",
-  sid: "some example string",
-  status: SiprecEnumUpdateStatus.Stopped,
-}).asApiResult();
+const result = await client.api20100401Siprec
+  .updateSiprec({
+    accountSid: "some example string",
+    callSid: "some example string",
+    sid: "some example string",
+    status: SiprecEnumUpdateStatus.Stopped,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCallSiprec
@@ -19843,20 +19992,22 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Stream.createStream({
-  accountSid: "some example string",
-  callSid: "some example string",
-  url: "https://example.com",
-  name: "myName",
-  track: StreamEnumTrack.InboundTrack,
-  statusCallback: "http://statuscallback.com",
-  parameter1Name: "name1",
-  parameter1Value: "value1",
-  parameter2Name: "name2",
-  parameter2Value: "value2",
-  parameter3Name: "name3",
-  parameter3Value: "value3",
-}).asApiResult();
+const result = await client.api20100401Stream
+  .createStream({
+    accountSid: "some example string",
+    callSid: "some example string",
+    url: "https://example.com",
+    name: "myName",
+    track: StreamEnumTrack.InboundTrack,
+    statusCallback: "http://statuscallback.com",
+    parameter1Name: "name1",
+    parameter1Value: "value1",
+    parameter2Name: "name2",
+    parameter2Value: "value2",
+    parameter3Name: "name3",
+    parameter3Value: "value3",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCallStream
@@ -19881,7 +20032,7 @@ if (result.ok) {
 | <code>name?</code> | <code>string</code> | The user-specified name of this Stream, if one was given when the Stream was created. This can be used to stop the Stream. |
 | <code>track?</code> | <code>[StreamEnumTrack](src/models/stream-enum-track.ts)</code> | The tracks to be included in the Stream. Possible values are `inbound_track`, `outbound_track`, `both_tracks`. Default value is `inbound_track`. |
 | <code>statusCallback?</code> | <code>string</code> | Absolute URL to which Twilio sends status callback HTTP requests. |
-| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethod19](src/models/status-callback-method19.ts)</code> | The HTTP method Twilio uses when sending `status_callback` requests. Possible values are `GET` and `POST`. Default is `POST`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodCreateStream](src/models/status-callback-method-create-stream.ts)</code> | The HTTP method Twilio uses when sending `status_callback` requests. Possible values are `GET` and `POST`. Default is `POST`. |
 | <code>parameter1Name?</code> | <code>string</code> | Parameter name |
 | <code>parameter1Value?</code> | <code>string</code> | Parameter value |
 | <code>parameter2Name?</code> | <code>string</code> | Parameter name |
@@ -20153,12 +20304,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Stream.updateStream({
-  accountSid: "some example string",
-  callSid: "some example string",
-  sid: "some example string",
-  status: StreamEnumUpdateStatus.Stopped,
-}).asApiResult();
+const result = await client.api20100401Stream
+  .updateStream({
+    accountSid: "some example string",
+    callSid: "some example string",
+    sid: "some example string",
+    status: StreamEnumUpdateStatus.Stopped,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCallStream
@@ -20255,9 +20408,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401ThisMonth.listUsageRecordThisMonth({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401ThisMonth
+  .listUsageRecordThisMonth({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListUsageRecordThisMonthResponse
@@ -20356,9 +20509,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Today.listUsageRecordToday({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Today
+  .listUsageRecordToday({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListUsageRecordTodayResponse
@@ -20457,10 +20610,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Token.createToken({
-  accountSid: "some example string",
-  ttl: 1,
-}).asApiResult();
+const result = await client.api20100401Token
+  .createToken({ accountSid: "some example string", ttl: 1 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountToken
@@ -20557,11 +20709,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401TollFree.listAvailablePhoneNumberTollFree({
-  accountSid: "some example string",
-  countryCode: "some example string",
-  beta: true,
-}).asApiResult();
+const result = await client.api20100401TollFree
+  .listAvailablePhoneNumberTollFree({
+    accountSid: "some example string",
+    countryCode: "some example string",
+    beta: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListAvailablePhoneNumberTollFreeResponse
@@ -20677,10 +20831,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Transcription.deleteTranscription({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Transcription
+  .deleteTranscription({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -20772,10 +20925,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Transcription.fetchTranscription({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Transcription
+  .fetchTranscription({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountTranscription
@@ -20866,9 +21018,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Transcription.listTranscription({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Transcription
+  .listTranscription({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListTranscriptionResponse
@@ -20952,7 +21104,7 @@ try {
     callbackUrl: "https://example.com",
     triggerValue: "trigger_value",
     usageCategory: "calleridlookups",
-    callbackMethod: CallbackMethod1.Get,
+    callbackMethod: CallbackMethodVariantLspxyo.Get,
     friendlyName: "friendly_name",
     recurring: UsageTriggerEnumRecurring.Daily,
     triggerBy: UsageTriggerEnumTriggerField.Count,
@@ -20972,16 +21124,18 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Trigger.createUsageTrigger({
-  accountSid: "some example string",
-  callbackUrl: "https://example.com",
-  triggerValue: "trigger_value",
-  usageCategory: "calleridlookups",
-  callbackMethod: CallbackMethod1.Get,
-  friendlyName: "friendly_name",
-  recurring: UsageTriggerEnumRecurring.Daily,
-  triggerBy: UsageTriggerEnumTriggerField.Count,
-}).asApiResult();
+const result = await client.api20100401Trigger
+  .createUsageTrigger({
+    accountSid: "some example string",
+    callbackUrl: "https://example.com",
+    triggerValue: "trigger_value",
+    usageCategory: "calleridlookups",
+    callbackMethod: CallbackMethodVariantLspxyo.Get,
+    friendlyName: "friendly_name",
+    recurring: UsageTriggerEnumRecurring.Daily,
+    triggerBy: UsageTriggerEnumTriggerField.Count,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountUsageUsageTrigger
@@ -21004,7 +21158,7 @@ if (result.ok) {
 | <code>callbackUrl</code> | <code>string</code> | The URL we should call using `callback_method` when the trigger fires. |
 | <code>triggerValue</code> | <code>string</code> | The usage value at which the trigger should fire.  For convenience, you can use an offset value such as `+30` to specify a trigger_value that is 30 units more than the current usage value. Be sure to urlencode a `+` as `%2B`. |
 | <code>usageCategory</code> | <code>string</code> | The usage category that the trigger should watch.  Use one of the supported [usage categories](https://www.twilio.com/docs/usage/api/usage-record#usage-categories) for this value. |
-| <code>callbackMethod?</code> | <code>[CallbackMethod1](src/models/callback-method1.ts)</code> | The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`. |
+| <code>callbackMethod?</code> | <code>[CallbackMethodVariantLspxyo](src/models/callback-method-variant-lspxyo.ts)</code> | The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`. |
 | <code>friendlyName?</code> | <code>string</code> | A descriptive string that you create to describe the resource. It can be up to 64 characters long. |
 | <code>recurring?</code> | <code>[UsageTriggerEnumRecurring](src/models/usage-trigger-enum-recurring.ts)</code> | The frequency of a recurring UsageTrigger.  Can be: `daily`, `monthly`, or `yearly` for recurring triggers or empty for non-recurring triggers. A trigger will only fire once during each period. Recurring times are in GMT. |
 | <code>triggerBy?</code> | <code>[UsageTriggerEnumTriggerField](src/models/usage-trigger-enum-trigger-field.ts)</code> | The field in the [UsageRecord](https://www.twilio.com/docs/usage/api/usage-record) resource that fires the trigger.  Can be: `count`, `usage`, or `price`, as described in the [UsageRecords documentation](https://www.twilio.com/docs/usage/api/usage-record#usage-count-price). |
@@ -21078,10 +21232,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Trigger.deleteUsageTrigger({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Trigger
+  .deleteUsageTrigger({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -21173,10 +21326,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Trigger.fetchUsageTrigger({
-  accountSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Trigger
+  .fetchUsageTrigger({ accountSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountUsageUsageTrigger
@@ -21270,12 +21422,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Trigger.listUsageTrigger({
-  accountSid: "some example string",
-  recurring: UsageTriggerEnumRecurring.Daily,
-  triggerBy: UsageTriggerEnumTriggerField.Count,
-  usageCategory: "calleridlookups",
-}).asApiResult();
+const result = await client.api20100401Trigger
+  .listUsageTrigger({
+    accountSid: "some example string",
+    recurring: UsageTriggerEnumRecurring.Daily,
+    triggerBy: UsageTriggerEnumTriggerField.Count,
+    usageCategory: "calleridlookups",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListUsageTriggerResponse
@@ -21356,7 +21510,7 @@ try {
   const response = await client.api20100401Trigger.updateUsageTrigger({
     accountSid: "some example string",
     sid: "some example string",
-    callbackMethod: CallbackMethod1.Get,
+    callbackMethod: CallbackMethodVariantLspxyo.Get,
     callbackUrl: "https://example.com",
     friendlyName: "friendly_name",
   });
@@ -21375,13 +21529,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Trigger.updateUsageTrigger({
-  accountSid: "some example string",
-  sid: "some example string",
-  callbackMethod: CallbackMethod1.Get,
-  callbackUrl: "https://example.com",
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.api20100401Trigger
+  .updateUsageTrigger({
+    accountSid: "some example string",
+    sid: "some example string",
+    callbackMethod: CallbackMethodVariantLspxyo.Get,
+    callbackUrl: "https://example.com",
+    friendlyName: "friendly_name",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountUsageUsageTrigger
@@ -21402,7 +21558,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>accountSid</code> | <code>string</code> | The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the UsageTrigger resources to update. |
 | <code>sid</code> | <code>string</code> | The Twilio-provided string that uniquely identifies the UsageTrigger resource to update. |
-| <code>callbackMethod?</code> | <code>[CallbackMethod1](src/models/callback-method1.ts)</code> | The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`. |
+| <code>callbackMethod?</code> | <code>[CallbackMethodVariantLspxyo](src/models/callback-method-variant-lspxyo.ts)</code> | The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`. |
 | <code>callbackUrl?</code> | <code>string</code> | The URL we should call using `callback_method` when the trigger fires. |
 | <code>friendlyName?</code> | <code>string</code> | A descriptive string that you create to describe the resource. It can be up to 64 characters long. |
 
@@ -21482,12 +21638,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401UserDefinedMessage.createUserDefinedMessage({
-  accountSid: "some example string",
-  callSid: "some example string",
-  content: '{"key":"value"}',
-  idempotencyKey: "1",
-}).asApiResult();
+const result = await client.api20100401UserDefinedMessage
+  .createUserDefinedMessage({
+    accountSid: "some example string",
+    callSid: "some example string",
+    content: '{"key":"value"}',
+    idempotencyKey: "1",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCallUserDefinedMessage
@@ -21572,7 +21730,7 @@ try {
       callSid: "some example string",
       callback: "http://www.example.com",
       idempotencyKey: "1",
-      method: Method3.Post,
+      method: MethodCreateUserDefinedMessageSubscription.Post,
     });
   // TODO: Handle 'response' of type ApiV2010AccountCallUserDefinedMessageSubscription
 } catch (err) {
@@ -21589,13 +21747,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401UserDefinedMessageSubscription.createUserDefinedMessageSubscription({
-  accountSid: "some example string",
-  callSid: "some example string",
-  callback: "http://www.example.com",
-  idempotencyKey: "1",
-  method: Method3.Post,
-}).asApiResult();
+const result = await client.api20100401UserDefinedMessageSubscription
+  .createUserDefinedMessageSubscription({
+    accountSid: "some example string",
+    callSid: "some example string",
+    callback: "http://www.example.com",
+    idempotencyKey: "1",
+    method: MethodCreateUserDefinedMessageSubscription.Post,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountCallUserDefinedMessageSubscription
@@ -21618,7 +21778,7 @@ if (result.ok) {
 | <code>callSid</code> | <code>string</code> | The SID of the [Call](https://www.twilio.com/docs/voice/api/call-resource) the User Defined Messages subscription is associated with. This refers to the Call SID that is producing the user defined messages. |
 | <code>callback</code> | <code>string</code> | The URL we should call using the `method` to send user defined events to your application. URLs must contain a valid hostname (underscores are not permitted). |
 | <code>idempotencyKey?</code> | <code>string</code> | A unique string value to identify API call. This should be a unique string value per API call and can be a randomly generated. |
-| <code>method?</code> | <code>[Method3](src/models/method3.ts)</code> | The HTTP method Twilio will use when requesting the above `Url`. Either `GET` or `POST`. Default is `POST`. |
+| <code>method?</code> | <code>[MethodCreateUserDefinedMessageSubscription](src/models/method-create-user-defined-message-subscription.ts)</code> | The HTTP method Twilio will use when requesting the above `Url`. Either `GET` or `POST`. Default is `POST`. |
 
 </dd>
 </dl>
@@ -21690,11 +21850,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401UserDefinedMessageSubscription.deleteUserDefinedMessageSubscription({
-  accountSid: "some example string",
-  callSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.api20100401UserDefinedMessageSubscription
+  .deleteUserDefinedMessageSubscription({
+    accountSid: "some example string",
+    callSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -21779,7 +21941,7 @@ try {
     callDelay: 100,
     extension: "extension",
     statusCallback: "http://www.example.com",
-    statusCallbackMethod: StatusCallbackMethod15.Get,
+    statusCallbackMethod: StatusCallbackMethodCreateValidationRequest.Get,
   });
   // TODO: Handle 'response' of type ApiV2010AccountValidationRequest
 } catch (err) {
@@ -21796,15 +21958,17 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401ValidationRequest.createValidationRequest({
-  accountSid: "some example string",
-  phoneNumber: "+18001234567",
-  friendlyName: "friendly_name",
-  callDelay: 100,
-  extension: "extension",
-  statusCallback: "http://www.example.com",
-  statusCallbackMethod: StatusCallbackMethod15.Get,
-}).asApiResult();
+const result = await client.api20100401ValidationRequest
+  .createValidationRequest({
+    accountSid: "some example string",
+    phoneNumber: "+18001234567",
+    friendlyName: "friendly_name",
+    callDelay: 100,
+    extension: "extension",
+    statusCallback: "http://www.example.com",
+    statusCallbackMethod: StatusCallbackMethodCreateValidationRequest.Get,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV2010AccountValidationRequest
@@ -21829,7 +21993,7 @@ if (result.ok) {
 | <code>callDelay?</code> | <code>number</code> | The number of seconds to delay before initiating the verification call. Can be an integer between `0` and `60`, inclusive. The default is `0`. |
 | <code>extension?</code> | <code>string</code> | The digits to dial after connecting the verification call. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information about the verification process to your application. |
-| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethod15](src/models/status-callback-method15.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`, and the default is `POST`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodCreateValidationRequest](src/models/status-callback-method-create-validation-request.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`, and the default is `POST`. |
 
 </dd>
 </dl>
@@ -21906,11 +22070,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Voip.listAvailablePhoneNumberVoip({
-  accountSid: "some example string",
-  countryCode: "some example string",
-  beta: true,
-}).asApiResult();
+const result = await client.api20100401Voip
+  .listAvailablePhoneNumberVoip({
+    accountSid: "some example string",
+    countryCode: "some example string",
+    beta: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListAvailablePhoneNumberVoipResponse
@@ -22026,9 +22192,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Yearly.listUsageRecordYearly({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Yearly
+  .listUsageRecordYearly({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListUsageRecordYearlyResponse
@@ -22129,9 +22295,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.api20100401Yesterday.listUsageRecordYesterday({
-  accountSid: "some example string",
-}).asApiResult();
+const result = await client.api20100401Yesterday
+  .listUsageRecordYesterday({ accountSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListUsageRecordYesterdayResponse
@@ -22233,10 +22399,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1AlphaSender.createAlphaSender({
-  serviceSid: "some example string",
-  alphaSender: "Twilio",
-}).asApiResult();
+const result = await client.messagingV1AlphaSender
+  .createAlphaSender({ serviceSid: "some example string", alphaSender: "Twilio" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ServiceAlphaSender
@@ -22327,10 +22492,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1AlphaSender.deleteAlphaSender({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1AlphaSender
+  .deleteAlphaSender({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -22422,10 +22586,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1AlphaSender.fetchAlphaSender({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1AlphaSender
+  .fetchAlphaSender({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ServiceAlphaSender
@@ -22514,9 +22677,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1AlphaSender.listAlphaSender({
-  serviceSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1AlphaSender
+  .listAlphaSender({ serviceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListAlphaSenderResponse
@@ -22617,13 +22780,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1BrandRegistration.createBrandRegistrations({
-  customerProfileBundleSid: "BU0000009f7e067e279523808d267e2d90",
-  a2PProfileBundleSid: "BU1111109f7e067e279523808d267e2d85",
-  brandType: "STANDARD",
-  mock: false,
-  skipAutomaticSecVet: false,
-}).asApiResult();
+const result = await client.messagingV1BrandRegistration
+  .createBrandRegistrations({
+    customerProfileBundleSid: "BU0000009f7e067e279523808d267e2d90",
+    a2PProfileBundleSid: "BU1111109f7e067e279523808d267e2d85",
+    brandType: "STANDARD",
+    mock: false,
+    skipAutomaticSecVet: false,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1BrandRegistrations
@@ -22717,9 +22882,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1BrandRegistration.fetchBrandRegistrations({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1BrandRegistration
+  .fetchBrandRegistrations({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1BrandRegistrations
@@ -22769,7 +22934,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listBrandRegistrations(request: MessagingV1BrandRegistration.ListBrandRegistrationsRequest, options?: RequestOptions): ApiPromise&lt;ListBrandRegistrationsResponse, ApiError&gt;</code></summary>
+<summary><code>listBrandRegistrations(request?: MessagingV1BrandRegistration.ListBrandRegistrationsRequest, options?: RequestOptions): ApiPromise&lt;ListBrandRegistrationsResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -22899,9 +23064,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1BrandRegistration.updateBrandRegistrations({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1BrandRegistration
+  .updateBrandRegistrations({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1BrandRegistrations
@@ -22995,9 +23160,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1BrandRegistrationOtp.createBrandRegistrationOtp({
-  brandRegistrationSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1BrandRegistrationOtp
+  .createBrandRegistrationOtp({ brandRegistrationSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1BrandRegistrationsBrandRegistrationOtp
@@ -23094,11 +23259,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1BrandVetting.createBrandVetting({
-  brandSid: "some example string",
-  vettingProvider: BrandVettingEnumVettingProvider.CampaignVerify,
-  vettingId: "cv|1.0|tcr|10dlc|9975c339-d46f-49b7-a399-EXAMPLETOKEN|GQ3EXAMPLETOKENAXXBUNBT2AgL-LdQuPveFhEyY",
-}).asApiResult();
+const result = await client.messagingV1BrandVetting
+  .createBrandVetting({
+    brandSid: "some example string",
+    vettingProvider: BrandVettingEnumVettingProvider.CampaignVerify,
+    vettingId:
+      "cv|1.0|tcr|10dlc|9975c339-d46f-49b7-a399-EXAMPLETOKEN|GQ3EXAMPLETOKENAXXBUNBT2AgL-LdQuPveFhEyY",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1BrandRegistrationsBrandVetting
@@ -23191,10 +23359,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1BrandVetting.fetchBrandVetting({
-  brandSid: "some example string",
-  brandVettingSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1BrandVetting
+  .fetchBrandVetting({ brandSid: "some example string", brandVettingSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1BrandRegistrationsBrandVetting
@@ -23283,9 +23450,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1BrandVetting.listBrandVetting({
-  brandSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1BrandVetting
+  .listBrandVetting({ brandSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListBrandVettingResponse
@@ -23381,10 +23548,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1ChannelSender.createChannelSender({
-  messagingServiceSid: "some example string",
-  sid: "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.messagingV1ChannelSender
+  .createChannelSender({
+    messagingServiceSid: "some example string",
+    sid: "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ServiceChannelSender
@@ -23475,10 +23644,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1ChannelSender.deleteChannelSender({
-  messagingServiceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1ChannelSender
+  .deleteChannelSender({ messagingServiceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -23570,10 +23738,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1ChannelSender.fetchChannelSender({
-  messagingServiceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1ChannelSender
+  .fetchChannelSender({ messagingServiceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ServiceChannelSender
@@ -23664,9 +23831,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1ChannelSender.listChannelSender({
-  messagingServiceSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1ChannelSender
+  .listChannelSender({ messagingServiceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListChannelSenderResponse
@@ -23723,7 +23890,7 @@ if (result.ok) {
 > Source: [MessagingV1Deactivations](src/resources/messaging-v1-deactivations.ts)
 
 <details>
-<summary><code>fetchDeactivation(request: MessagingV1Deactivations.FetchDeactivationRequest, options?: RequestOptions): ApiPromise&lt;undefined, MessagingV1Deactivations.FetchDeactivationError&gt;</code></summary>
+<summary><code>fetchDeactivation(request?: MessagingV1Deactivations.FetchDeactivationRequest, options?: RequestOptions): ApiPromise&lt;undefined, MessagingV1Deactivations.FetchDeactivationError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -23856,11 +24023,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1DestinationAlphaSender.createDestinationAlphaSender({
-  serviceSid: "some example string",
-  alphaSender: "Twilio",
-  isoCountryCode: "FR",
-}).asApiResult();
+const result = await client.messagingV1DestinationAlphaSender
+  .createDestinationAlphaSender({
+    serviceSid: "some example string",
+    alphaSender: "Twilio",
+    isoCountryCode: "FR",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ServiceDestinationAlphaSender
@@ -23952,10 +24121,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1DestinationAlphaSender.deleteDestinationAlphaSender({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1DestinationAlphaSender
+  .deleteDestinationAlphaSender({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -24047,10 +24215,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1DestinationAlphaSender.fetchDestinationAlphaSender({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1DestinationAlphaSender
+  .fetchDestinationAlphaSender({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ServiceDestinationAlphaSender
@@ -24141,9 +24308,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1DestinationAlphaSender.listDestinationAlphaSender({
-  serviceSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1DestinationAlphaSender
+  .listDestinationAlphaSender({ serviceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListDestinationAlphaSenderResponse
@@ -24228,9 +24395,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1DomainCerts.deleteDomainCertV4({
-  domainSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1DomainCerts
+  .deleteDomainCertV4({ domainSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -24310,9 +24477,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1DomainCerts.fetchDomainCertV4({
-  domainSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1DomainCerts
+  .fetchDomainCertV4({ domainSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1DomainCertV4
@@ -24394,11 +24561,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1DomainCerts.updateDomainCertV4({
-  domainSid: "some example string",
-  tlsCert:
-    "-----BEGIN CERTIFICATE-----MIIDcDCCAlgCCQD0iHbJmcUyYDANBgkqhkiG9w0BAQsFADB6MQswCQYDVQQGEwJ1czELMAkGA1UECAwCdXMxCzAJBgNVBAcMAnVzMQswCQYDVQQKDAJ1czELMAkGA1UECwwCdXMxGDAWBgNVBAMMD2FwaS5leGFtcGxlLmNvbTEdMBsGCSqGSIb3DQEJARYOamRqZEBmamZkai5jb20wHhcNMjAwMjA3MTgwMjA0WhcNMjEwMjA2MTgwMjA0WjB6MQswCQYDVQQGEwJ1czELMAkGA1UECAwCdXMxCzAJBgNVBAcMAnVzMQswCQYDVQQKDAJ1czELMAkGA1UECwwCdXMxGDAWBgNVBAMMD2FwaS5leGFtcGxlLmNvbTEdMBsGCSqGSIb3DQEJARYOamRqZEBmamZkai5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCo6AAEeYlR6bFAnxRvx/0BsKfZVhOlB3ua+fQc3yvdDbpQ+zxpKl4bki0HU9q2flRSc52NV6m1XGtSknHSuTlTPj3eRTJpbVpSDfI55zSKsMOgo7JvjdYZXzzPQqhruWXw2exwK1wQjVko3AIW/G2vC4nSPa7C2cxhQe6lYDhJazwFi1/TN0nqKPDuU9DL2BohjX40NzXpJ3yFEHogPTrzHyADIDtXqJzWofzz4zbkNuLAfijmHQnudvDpJoGZzzVOLk8i4eIY8aQECBC+8E2hmlJGhUSONqIYrdy0MD800ervCor0WhAdPe1293fkMER9PjYgtpP2CeSf1umUzwZjAgMBAAEwDQYJKoZIhvcNAQELBQADggEBAHjWBgL4K7BuYF50ocWm5nMk4X0wsLx6+Z4n3cQurFOPBH0lKzUgxp8s/CDDI9Qa5/WTk2C0bvarcQdf0pjX5foNc/WtHmr1wu0w5Ykjhbw/uBDXzdMy2Dnk6hvDJYuXP+0VVw4tykXIE4mBYNG/dk5vptY5OG/YBMMR995pXLn8a0FJNdnznx0ocWpCeLVP6ddzgRYsU0BdO7v9lQRhRnxBYpL52VQ4uNcW77WcirLFpbbbQTDRQcTAE8maVGgO2Q/mG572/OzQ3VryNbuc2/fYJvZuavawIQR1/H9SA6aT5+fruz1e0UuPpIkKDS4emuqIOKIRpB4lIJj97esKhX8=-----END CERTIFICATE----------BEGIN PRIVATE KEY-----\nMIIEpAIBAAKCAQEAu3589qzU1kyEjPJ8v3p7RGOaESNX4+hDw3Nv6nPNd1ysTVXV\n80+v2iTANVlCLK6bpqOVq8VMs+6BAcWrZvfgBwKnad+cqLbrgjSsMLOD5e+zNO7A\np1ItO/dpecLbTN4HItbiywAk/HKVZ11/1mh4wPvKtpIUJpBwB2h4j3oGBIjhK3MP\nk0evPohP+kWIBHT73cK/IkcpSIptDEhzKfwnYbni7N4TrF84ba+ykFJn1N5/mD8R\nZT4jFhRKOwVNtfW+b8svlVt2n9O8viaUHO4UaAmkSsGuLd7BbfUUaMCBhVZECDnX\nG2xmOWAj7DW/NMUFNZiKfsCuBo0l4EBH9V8plQIDAQABAoIBAQChHptIZ1EnLu4h\nKSgma5yOMoFtBNA8W5YP2Z1s/kKstgijFIYc5neZoEdEEQYa25mKY7z0tUGqxeQ6\nn6EhhRURMSiohK5dFYPgil8GIt3PtGJttFX981JH297Z8ab+sTW0rLCL/f3KqrTU\n9LYsi+5o+HdE2NdUJH8A/rfLo/KT5Yv5qWgR0F3R6iYBpsq1TAfuYTN0HZPURXUq\n3QkWwICdvKEvx/at92Q9a91Rkm+c+31CgmzSJBsNerSZLC3y/KOlVA3fNtq8Bzjh\nTOw4ReH1Bwze18mt+zOQ0t/2l7uIFGkhqDczqVlJUNKWDZ7s9o7CdOxwfVdUP9ft\nBtm1ZXeBAoGBAN2SracmzVLHOnQJLlPm2LAy8Y7Yl7VNL7bk9dN/+A7HXjIEUsFR\n/B6zfoYsVLmYbjhqFpMAzepj5HXdI2FRw30nB9SJguW9D4jPJrS635aD5+UM7sKY\n/77OKIv5gTRhaHP1gFPMsUQRZZ8RAfL4lXDlOGwKMYT9Hmx+s30runlFAoGBANig\nSIXbCNKM/vc+Xx9nyqfAHzEw444erVEoW7S/ZoL1z2+47Z+Cu9Il+i1bWKazvOEx\n4xN8aGEga0uCBEGB3g7o7LlxoMqexfZiMgWiLTXB1cpOVvV7oT8ZVm8sJXH/PwBG\nSLR7igcBuOF2888rPf1+slz/HqOSATgufXYCxGwRAoGAF9Tz+puQ0At/vQVTx1B4\nFBOWqb+gKa8Ap9Jeon4MJ0LIXebbI9H2pTK3NCVGg6PijwzSGsOmYkSWSRsc+BW8\nShTNoc2cl6tLJXLqfdvvupe7dIZ8k8+zCknQUKXogMLNYlOQlvLYSjL41DAXHpQg\nNsFg3TYHd39mK1NBaQAwEWUCgYBuJVmazht3S3/c4VbmlhTCJPr3PR+HROvlZzrx\n9Zw/HJOEACi6wXOU0ACcDWVPJfb1HjOS1eAQ+rXzp8FYOZtaQ28Sf8c9H2wS8izz\nFlocilmVSy4GFf2QIucDEhRcGWfEUPho5KPzGhoScjRX82nKuiAhDwtaKkP6eBEM\n7y1GsQKBgQDYA+/CsjoDT//pc1AaetuBT0INviCGJKiRDJwvVJgwi/CHZYUZuXbv\nsyI3EUey4OL7in0N4oxCuBMEs+PVz39PRfANFTqQ/j74jazUnmCRHlReJy5A8DvZ\n9tUKnGAnoUlrl7oz139om8ZW+DjLBRgr8ao1bC8UC8jX4SpB1IMP0Q==\n-----END PRIVATE KEY-----",
-}).asApiResult();
+const result = await client.messagingV1DomainCerts
+  .updateDomainCertV4({
+    domainSid: "some example string",
+    tlsCert:
+      "-----BEGIN CERTIFICATE-----MIIDcDCCAlgCCQD0iHbJmcUyYDANBgkqhkiG9w0BAQsFADB6MQswCQYDVQQGEwJ1czELMAkGA1UECAwCdXMxCzAJBgNVBAcMAnVzMQswCQYDVQQKDAJ1czELMAkGA1UECwwCdXMxGDAWBgNVBAMMD2FwaS5leGFtcGxlLmNvbTEdMBsGCSqGSIb3DQEJARYOamRqZEBmamZkai5jb20wHhcNMjAwMjA3MTgwMjA0WhcNMjEwMjA2MTgwMjA0WjB6MQswCQYDVQQGEwJ1czELMAkGA1UECAwCdXMxCzAJBgNVBAcMAnVzMQswCQYDVQQKDAJ1czELMAkGA1UECwwCdXMxGDAWBgNVBAMMD2FwaS5leGFtcGxlLmNvbTEdMBsGCSqGSIb3DQEJARYOamRqZEBmamZkai5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCo6AAEeYlR6bFAnxRvx/0BsKfZVhOlB3ua+fQc3yvdDbpQ+zxpKl4bki0HU9q2flRSc52NV6m1XGtSknHSuTlTPj3eRTJpbVpSDfI55zSKsMOgo7JvjdYZXzzPQqhruWXw2exwK1wQjVko3AIW/G2vC4nSPa7C2cxhQe6lYDhJazwFi1/TN0nqKPDuU9DL2BohjX40NzXpJ3yFEHogPTrzHyADIDtXqJzWofzz4zbkNuLAfijmHQnudvDpJoGZzzVOLk8i4eIY8aQECBC+8E2hmlJGhUSONqIYrdy0MD800ervCor0WhAdPe1293fkMER9PjYgtpP2CeSf1umUzwZjAgMBAAEwDQYJKoZIhvcNAQELBQADggEBAHjWBgL4K7BuYF50ocWm5nMk4X0wsLx6+Z4n3cQurFOPBH0lKzUgxp8s/CDDI9Qa5/WTk2C0bvarcQdf0pjX5foNc/WtHmr1wu0w5Ykjhbw/uBDXzdMy2Dnk6hvDJYuXP+0VVw4tykXIE4mBYNG/dk5vptY5OG/YBMMR995pXLn8a0FJNdnznx0ocWpCeLVP6ddzgRYsU0BdO7v9lQRhRnxBYpL52VQ4uNcW77WcirLFpbbbQTDRQcTAE8maVGgO2Q/mG572/OzQ3VryNbuc2/fYJvZuavawIQR1/H9SA6aT5+fruz1e0UuPpIkKDS4emuqIOKIRpB4lIJj97esKhX8=-----END CERTIFICATE----------BEGIN PRIVATE KEY-----\nMIIEpAIBAAKCAQEAu3589qzU1kyEjPJ8v3p7RGOaESNX4+hDw3Nv6nPNd1ysTVXV\n80+v2iTANVlCLK6bpqOVq8VMs+6BAcWrZvfgBwKnad+cqLbrgjSsMLOD5e+zNO7A\np1ItO/dpecLbTN4HItbiywAk/HKVZ11/1mh4wPvKtpIUJpBwB2h4j3oGBIjhK3MP\nk0evPohP+kWIBHT73cK/IkcpSIptDEhzKfwnYbni7N4TrF84ba+ykFJn1N5/mD8R\nZT4jFhRKOwVNtfW+b8svlVt2n9O8viaUHO4UaAmkSsGuLd7BbfUUaMCBhVZECDnX\nG2xmOWAj7DW/NMUFNZiKfsCuBo0l4EBH9V8plQIDAQABAoIBAQChHptIZ1EnLu4h\nKSgma5yOMoFtBNA8W5YP2Z1s/kKstgijFIYc5neZoEdEEQYa25mKY7z0tUGqxeQ6\nn6EhhRURMSiohK5dFYPgil8GIt3PtGJttFX981JH297Z8ab+sTW0rLCL/f3KqrTU\n9LYsi+5o+HdE2NdUJH8A/rfLo/KT5Yv5qWgR0F3R6iYBpsq1TAfuYTN0HZPURXUq\n3QkWwICdvKEvx/at92Q9a91Rkm+c+31CgmzSJBsNerSZLC3y/KOlVA3fNtq8Bzjh\nTOw4ReH1Bwze18mt+zOQ0t/2l7uIFGkhqDczqVlJUNKWDZ7s9o7CdOxwfVdUP9ft\nBtm1ZXeBAoGBAN2SracmzVLHOnQJLlPm2LAy8Y7Yl7VNL7bk9dN/+A7HXjIEUsFR\n/B6zfoYsVLmYbjhqFpMAzepj5HXdI2FRw30nB9SJguW9D4jPJrS635aD5+UM7sKY\n/77OKIv5gTRhaHP1gFPMsUQRZZ8RAfL4lXDlOGwKMYT9Hmx+s30runlFAoGBANig\nSIXbCNKM/vc+Xx9nyqfAHzEw444erVEoW7S/ZoL1z2+47Z+Cu9Il+i1bWKazvOEx\n4xN8aGEga0uCBEGB3g7o7LlxoMqexfZiMgWiLTXB1cpOVvV7oT8ZVm8sJXH/PwBG\nSLR7igcBuOF2888rPf1+slz/HqOSATgufXYCxGwRAoGAF9Tz+puQ0At/vQVTx1B4\nFBOWqb+gKa8Ap9Jeon4MJ0LIXebbI9H2pTK3NCVGg6PijwzSGsOmYkSWSRsc+BW8\nShTNoc2cl6tLJXLqfdvvupe7dIZ8k8+zCknQUKXogMLNYlOQlvLYSjL41DAXHpQg\nNsFg3TYHd39mK1NBaQAwEWUCgYBuJVmazht3S3/c4VbmlhTCJPr3PR+HROvlZzrx\n9Zw/HJOEACi6wXOU0ACcDWVPJfb1HjOS1eAQ+rXzp8FYOZtaQ28Sf8c9H2wS8izz\nFlocilmVSy4GFf2QIucDEhRcGWfEUPho5KPzGhoScjRX82nKuiAhDwtaKkP6eBEM\n7y1GsQKBgQDYA+/CsjoDT//pc1AaetuBT0INviCGJKiRDJwvVJgwi/CHZYUZuXbv\nsyI3EUey4OL7in0N4oxCuBMEs+PVz39PRfANFTqQ/j74jazUnmCRHlReJy5A8DvZ\n9tUKnGAnoUlrl7oz139om8ZW+DjLBRgr8ao1bC8UC8jX4SpB1IMP0Q==\n-----END PRIVATE KEY-----",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1DomainCertV4
@@ -24483,9 +24652,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1DomainConfigApi.fetchDomainConfig({
-  domainSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1DomainConfigApi
+  .fetchDomainConfig({ domainSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1DomainConfig
@@ -24569,13 +24738,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1DomainConfigApi.updateDomainConfig({
-  domainSid: "some example string",
-  fallbackUrl: "https://www.example.com",
-  callbackUrl: "https://www.example.com",
-  continueOnFailure: true,
-  disableHttps: false,
-}).asApiResult();
+const result = await client.messagingV1DomainConfigApi
+  .updateDomainConfig({
+    domainSid: "some example string",
+    fallbackUrl: "https://www.example.com",
+    callbackUrl: "https://www.example.com",
+    continueOnFailure: true,
+    disableHttps: false,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1DomainConfig
@@ -24663,9 +24834,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1DomainConfigMessagingServiceApi.fetchDomainConfigMessagingService({
-  messagingServiceSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1DomainConfigMessagingServiceApi
+  .fetchDomainConfigMessagingService({ messagingServiceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1DomainConfigMessagingService
@@ -24761,11 +24932,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1ExternalCampaignApi.createExternalCampaign({
-  campaignId: "CMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  cnpMigration: false,
-}).asApiResult();
+const result = await client.messagingV1ExternalCampaignApi
+  .createExternalCampaign({
+    campaignId: "CMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    cnpMigration: false,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ExternalCampaign
@@ -24853,9 +25026,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1LinkshorteningMessagingServiceApi.createLinkshorteningMessagingService(
-  { domainSid: "some example string", messagingServiceSid: "some example string" },
-).asApiResult();
+const result = await client.messagingV1LinkshorteningMessagingServiceApi
+  .createLinkshorteningMessagingService({
+    domainSid: "some example string",
+    messagingServiceSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1LinkshorteningMessagingService
@@ -24936,9 +25112,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1LinkshorteningMessagingServiceApi.deleteLinkshorteningMessagingService(
-  { domainSid: "some example string", messagingServiceSid: "some example string" },
-).asApiResult();
+const result = await client.messagingV1LinkshorteningMessagingServiceApi
+  .deleteLinkshorteningMessagingService({
+    domainSid: "some example string",
+    messagingServiceSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -25024,10 +25203,9 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.messagingV1LinkshorteningMessagingServiceDomainAssociationApi.fetchLinkshorteningMessagingServiceDomainAssociation(
-    { messagingServiceSid: "some example string" },
-  ).asApiResult();
+const result = await client.messagingV1LinkshorteningMessagingServiceDomainAssociationApi
+  .fetchLinkshorteningMessagingServiceDomainAssociation({ messagingServiceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1LinkshorteningMessagingServiceDomainAssociation
@@ -25122,10 +25300,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1PhoneNumber.createPhoneNumber({
-  serviceSid: "some example string",
-  phoneNumberSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.messagingV1PhoneNumber
+  .createPhoneNumber({
+    serviceSid: "some example string",
+    phoneNumberSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ServicePhoneNumber
@@ -25216,10 +25396,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1PhoneNumber.deletePhoneNumber({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1PhoneNumber
+  .deletePhoneNumber({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -25311,10 +25490,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1PhoneNumber.fetchPhoneNumber({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1PhoneNumber
+  .fetchPhoneNumber({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ServicePhoneNumber
@@ -25403,9 +25581,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1PhoneNumber.listPhoneNumber({
-  serviceSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1PhoneNumber
+  .listPhoneNumber({ serviceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListPhoneNumberResponse
@@ -25492,9 +25670,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1RequestManagedCertApi.updateRequestManagedCert({
-  domainSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1RequestManagedCertApi
+  .updateRequestManagedCert({ domainSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1RequestManagedCert
@@ -25573,9 +25751,9 @@ try {
   const response = await client.messagingV1ServiceApi.createService({
     friendlyName: "My Service!",
     inboundRequestUrl: "https://www.example.com",
-    inboundMethod: AmdStatusCallbackMethod.Post,
+    inboundMethod: InboundMethodVariantZzbjka.Post,
     fallbackUrl: "https://www.example.com",
-    fallbackMethod: AmdStatusCallbackMethod.Get,
+    fallbackMethod: FallbackMethodVariantOpplbm.Get,
     statusCallback: "https://www.example.com",
     stickySender: true,
     mmsConverter: true,
@@ -25603,24 +25781,26 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1ServiceApi.createService({
-  friendlyName: "My Service!",
-  inboundRequestUrl: "https://www.example.com",
-  inboundMethod: AmdStatusCallbackMethod.Post,
-  fallbackUrl: "https://www.example.com",
-  fallbackMethod: AmdStatusCallbackMethod.Get,
-  statusCallback: "https://www.example.com",
-  stickySender: true,
-  mmsConverter: true,
-  smartEncoding: false,
-  scanMessageContent: ServiceEnumScanMessageContent.Inherit,
-  fallbackToLongCode: true,
-  areaCodeGeomatch: true,
-  validityPeriod: 600,
-  synchronousValidation: true,
-  usecase: "marketing",
-  useInboundWebhookOnNumber: true,
-}).asApiResult();
+const result = await client.messagingV1ServiceApi
+  .createService({
+    friendlyName: "My Service!",
+    inboundRequestUrl: "https://www.example.com",
+    inboundMethod: InboundMethodVariantZzbjka.Post,
+    fallbackUrl: "https://www.example.com",
+    fallbackMethod: FallbackMethodVariantOpplbm.Get,
+    statusCallback: "https://www.example.com",
+    stickySender: true,
+    mmsConverter: true,
+    smartEncoding: false,
+    scanMessageContent: ServiceEnumScanMessageContent.Inherit,
+    fallbackToLongCode: true,
+    areaCodeGeomatch: true,
+    validityPeriod: 600,
+    synchronousValidation: true,
+    usecase: "marketing",
+    useInboundWebhookOnNumber: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1Service
@@ -25641,9 +25821,9 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>friendlyName</code> | <code>string</code> | A descriptive string that you create to describe the resource. It can be up to 64 characters long. |
 | <code>inboundRequestUrl?</code> | <code>string</code> | The URL we call using `inbound_method` when a message is received by any phone number or short code in the Service. When this property is `null`, receiving inbound messages is disabled. All messages sent to the Twilio phone number or short code will not be logged and received on the Account. If the `use_inbound_webhook_on_number` field is enabled then the webhook url defined on the phone number will override the `inbound_request_url` defined for the Messaging Service. |
-| <code>inboundMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `inbound_request_url`. Can be `GET` or `POST` and the default is `POST`. |
+| <code>inboundMethod?</code> | <code>[InboundMethodVariantZzbjka](src/models/inbound-method-variant-zzbjka.ts)</code> | The HTTP method we should use to call `inbound_request_url`. Can be `GET` or `POST` and the default is `POST`. |
 | <code>fallbackUrl?</code> | <code>string</code> | The URL that we call using `fallback_method` if an error occurs while retrieving or executing the TwiML from the Inbound Request URL. If the `use_inbound_webhook_on_number` field is enabled then the webhook url defined on the phone number will override the `fallback_url` defined for the Messaging Service. |
-| <code>fallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `fallback_url`. Can be: `GET` or `POST`. |
+| <code>fallbackMethod?</code> | <code>[FallbackMethodVariantOpplbm](src/models/fallback-method-variant-opplbm.ts)</code> | The HTTP method we should use to call `fallback_url`. Can be: `GET` or `POST`. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call to [pass status updates](https://www.twilio.com/docs/sms/api/message-resource#message-status-values) about message delivery. |
 | <code>stickySender?</code> | <code>boolean</code> | Whether to enable [Sticky Sender](https://www.twilio.com/docs/messaging/services#sticky-sender) on the Service instance. |
 | <code>mmsConverter?</code> | <code>boolean</code> | Whether to enable the [MMS Converter](https://www.twilio.com/docs/messaging/services#mms-converter) for messages sent through the Service instance. |
@@ -25860,7 +26040,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listService(request: MessagingV1ServiceApi.ListServiceRequest, options?: RequestOptions): ApiPromise&lt;ListServiceResponse, ApiError&gt;</code></summary>
+<summary><code>listService(request?: MessagingV1ServiceApi.ListServiceRequest, options?: RequestOptions): ApiPromise&lt;ListServiceResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -25991,10 +26171,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1ServiceApi.updateService({
-  sid: "some example string",
-  stickySender: false,
-}).asApiResult();
+const result = await client.messagingV1ServiceApi
+  .updateService({ sid: "some example string", stickySender: false })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1Service
@@ -26016,9 +26195,9 @@ if (result.ok) {
 | <code>sid</code> | <code>string</code> | The SID of the Service resource to update. |
 | <code>friendlyName?</code> | <code>string</code> | A descriptive string that you create to describe the resource. It can be up to 64 characters long. |
 | <code>inboundRequestUrl?</code> | <code>string</code> | The URL we call using `inbound_method` when a message is received by any phone number or short code in the Service. When this property is `null`, receiving inbound messages is disabled. All messages sent to the Twilio phone number or short code will not be logged and received on the Account. If the `use_inbound_webhook_on_number` field is enabled then the webhook url defined on the phone number will override the `inbound_request_url` defined for the Messaging Service. |
-| <code>inboundMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `inbound_request_url`. Can be `GET` or `POST` and the default is `POST`. |
+| <code>inboundMethod?</code> | <code>[InboundMethodVariantZzbjka](src/models/inbound-method-variant-zzbjka.ts)</code> | The HTTP method we should use to call `inbound_request_url`. Can be `GET` or `POST` and the default is `POST`. |
 | <code>fallbackUrl?</code> | <code>string</code> | The URL that we call using `fallback_method` if an error occurs while retrieving or executing the TwiML from the Inbound Request URL. If the `use_inbound_webhook_on_number` field is enabled then the webhook url defined on the phone number will override the `fallback_url` defined for the Messaging Service. |
-| <code>fallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `fallback_url`. Can be: `GET` or `POST`. |
+| <code>fallbackMethod?</code> | <code>[FallbackMethodVariantOpplbm](src/models/fallback-method-variant-opplbm.ts)</code> | The HTTP method we should use to call `fallback_url`. Can be: `GET` or `POST`. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call to [pass status updates](https://www.twilio.com/docs/sms/api/message-resource#message-status-values) about message delivery. |
 | <code>stickySender?</code> | <code>boolean</code> | Whether to enable [Sticky Sender](https://www.twilio.com/docs/messaging/services#sticky-sender) on the Service instance. |
 | <code>mmsConverter?</code> | <code>boolean</code> | Whether to enable the [MMS Converter](https://www.twilio.com/docs/messaging/services#mms-converter) for messages sent through the Service instance. |
@@ -26105,10 +26284,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1ShortCode.createShortCode({
-  serviceSid: "some example string",
-  shortCodeSid: "SCaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.messagingV1ShortCode
+  .createShortCode({ serviceSid: "some example string", shortCodeSid: "SCaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ServiceShortCode
@@ -26199,10 +26377,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1ShortCode.deleteShortCode({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1ShortCode
+  .deleteShortCode({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -26294,10 +26471,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1ShortCode.fetchShortCode2({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1ShortCode
+  .fetchShortCode2({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ServiceShortCode
@@ -26348,7 +26524,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listShortCode2(request: MessagingV1ShortCode.ListShortCode2Request, options?: RequestOptions): ApiPromise&lt;ListShortCodeResponse1, ApiError&gt;</code></summary>
+<summary><code>listShortCode2(request: MessagingV1ShortCode.ListShortCode2Request, options?: RequestOptions): ApiPromise&lt;ListShortCodeResponseTwilioMessaging, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -26371,7 +26547,7 @@ A Messaging Service resource to add, fetch or remove short code numbers from a M
 ```ts
 try {
   const response = await client.messagingV1ShortCode.listShortCode2({ serviceSid: "some example string" });
-  // TODO: Handle 'response' of type ListShortCodeResponse1
+  // TODO: Handle 'response' of type ListShortCodeResponseTwilioMessaging
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -26386,12 +26562,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1ShortCode.listShortCode2({
-  serviceSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1ShortCode
+  .listShortCode2({ serviceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListShortCodeResponse1
+  // TODO: Use 'result.value' of type ListShortCodeResponseTwilioMessaging
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -26422,12 +26598,12 @@ if (result.ok) {
 
 **Direct**: `await client.messagingV1ShortCode.listShortCode2(request)`
 
-- **OnSuccess**: <code>[ListShortCodeResponse1](src/models/list-short-code-response1.ts)</code>
+- **OnSuccess**: <code>[ListShortCodeResponseTwilioMessaging](src/models/list-short-code-response-twilio-messaging.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.messagingV1ShortCode.listShortCode2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListShortCodeResponse1, ApiError&gt;</code>, with `result.value` of type <code>[ListShortCodeResponse1](src/models/list-short-code-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListShortCodeResponseTwilioMessaging, ApiError&gt;</code>, with `result.value` of type <code>[ListShortCodeResponseTwilioMessaging](src/models/list-short-code-response-twilio-messaging.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -26525,49 +26701,51 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1TollfreeVerificationApi.createTollfreeVerification({
-  businessName: "Owl, Inc.",
-  businessWebsite: "http://www.company.com",
-  notificationEmail: "support@company.com",
-  useCaseCategories: [TollfreeVerificationEnumUseCaseCategory.PoliticalElectionCampaigns],
-  useCaseSummary:
-    "This number is used to send out promotional offers and coupons to the customers of John's Coffee Shop",
-  productionMessageSample: "lorem ipsum",
-  optInImageUrls: [
-    "https://testbusiness.com/images/image1.jpg",
-    "https://testbusiness.com/images/image2.jpg",
-  ],
-  optInType: TollfreeVerificationEnumOptInType.Verbal,
-  messageVolume: "10",
-  tollfreePhoneNumberSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  customerProfileSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  businessStreetAddress: "123 Main Street",
-  businessStreetAddress2: "Suite 101",
-  businessCity: "Anytown",
-  businessStateProvinceRegion: "AA",
-  businessPostalCode: "11111",
-  businessCountry: "US",
-  additionalInformation: "see our privacy policy here www.johnscoffeeshop.com/privacypolicy",
-  businessContactFirstName: "firstname",
-  businessContactLastName: "lastname",
-  businessContactEmail: "email@company.com",
-  businessContactPhone: "+11231231234",
-  externalReferenceId: "abc123xyz567",
-  businessRegistrationNumber: "123456789",
-  businessRegistrationAuthority: TollfreeVerificationEnumBusinessRegistrationAuthority.Ein,
-  businessRegistrationCountry: "US",
-  businessType: TollfreeVerificationEnumBusinessType.PrivateProfit,
-  businessRegistrationPhoneNumber: "+13023334444",
-  doingBusinessAs: "Toms Widgets",
-  optInConfirmationMessage: "Thank you for opting in!",
-  helpMessageSample: "For help, reply HELP or visit our website.",
-  privacyPolicyUrl: "https://www.example.com/privacy",
-  termsAndConditionsUrl: "https://www.example.com/terms",
-  ageGatedContent: false,
-  optInKeywords: ["START"],
-  vettingProvider: TollfreeVerificationEnumVettingProvider.CampaignVerify,
-  vettingId: "cv|1.0|mno|tfree|a9792599-2156-457a-985b-f9045789b139|osfj78f1qrtue37",
-}).asApiResult();
+const result = await client.messagingV1TollfreeVerificationApi
+  .createTollfreeVerification({
+    businessName: "Owl, Inc.",
+    businessWebsite: "http://www.company.com",
+    notificationEmail: "support@company.com",
+    useCaseCategories: [TollfreeVerificationEnumUseCaseCategory.PoliticalElectionCampaigns],
+    useCaseSummary:
+      "This number is used to send out promotional offers and coupons to the customers of John's Coffee Shop",
+    productionMessageSample: "lorem ipsum",
+    optInImageUrls: [
+      "https://testbusiness.com/images/image1.jpg",
+      "https://testbusiness.com/images/image2.jpg",
+    ],
+    optInType: TollfreeVerificationEnumOptInType.Verbal,
+    messageVolume: "10",
+    tollfreePhoneNumberSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    customerProfileSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    businessStreetAddress: "123 Main Street",
+    businessStreetAddress2: "Suite 101",
+    businessCity: "Anytown",
+    businessStateProvinceRegion: "AA",
+    businessPostalCode: "11111",
+    businessCountry: "US",
+    additionalInformation: "see our privacy policy here www.johnscoffeeshop.com/privacypolicy",
+    businessContactFirstName: "firstname",
+    businessContactLastName: "lastname",
+    businessContactEmail: "email@company.com",
+    businessContactPhone: "+11231231234",
+    externalReferenceId: "abc123xyz567",
+    businessRegistrationNumber: "123456789",
+    businessRegistrationAuthority: TollfreeVerificationEnumBusinessRegistrationAuthority.Ein,
+    businessRegistrationCountry: "US",
+    businessType: TollfreeVerificationEnumBusinessType.PrivateProfit,
+    businessRegistrationPhoneNumber: "+13023334444",
+    doingBusinessAs: "Toms Widgets",
+    optInConfirmationMessage: "Thank you for opting in!",
+    helpMessageSample: "For help, reply HELP or visit our website.",
+    privacyPolicyUrl: "https://www.example.com/privacy",
+    termsAndConditionsUrl: "https://www.example.com/terms",
+    ageGatedContent: false,
+    optInKeywords: ["START"],
+    vettingProvider: TollfreeVerificationEnumVettingProvider.CampaignVerify,
+    vettingId: "cv|1.0|mno|tfree|a9792599-2156-457a-985b-f9045789b139|osfj78f1qrtue37",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1TollfreeVerification
@@ -26690,9 +26868,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1TollfreeVerificationApi.deleteTollfreeVerification({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1TollfreeVerificationApi
+  .deleteTollfreeVerification({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -26782,9 +26960,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1TollfreeVerificationApi.fetchTollfreeVerification({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1TollfreeVerificationApi
+  .fetchTollfreeVerification({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1TollfreeVerification
@@ -26834,7 +27012,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listTollfreeVerification(request: MessagingV1TollfreeVerificationApi.ListTollfreeVerificationRequest, options?: RequestOptions): ApiPromise&lt;ListTollfreeVerificationResponse, ApiError&gt;</code></summary>
+<summary><code>listTollfreeVerification(request?: MessagingV1TollfreeVerificationApi.ListTollfreeVerificationRequest, options?: RequestOptions): ApiPromise&lt;ListTollfreeVerificationResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -26877,12 +27055,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1TollfreeVerificationApi.listTollfreeVerification({
-  tollfreePhoneNumberSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  status: TollfreeVerificationEnumStatus.TwilioApproved,
-  externalReferenceId: "abc123xyz567",
-  includeSubAccounts: false,
-}).asApiResult();
+const result = await client.messagingV1TollfreeVerificationApi
+  .listTollfreeVerification({
+    tollfreePhoneNumberSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    status: TollfreeVerificationEnumStatus.TwilioApproved,
+    externalReferenceId: "abc123xyz567",
+    includeSubAccounts: false,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListTollfreeVerificationResponse
@@ -27019,49 +27199,51 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1TollfreeVerificationApi.updateTollfreeVerification({
-  sid: "some example string",
-  businessName: "Owl, Inc.",
-  businessWebsite: "http://www.company.com",
-  notificationEmail: "support@company.com",
-  useCaseCategories: [
-    TollfreeVerificationEnumUseCaseCategory.TwoFactorAuthentication,
-    TollfreeVerificationEnumUseCaseCategory.Marketing,
-  ],
-  useCaseSummary:
-    "This number is used to send out promotional offers and coupons to the customers of John's Coffee Shop",
-  productionMessageSample: "lorem ipsum",
-  optInImageUrls: [
-    "https://testbusiness.com/images/image1.jpg",
-    "https://testbusiness.com/images/image2.jpg",
-  ],
-  optInType: TollfreeVerificationEnumOptInType.Verbal,
-  messageVolume: "1,000",
-  businessStreetAddress: "123 Main Street",
-  businessStreetAddress2: "Suite 101",
-  businessCity: "Anytown",
-  businessStateProvinceRegion: "AA",
-  businessPostalCode: "11111",
-  businessCountry: "US",
-  additionalInformation: "see our privacy policy here www.johnscoffeeshop.com/privacypolicy",
-  businessContactFirstName: "firstname",
-  businessContactLastName: "lastname",
-  businessContactEmail: "email@company.com",
-  businessContactPhone: "+11231231234",
-  editReason: "Website fixed",
-  businessRegistrationNumber: "123456789",
-  businessRegistrationAuthority: TollfreeVerificationEnumBusinessRegistrationAuthority.Ein,
-  businessRegistrationCountry: "US",
-  businessType: TollfreeVerificationEnumBusinessType.PrivateProfit,
-  businessRegistrationPhoneNumber: "+13023334444",
-  doingBusinessAs: "Toms Widgets",
-  optInConfirmationMessage: "Thank you for opting in!",
-  helpMessageSample: "For help, reply HELP or visit our website.",
-  privacyPolicyUrl: "https://www.example.com/privacy",
-  termsAndConditionsUrl: "https://www.example.com/terms",
-  ageGatedContent: false,
-  optInKeywords: ["START"],
-}).asApiResult();
+const result = await client.messagingV1TollfreeVerificationApi
+  .updateTollfreeVerification({
+    sid: "some example string",
+    businessName: "Owl, Inc.",
+    businessWebsite: "http://www.company.com",
+    notificationEmail: "support@company.com",
+    useCaseCategories: [
+      TollfreeVerificationEnumUseCaseCategory.TwoFactorAuthentication,
+      TollfreeVerificationEnumUseCaseCategory.Marketing,
+    ],
+    useCaseSummary:
+      "This number is used to send out promotional offers and coupons to the customers of John's Coffee Shop",
+    productionMessageSample: "lorem ipsum",
+    optInImageUrls: [
+      "https://testbusiness.com/images/image1.jpg",
+      "https://testbusiness.com/images/image2.jpg",
+    ],
+    optInType: TollfreeVerificationEnumOptInType.Verbal,
+    messageVolume: "1,000",
+    businessStreetAddress: "123 Main Street",
+    businessStreetAddress2: "Suite 101",
+    businessCity: "Anytown",
+    businessStateProvinceRegion: "AA",
+    businessPostalCode: "11111",
+    businessCountry: "US",
+    additionalInformation: "see our privacy policy here www.johnscoffeeshop.com/privacypolicy",
+    businessContactFirstName: "firstname",
+    businessContactLastName: "lastname",
+    businessContactEmail: "email@company.com",
+    businessContactPhone: "+11231231234",
+    editReason: "Website fixed",
+    businessRegistrationNumber: "123456789",
+    businessRegistrationAuthority: TollfreeVerificationEnumBusinessRegistrationAuthority.Ein,
+    businessRegistrationCountry: "US",
+    businessType: TollfreeVerificationEnumBusinessType.PrivateProfit,
+    businessRegistrationPhoneNumber: "+13023334444",
+    doingBusinessAs: "Toms Widgets",
+    optInConfirmationMessage: "Thank you for opting in!",
+    helpMessageSample: "For help, reply HELP or visit our website.",
+    privacyPolicyUrl: "https://www.example.com/privacy",
+    termsAndConditionsUrl: "https://www.example.com/terms",
+    ageGatedContent: false,
+    optInKeywords: ["START"],
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1TollfreeVerification
@@ -27213,32 +27395,34 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1UsAppToPerson.createUsAppToPerson({
-  messagingServiceSid: "some example string",
-  brandRegistrationSid: "BNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  description: "Send marketing messages about sales to opted in customers.",
-  messageFlow:
-    "End users opt-in by visiting www.example.com and adding their phone number. They then check a box agreeing to receive text messages from Example Brand. Additionally, end users can also opt-in by texting START to (111) 222-3333 to opt in.",
-  messageSamples: [
-    "EXPRESS: Denim Days Event is ON",
-    "LAST CHANCE: Book your next flight for just 1 (ONE) EUR",
-  ],
-  usAppToPersonUsecase: "MARKETING",
-  hasEmbeddedLinks: true,
-  hasEmbeddedPhone: false,
-  optInMessage: "Acme Corporation: You are now opted-in. For help, reply HELP. To opt-out, reply STOP",
-  optOutMessage:
-    "You have successfully been unsubscribed from Acme Corporation. You will not receive any more messages from this number.",
-  helpMessage: "Acme Corporation: Please visit www.example.com to get support. To opt-out, reply STOP.",
-  optInKeywords: ["START"],
-  optOutKeywords: ["STOP"],
-  helpKeywords: ["HELP"],
-  subscriberOptIn: false,
-  ageGated: false,
-  directLending: false,
-  privacyPolicyUrl: "https://example.com/privacy",
-  termsAndConditionsUrl: "https://example.com/terms",
-}).asApiResult();
+const result = await client.messagingV1UsAppToPerson
+  .createUsAppToPerson({
+    messagingServiceSid: "some example string",
+    brandRegistrationSid: "BNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    description: "Send marketing messages about sales to opted in customers.",
+    messageFlow:
+      "End users opt-in by visiting www.example.com and adding their phone number. They then check a box agreeing to receive text messages from Example Brand. Additionally, end users can also opt-in by texting START to (111) 222-3333 to opt in.",
+    messageSamples: [
+      "EXPRESS: Denim Days Event is ON",
+      "LAST CHANCE: Book your next flight for just 1 (ONE) EUR",
+    ],
+    usAppToPersonUsecase: "MARKETING",
+    hasEmbeddedLinks: true,
+    hasEmbeddedPhone: false,
+    optInMessage: "Acme Corporation: You are now opted-in. For help, reply HELP. To opt-out, reply STOP",
+    optOutMessage:
+      "You have successfully been unsubscribed from Acme Corporation. You will not receive any more messages from this number.",
+    helpMessage: "Acme Corporation: Please visit www.example.com to get support. To opt-out, reply STOP.",
+    optInKeywords: ["START"],
+    optOutKeywords: ["STOP"],
+    helpKeywords: ["HELP"],
+    subscriberOptIn: false,
+    ageGated: false,
+    directLending: false,
+    privacyPolicyUrl: "https://example.com/privacy",
+    termsAndConditionsUrl: "https://example.com/terms",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ServiceUsAppToPersonResponse
@@ -27347,10 +27531,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1UsAppToPerson.deleteUsAppToPerson({
-  messagingServiceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1UsAppToPerson
+  .deleteUsAppToPerson({ messagingServiceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -27442,10 +27625,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1UsAppToPerson.fetchUsAppToPerson({
-  messagingServiceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1UsAppToPerson
+  .fetchUsAppToPerson({ messagingServiceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ServiceUsAppToPersonResponse
@@ -27537,9 +27719,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1UsAppToPerson.listUsAppToPerson({
-  messagingServiceSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1UsAppToPerson
+  .listUsAppToPerson({ messagingServiceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListUsAppToPersonResponse
@@ -27645,21 +27827,23 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1UsAppToPerson.updateUsAppToPerson({
-  messagingServiceSid: "some example string",
-  sid: "some example string",
-  hasEmbeddedLinks: true,
-  hasEmbeddedPhone: false,
-  messageSamples: [
-    "EXPRESS: Denim Days Event is ON",
-    "LAST CHANCE: Book your next flight for just 1 (ONE) EUR",
-  ],
-  messageFlow:
-    "End users opt-in by visiting www.example.com and adding their phone number. They then check a box agreeing to receive text messages from Example Brand. Additionally, end users can also opt-in by texting START to (111) 222-3333 to opt in.",
-  description: "Send marketing messages about sales to opted in customers.",
-  ageGated: false,
-  directLending: false,
-}).asApiResult();
+const result = await client.messagingV1UsAppToPerson
+  .updateUsAppToPerson({
+    messagingServiceSid: "some example string",
+    sid: "some example string",
+    hasEmbeddedLinks: true,
+    hasEmbeddedPhone: false,
+    messageSamples: [
+      "EXPRESS: Denim Days Event is ON",
+      "LAST CHANCE: Book your next flight for just 1 (ONE) EUR",
+    ],
+    messageFlow:
+      "End users opt-in by visiting www.example.com and adding their phone number. They then check a box agreeing to receive text messages from Example Brand. Additionally, end users can also opt-in by texting START to (111) 222-3333 to opt in.",
+    description: "Send marketing messages about sales to opted in customers.",
+    ageGated: false,
+    directLending: false,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ServiceUsAppToPersonResponse
@@ -27765,10 +27949,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1UsAppToPersonUsecase.fetchUsAppToPersonUsecase({
-  messagingServiceSid: "some example string",
-  brandRegistrationSid: "BNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.messagingV1UsAppToPersonUsecase
+  .fetchUsAppToPersonUsecase({
+    messagingServiceSid: "some example string",
+    brandRegistrationSid: "BNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1ServiceUsAppToPersonUsecase
@@ -27933,9 +28119,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV1DomainValidateDns.fetchDomainDnsValidation({
-  domainSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV1DomainValidateDns
+  .fetchDomainDnsValidation({ domainSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV1DomainDnsValidation
@@ -28017,9 +28203,9 @@ try {
       configuration: { wabaId: "1234567XXX", verificationMethod: VerificationMethod.Sms },
       webhook: {
         callbackUrl: "https://callback.example.com",
-        callbackMethod: CallbackMethod2.Post,
+        callbackMethod: CallbackMethodTwilioMessaging.Post,
         fallbackUrl: "https://fallback.example.com",
-        fallbackMethod: FallbackMethod1.Post,
+        fallbackMethod: FallbackMethodTwilioMessagingPut.Post,
         statusCallbackUrl: "https://statuscallback.example.com",
         statusCallbackMethod: "POST",
       },
@@ -28030,8 +28216,14 @@ try {
         description: "This is an example description.",
         logoUrl: "https://logo_url.example.com",
         vertical: "Automotive",
-        websites: {},
-        emails: {},
+        websites: [
+          { website: "https://website1.example.com", label: "Website1" },
+          { website: "http://website2.example.com", label: "Website2" },
+        ],
+        emails: [
+          { email: "example1@example.com", label: "Email" },
+          { email: "example2@example.com", label: "Email" },
+        ],
       },
     },
   });
@@ -28050,30 +28242,38 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV2ChannelsSender.createChannelsSender({
-  body: {
-    senderId: "whatsapp:+999999999XX",
-    configuration: { wabaId: "1234567XXX", verificationMethod: VerificationMethod.Sms },
-    webhook: {
-      callbackUrl: "https://callback.example.com",
-      callbackMethod: CallbackMethod2.Post,
-      fallbackUrl: "https://fallback.example.com",
-      fallbackMethod: FallbackMethod1.Post,
-      statusCallbackUrl: "https://statuscallback.example.com",
-      statusCallbackMethod: "POST",
+const result = await client.messagingV2ChannelsSender
+  .createChannelsSender({
+    body: {
+      senderId: "whatsapp:+999999999XX",
+      configuration: { wabaId: "1234567XXX", verificationMethod: VerificationMethod.Sms },
+      webhook: {
+        callbackUrl: "https://callback.example.com",
+        callbackMethod: CallbackMethodTwilioMessaging.Post,
+        fallbackUrl: "https://fallback.example.com",
+        fallbackMethod: FallbackMethodTwilioMessagingPut.Post,
+        statusCallbackUrl: "https://statuscallback.example.com",
+        statusCallbackMethod: "POST",
+      },
+      profile: {
+        name: "Example Profile Name",
+        about: "This is an example about text.",
+        address: "123 Example St, Example City, EX 12345",
+        description: "This is an example description.",
+        logoUrl: "https://logo_url.example.com",
+        vertical: "Automotive",
+        websites: [
+          { website: "https://website1.example.com", label: "Website1" },
+          { website: "http://website2.example.com", label: "Website2" },
+        ],
+        emails: [
+          { email: "example1@example.com", label: "Email" },
+          { email: "example2@example.com", label: "Email" },
+        ],
+      },
     },
-    profile: {
-      name: "Example Profile Name",
-      about: "This is an example about text.",
-      address: "123 Example St, Example City, EX 12345",
-      description: "This is an example description.",
-      logoUrl: "https://logo_url.example.com",
-      vertical: "Automotive",
-      websites: {},
-      emails: {},
-    },
-  },
-}).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV2ChannelsSenderResponse
@@ -28160,9 +28360,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV2ChannelsSender.deleteChannelsSender({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV2ChannelsSender
+  .deleteChannelsSender({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -28250,9 +28450,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV2ChannelsSender.fetchChannelsSender({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.messagingV2ChannelsSender
+  .fetchChannelsSender({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV2ChannelsSenderResponse
@@ -28342,9 +28542,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV2ChannelsSender.listChannelsSender({
-  channel: "some example string",
-}).asApiResult();
+const result = await client.messagingV2ChannelsSender
+  .listChannelsSender({ channel: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListChannelsSenderResponse
@@ -28428,9 +28628,9 @@ try {
       },
       webhook: {
         callbackUrl: "https://callback.example.com",
-        callbackMethod: CallbackMethod2.Post,
+        callbackMethod: CallbackMethodTwilioMessaging.Post,
         fallbackUrl: "https://fallback.example.com",
-        fallbackMethod: FallbackMethod1.Post,
+        fallbackMethod: FallbackMethodTwilioMessagingPut.Post,
         statusCallbackUrl: "https://statuscallback.example.com",
         statusCallbackMethod: "POST",
       },
@@ -28441,8 +28641,11 @@ try {
         description: "Example description",
         logoUrl: "https://logo_url.example.com",
         vertical: "Automotive",
-        websites: {},
-        emails: {},
+        websites: [
+          { website: "https://website1.example.com", label: "Website" },
+          { website: "http://website2.example.com", label: "Website" },
+        ],
+        emails: [{ email: "email@email.com", label: "Email" }],
       },
     },
   });
@@ -28461,30 +28664,38 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV2ChannelsSender.updateChannelsSender({
-  sid: "some example string",
-  body: {
-    configuration: { verificationCode: "123456", voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
-    webhook: {
-      callbackUrl: "https://callback.example.com",
-      callbackMethod: CallbackMethod2.Post,
-      fallbackUrl: "https://fallback.example.com",
-      fallbackMethod: FallbackMethod1.Post,
-      statusCallbackUrl: "https://statuscallback.example.com",
-      statusCallbackMethod: "POST",
+const result = await client.messagingV2ChannelsSender
+  .updateChannelsSender({
+    sid: "some example string",
+    body: {
+      configuration: {
+        verificationCode: "123456",
+        voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      },
+      webhook: {
+        callbackUrl: "https://callback.example.com",
+        callbackMethod: CallbackMethodTwilioMessaging.Post,
+        fallbackUrl: "https://fallback.example.com",
+        fallbackMethod: FallbackMethodTwilioMessagingPut.Post,
+        statusCallbackUrl: "https://statuscallback.example.com",
+        statusCallbackMethod: "POST",
+      },
+      profile: {
+        name: "Example Business",
+        about: "Example about text",
+        address: "123 Example St, Example City, EX 12345",
+        description: "Example description",
+        logoUrl: "https://logo_url.example.com",
+        vertical: "Automotive",
+        websites: [
+          { website: "https://website1.example.com", label: "Website" },
+          { website: "http://website2.example.com", label: "Website" },
+        ],
+        emails: [{ email: "email@email.com", label: "Email" }],
+      },
     },
-    profile: {
-      name: "Example Business",
-      about: "Example about text",
-      address: "123 Example St, Example City, EX 12345",
-      description: "Example description",
-      logoUrl: "https://logo_url.example.com",
-      vertical: "Automotive",
-      websites: {},
-      emails: {},
-    },
-  },
-}).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV2ChannelsSenderResponse
@@ -28581,10 +28792,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV2TypingIndicator.createTypingIndicator({
-  channel: Channel.Whatsapp,
-  messageId: "SM1234567890abcdef1234567890abcdef",
-}).asApiResult();
+const result = await client.messagingV2TypingIndicator
+  .createTypingIndicator({ channel: Channel.Whatsapp, messageId: "SM1234567890abcdef1234567890abcdef" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type V2IndicatorsTypingJsonResponse
@@ -28669,9 +28879,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV2DomainCerts.fetchDomainCertV42({
-  domainSid: "some example string",
-}).asApiResult();
+const result = await client.messagingV2DomainCerts
+  .fetchDomainCertV42({ domainSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MessagingV2DomainCertV4
@@ -28725,7 +28935,7 @@ if (result.ok) {
 > Source: [MessagingV3TypingIndicator](src/resources/messaging-v3-typing-indicator.ts)
 
 <details>
-<summary><code>createV3TypingIndicator(request: MessagingV3TypingIndicator.CreateV3TypingIndicatorRequest, options?: RequestOptions): ApiPromise&lt;V2IndicatorsTypingJsonResponse, MessagingV3TypingIndicator.CreateV3TypingIndicatorError&gt;</code></summary>
+<summary><code>createV3TypingIndicator(request: MessagingV3TypingIndicator.CreateV3TypingIndicatorRequest, options?: RequestOptions): ApiPromise&lt;V3IndicatorsTypingJsonResponse, MessagingV3TypingIndicator.CreateV3TypingIndicatorError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -28749,14 +28959,9 @@ Send a typing indicator to notify the recipient that you are composing a message
 ```ts
 try {
   const response = await client.messagingV3TypingIndicator.createV3TypingIndicator({
-    body: {
-      channel: "APPLE",
-      from: "apple:a89a691c-15c0-4fd1-a589-1ded34b59c39",
-      to: "apple:urn:mbid:AQAAYyUbut6E4B3T9FLv5EbG",
-      event: Event.Start,
-    },
+    body: { channel: "WHATSAPP", messageId: "SM1234567890abcdef1234567890abcdef" },
   });
-  // TODO: Handle 'response' of type V2IndicatorsTypingJsonResponse
+  // TODO: Handle 'response' of type V3IndicatorsTypingJsonResponse
 } catch (err) {
   // TODO: Handle 'err' of type MessagingV3TypingIndicator.CreateV3TypingIndicatorError, discriminated with 'err.payload.kind'
 }
@@ -28771,17 +28976,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.messagingV3TypingIndicator.createV3TypingIndicator({
-  body: {
-    channel: "APPLE",
-    from: "apple:a89a691c-15c0-4fd1-a589-1ded34b59c39",
-    to: "apple:urn:mbid:AQAAYyUbut6E4B3T9FLv5EbG",
-    event: Event.Start,
-  },
-}).asApiResult();
+const result = await client.messagingV3TypingIndicator
+  .createV3TypingIndicator({ body: { channel: "WHATSAPP", messageId: "SM1234567890abcdef1234567890abcdef" } })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type V2IndicatorsTypingJsonResponse
+  // TODO: Use 'result.value' of type V3IndicatorsTypingJsonResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -28809,12 +29009,12 @@ if (result.ok) {
 
 **Direct**: `await client.messagingV3TypingIndicator.createV3TypingIndicator(request)`
 
-- **OnSuccess**: <code>[V2IndicatorsTypingJsonResponse](src/models/v2-indicators-typing-json-response.ts)</code>
+- **OnSuccess**: <code>[V3IndicatorsTypingJsonResponse](src/models/v3-indicators-typing-json-response.ts)</code>
 - **OnError**: throws <code>[MessagingV3TypingIndicator.CreateV3TypingIndicatorError](src/resources/messaging-v3-typing-indicator.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.messagingV3TypingIndicator.createV3TypingIndicator(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;V2IndicatorsTypingJsonResponse, MessagingV3TypingIndicator.CreateV3TypingIndicatorError&gt;</code>, with `result.value` of type <code>[V2IndicatorsTypingJsonResponse](src/models/v2-indicators-typing-json-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;V3IndicatorsTypingJsonResponse, MessagingV3TypingIndicator.CreateV3TypingIndicatorError&gt;</code>, with `result.value` of type <code>[V3IndicatorsTypingJsonResponse](src/models/v3-indicators-typing-json-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -28873,10 +29073,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.contentv1ApprovalCreate.createApprovalCreate({
-  contentSid: "some example string",
-  body: { name: "some example string", category: "some example string" },
-}).asApiResult();
+const result = await client.contentv1ApprovalCreate
+  .createApprovalCreate({
+    contentSid: "some example string",
+    body: { name: "some example string", category: "some example string" },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ContentV1ContentApprovalCreate
@@ -28969,9 +29171,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.contentv1ApprovalFetch.fetchApprovalFetch({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.contentv1ApprovalFetch
+  .fetchApprovalFetch({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ContentV1ContentApprovalFetch
@@ -29065,9 +29267,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.contentv1ContentApi.createContent({
-  body: { language: "some example string", types: {} },
-}).asApiResult();
+const result = await client.contentv1ContentApi
+  .createContent({ body: { language: "some example string", types: {} } })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ContentV1Content
@@ -29292,7 +29494,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listContent(request: Contentv1ContentApi.ListContentRequest, options?: RequestOptions): ApiPromise&lt;ListContentResponse, ApiError&gt;</code></summary>
+<summary><code>listContent(request?: Contentv1ContentApi.ListContentRequest, options?: RequestOptions): ApiPromise&lt;ListContentResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -29423,10 +29625,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.contentv1ContentApi.updateContent({
-  sid: "some example string",
-  body: { types: {} },
-}).asApiResult();
+const result = await client.contentv1ContentApi
+  .updateContent({ sid: "some example string", body: { types: {} } })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ContentV1Content
@@ -29481,7 +29682,7 @@ if (result.ok) {
 > Source: [Contentv1ContentAndApprovalsApi](src/resources/contentv1-content-and-approvals-api.ts)
 
 <details>
-<summary><code>listContentAndApprovals(request: Contentv1ContentAndApprovalsApi.ListContentAndApprovalsRequest, options?: RequestOptions): ApiPromise&lt;ListContentAndApprovalsResponse, ApiError&gt;</code></summary>
+<summary><code>listContentAndApprovals(request?: Contentv1ContentAndApprovalsApi.ListContentAndApprovalsRequest, options?: RequestOptions): ApiPromise&lt;ListContentAndApprovalsResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -29575,7 +29776,7 @@ if (result.ok) {
 > Source: [Contentv1LegacyContentApi](src/resources/contentv1-legacy-content-api.ts)
 
 <details>
-<summary><code>listLegacyContent(request: Contentv1LegacyContentApi.ListLegacyContentRequest, options?: RequestOptions): ApiPromise&lt;ListLegacyContentResponse, ApiError&gt;</code></summary>
+<summary><code>listLegacyContent(request?: Contentv1LegacyContentApi.ListLegacyContentRequest, options?: RequestOptions): ApiPromise&lt;ListLegacyContentResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -29669,7 +29870,7 @@ if (result.ok) {
 > Source: [ContentV2Content](src/resources/content-v2-content.ts)
 
 <details>
-<summary><code>listContent2(request: ContentV2Content.ListContent2Request, options?: RequestOptions): ApiPromise&lt;ListContentResponse, ApiError&gt;</code></summary>
+<summary><code>listContent2(request?: ContentV2Content.ListContent2Request, options?: RequestOptions): ApiPromise&lt;ListContentResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -29772,7 +29973,7 @@ if (result.ok) {
 > Source: [ContentV2ContentAndApprovals](src/resources/content-v2-content-and-approvals.ts)
 
 <details>
-<summary><code>listContentAndApprovals2(request: ContentV2ContentAndApprovals.ListContentAndApprovals2Request, options?: RequestOptions): ApiPromise&lt;ListContentAndApprovalsResponse, ApiError&gt;</code></summary>
+<summary><code>listContentAndApprovals2(request?: ContentV2ContentAndApprovals.ListContentAndApprovals2Request, options?: RequestOptions): ApiPromise&lt;ListContentAndApprovalsResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -29919,13 +30120,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2AccessToken.createAccessToken({
-  serviceSid: "some example string",
-  identity: "ff483d1ff591898a9942916050d2ca3f",
-  factorType: AccessTokenEnumFactorTypes.Push,
-  factorFriendlyName: "John Doe iPhone",
-  ttl: 300,
-}).asApiResult();
+const result = await client.verifyV2AccessToken
+  .createAccessToken({
+    serviceSid: "some example string",
+    identity: "ff483d1ff591898a9942916050d2ca3f",
+    factorType: AccessTokenEnumFactorTypes.Push,
+    factorFriendlyName: "John Doe iPhone",
+    ttl: 300,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceAccessToken
@@ -30020,10 +30223,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2AccessToken.fetchAccessToken({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2AccessToken
+  .fetchAccessToken({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceAccessToken
@@ -30121,12 +30323,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Bucket.createBucket({
-  serviceSid: "some example string",
-  rateLimitSid: "some example string",
-  max: 5,
-  interval: 60,
-}).asApiResult();
+const result = await client.verifyV2Bucket
+  .createBucket({
+    serviceSid: "some example string",
+    rateLimitSid: "some example string",
+    max: 5,
+    interval: 60,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceRateLimitBucket
@@ -30220,11 +30424,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Bucket.deleteBucket({
-  serviceSid: "some example string",
-  rateLimitSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2Bucket
+  .deleteBucket({
+    serviceSid: "some example string",
+    rateLimitSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -30318,11 +30524,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Bucket.fetchBucket({
-  serviceSid: "some example string",
-  rateLimitSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2Bucket
+  .fetchBucket({
+    serviceSid: "some example string",
+    rateLimitSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceRateLimitBucket
@@ -30415,10 +30623,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Bucket.listBucket({
-  serviceSid: "some example string",
-  rateLimitSid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2Bucket
+  .listBucket({ serviceSid: "some example string", rateLimitSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListBucketResponse
@@ -30516,13 +30723,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Bucket.updateBucket({
-  serviceSid: "some example string",
-  rateLimitSid: "some example string",
-  sid: "some example string",
-  max: 5,
-  interval: 60,
-}).asApiResult();
+const result = await client.verifyV2Bucket
+  .updateBucket({
+    serviceSid: "some example string",
+    rateLimitSid: "some example string",
+    sid: "some example string",
+    max: 5,
+    interval: 60,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceRateLimitBucket
@@ -30608,7 +30817,7 @@ try {
     factorSid: "YF03aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     expirationDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
     detailsMessage: "Hi! Mr. John Doe, would you like to sign up?",
-    detailsFields: [{ label: "Action", value: "Sign up in portal" }],
+    detailsFields: ['{"label": "Action", "value": "Sign up in portal"}'],
     hiddenDetails: { ip: "172.168.1.234" },
     authPayload: "12345678",
   });
@@ -30627,16 +30836,18 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Challenge.createChallenge({
-  serviceSid: "some example string",
-  identity: "some example string",
-  factorSid: "YF03aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  expirationDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
-  detailsMessage: "Hi! Mr. John Doe, would you like to sign up?",
-  detailsFields: [{ label: "Action", value: "Sign up in portal" }],
-  hiddenDetails: { ip: "172.168.1.234" },
-  authPayload: "12345678",
-}).asApiResult();
+const result = await client.verifyV2Challenge
+  .createChallenge({
+    serviceSid: "some example string",
+    identity: "some example string",
+    factorSid: "YF03aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    expirationDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
+    detailsMessage: "Hi! Mr. John Doe, would you like to sign up?",
+    detailsFields: ['{"label": "Action", "value": "Sign up in portal"}'],
+    hiddenDetails: { ip: "172.168.1.234" },
+    authPayload: "12345678",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceEntityChallenge
@@ -30660,8 +30871,8 @@ if (result.ok) {
 | <code>factorSid</code> | <code>string</code> | The unique SID identifier of the Factor. |
 | <code>expirationDate?</code> | <code>Date</code> (date-time) | The date-time when this Challenge expires, given in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format. The default value is five (5) minutes after Challenge creation. The max value is sixty (60) minutes after creation. |
 | <code>detailsMessage?</code> | <code>string</code> | Shown to the user when the push notification arrives. Required when `factor_type` is `push`. Can be up to 256 characters in length |
-| <code>detailsFields?</code> | <code>Record&lt;string, unknown&gt;[]</code> | A list of objects that describe the Fields included in the Challenge. Each object contains the label and value of the field, the label can be up to 36 characters in length and the value can be up to 128 characters in length. Used when `factor_type` is `push`. There can be up to 20 details fields. |
-| <code>hiddenDetails?</code> | <code>Record&lt;string, unknown&gt;</code> | Details provided to give context about the Challenge. Not shown to the end user. It must be a stringified JSON with only strings values eg. `{"ip": "172.168.1.234"}`. Can be up to 1024 characters in length |
+| <code>detailsFields?</code> | <code>unknown[]</code> | A list of objects that describe the Fields included in the Challenge. Each object contains the label and value of the field, the label can be up to 36 characters in length and the value can be up to 128 characters in length. Used when `factor_type` is `push`. There can be up to 20 details fields. |
+| <code>hiddenDetails?</code> | <code>unknown</code> | Details provided to give context about the Challenge. Not shown to the end user. It must be a stringified JSON with only strings values eg. `{"ip": "172.168.1.234"}`. Can be up to 1024 characters in length |
 | <code>authPayload?</code> | <code>string</code> | Optional payload used to verify the Challenge upon creation. Only used with a Factor of type `totp` to carry the TOTP code that needs to be verified. For `TOTP` this value must be between 3 and 8 characters long. |
 
 </dd>
@@ -30735,11 +30946,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Challenge.fetchChallenge({
-  serviceSid: "some example string",
-  identity: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2Challenge
+  .fetchChallenge({
+    serviceSid: "some example string",
+    identity: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceEntityChallenge
@@ -30832,10 +31045,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Challenge.listChallenge({
-  serviceSid: "some example string",
-  identity: "some example string",
-}).asApiResult();
+const result = await client.verifyV2Challenge
+  .listChallenge({ serviceSid: "some example string", identity: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListChallengeResponse
@@ -30936,13 +31148,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Challenge.updateChallenge({
-  serviceSid: "some example string",
-  identity: "some example string",
-  sid: "some example string",
-  authPayload: "123456",
-  metadata: { os: "Android" },
-}).asApiResult();
+const result = await client.verifyV2Challenge
+  .updateChallenge({
+    serviceSid: "some example string",
+    identity: "some example string",
+    sid: "some example string",
+    authPayload: "123456",
+    metadata: { os: "Android" },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceEntityChallenge
@@ -30965,7 +31179,7 @@ if (result.ok) {
 | <code>identity</code> | <code>string</code> | Customer unique identity for the Entity owner of the Challenge. This identifier should be immutable, not PII, length between 8 and 64 characters, and generated by your external system, such as your user's UUID, GUID, or SID. It can only contain dash (-) separated alphanumeric characters. |
 | <code>sid</code> | <code>string</code> | A 34 character string that uniquely identifies this Challenge. |
 | <code>authPayload?</code> | <code>string</code> | The optional payload needed to verify the Challenge. E.g., a TOTP would use the numeric code. For `TOTP` this value must be between 3 and 8 characters long. For `Push` this value can be up to 5456 characters in length |
-| <code>metadata?</code> | <code>Record&lt;string, unknown&gt;</code> | Custom metadata associated with the challenge. This is added by the Device/SDK directly to allow for the inclusion of device information. It must be a stringified JSON with only strings values eg. `{"os": "Android"}`. Can be up to 1024 characters in length. |
+| <code>metadata?</code> | <code>unknown</code> | Custom metadata associated with the challenge. This is added by the Device/SDK directly to allow for the inclusion of device information. It must be a stringified JSON with only strings values eg. `{"os": "Android"}`. Can be up to 1024 characters in length. |
 
 </dd>
 </dl>
@@ -31041,10 +31255,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Entity.createEntity({
-  serviceSid: "some example string",
-  identity: "ff483d1ff591898a9942916050d2ca3f",
-}).asApiResult();
+const result = await client.verifyV2Entity
+  .createEntity({ serviceSid: "some example string", identity: "ff483d1ff591898a9942916050d2ca3f" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceEntity
@@ -31135,10 +31348,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Entity.deleteEntity({
-  serviceSid: "some example string",
-  identity: "some example string",
-}).asApiResult();
+const result = await client.verifyV2Entity
+  .deleteEntity({ serviceSid: "some example string", identity: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -31230,10 +31442,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Entity.fetchEntity({
-  serviceSid: "some example string",
-  identity: "some example string",
-}).asApiResult();
+const result = await client.verifyV2Entity
+  .fetchEntity({ serviceSid: "some example string", identity: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceEntity
@@ -31420,11 +31631,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Factor.deleteFactor({
-  serviceSid: "some example string",
-  identity: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2Factor
+  .deleteFactor({
+    serviceSid: "some example string",
+    identity: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -31518,11 +31731,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Factor.fetchFactor({
-  serviceSid: "some example string",
-  identity: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2Factor
+  .fetchFactor({
+    serviceSid: "some example string",
+    identity: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceEntityFactor
@@ -31615,10 +31830,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Factor.listFactor({
-  serviceSid: "some example string",
-  identity: "some example string",
-}).asApiResult();
+const result = await client.verifyV2Factor
+  .listFactor({ serviceSid: "some example string", identity: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListFactorResponse
@@ -31718,15 +31932,17 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Factor.updateFactor({
-  serviceSid: "some example string",
-  identity: "some example string",
-  sid: "some example string",
-  authPayload: "123456",
-  friendlyName: "FriendlyName",
-  configNotificationToken: "test_token",
-  configSdkVersion: "1.0",
-}).asApiResult();
+const result = await client.verifyV2Factor
+  .updateFactor({
+    serviceSid: "some example string",
+    identity: "some example string",
+    sid: "some example string",
+    authPayload: "123456",
+    friendlyName: "FriendlyName",
+    configNotificationToken: "test_token",
+    configSdkVersion: "1.0",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceEntityFactor
@@ -31925,11 +32141,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2MessagingConfiguration.createMessagingConfiguration({
-  serviceSid: "some example string",
-  country: "CA",
-  messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.verifyV2MessagingConfiguration
+  .createMessagingConfiguration({
+    serviceSid: "some example string",
+    country: "CA",
+    messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceMessagingConfiguration
@@ -32021,10 +32239,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2MessagingConfiguration.deleteMessagingConfiguration({
-  serviceSid: "some example string",
-  country: "some example string",
-}).asApiResult();
+const result = await client.verifyV2MessagingConfiguration
+  .deleteMessagingConfiguration({ serviceSid: "some example string", country: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -32116,10 +32333,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2MessagingConfiguration.fetchMessagingConfiguration({
-  serviceSid: "some example string",
-  country: "some example string",
-}).asApiResult();
+const result = await client.verifyV2MessagingConfiguration
+  .fetchMessagingConfiguration({ serviceSid: "some example string", country: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceMessagingConfiguration
@@ -32210,9 +32426,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2MessagingConfiguration.listMessagingConfiguration({
-  serviceSid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2MessagingConfiguration
+  .listMessagingConfiguration({ serviceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListMessagingConfigurationResponse
@@ -32307,11 +32523,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2MessagingConfiguration.updateMessagingConfiguration({
-  serviceSid: "some example string",
-  country: "some example string",
-  messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.verifyV2MessagingConfiguration
+  .updateMessagingConfiguration({
+    serviceSid: "some example string",
+    country: "some example string",
+    messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceMessagingConfiguration
@@ -32422,24 +32640,26 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2NewFactor.createNewFactor({
-  serviceSid: "some example string",
-  identity: "some example string",
-  friendlyName: "FriendlyName",
-  factorType: NewFactorEnumFactorTypes.Push,
-  bindingAlg: "ES256",
-  bindingPublicKey: "dGVzdF9rZXk=",
-  configAppId: "com.example.myapp",
-  configNotificationPlatform: NewFactorEnumNotificationPlatforms.Fcm,
-  configNotificationToken: "test_token",
-  configSdkVersion: "1.0",
-  bindingSecret: "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
-  configTimeStep: 30,
-  configSkew: 1,
-  configCodeLength: 6,
-  configAlg: NewFactorEnumTotpAlgorithms.Sha1,
-  metadata: { os: "Android" },
-}).asApiResult();
+const result = await client.verifyV2NewFactor
+  .createNewFactor({
+    serviceSid: "some example string",
+    identity: "some example string",
+    friendlyName: "FriendlyName",
+    factorType: NewFactorEnumFactorTypes.Push,
+    bindingAlg: "ES256",
+    bindingPublicKey: "dGVzdF9rZXk=",
+    configAppId: "com.example.myapp",
+    configNotificationPlatform: NewFactorEnumNotificationPlatforms.Fcm,
+    configNotificationToken: "test_token",
+    configSdkVersion: "1.0",
+    bindingSecret: "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+    configTimeStep: 30,
+    configSkew: 1,
+    configCodeLength: 6,
+    configAlg: NewFactorEnumTotpAlgorithms.Sha1,
+    metadata: { os: "Android" },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceEntityNewFactor
@@ -32473,7 +32693,7 @@ if (result.ok) {
 | <code>configSkew?</code> | <code>number</code> | The number of time-steps, past and future, that are valid for validation of TOTP codes. Must be between 0 and 2, inclusive. The default value is defined at the service level in the property `totp.skew`. If not configured defaults to 1.<br><br>Used when `factor_type` is `totp` |
 | <code>configCodeLength?</code> | <code>number</code> | Number of digits for generated TOTP codes. Must be between 3 and 8, inclusive. The default value is defined at the service level in the property `totp.code_length`. If not configured defaults to 6.<br><br>Used when `factor_type` is `totp` |
 | <code>configAlg?</code> | <code>[NewFactorEnumTotpAlgorithms](src/models/new-factor-enum-totp-algorithms.ts)</code> | - |
-| <code>metadata?</code> | <code>Record&lt;string, unknown&gt;</code> | Custom metadata associated with the factor. This is added by the Device/SDK directly to allow for the inclusion of device information. It must be a stringified JSON with only strings values eg. `{"os": "Android"}`. Can be up to 1024 characters in length. |
+| <code>metadata?</code> | <code>unknown</code> | Custom metadata associated with the factor. This is added by the Device/SDK directly to allow for the inclusion of device information. It must be a stringified JSON with only strings values eg. `{"os": "Android"}`. Can be up to 1024 characters in length. |
 
 </dd>
 </dl>
@@ -32533,7 +32753,7 @@ try {
       identity: "ff483d1ff591898a9942916050d2ca3f",
       config: {
         relyingParty: { id: "example.com", name: "Example", origins: ["https://example.com"] },
-        authenticatorAttachment: AuthenticatorAttachment1.Platform,
+        authenticatorAttachment: AuthenticatorAttachmentConfig.Platform,
         discoverableCredentials: DiscoverableCredentials.Preferred,
         userVerification: UserVerification.Preferred,
       },
@@ -32554,19 +32774,21 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2NewFactor.createNewFactorPasskey({
-  serviceSid: "some example string",
-  body: {
-    friendlyName: "FriendlyName",
-    identity: "ff483d1ff591898a9942916050d2ca3f",
-    config: {
-      relyingParty: { id: "example.com", name: "Example", origins: ["https://example.com"] },
-      authenticatorAttachment: AuthenticatorAttachment1.Platform,
-      discoverableCredentials: DiscoverableCredentials.Preferred,
-      userVerification: UserVerification.Preferred,
+const result = await client.verifyV2NewFactor
+  .createNewFactorPasskey({
+    serviceSid: "some example string",
+    body: {
+      friendlyName: "FriendlyName",
+      identity: "ff483d1ff591898a9942916050d2ca3f",
+      config: {
+        relyingParty: { id: "example.com", name: "Example", origins: ["https://example.com"] },
+        authenticatorAttachment: AuthenticatorAttachmentConfig.Platform,
+        discoverableCredentials: DiscoverableCredentials.Preferred,
+        userVerification: UserVerification.Preferred,
+      },
     },
-  },
-}).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type V2ServicesPasskeysFactorsResponse
@@ -32664,12 +32886,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Notification.createNotification({
-  serviceSid: "some example string",
-  identity: "some example string",
-  challengeSid: "some example string",
-  ttl: 150,
-}).asApiResult();
+const result = await client.verifyV2Notification
+  .createNotification({
+    serviceSid: "some example string",
+    identity: "some example string",
+    challengeSid: "some example string",
+    ttl: 150,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceEntityChallengeNotification
@@ -32768,11 +32992,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2RateLimit.createRateLimit({
-  serviceSid: "some example string",
-  uniqueName: "unique.name",
-  description: "Description",
-}).asApiResult();
+const result = await client.verifyV2RateLimit
+  .createRateLimit({
+    serviceSid: "some example string",
+    uniqueName: "unique.name",
+    description: "Description",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceRateLimit
@@ -32864,10 +33090,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2RateLimit.deleteRateLimit({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2RateLimit
+  .deleteRateLimit({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -32959,10 +33184,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2RateLimit.fetchRateLimit({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2RateLimit
+  .fetchRateLimit({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceRateLimit
@@ -33051,9 +33275,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2RateLimit.listRateLimit({
-  serviceSid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2RateLimit
+  .listRateLimit({ serviceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListRateLimitResponse
@@ -33148,11 +33372,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2RateLimit.updateRateLimit({
-  serviceSid: "some example string",
-  sid: "some example string",
-  description: "Description",
-}).asApiResult();
+const result = await client.verifyV2RateLimit
+  .updateRateLimit({
+    serviceSid: "some example string",
+    sid: "some example string",
+    description: "Description",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceRateLimit
@@ -33333,9 +33559,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2SafelistApi.deleteSafelist({
-  phoneNumber: "some example string",
-}).asApiResult();
+const result = await client.verifyV2SafelistApi
+  .deleteSafelist({ phoneNumber: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -33423,9 +33649,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2SafelistApi.fetchSafelist({
-  phoneNumber: "some example string",
-}).asApiResult();
+const result = await client.verifyV2SafelistApi
+  .fetchSafelist({ phoneNumber: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2Safelist
@@ -33534,24 +33760,26 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2ServiceApi.createService2({
-  friendlyName: "name",
-  codeLength: 4,
-  lookupEnabled: false,
-  skipSmsToLandlines: false,
-  dtmfInputRequired: false,
-  ttsName: "name",
-  psd2Enabled: false,
-  doNotShareWarningEnabled: false,
-  customCodeEnabled: true,
-  pushApnCredentialSid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  totpIssuer: "test-issuer",
-  totpTimeStep: 30,
-  totpCodeLength: 3,
-  totpSkew: 2,
-  defaultTemplateSid: "HJaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  verifyEventSubscriptionEnabled: false,
-}).asApiResult();
+const result = await client.verifyV2ServiceApi
+  .createService2({
+    friendlyName: "name",
+    codeLength: 4,
+    lookupEnabled: false,
+    skipSmsToLandlines: false,
+    dtmfInputRequired: false,
+    ttsName: "name",
+    psd2Enabled: false,
+    doNotShareWarningEnabled: false,
+    customCodeEnabled: true,
+    pushApnCredentialSid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    totpIssuer: "test-issuer",
+    totpTimeStep: 30,
+    totpCodeLength: 3,
+    totpSkew: 2,
+    defaultTemplateSid: "HJaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    verifyEventSubscriptionEnabled: false,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2Service
@@ -33801,7 +34029,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listService2(request: VerifyV2ServiceApi.ListService2Request, options?: RequestOptions): ApiPromise&lt;ListServiceResponse1, ApiError&gt;</code></summary>
+<summary><code>listService2(request?: VerifyV2ServiceApi.ListService2Request, options?: RequestOptions): ApiPromise&lt;ListServiceResponseTwilioVerify, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -33824,7 +34052,7 @@ Retrieve a list of all Verification Services for an account.
 ```ts
 try {
   const response = await client.verifyV2ServiceApi.listService2();
-  // TODO: Handle 'response' of type ListServiceResponse1
+  // TODO: Handle 'response' of type ListServiceResponseTwilioVerify
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -33842,7 +34070,7 @@ try {
 const result = await client.verifyV2ServiceApi.listService2().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListServiceResponse1
+  // TODO: Use 'result.value' of type ListServiceResponseTwilioVerify
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -33872,12 +34100,12 @@ if (result.ok) {
 
 **Direct**: `await client.verifyV2ServiceApi.listService2(request)`
 
-- **OnSuccess**: <code>[ListServiceResponse1](src/models/list-service-response1.ts)</code>
+- **OnSuccess**: <code>[ListServiceResponseTwilioVerify](src/models/list-service-response-twilio-verify.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.verifyV2ServiceApi.listService2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListServiceResponse1, ApiError&gt;</code>, with `result.value` of type <code>[ListServiceResponse1](src/models/list-service-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListServiceResponseTwilioVerify, ApiError&gt;</code>, with `result.value` of type <code>[ListServiceResponseTwilioVerify](src/models/list-service-response-twilio-verify.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -33948,26 +34176,28 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2ServiceApi.updateService2({
-  sid: "some example string",
-  friendlyName: "name",
-  codeLength: 4,
-  lookupEnabled: false,
-  skipSmsToLandlines: false,
-  dtmfInputRequired: false,
-  ttsName: "name",
-  psd2Enabled: false,
-  doNotShareWarningEnabled: false,
-  customCodeEnabled: true,
-  pushIncludeDate: false,
-  pushFcmCredentialSid: "CRbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-  totpIssuer: "test-issuer",
-  totpTimeStep: 30,
-  totpCodeLength: 3,
-  totpSkew: 2,
-  defaultTemplateSid: "HJaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  verifyEventSubscriptionEnabled: false,
-}).asApiResult();
+const result = await client.verifyV2ServiceApi
+  .updateService2({
+    sid: "some example string",
+    friendlyName: "name",
+    codeLength: 4,
+    lookupEnabled: false,
+    skipSmsToLandlines: false,
+    dtmfInputRequired: false,
+    ttsName: "name",
+    psd2Enabled: false,
+    doNotShareWarningEnabled: false,
+    customCodeEnabled: true,
+    pushIncludeDate: false,
+    pushFcmCredentialSid: "CRbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    totpIssuer: "test-issuer",
+    totpTimeStep: 30,
+    totpCodeLength: 3,
+    totpSkew: 2,
+    defaultTemplateSid: "HJaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    verifyEventSubscriptionEnabled: false,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2Service
@@ -34047,7 +34277,7 @@ if (result.ok) {
 > Source: [VerifyV2Template](src/resources/verify-v2-template.ts)
 
 <details>
-<summary><code>listVerificationTemplate(request: VerifyV2Template.ListVerificationTemplateRequest, options?: RequestOptions): ApiPromise&lt;ListVerificationTemplateResponse, ApiError&gt;</code></summary>
+<summary><code>listVerificationTemplate(request?: VerifyV2Template.ListVerificationTemplateRequest, options?: RequestOptions): ApiPromise&lt;ListVerificationTemplateResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -34186,7 +34416,7 @@ try {
     templateSid: "HJaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     templateCustomSubstitutions: '{"AppName": "MyApp", "Contact":"12345689"}',
     deviceIp: "0.000.00.000",
-    riskCheck: MessageEnumRiskCheck.Enable,
+    riskCheck: VerificationEnumRiskCheck.Enable,
     tags: '{"tenant_id": "12345"}',
   });
   // TODO: Handle 'response' of type VerifyV2ServiceVerification
@@ -34204,31 +34434,33 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Verification.createVerification({
-  serviceSid: "some example string",
-  to: "+15017122661",
-  channel: "sms",
-  customFriendlyName: "custom_friendly_name",
-  customMessage: "custom_message",
-  sendDigits: "ww1",
-  locale: "en",
-  customCode: "custom_code",
-  amount: "€39.99",
-  payee: "Acme Inc.",
-  rateLimits: { my_rate_limit_key: "abc" },
-  channelConfiguration: {
-    from: "foo@bar.com",
-    from_name: "Bar Inc.",
-    substitutions: { username: "ms. baz" },
-    template_id: "Dxxxxxxxxxx",
-  },
-  appHash: "AAAAAAAAAAA",
-  templateSid: "HJaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  templateCustomSubstitutions: '{"AppName": "MyApp", "Contact":"12345689"}',
-  deviceIp: "0.000.00.000",
-  riskCheck: MessageEnumRiskCheck.Enable,
-  tags: '{"tenant_id": "12345"}',
-}).asApiResult();
+const result = await client.verifyV2Verification
+  .createVerification({
+    serviceSid: "some example string",
+    to: "+15017122661",
+    channel: "sms",
+    customFriendlyName: "custom_friendly_name",
+    customMessage: "custom_message",
+    sendDigits: "ww1",
+    locale: "en",
+    customCode: "custom_code",
+    amount: "€39.99",
+    payee: "Acme Inc.",
+    rateLimits: { my_rate_limit_key: "abc" },
+    channelConfiguration: {
+      from: "foo@bar.com",
+      from_name: "Bar Inc.",
+      substitutions: { username: "ms. baz" },
+      template_id: "Dxxxxxxxxxx",
+    },
+    appHash: "AAAAAAAAAAA",
+    templateSid: "HJaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    templateCustomSubstitutions: '{"AppName": "MyApp", "Contact":"12345689"}',
+    deviceIp: "0.000.00.000",
+    riskCheck: VerificationEnumRiskCheck.Enable,
+    tags: '{"tenant_id": "12345"}',
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceVerification
@@ -34257,14 +34489,14 @@ if (result.ok) {
 | <code>customCode?</code> | <code>string</code> | A pre-generated code to use for verification. The code can be between 4 and 10 characters, inclusive. |
 | <code>amount?</code> | <code>string</code> | The amount of the associated PSD2 compliant transaction. Requires the PSD2 Service flag enabled. |
 | <code>payee?</code> | <code>string</code> | The payee of the associated PSD2 compliant transaction. Requires the PSD2 Service flag enabled. |
-| <code>rateLimits?</code> | <code>Record&lt;string, unknown&gt;</code> | The custom key-value pairs of Programmable Rate Limits. Keys correspond to `unique_name` fields defined when [creating your Rate Limit](https://www.twilio.com/docs/verify/api/service-rate-limits). Associated value pairs represent values in the request that you are rate limiting on. You may include multiple Rate Limit values in each request. |
-| <code>channelConfiguration?</code> | <code>Record&lt;string, unknown&gt;</code> | [`email`](https://www.twilio.com/docs/verify/email) channel configuration in json format. The fields 'from' and 'from_name' are optional but if included the 'from' field must have a valid email address. |
+| <code>rateLimits?</code> | <code>unknown</code> | The custom key-value pairs of Programmable Rate Limits. Keys correspond to `unique_name` fields defined when [creating your Rate Limit](https://www.twilio.com/docs/verify/api/service-rate-limits). Associated value pairs represent values in the request that you are rate limiting on. You may include multiple Rate Limit values in each request. |
+| <code>channelConfiguration?</code> | <code>unknown</code> | [`email`](https://www.twilio.com/docs/verify/email) channel configuration in json format. The fields 'from' and 'from_name' are optional but if included the 'from' field must have a valid email address. |
 | <code>appHash?</code> | <code>string</code> | Your [App Hash](https://developers.google.com/identity/sms-retriever/verify#computing_your_apps_hash_string) to be appended at the end of your verification SMS body. Applies only to SMS. Example SMS body: `<#> Your AppName verification code is: 1234 He42w354ol9`. |
 | <code>templateSid?</code> | <code>string</code> | The message [template](https://www.twilio.com/docs/verify/api/templates). If provided, will override the default template for the Service. SMS and Voice channels only. |
 | <code>templateCustomSubstitutions?</code> | <code>string</code> | A stringified JSON object in which the keys are the template's special variables and the values are the variables substitutions. |
 | <code>deviceIp?</code> | <code>string</code> | Strongly encouraged if using the auto channel. The IP address of the client's device. If provided, it has to be a valid IPv4 or IPv6 address. |
 | <code>enableSnaClientToken?</code> | <code>boolean</code> | An optional Boolean value to indicate the requirement of sna client token in the SNA URL invocation response for added security. This token must match in the Verification Check request to confirm phone number verification. |
-| <code>riskCheck?</code> | <code>[MessageEnumRiskCheck](src/models/message-enum-risk-check.ts)</code> | Risk_check overrides Fraud Prevention measures like Fraud Guard, Geo Permissions etc per verification attempt basis, allowing Verify to block traffic considered fraudulent if enabled or bypass active protections if disabled. Can be: `enable`(default) or `disable`. For SMS channel only. |
+| <code>riskCheck?</code> | <code>[VerificationEnumRiskCheck](src/models/verification-enum-risk-check.ts)</code> | Risk_check overrides Fraud Prevention measures like Fraud Guard, Geo Permissions etc per verification attempt basis, allowing Verify to block traffic considered fraudulent if enabled or bypass active protections if disabled. Can be: `enable`(default) or `disable`. For SMS channel only. |
 | <code>tags?</code> | <code>string</code> | A string containing a JSON map of key value pairs of tags to be recorded as metadata for the message. The tags will also be included as part of the verification and message status event type payloads. The object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This value should not contain PII.** |
 
 </dd>
@@ -34337,10 +34569,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Verification.fetchVerification({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2Verification
+  .fetchVerification({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceVerification
@@ -34433,11 +34664,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Verification.updateVerification({
-  serviceSid: "some example string",
-  sid: "some example string",
-  status: VerificationEnumStatus.Canceled,
-}).asApiResult();
+const result = await client.verifyV2Verification
+  .updateVerification({
+    serviceSid: "some example string",
+    sid: "some example string",
+    status: VerificationEnumStatus.Canceled,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceVerification
@@ -34533,9 +34766,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2VerificationAttemptApi.fetchVerificationAttempt({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2VerificationAttemptApi
+  .fetchVerificationAttempt({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2VerificationAttempt
@@ -34585,7 +34818,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listVerificationAttempt(request: VerifyV2VerificationAttemptApi.ListVerificationAttemptRequest, options?: RequestOptions): ApiPromise&lt;ListVerificationAttemptResponse, ApiError&gt;</code></summary>
+<summary><code>listVerificationAttempt(request?: VerifyV2VerificationAttemptApi.ListVerificationAttemptRequest, options?: RequestOptions): ApiPromise&lt;ListVerificationAttemptResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -34687,7 +34920,7 @@ if (result.ok) {
 > Source: [VerifyV2VerificationAttemptsSummaryApi](src/resources/verify-v2-verification-attempts-summary-api.ts)
 
 <details>
-<summary><code>fetchVerificationAttemptsSummary(request: VerifyV2VerificationAttemptsSummaryApi.FetchVerificationAttemptsSummaryRequest, options?: RequestOptions): ApiPromise&lt;VerifyV2VerificationAttemptsSummary, ApiError&gt;</code></summary>
+<summary><code>fetchVerificationAttemptsSummary(request?: VerifyV2VerificationAttemptsSummaryApi.FetchVerificationAttemptsSummaryRequest, options?: RequestOptions): ApiPromise&lt;VerifyV2VerificationAttemptsSummary, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -34732,14 +34965,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2VerificationAttemptsSummaryApi.fetchVerificationAttemptsSummary({
-  verifyServiceSid: "VAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  dateCreatedAfter: new Date(Date.UTC(2022, 2, 2, 21, 2, 33)),
-  dateCreatedBefore: new Date(Date.UTC(2022, 2, 2, 21, 2, 33)),
-  country: "CO",
-  channel: VerificationAttemptsSummaryEnumChannels.Sms,
-  destinationPrefix: "+57305",
-}).asApiResult();
+const result = await client.verifyV2VerificationAttemptsSummaryApi
+  .fetchVerificationAttemptsSummary({
+    verifyServiceSid: "VAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    dateCreatedAfter: new Date(Date.UTC(2022, 2, 2, 21, 2, 33)),
+    dateCreatedBefore: new Date(Date.UTC(2022, 2, 2, 21, 2, 33)),
+    country: "CO",
+    channel: VerificationAttemptsSummaryEnumChannels.Sms,
+    destinationPrefix: "+57305",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2VerificationAttemptsSummary
@@ -34843,14 +35078,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2VerificationCheck.createVerificationCheck({
-  serviceSid: "some example string",
-  code: "1234",
-  to: "+15017122661",
-  verificationSid: "VEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  amount: "€39.99",
-  payee: "Acme Inc.",
-}).asApiResult();
+const result = await client.verifyV2VerificationCheck
+  .createVerificationCheck({
+    serviceSid: "some example string",
+    code: "1234",
+    to: "+15017122661",
+    verificationSid: "VEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    amount: "€39.99",
+    payee: "Acme Inc.",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceVerificationCheck
@@ -34954,13 +35191,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Webhook.createWebhook({
-  serviceSid: "some example string",
-  friendlyName: "name",
-  eventTypes: ["factor.deleted", "factor.verified"],
-  webhookUrl: "https://owlbank.twilio.com",
-  version: WebhookEnumVersion.V2,
-}).asApiResult();
+const result = await client.verifyV2Webhook
+  .createWebhook({
+    serviceSid: "some example string",
+    friendlyName: "name",
+    eventTypes: ["factor.deleted", "factor.verified"],
+    webhookUrl: "https://owlbank.twilio.com",
+    version: WebhookEnumVersion.V2,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceWebhook
@@ -35055,10 +35294,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Webhook.deleteWebhook({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2Webhook
+  .deleteWebhook({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -35150,10 +35388,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Webhook.fetchWebhook({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.verifyV2Webhook
+  .fetchWebhook({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceWebhook
@@ -35331,15 +35568,17 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2Webhook.updateWebhook({
-  serviceSid: "some example string",
-  sid: "some example string",
-  friendlyName: "name",
-  eventTypes: ["factor.deleted", "factor.verified"],
-  webhookUrl: "https://owlbank.twilio.com",
-  status: WebhookEnumStatus.Disabled,
-  version: WebhookEnumVersion.V2,
-}).asApiResult();
+const result = await client.verifyV2Webhook
+  .updateWebhook({
+    serviceSid: "some example string",
+    sid: "some example string",
+    friendlyName: "name",
+    eventTypes: ["factor.deleted", "factor.verified"],
+    webhookUrl: "https://owlbank.twilio.com",
+    status: WebhookEnumStatus.Disabled,
+    version: WebhookEnumVersion.V2,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VerifyV2ServiceWebhook
@@ -35440,10 +35679,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.verifyV2NewChallenge.createChallengePasskeys({
-  serviceSid: "some example string",
-  body: {},
-}).asApiResult();
+const result = await client.verifyV2NewChallenge
+  .createChallengePasskeys({ serviceSid: "some example string", body: {} })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type V2ServicesPasskeysChallengesResponse
@@ -35541,12 +35779,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.lookupsV1PhoneNumberApi.fetchPhoneNumber2({
-  phoneNumber: "some example string",
-  countryCode: "country_code",
-  type: ["carrier"],
-  addOns: ["whitepages_pro_caller_id"],
-}).asApiResult();
+const result = await client.lookupsV1PhoneNumberApi
+  .fetchPhoneNumber2({
+    phoneNumber: "some example string",
+    countryCode: "country_code",
+    type: ["carrier"],
+    addOns: ["whitepages_pro_caller_id"],
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type LookupsV1PhoneNumber
@@ -35658,23 +35898,25 @@ try {
 <dd>
 
 ```ts
-const result = await client.lookupsV2PhoneNumber.fetchPhoneNumber3({
-  phoneNumber: "some example string",
-  fields: "caller_name",
-  firstName: "John",
-  lastName: "Doe",
-  addressLine1: "321 Main Street",
-  addressLine2: "Suite 2",
-  city: "New York",
-  state: "NY",
-  postalCode: "10021",
-  addressCountryCode: "US",
-  nationalId: "YZ3456883",
-  dateOfBirth: "19901214",
-  lastVerifiedDate: "20201227",
-  verificationSid: "VEb0ffb48bee328cf2d3c4020072cdfxxx",
-  partnerSubId: "partner_sub_id_string",
-}).asApiResult();
+const result = await client.lookupsV2PhoneNumber
+  .fetchPhoneNumber3({
+    phoneNumber: "some example string",
+    fields: "caller_name",
+    firstName: "John",
+    lastName: "Doe",
+    addressLine1: "321 Main Street",
+    addressLine2: "Suite 2",
+    city: "New York",
+    state: "NY",
+    postalCode: "10021",
+    addressCountryCode: "US",
+    nationalId: "YZ3456883",
+    dateOfBirth: "19901214",
+    lastVerifiedDate: "20201227",
+    verificationSid: "VEb0ffb48bee328cf2d3c4020072cdfxxx",
+    partnerSubId: "partner_sub_id_string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type LookupResponse
@@ -35743,7 +35985,7 @@ if (result.ok) {
 > Source: [NumbersV1BulkEligibilityApi](src/resources/numbers-v1-bulk-eligibility-api.ts)
 
 <details>
-<summary><code>createBulkEligibility(request: NumbersV1BulkEligibilityApi.CreateBulkEligibilityRequest, options?: RequestOptions): ApiPromise&lt;NumbersV1BulkEligibility, ApiError&gt;</code></summary>
+<summary><code>createBulkEligibility(request?: NumbersV1BulkEligibilityApi.CreateBulkEligibilityRequest, options?: RequestOptions): ApiPromise&lt;NumbersV1BulkEligibility, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -35871,9 +36113,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV1BulkEligibilityApi.fetchBulkEligibility({
-  requestId: "some example string",
-}).asApiResult();
+const result = await client.numbersV1BulkEligibilityApi
+  .fetchBulkEligibility({ requestId: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV1BulkEligibility
@@ -35927,7 +36169,7 @@ if (result.ok) {
 > Source: [NumbersV1EligibilityApi](src/resources/numbers-v1-eligibility-api.ts)
 
 <details>
-<summary><code>createEligibility(request: NumbersV1EligibilityApi.CreateEligibilityRequest, options?: RequestOptions): ApiPromise&lt;NumbersV1Eligibility, ApiError&gt;</code></summary>
+<summary><code>createEligibility(request?: NumbersV1EligibilityApi.CreateEligibilityRequest, options?: RequestOptions): ApiPromise&lt;NumbersV1Eligibility, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -36067,17 +36309,19 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV1PortingPortInApi.createPortingPortIn({
-  body: {
-    accountSid: "some example string",
-    documents: ["some example string"],
-    losingCarrierInformation: {
-      customerName: "some example string",
-      authorizedRepresentative: "some example string",
-      authorizedRepresentativeEmail: "user@example.com",
+const result = await client.numbersV1PortingPortInApi
+  .createPortingPortIn({
+    body: {
+      accountSid: "some example string",
+      documents: ["some example string"],
+      losingCarrierInformation: {
+        customerName: "some example string",
+        authorizedRepresentative: "some example string",
+        authorizedRepresentativeEmail: "user@example.com",
+      },
     },
-  },
-}).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV1PortingPortIn
@@ -36164,9 +36408,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV1PortingPortInApi.deletePortingPortIn({
-  portInRequestSid: "some example string",
-}).asApiResult();
+const result = await client.numbersV1PortingPortInApi
+  .deletePortingPortIn({ portInRequestSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -36256,9 +36500,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV1PortingPortInApi.fetchPortingPortIn({
-  portInRequestSid: "some example string",
-}).asApiResult();
+const result = await client.numbersV1PortingPortInApi
+  .fetchPortingPortIn({ portInRequestSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV1PortingPortIn
@@ -36308,7 +36552,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listPortInRequests(request: NumbersV1PortingPortInApi.ListPortInRequestsRequest, options?: RequestOptions): ApiPromise&lt;ListPortInRequestsResponse, ApiError&gt;</code></summary>
+<summary><code>listPortInRequests(request?: NumbersV1PortingPortInApi.ListPortInRequestsRequest, options?: RequestOptions): ApiPromise&lt;ListPortInRequestsResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -36353,14 +36597,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV1PortingPortInApi.listPortInRequests({
-  token: "KWbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-  size: 20,
-  portInRequestSid: "KW123abc12345678901234567890abcd",
-  portInRequestStatus: "Completed",
-  createdBefore: "2025-05-05",
-  createdAfter: "2025-01-05",
-}).asApiResult();
+const result = await client.numbersV1PortingPortInApi
+  .listPortInRequests({
+    token: "KWbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    size: 20,
+    portInRequestSid: "KW123abc12345678901234567890abcd",
+    portInRequestStatus: "Completed",
+    createdBefore: "2025-05-05",
+    createdAfter: "2025-01-05",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListPortInRequestsResponse
@@ -36459,10 +36705,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV1PortingPortInPhoneNumberApi.deletePortingPortInPhoneNumber({
-  portInRequestSid: "some example string",
-  phoneNumberSid: "some example string",
-}).asApiResult();
+const result = await client.numbersV1PortingPortInPhoneNumberApi
+  .deletePortingPortInPhoneNumber({
+    portInRequestSid: "some example string",
+    phoneNumberSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -36554,10 +36802,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV1PortingPortInPhoneNumberApi.fetchPortingPortInPhoneNumber({
-  portInRequestSid: "some example string",
-  phoneNumberSid: "some example string",
-}).asApiResult();
+const result = await client.numbersV1PortingPortInPhoneNumberApi
+  .fetchPortingPortInPhoneNumber({
+    portInRequestSid: "some example string",
+    phoneNumberSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV1PortingPortInPhoneNumber
@@ -36654,11 +36904,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV1PortingPortabilityApi.fetchPortingPortability({
-  phoneNumber: "some example string",
-  targetAccountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa02",
-  addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa02",
-}).asApiResult();
+const result = await client.numbersV1PortingPortabilityApi
+  .fetchPortingPortability({
+    phoneNumber: "some example string",
+    targetAccountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa02",
+    addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa02",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV1PortingPortability
@@ -36714,7 +36966,7 @@ if (result.ok) {
 > Source: [NumbersV1PortingWebhookConfigurationApi](src/resources/numbers-v1-porting-webhook-configuration-api.ts)
 
 <details>
-<summary><code>createPortingWebhookConfiguration(request: NumbersV1PortingWebhookConfigurationApi.CreatePortingWebhookConfigurationRequest, options?: RequestOptions): ApiPromise&lt;NumbersV1PortingWebhookConfiguration, ApiError&gt;</code></summary>
+<summary><code>createPortingWebhookConfiguration(request?: NumbersV1PortingWebhookConfigurationApi.CreatePortingWebhookConfigurationRequest, options?: RequestOptions): ApiPromise&lt;NumbersV1PortingWebhookConfiguration, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -36752,8 +37004,9 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.numbersV1PortingWebhookConfigurationApi.createPortingWebhookConfiguration().asApiResult();
+const result = await client.numbersV1PortingWebhookConfigurationApi
+  .createPortingWebhookConfiguration()
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV1PortingWebhookConfiguration
@@ -36846,10 +37099,11 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.numbersV1PortingWebhookConfigurationDeleteApi.deletePortingWebhookConfigurationDelete({
+const result = await client.numbersV1PortingWebhookConfigurationDeleteApi
+  .deletePortingWebhookConfigurationDelete({
     webhookType: PortingWebhookConfigurationDeleteEnumWebhookType.PortIn,
-  }).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -36942,8 +37196,9 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.numbersV1PortingWebhookConfigurationFetchApi.fetchPortingWebhookConfigurationFetch().asApiResult();
+const result = await client.numbersV1PortingWebhookConfigurationFetchApi
+  .fetchPortingWebhookConfigurationFetch()
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV1PortingWebhookConfigurationFetch
@@ -36985,7 +37240,7 @@ if (result.ok) {
 > Source: [NumbersV1SigningRequestConfigurationApi](src/resources/numbers-v1-signing-request-configuration-api.ts)
 
 <details>
-<summary><code>createSigningRequestConfiguration(request: NumbersV1SigningRequestConfigurationApi.CreateSigningRequestConfigurationRequest, options?: RequestOptions): ApiPromise&lt;NumbersV1SigningRequestConfiguration, ApiError&gt;</code></summary>
+<summary><code>createSigningRequestConfiguration(request?: NumbersV1SigningRequestConfigurationApi.CreateSigningRequestConfigurationRequest, options?: RequestOptions): ApiPromise&lt;NumbersV1SigningRequestConfiguration, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -37023,8 +37278,9 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.numbersV1SigningRequestConfigurationApi.createSigningRequestConfiguration().asApiResult();
+const result = await client.numbersV1SigningRequestConfigurationApi
+  .createSigningRequestConfiguration()
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV1SigningRequestConfiguration
@@ -37074,7 +37330,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listSigningRequestConfiguration(request: NumbersV1SigningRequestConfigurationApi.ListSigningRequestConfigurationRequest, options?: RequestOptions): ApiPromise&lt;ListSigningRequestConfigurationResponse, ApiError&gt;</code></summary>
+<summary><code>listSigningRequestConfiguration(request?: NumbersV1SigningRequestConfigurationApi.ListSigningRequestConfigurationRequest, options?: RequestOptions): ApiPromise&lt;ListSigningRequestConfigurationResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -37115,10 +37371,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV1SigningRequestConfigurationApi.listSigningRequestConfiguration({
-  country: "MX",
-  product: "Porting",
-}).asApiResult();
+const result = await client.numbersV1SigningRequestConfigurationApi
+  .listSigningRequestConfiguration({ country: "MX", product: "Porting" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSigningRequestConfigurationResponse
@@ -37203,7 +37458,7 @@ try {
       regulationId: "some example string",
       regulationVersion: 1,
       friendlyName: "some example string",
-      data: {},
+      data: { key: {} },
     },
   });
   // TODO: Handle 'response' of type NumbersV1CreateEmbeddedRegistrationResponse
@@ -37221,14 +37476,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV1SenderIdRegistration.createSenderIdRegistration({
-  body: {
-    regulationId: "some example string",
-    regulationVersion: 1,
-    friendlyName: "some example string",
-    data: {},
-  },
-}).asApiResult();
+const result = await client.numbersV1SenderIdRegistration
+  .createSenderIdRegistration({
+    body: {
+      regulationId: "some example string",
+      regulationVersion: 1,
+      friendlyName: "some example string",
+      data: { key: {} },
+    },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV1CreateEmbeddedRegistrationResponse
@@ -37324,11 +37581,9 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.numbersV1SenderIdRegistrationEmbeddedSession.createSenderIdRegistrationEmbeddedSession({
-    bundleSid: "some example string",
-    body: {},
-  }).asApiResult();
+const result = await client.numbersV1SenderIdRegistrationEmbeddedSession
+  .createSenderIdRegistrationEmbeddedSession({ bundleSid: "some example string", body: {} })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV1CreateEmbeddedSessionResponse
@@ -37428,14 +37683,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2AuthorizationDocumentApi.createAuthorizationDocument({
-  addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  email: "test+hosted@twilio.com",
-  contactPhoneNumber: "+14155555555",
-  hostedNumberOrderSids: ["HRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa01", "HRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa02"],
-  contactTitle: "Mr.",
-  ccEmails: ["test1@twilio.com", "test2@twilio.com"],
-}).asApiResult();
+const result = await client.numbersV2AuthorizationDocumentApi
+  .createAuthorizationDocument({
+    addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    email: "test+hosted@twilio.com",
+    contactPhoneNumber: "+14155555555",
+    hostedNumberOrderSids: ["HRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa01", "HRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa02"],
+    contactTitle: "Mr.",
+    ccEmails: ["test1@twilio.com", "test2@twilio.com"],
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2AuthorizationDocument
@@ -37527,9 +37784,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2AuthorizationDocumentApi.deleteAuthorizationDocument({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2AuthorizationDocumentApi
+  .deleteAuthorizationDocument({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -37619,9 +37876,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2AuthorizationDocumentApi.fetchAuthorizationDocument({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2AuthorizationDocumentApi
+  .fetchAuthorizationDocument({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2AuthorizationDocument
@@ -37671,7 +37928,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listAuthorizationDocument(request: NumbersV2AuthorizationDocumentApi.ListAuthorizationDocumentRequest, options?: RequestOptions): ApiPromise&lt;ListAuthorizationDocumentResponse, ApiError&gt;</code></summary>
+<summary><code>listAuthorizationDocument(request?: NumbersV2AuthorizationDocumentApi.ListAuthorizationDocumentRequest, options?: RequestOptions): ApiPromise&lt;ListAuthorizationDocumentResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -37695,7 +37952,7 @@ Retrieve a list of AuthorizationDocuments belonging to the account initiating th
 try {
   const response = await client.numbersV2AuthorizationDocumentApi.listAuthorizationDocument({
     email: "test+hosted@twilio.com",
-    status: AuthorizationDocumentEnumStatus.Signed,
+    status: AuthorizationDocumentEnumStatusTwilioNumbers.Signed,
   });
   // TODO: Handle 'response' of type ListAuthorizationDocumentResponse
 } catch (err) {
@@ -37712,10 +37969,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2AuthorizationDocumentApi.listAuthorizationDocument({
-  email: "test+hosted@twilio.com",
-  status: AuthorizationDocumentEnumStatus.Signed,
-}).asApiResult();
+const result = await client.numbersV2AuthorizationDocumentApi
+  .listAuthorizationDocument({
+    email: "test+hosted@twilio.com",
+    status: AuthorizationDocumentEnumStatusTwilioNumbers.Signed,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListAuthorizationDocumentResponse
@@ -37735,7 +37994,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>email?</code> | <code>string</code> | Email that this AuthorizationDocument will be sent to for signing. |
-| <code>status?</code> | <code>[AuthorizationDocumentEnumStatus](src/models/authorization-document-enum-status.ts)</code> | Status of an instance resource. It can hold one of the values: 1. opened 2. signing, 3. signed LOA, 4. canceled, 5. failed. See the section entitled [Status Values](https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/authorization-document-resource#status-values) for more information on each of these statuses. |
+| <code>status?</code> | <code>[AuthorizationDocumentEnumStatusTwilioNumbers](src/models/authorization-document-enum-status-twilio-numbers.ts)</code> | Status of an instance resource. It can hold one of the values: 1. opened 2. signing, 3. signed LOA, 4. canceled, 5. failed. See the section entitled [Status Values](https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/authorization-document-resource#status-values) for more information on each of these statuses. |
 | <code>pageSize?</code> | <code>number</code> | How many resources to return in each list page. The default is 50, and the maximum is 1000. |
 | <code>page?</code> | <code>number</code> | The page index. This value is simply for client state. |
 | <code>pageToken?</code> | <code>string</code> | The page token. This is provided by the API. |
@@ -37773,7 +38032,7 @@ if (result.ok) {
 > Source: [NumbersV2BulkHostedNumberOrderApi](src/resources/numbers-v2-bulk-hosted-number-order-api.ts)
 
 <details>
-<summary><code>createBulkHostedNumberOrder(request: NumbersV2BulkHostedNumberOrderApi.CreateBulkHostedNumberOrderRequest, options?: RequestOptions): ApiPromise&lt;NumbersV2BulkHostedNumberOrder, ApiError&gt;</code></summary>
+<summary><code>createBulkHostedNumberOrder(request?: NumbersV2BulkHostedNumberOrderApi.CreateBulkHostedNumberOrderRequest, options?: RequestOptions): ApiPromise&lt;NumbersV2BulkHostedNumberOrder, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -37901,9 +38160,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2BulkHostedNumberOrderApi.fetchBulkHostedNumberOrder({
-  bulkHostingSid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2BulkHostedNumberOrderApi
+  .fetchBulkHostedNumberOrder({ bulkHostingSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2BulkHostedNumberOrder
@@ -38001,12 +38260,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2Bundle.createBundle({
-  friendlyName: "friendly_name",
-  email: "email",
-  statusCallback: "http://www.example.com",
-  regulationSid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.numbersV2Bundle
+  .createBundle({
+    friendlyName: "friendly_name",
+    email: "email",
+    statusCallback: "http://www.example.com",
+    regulationSid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceBundle
@@ -38238,7 +38499,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listBundle(request: NumbersV2Bundle.ListBundleRequest, options?: RequestOptions): ApiPromise&lt;ListBundleResponse, ApiError&gt;</code></summary>
+<summary><code>listBundle(request?: NumbersV2Bundle.ListBundleRequest, options?: RequestOptions): ApiPromise&lt;ListBundleResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -38285,16 +38546,18 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2Bundle.listBundle({
-  status: BundleEnumStatus.Draft,
-  friendlyName: "friendly_name",
-  regulationSid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  isoCountry: "US",
-  numberType: "mobile",
-  hasValidUntilDate: true,
-  validUntilDateQuery: new Date(Date.UTC(2022, 10, 29, 23, 59, 59)),
-  validUntilDateQueryQuery: new Date(Date.UTC(2022, 0, 1, 0, 0, 0)),
-}).asApiResult();
+const result = await client.numbersV2Bundle
+  .listBundle({
+    status: BundleEnumStatus.Draft,
+    friendlyName: "friendly_name",
+    regulationSid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    isoCountry: "US",
+    numberType: "mobile",
+    hasValidUntilDate: true,
+    validUntilDateQuery: new Date(Date.UTC(2022, 10, 29, 23, 59, 59)),
+    validUntilDateQueryQuery: new Date(Date.UTC(2022, 0, 1, 0, 0, 0)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListBundleResponse
@@ -38403,13 +38666,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2Bundle.updateBundle({
-  sid: "some example string",
-  status: BundleEnumStatus.Draft,
-  statusCallback: "http://www.example.com",
-  friendlyName: "friendly_name",
-  email: "email",
-}).asApiResult();
+const result = await client.numbersV2Bundle
+  .updateBundle({
+    sid: "some example string",
+    status: BundleEnumStatus.Draft,
+    statusCallback: "http://www.example.com",
+    friendlyName: "friendly_name",
+    email: "email",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceBundle
@@ -38509,11 +38774,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2BundleCloneApi.createBundleClone({
-  bundleSid: "some example string",
-  targetAccountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.numbersV2BundleCloneApi
+  .createBundleClone({
+    bundleSid: "some example string",
+    targetAccountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+    friendlyName: "friendly_name",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2BundleClone
@@ -38611,10 +38878,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2BundleCopy.createBundleCopy({
-  bundleSid: "some example string",
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.numbersV2BundleCopy
+  .createBundleCopy({ bundleSid: "some example string", friendlyName: "friendly_name" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceBundleBundleCopy
@@ -38703,9 +38969,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2BundleCopy.listBundleCopy({
-  bundleSid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2BundleCopy
+  .listBundleCopy({ bundleSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListBundleCopyResponse
@@ -38806,13 +39072,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2DependentHostedNumberOrder.listDependentHostedNumberOrder({
-  signingDocumentSid: "some example string",
-  status: DependentHostedNumberOrderEnumStatus.Completed,
-  phoneNumber: "+19193608000",
-  incomingPhoneNumberSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  friendlyName: "example",
-}).asApiResult();
+const result = await client.numbersV2DependentHostedNumberOrder
+  .listDependentHostedNumberOrder({
+    signingDocumentSid: "some example string",
+    status: DependentHostedNumberOrderEnumStatus.Completed,
+    phoneNumber: "+19193608000",
+    incomingPhoneNumberSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    friendlyName: "example",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListDependentHostedNumberOrderResponse
@@ -38915,11 +39183,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2EndUser.createEndUser({
-  friendlyName: "friendly_name",
-  type: EndUserEnumType.Individual,
-  attributes: {},
-}).asApiResult();
+const result = await client.numbersV2EndUser
+  .createEndUser({ friendlyName: "friendly_name", type: EndUserEnumType.Individual, attributes: {} })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceEndUser
@@ -38940,7 +39206,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>friendlyName</code> | <code>string</code> | The string that you assigned to describe the resource. |
 | <code>type</code> | <code>[EndUserEnumType](src/models/end-user-enum-type.ts)</code> | The type of end user of the Bundle resource - can be `individual` or `business`. |
-| <code>attributes?</code> | <code>Record&lt;string, unknown&gt;</code> | The set of parameters that are the attributes of the End User resource which are derived End User Types. |
+| <code>attributes?</code> | <code>unknown</code> | The set of parameters that are the attributes of the End User resource which are derived End User Types. |
 
 </dd>
 </dl>
@@ -39146,7 +39412,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listEndUser(request: NumbersV2EndUser.ListEndUserRequest, options?: RequestOptions): ApiPromise&lt;ListEndUserResponse, ApiError&gt;</code></summary>
+<summary><code>listEndUser(request?: NumbersV2EndUser.ListEndUserRequest, options?: RequestOptions): ApiPromise&lt;ListEndUserResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -39278,11 +39544,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2EndUser.updateEndUser({
-  sid: "some example string",
-  friendlyName: "friendly_name",
-  attributes: {},
-}).asApiResult();
+const result = await client.numbersV2EndUser
+  .updateEndUser({ sid: "some example string", friendlyName: "friendly_name", attributes: {} })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceEndUser
@@ -39303,7 +39567,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>sid</code> | <code>string</code> | The unique string created by Twilio to identify the End User resource. |
 | <code>friendlyName?</code> | <code>string</code> | The string that you assigned to describe the resource. |
-| <code>attributes?</code> | <code>Record&lt;string, unknown&gt;</code> | The set of parameters that are the attributes of the End User resource which are derived End User Types. |
+| <code>attributes?</code> | <code>unknown</code> | The set of parameters that are the attributes of the End User resource which are derived End User Types. |
 
 </dd>
 </dl>
@@ -39376,9 +39640,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2EndUserType.fetchEndUserType({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2EndUserType
+  .fetchEndUserType({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceEndUserType
@@ -39428,7 +39692,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listEndUserType(request: NumbersV2EndUserType.ListEndUserTypeRequest, options?: RequestOptions): ApiPromise&lt;ListEndUserTypeResponse, ApiError&gt;</code></summary>
+<summary><code>listEndUserType(request?: NumbersV2EndUserType.ListEndUserTypeRequest, options?: RequestOptions): ApiPromise&lt;ListEndUserTypeResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -39560,9 +39824,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2Evaluation.createEvaluation({
-  bundleSid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2Evaluation
+  .createEvaluation({ bundleSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceBundleEvaluation
@@ -39653,10 +39917,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2Evaluation.fetchEvaluation({
-  bundleSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2Evaluation
+  .fetchEvaluation({ bundleSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceBundleEvaluation
@@ -39745,9 +40008,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2Evaluation.listEvaluation({
-  bundleSid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2Evaluation
+  .listEvaluation({ bundleSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListEvaluationResponse
@@ -39848,13 +40111,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2HostedNumberOrderApi.createHostedNumberOrder({
-  phoneNumber: "+14153608311",
-  contactPhoneNumber: "+12344444444",
-  addressSid: "AD11111111111111111111111111111111",
-  email: "test@twilio.com",
-  contactTitle: "contact_title_test",
-}).asApiResult();
+const result = await client.numbersV2HostedNumberOrderApi
+  .createHostedNumberOrder({
+    phoneNumber: "+14153608311",
+    contactPhoneNumber: "+12344444444",
+    addressSid: "AD11111111111111111111111111111111",
+    email: "test@twilio.com",
+    contactTitle: "contact_title_test",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2HostedNumberOrder
@@ -39881,12 +40146,12 @@ if (result.ok) {
 | <code>friendlyName?</code> | <code>string</code> | A 128 character string that is a human readable text that describes this resource. |
 | <code>ccEmails?</code> | <code>string[]</code> | Optional. A list of emails that the LOA document for this HostedNumberOrder will be carbon copied to. |
 | <code>smsUrl?</code> | <code>string</code> | The URL that Twilio should request when somebody sends an SMS to the phone number. This will be copied onto the IncomingPhoneNumber resource. |
-| <code>smsMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method that should be used to request the SmsUrl. Must be either `GET` or `POST`.  This will be copied onto the IncomingPhoneNumber resource. |
+| <code>smsMethod?</code> | <code>[SmsMethodTwilioNumbers](src/models/sms-method-twilio-numbers.ts)</code> | The HTTP method that should be used to request the SmsUrl. Must be either `GET` or `POST`.  This will be copied onto the IncomingPhoneNumber resource. |
 | <code>smsFallbackUrl?</code> | <code>string</code> | A URL that Twilio will request if an error occurs requesting or executing the TwiML defined by SmsUrl. This will be copied onto the IncomingPhoneNumber resource. |
 | <code>smsCapability?</code> | <code>boolean</code> | Used to specify that the SMS capability will be hosted on Twilio's platform. |
-| <code>smsFallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method that should be used to request the SmsFallbackUrl. Must be either `GET` or `POST`. This will be copied onto the IncomingPhoneNumber resource. |
+| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethodTwilioNumbers](src/models/sms-fallback-method-twilio-numbers.ts)</code> | The HTTP method that should be used to request the SmsFallbackUrl. Must be either `GET` or `POST`. This will be copied onto the IncomingPhoneNumber resource. |
 | <code>statusCallbackUrl?</code> | <code>string</code> | Optional. The Status Callback URL attached to the IncomingPhoneNumber resource. |
-| <code>statusCallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | Optional. The Status Callback Method attached to the IncomingPhoneNumber resource. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodTwilioNumbers](src/models/status-callback-method-twilio-numbers.ts)</code> | Optional. The Status Callback Method attached to the IncomingPhoneNumber resource. |
 | <code>smsApplicationSid?</code> | <code>string</code> | Optional. The 34 character sid of the application Twilio should use to handle SMS messages sent to this number. If a `SmsApplicationSid` is present, Twilio will ignore all of the SMS urls above and use those set on the application. |
 | <code>contactTitle?</code> | <code>string</code> | The title of the person authorized to sign the Authorization Document for this phone number. |
 
@@ -39956,9 +40221,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2HostedNumberOrderApi.deleteHostedNumberOrder({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2HostedNumberOrderApi
+  .deleteHostedNumberOrder({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -40048,9 +40313,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2HostedNumberOrderApi.fetchHostedNumberOrder({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2HostedNumberOrderApi
+  .fetchHostedNumberOrder({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2HostedNumberOrder
@@ -40100,7 +40365,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listHostedNumberOrder(request: NumbersV2HostedNumberOrderApi.ListHostedNumberOrderRequest, options?: RequestOptions): ApiPromise&lt;ListHostedNumberOrderResponse, ApiError&gt;</code></summary>
+<summary><code>listHostedNumberOrder(request?: NumbersV2HostedNumberOrderApi.ListHostedNumberOrderRequest, options?: RequestOptions): ApiPromise&lt;ListHostedNumberOrderResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -40123,7 +40388,7 @@ Retrieve a list of HostedNumberOrders belonging to the account initiating the re
 ```ts
 try {
   const response = await client.numbersV2HostedNumberOrderApi.listHostedNumberOrder({
-    status: DependentOrderEnumStatus.Completed,
+    status: HostedNumberOrderEnumStatusTwilioNumbers.Completed,
     phoneNumber: "+19193608000",
     incomingPhoneNumberSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     friendlyName: "example",
@@ -40143,12 +40408,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2HostedNumberOrderApi.listHostedNumberOrder({
-  status: DependentOrderEnumStatus.Completed,
-  phoneNumber: "+19193608000",
-  incomingPhoneNumberSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  friendlyName: "example",
-}).asApiResult();
+const result = await client.numbersV2HostedNumberOrderApi
+  .listHostedNumberOrder({
+    status: HostedNumberOrderEnumStatusTwilioNumbers.Completed,
+    phoneNumber: "+19193608000",
+    incomingPhoneNumberSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    friendlyName: "example",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListHostedNumberOrderResponse
@@ -40167,7 +40434,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>status?</code> | <code>[DependentOrderEnumStatus](src/models/dependent-order-enum-status.ts)</code> | The Status of this HostedNumberOrder. One of `received`, `pending-verification`, `verified`, `pending-loa`, `carrier-processing`, `testing`, `completed`, `failed`, or `action-required`. |
+| <code>status?</code> | <code>[HostedNumberOrderEnumStatusTwilioNumbers](src/models/hosted-number-order-enum-status-twilio-numbers.ts)</code> | The Status of this HostedNumberOrder. One of `received`, `pending-verification`, `verified`, `pending-loa`, `carrier-processing`, `testing`, `completed`, `failed`, or `action-required`. |
 | <code>smsCapability?</code> | <code>boolean</code> | Whether the SMS capability will be hosted on our platform. Can be `true` of `false`. |
 | <code>phoneNumber?</code> | <code>string</code> | An E164 formatted phone number hosted by this HostedNumberOrder. |
 | <code>incomingPhoneNumberSid?</code> | <code>string</code> | A 34 character string that uniquely identifies the IncomingPhoneNumber resource created by this HostedNumberOrder. |
@@ -40229,7 +40496,7 @@ Updates a specific HostedNumberOrder.
 try {
   const response = await client.numbersV2HostedNumberOrderApi.updateHostedNumberOrder({
     sid: "some example string",
-    status: DependentOrderEnumStatus.PendingVerification,
+    status: HostedNumberOrderEnumStatusTwilioNumbers.PendingVerification,
     verificationCallDelay: 15,
     verificationCallExtension: "789",
   });
@@ -40248,12 +40515,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2HostedNumberOrderApi.updateHostedNumberOrder({
-  sid: "some example string",
-  status: DependentOrderEnumStatus.PendingVerification,
-  verificationCallDelay: 15,
-  verificationCallExtension: "789",
-}).asApiResult();
+const result = await client.numbersV2HostedNumberOrderApi
+  .updateHostedNumberOrder({
+    sid: "some example string",
+    status: HostedNumberOrderEnumStatusTwilioNumbers.PendingVerification,
+    verificationCallDelay: 15,
+    verificationCallExtension: "789",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2HostedNumberOrder
@@ -40273,7 +40542,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>string</code> | The SID of the HostedNumberOrder resource to update. |
-| <code>status</code> | <code>[DependentOrderEnumStatus](src/models/dependent-order-enum-status.ts)</code> | Status of this resource. It can hold one of the values: 1. Twilio Processing 2. Received, 3. Pending LOA, 4. Carrier Processing, 5. Completed, 6. Action Required, 7. Failed. See the [HostedNumberOrders Status Values](https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/hosted-number-order-resource#status-values) section for more information on each of these statuses. |
+| <code>status</code> | <code>[HostedNumberOrderEnumStatusTwilioNumbers](src/models/hosted-number-order-enum-status-twilio-numbers.ts)</code> | Status of this resource. It can hold one of the values: 1. Twilio Processing 2. Received, 3. Pending LOA, 4. Carrier Processing, 5. Completed, 6. Action Required, 7. Failed. See the [HostedNumberOrders Status Values](https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/hosted-number-order-resource#status-values) section for more information on each of these statuses. |
 | <code>verificationCallDelay?</code> | <code>number</code> | The number of seconds to wait before initiating the ownership verification call. Can be a value between 0 and 60, inclusive. |
 | <code>verificationCallExtension?</code> | <code>string</code> | The numerical extension to dial when making the ownership verification call. |
 
@@ -40351,10 +40620,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2ItemAssignment.createItemAssignment({
-  bundleSid: "some example string",
-  objectSid: "ITaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.numbersV2ItemAssignment
+  .createItemAssignment({ bundleSid: "some example string", objectSid: "ITaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceBundleItemAssignment
@@ -40445,10 +40713,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2ItemAssignment.deleteItemAssignment({
-  bundleSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2ItemAssignment
+  .deleteItemAssignment({ bundleSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -40540,10 +40807,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2ItemAssignment.fetchItemAssignment({
-  bundleSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2ItemAssignment
+  .fetchItemAssignment({ bundleSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceBundleItemAssignment
@@ -40634,9 +40900,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2ItemAssignment.listItemAssignment({
-  bundleSid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2ItemAssignment
+  .listItemAssignment({ bundleSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListItemAssignmentResponse
@@ -40734,10 +41000,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2Regulation.fetchRegulation({
-  sid: "some example string",
-  includeConstraints: true,
-}).asApiResult();
+const result = await client.numbersV2Regulation
+  .fetchRegulation({ sid: "some example string", includeConstraints: true })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceRegulation
@@ -40788,7 +41053,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listRegulation(request: NumbersV2Regulation.ListRegulationRequest, options?: RequestOptions): ApiPromise&lt;ListRegulationResponse, ApiError&gt;</code></summary>
+<summary><code>listRegulation(request?: NumbersV2Regulation.ListRegulationRequest, options?: RequestOptions): ApiPromise&lt;ListRegulationResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -40831,12 +41096,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2Regulation.listRegulation({
-  endUserType: RegulationEnumEndUserType.Business,
-  isoCountry: "US",
-  numberType: "mobile",
-  includeConstraints: true,
-}).asApiResult();
+const result = await client.numbersV2Regulation
+  .listRegulation({
+    endUserType: RegulationEnumEndUserType.Business,
+    isoCountry: "US",
+    numberType: "mobile",
+    includeConstraints: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListRegulationResponse
@@ -40937,10 +41204,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2ReplaceItems.createReplaceItems({
-  bundleSid: "some example string",
-  fromBundleSid: "BUbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-}).asApiResult();
+const result = await client.numbersV2ReplaceItems
+  .createReplaceItems({
+    bundleSid: "some example string",
+    fromBundleSid: "BUbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceBundleReplaceItems
@@ -41037,11 +41306,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2SupportingDocument.createSupportingDocument({
-  friendlyName: "friendly_name",
-  type: "type",
-  attributes: {},
-}).asApiResult();
+const result = await client.numbersV2SupportingDocument
+  .createSupportingDocument({ friendlyName: "friendly_name", type: "type", attributes: {} })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceSupportingDocument
@@ -41062,7 +41329,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>friendlyName</code> | <code>string</code> | The string that you assigned to describe the resource. |
 | <code>type</code> | <code>string</code> | The type of the Supporting Document. |
-| <code>attributes?</code> | <code>Record&lt;string, unknown&gt;</code> | The set of parameters that are the attributes of the Supporting Documents resource which are derived Supporting Document Types. |
+| <code>attributes?</code> | <code>unknown</code> | The set of parameters that are the attributes of the Supporting Documents resource which are derived Supporting Document Types. |
 
 </dd>
 </dl>
@@ -41130,9 +41397,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2SupportingDocument.deleteSupportingDocument({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2SupportingDocument
+  .deleteSupportingDocument({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -41222,9 +41489,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2SupportingDocument.fetchSupportingDocument({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2SupportingDocument
+  .fetchSupportingDocument({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceSupportingDocument
@@ -41274,7 +41541,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listSupportingDocument(request: NumbersV2SupportingDocument.ListSupportingDocumentRequest, options?: RequestOptions): ApiPromise&lt;ListSupportingDocumentResponse, ApiError&gt;</code></summary>
+<summary><code>listSupportingDocument(request?: NumbersV2SupportingDocument.ListSupportingDocumentRequest, options?: RequestOptions): ApiPromise&lt;ListSupportingDocumentResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -41406,11 +41673,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2SupportingDocument.updateSupportingDocument({
-  sid: "some example string",
-  friendlyName: "friendly_name",
-  attributes: {},
-}).asApiResult();
+const result = await client.numbersV2SupportingDocument
+  .updateSupportingDocument({ sid: "some example string", friendlyName: "friendly_name", attributes: {} })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceSupportingDocument
@@ -41431,7 +41696,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>sid</code> | <code>string</code> | The unique string created by Twilio to identify the Supporting Document resource. |
 | <code>friendlyName?</code> | <code>string</code> | The string that you assigned to describe the resource. |
-| <code>attributes?</code> | <code>Record&lt;string, unknown&gt;</code> | The set of parameters that are the attributes of the Supporting Document resource which are derived Supporting Document Types. |
+| <code>attributes?</code> | <code>unknown</code> | The set of parameters that are the attributes of the Supporting Document resource which are derived Supporting Document Types. |
 
 </dd>
 </dl>
@@ -41506,9 +41771,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV2SupportingDocumentType.fetchSupportingDocumentType({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.numbersV2SupportingDocumentType
+  .fetchSupportingDocumentType({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceSupportingDocumentType
@@ -41558,7 +41823,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listSupportingDocumentType(request: NumbersV2SupportingDocumentType.ListSupportingDocumentTypeRequest, options?: RequestOptions): ApiPromise&lt;ListSupportingDocumentTypeResponse, ApiError&gt;</code></summary>
+<summary><code>listSupportingDocumentType(request?: NumbersV2SupportingDocumentType.ListSupportingDocumentTypeRequest, options?: RequestOptions): ApiPromise&lt;ListSupportingDocumentTypeResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -41697,14 +41962,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.v2ShortCodeApplications.createShortCodeApplication({
-  body: {
-    friendlyName: "some example string",
-    isoCountry: "some example string",
-    businessInformation: { customerFacingProfile: "some example string" },
-    setup: { chargesApply: true },
-  },
-}).asApiResult();
+const result = await client.v2ShortCodeApplications
+  .createShortCodeApplication({
+    body: {
+      friendlyName: "some example string",
+      isoCountry: "some example string",
+      businessInformation: { customerFacingProfile: "some example string" },
+      setup: { chargesApply: true },
+    },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type CreateShortCodeApplicationResponse
@@ -41794,9 +42061,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.v2ShortCodeApplications.fetchShortCodeApplication({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.v2ShortCodeApplications
+  .fetchShortCodeApplication({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ShortCodeApplication
@@ -41846,7 +42113,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listShortCodeApplications(request: V2ShortCodeApplications.ListShortCodeApplicationsRequest, options?: RequestOptions): ApiPromise&lt;ShortCodeApplicationResponsePage, ApiError&gt;</code></summary>
+<summary><code>listShortCodeApplications(request?: V2ShortCodeApplications.ListShortCodeApplicationsRequest, options?: RequestOptions): ApiPromise&lt;ShortCodeApplicationResponsePage, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -41988,12 +42255,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.numbersV3HostedNumbersHostedNumberOrderApi.createHostedNumbersHostedNumberOrder({
-  phoneNumber: "+14153608311",
-  smsCapability: true,
-  addressSid: "AD11111111111111111111111111111111",
-  email: "test@twilio.com",
-}).asApiResult();
+const result = await client.numbersV3HostedNumbersHostedNumberOrderApi
+  .createHostedNumbersHostedNumberOrder({
+    phoneNumber: "+14153608311",
+    smsCapability: true,
+    addressSid: "AD11111111111111111111111111111111",
+    email: "test@twilio.com",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NumbersV3HostedNumbersHostedNumberOrder
@@ -42019,15 +42288,15 @@ if (result.ok) {
 | <code>uniqueName?</code> | <code>string</code> | Optional. Provides a unique and addressable name to be assigned to this HostedNumberOrder, assigned by the developer, to be optionally used in addition to SID. |
 | <code>ccEmails?</code> | <code>string[]</code> | Optional. A list of emails that the LOA document for this HostedNumberOrder will be carbon copied to. |
 | <code>smsUrl?</code> | <code>string</code> | The URL that Twilio should request when somebody sends an SMS to the phone number. This will be copied onto the IncomingPhoneNumber resource. |
-| <code>smsMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method that should be used to request the SmsUrl. Must be either `GET` or `POST`.  This will be copied onto the IncomingPhoneNumber resource. |
+| <code>smsMethod?</code> | <code>[SmsMethodTwilioNumbers](src/models/sms-method-twilio-numbers.ts)</code> | The HTTP method that should be used to request the SmsUrl. Must be either `GET` or `POST`.  This will be copied onto the IncomingPhoneNumber resource. |
 | <code>smsFallbackUrl?</code> | <code>string</code> | A URL that Twilio will request if an error occurs requesting or executing the TwiML defined by SmsUrl. This will be copied onto the IncomingPhoneNumber resource. |
-| <code>smsFallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method that should be used to request the SmsFallbackUrl. Must be either `GET` or `POST`. This will be copied onto the IncomingPhoneNumber resource. |
+| <code>smsFallbackMethod?</code> | <code>[SmsFallbackMethodTwilioNumbers](src/models/sms-fallback-method-twilio-numbers.ts)</code> | The HTTP method that should be used to request the SmsFallbackUrl. Must be either `GET` or `POST`. This will be copied onto the IncomingPhoneNumber resource. |
 | <code>statusCallbackUrl?</code> | <code>string</code> | Optional. The Status Callback URL attached to the IncomingPhoneNumber resource. |
-| <code>statusCallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | Optional. The Status Callback Method attached to the IncomingPhoneNumber resource. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodTwilioNumbers](src/models/status-callback-method-twilio-numbers.ts)</code> | Optional. The Status Callback Method attached to the IncomingPhoneNumber resource. |
 | <code>smsApplicationSid?</code> | <code>string</code> | Optional. The 34 character sid of the application Twilio should use to handle SMS messages sent to this number. If a `SmsApplicationSid` is present, Twilio will ignore all of the SMS urls above and use those set on the application. |
 | <code>addressSid?</code> | <code>string</code> | Optional. A 34 character string that uniquely identifies the Address resource that represents the address of the owner of this phone number. |
 | <code>email?</code> | <code>string</code> | Optional. Email of the owner of this phone number that is being hosted. |
-| <code>verificationType?</code> | <code>[DependentOrderEnumVerificationType](src/models/dependent-order-enum-verification-type.ts)</code> | - |
+| <code>verificationType?</code> | <code>[HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebill](src/models/hosted-number-order-enum-verification-type-twilio-numbers-phonebill.ts)</code> | - |
 | <code>verificationDocumentSid?</code> | <code>string</code> | Optional. The unique sid identifier of the Identity Document that represents the document for verifying ownership of the number to be hosted. Required when VerificationType is phone-bill. |
 
 </dd>
@@ -42094,10 +42363,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1Anonymize.updateRoomParticipantAnonymize({
-  roomSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.videoV1Anonymize
+  .updateRoomParticipantAnonymize({ roomSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1RoomRoomParticipantRoomParticipantAnonymize
@@ -42198,15 +42466,17 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1CompositionApi.createComposition({
-  roomSid: "RMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  videoLayout: {},
-  audioSources: ["RTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "user*"],
-  audioSourcesExcluded: ["RTbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
-  resolution: "1920x1080",
-  format: CompositionEnumFormat.Mp4,
-  trim: true,
-}).asApiResult();
+const result = await client.videoV1CompositionApi
+  .createComposition({
+    roomSid: "RMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    videoLayout: {},
+    audioSources: ["RTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "user*"],
+    audioSourcesExcluded: ["RTbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
+    resolution: "1920x1080",
+    format: CompositionEnumFormat.Mp4,
+    trim: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1Composition
@@ -42226,13 +42496,13 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>roomSid</code> | <code>string</code> | The SID of the Group Room with the media tracks to be used as composition sources. |
-| <code>videoLayout?</code> | <code>Record&lt;string, unknown&gt;</code> | An object that describes the video layout of the composition in terms of regions. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info. Please, be aware that either video_layout or audio_sources have to be provided to get a valid creation request |
+| <code>videoLayout?</code> | <code>unknown</code> | An object that describes the video layout of the composition in terms of regions. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info. Please, be aware that either video_layout or audio_sources have to be provided to get a valid creation request |
 | <code>audioSources?</code> | <code>string[]</code> | An array of track names from the same group room to merge into the new composition. Can include zero or more track names. The new composition includes all audio sources specified in `audio_sources` except for those specified in `audio_sources_excluded`. The track names in this parameter can include an asterisk as a wild card character, which will match zero or more characters in a track name. For example, `student*` includes `student` as well as `studentTeam`. Please, be aware that either video_layout or audio_sources have to be provided to get a valid creation request |
 | <code>audioSourcesExcluded?</code> | <code>string[]</code> | An array of track names to exclude. The new composition includes all audio sources specified in `audio_sources` except for those specified in `audio_sources_excluded`. The track names in this parameter can include an asterisk as a wild card character, which will match zero or more characters in a track name. For example, `student*` excludes `student` as well as `studentTeam`. This parameter can also be empty. |
 | <code>resolution?</code> | <code>string</code> | A string that describes the columns (width) and rows (height) of the generated composed video in pixels. Defaults to `640x480`. <br>The string's format is `{width}x{height}` where: <br><br>* 16 <= `{width}` <= 1280<br>* 16 <= `{height}` <= 1280<br>* `{width}` * `{height}` <= 921,600<br><br>Typical values are: <br><br>* HD = `1280x720`<br>* PAL = `1024x576`<br>* VGA = `640x480`<br>* CIF = `320x240`<br><br>Note that the `resolution` imposes an aspect ratio to the resulting composition. When the original video tracks are constrained by the aspect ratio, they are scaled to fit. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info. |
 | <code>format?</code> | <code>[CompositionEnumFormat](src/models/composition-enum-format.ts)</code> | The container format of the composition's media files as specified in the POST request that created the Composition resource. See [POST Parameters](https://www.twilio.com/docs/video/api/compositions-resource#http-post-parameters) for more information. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application on every composition event. If not provided, status callback events will not be dispatched. |
-| <code>statusCallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodVariantXpqrof](src/models/status-callback-method-variant-xpqrof.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`. |
 | <code>trim?</code> | <code>boolean</code> | Whether to clip the intervals where there is no active media in the composition. The default is `true`. Compositions with `trim` enabled are shorter when the Room is created and no Participant joins for a while as well as if all the Participants leave the room and join later, because those gaps will be removed. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info. |
 
 </dd>
@@ -42301,9 +42571,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1CompositionApi.deleteComposition({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.videoV1CompositionApi
+  .deleteComposition({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -42391,9 +42661,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1CompositionApi.fetchComposition({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.videoV1CompositionApi
+  .fetchComposition({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1Composition
@@ -42443,7 +42713,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listComposition(request: VideoV1CompositionApi.ListCompositionRequest, options?: RequestOptions): ApiPromise&lt;ListCompositionResponse, ApiError&gt;</code></summary>
+<summary><code>listComposition(request?: VideoV1CompositionApi.ListCompositionRequest, options?: RequestOptions): ApiPromise&lt;ListCompositionResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -42486,12 +42756,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1CompositionApi.listComposition({
-  status: CompositionEnumStatus.Enqueued,
-  dateCreatedAfter: new Date(Date.UTC(2017, 0, 1, 0, 0, 1)),
-  dateCreatedBefore: new Date(Date.UTC(2017, 11, 31, 23, 59, 59)),
-  roomSid: "RMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.videoV1CompositionApi
+  .listComposition({
+    status: CompositionEnumStatus.Enqueued,
+    dateCreatedAfter: new Date(Date.UTC(2017, 0, 1, 0, 0, 1)),
+    dateCreatedBefore: new Date(Date.UTC(2017, 11, 31, 23, 59, 59)),
+    roomSid: "RMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListCompositionResponse
@@ -42582,7 +42854,7 @@ try {
     resolution: "1280x720",
     format: CompositionHookEnumFormat.Mp4,
     statusCallback: "http://www.example.com",
-    statusCallbackMethod: AmdStatusCallbackMethod.Post,
+    statusCallbackMethod: StatusCallbackMethodVariantXpqrof.Post,
     trim: true,
   });
   // TODO: Handle 'response' of type VideoV1CompositionHook
@@ -42600,18 +42872,20 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1CompositionHookApi.createCompositionHook({
-  friendlyName: "My composition hook",
-  enabled: false,
-  videoLayout: {},
-  audioSources: ["user*", "moderator"],
-  audioSourcesExcluded: ["admin"],
-  resolution: "1280x720",
-  format: CompositionHookEnumFormat.Mp4,
-  statusCallback: "http://www.example.com",
-  statusCallbackMethod: AmdStatusCallbackMethod.Post,
-  trim: true,
-}).asApiResult();
+const result = await client.videoV1CompositionHookApi
+  .createCompositionHook({
+    friendlyName: "My composition hook",
+    enabled: false,
+    videoLayout: {},
+    audioSources: ["user*", "moderator"],
+    audioSourcesExcluded: ["admin"],
+    resolution: "1280x720",
+    format: CompositionHookEnumFormat.Mp4,
+    statusCallback: "http://www.example.com",
+    statusCallbackMethod: StatusCallbackMethodVariantXpqrof.Post,
+    trim: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1CompositionHook
@@ -42632,13 +42906,13 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>friendlyName</code> | <code>string</code> | A descriptive string that you create to describe the resource. It can be up to  100 characters long and it must be unique within the account. |
 | <code>enabled?</code> | <code>boolean</code> | Whether the composition hook is active. When `true`, the composition hook will be triggered for every completed Group Room in the account. When `false`, the composition hook will never be triggered. |
-| <code>videoLayout?</code> | <code>Record&lt;string, unknown&gt;</code> | An object that describes the video layout of the composition hook in terms of regions. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info. |
+| <code>videoLayout?</code> | <code>unknown</code> | An object that describes the video layout of the composition hook in terms of regions. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info. |
 | <code>audioSources?</code> | <code>string[]</code> | An array of track names from the same group room to merge into the compositions created by the composition hook. Can include zero or more track names. A composition triggered by the composition hook includes all audio sources specified in `audio_sources` except those specified in `audio_sources_excluded`. The track names in this parameter can include an asterisk as a wild card character, which matches zero or more characters in a track name. For example, `student*` includes tracks named `student` as well as `studentTeam`. |
 | <code>audioSourcesExcluded?</code> | <code>string[]</code> | An array of track names to exclude. A composition triggered by the composition hook includes all audio sources specified in `audio_sources` except for those specified in `audio_sources_excluded`. The track names in this parameter can include an asterisk as a wild card character, which matches zero or more characters in a track name. For example, `student*` excludes `student` as well as `studentTeam`. This parameter can also be empty. |
 | <code>resolution?</code> | <code>string</code> | A string that describes the columns (width) and rows (height) of the generated composed video in pixels. Defaults to `640x480`. <br>The string's format is `{width}x{height}` where: <br><br>* 16 <= `{width}` <= 1280<br>* 16 <= `{height}` <= 1280<br>* `{width}` * `{height}` <= 921,600<br><br>Typical values are: <br><br>* HD = `1280x720`<br>* PAL = `1024x576`<br>* VGA = `640x480`<br>* CIF = `320x240`<br><br>Note that the `resolution` imposes an aspect ratio to the resulting composition. When the original video tracks are constrained by the aspect ratio, they are scaled to fit. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info. |
 | <code>format?</code> | <code>[CompositionHookEnumFormat](src/models/composition-hook-enum-format.ts)</code> | The container format of the media files used by the compositions created by the composition hook. If `mp4` or `webm`, `audio_sources` must have one or more tracks and/or a `video_layout` element must contain a valid `video_sources` list, otherwise an error occurs. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application on every composition event. If not provided, status callback events will not be dispatched. |
-| <code>statusCallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodVariantXpqrof](src/models/status-callback-method-variant-xpqrof.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`. |
 | <code>trim?</code> | <code>boolean</code> | Whether to clip the intervals where there is no active media in the Compositions triggered by the composition hook. The default is `true`. Compositions with `trim` enabled are shorter when the Room is created and no Participant joins for a while as well as if all the Participants leave the room and join later, because those gaps will be removed. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info. |
 
 </dd>
@@ -42707,9 +42981,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1CompositionHookApi.deleteCompositionHook({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.videoV1CompositionHookApi
+  .deleteCompositionHook({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -42799,9 +43073,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1CompositionHookApi.fetchCompositionHook({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.videoV1CompositionHookApi
+  .fetchCompositionHook({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1CompositionHook
@@ -42851,7 +43125,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listCompositionHook(request: VideoV1CompositionHookApi.ListCompositionHookRequest, options?: RequestOptions): ApiPromise&lt;ListCompositionHookResponse, ApiError&gt;</code></summary>
+<summary><code>listCompositionHook(request?: VideoV1CompositionHookApi.ListCompositionHookRequest, options?: RequestOptions): ApiPromise&lt;ListCompositionHookResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -42894,12 +43168,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1CompositionHookApi.listCompositionHook({
-  enabled: true,
-  dateCreatedAfter: new Date(Date.UTC(2017, 0, 1, 0, 0, 1)),
-  dateCreatedBefore: new Date(Date.UTC(2017, 11, 31, 23, 59, 59)),
-  friendlyName: "*Hook*",
-}).asApiResult();
+const result = await client.videoV1CompositionHookApi
+  .listCompositionHook({
+    enabled: true,
+    dateCreatedAfter: new Date(Date.UTC(2017, 0, 1, 0, 0, 1)),
+    dateCreatedBefore: new Date(Date.UTC(2017, 11, 31, 23, 59, 59)),
+    friendlyName: "*Hook*",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListCompositionHookResponse
@@ -42988,7 +43264,7 @@ try {
     format: CompositionHookEnumFormat.Mp4,
     resolution: "1280x720",
     statusCallback: "http://www.example.com",
-    statusCallbackMethod: AmdStatusCallbackMethod.Post,
+    statusCallbackMethod: StatusCallbackMethodVariantXpqrof.Post,
   });
   // TODO: Handle 'response' of type VideoV1CompositionHook
 } catch (err) {
@@ -43005,19 +43281,21 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1CompositionHookApi.updateCompositionHook({
-  sid: "some example string",
-  friendlyName: "My composition hook",
-  enabled: true,
-  videoLayout: {},
-  audioSources: ["user*", "moderator"],
-  audioSourcesExcluded: ["admin"],
-  trim: true,
-  format: CompositionHookEnumFormat.Mp4,
-  resolution: "1280x720",
-  statusCallback: "http://www.example.com",
-  statusCallbackMethod: AmdStatusCallbackMethod.Post,
-}).asApiResult();
+const result = await client.videoV1CompositionHookApi
+  .updateCompositionHook({
+    sid: "some example string",
+    friendlyName: "My composition hook",
+    enabled: true,
+    videoLayout: {},
+    audioSources: ["user*", "moderator"],
+    audioSourcesExcluded: ["admin"],
+    trim: true,
+    format: CompositionHookEnumFormat.Mp4,
+    resolution: "1280x720",
+    statusCallback: "http://www.example.com",
+    statusCallbackMethod: StatusCallbackMethodVariantXpqrof.Post,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1CompositionHook
@@ -43039,14 +43317,14 @@ if (result.ok) {
 | <code>sid</code> | <code>string</code> | The SID of the CompositionHook resource to update. |
 | <code>friendlyName</code> | <code>string</code> | A descriptive string that you create to describe the resource. It can be up to  100 characters long and it must be unique within the account. |
 | <code>enabled?</code> | <code>boolean</code> | Whether the composition hook is active. When `true`, the composition hook will be triggered for every completed Group Room in the account. When `false`, the composition hook never triggers. |
-| <code>videoLayout?</code> | <code>Record&lt;string, unknown&gt;</code> | A JSON object that describes the video layout of the composition hook in terms of regions. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info. |
+| <code>videoLayout?</code> | <code>unknown</code> | A JSON object that describes the video layout of the composition hook in terms of regions. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info. |
 | <code>audioSources?</code> | <code>string[]</code> | An array of track names from the same group room to merge into the compositions created by the composition hook. Can include zero or more track names. A composition triggered by the composition hook includes all audio sources specified in `audio_sources` except those specified in `audio_sources_excluded`. The track names in this parameter can include an asterisk as a wild card character, which matches zero or more characters in a track name. For example, `student*` includes tracks named `student` as well as `studentTeam`. |
 | <code>audioSourcesExcluded?</code> | <code>string[]</code> | An array of track names to exclude. A composition triggered by the composition hook includes all audio sources specified in `audio_sources` except for those specified in `audio_sources_excluded`. The track names in this parameter can include an asterisk as a wild card character, which matches zero or more characters in a track name. For example, `student*` excludes `student` as well as `studentTeam`. This parameter can also be empty. |
 | <code>trim?</code> | <code>boolean</code> | Whether to clip the intervals where there is no active media in the compositions triggered by the composition hook. The default is `true`. Compositions with `trim` enabled are shorter when the Room is created and no Participant joins for a while as well as if all the Participants leave the room and join later, because those gaps will be removed. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info. |
 | <code>format?</code> | <code>[CompositionHookEnumFormat](src/models/composition-hook-enum-format.ts)</code> | The container format of the media files used by the compositions created by the composition hook. If `mp4` or `webm`, `audio_sources` must have one or more tracks and/or a `video_layout` element must contain a valid `video_sources` list, otherwise an error occurs. |
 | <code>resolution?</code> | <code>string</code> | A string that describes the columns (width) and rows (height) of the generated composed video in pixels. Defaults to `640x480`. <br>The string's format is `{width}x{height}` where: <br><br>* 16 <= `{width}` <= 1280<br>* 16 <= `{height}` <= 1280<br>* `{width}` * `{height}` <= 921,600<br><br>Typical values are: <br><br>* HD = `1280x720`<br>* PAL = `1024x576`<br>* VGA = `640x480`<br>* CIF = `320x240`<br><br>Note that the `resolution` imposes an aspect ratio to the resulting composition. When the original video tracks are constrained by the aspect ratio, they are scaled to fit. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application on every composition event. If not provided, status callback events will not be dispatched. |
-| <code>statusCallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodVariantXpqrof](src/models/status-callback-method-variant-xpqrof.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`. |
 
 </dd>
 </dl>
@@ -43126,14 +43404,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1CompositionSettingsApi.createCompositionSettings({
-  friendlyName: "friendly_name",
-  awsCredentialsSid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  encryptionKeySid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
-  awsS3Url: "https://my-super-duper-bucket.s3.amazonaws.com/my/path/",
-  awsStorageEnabled: true,
-  encryptionEnabled: true,
-}).asApiResult();
+const result = await client.videoV1CompositionSettingsApi
+  .createCompositionSettings({
+    friendlyName: "friendly_name",
+    awsCredentialsSid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    encryptionKeySid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+    awsS3Url: "https://my-super-duper-bucket.s3.amazonaws.com/my/path/",
+    awsStorageEnabled: true,
+    encryptionEnabled: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1CompositionSettings
@@ -43309,10 +43589,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1Participant.fetchRoomParticipant({
-  roomSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.videoV1Participant
+  .fetchRoomParticipant({ roomSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1RoomRoomParticipant
@@ -43407,13 +43686,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1Participant.listRoomParticipant({
-  roomSid: "some example string",
-  status: RoomParticipantEnumStatus.Disconnected,
-  identity: "alice",
-  dateCreatedAfter: new Date(Date.UTC(2017, 0, 1, 0, 0, 1)),
-  dateCreatedBefore: new Date(Date.UTC(2017, 11, 31, 23, 59, 59)),
-}).asApiResult();
+const result = await client.videoV1Participant
+  .listRoomParticipant({
+    roomSid: "some example string",
+    status: RoomParticipantEnumStatus.Disconnected,
+    identity: "alice",
+    dateCreatedAfter: new Date(Date.UTC(2017, 0, 1, 0, 0, 1)),
+    dateCreatedBefore: new Date(Date.UTC(2017, 11, 31, 23, 59, 59)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListRoomParticipantResponse
@@ -43512,11 +43793,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1Participant.updateRoomParticipant({
-  roomSid: "some example string",
-  sid: "some example string",
-  status: RoomParticipantEnumStatus.Disconnected,
-}).asApiResult();
+const result = await client.videoV1Participant
+  .updateRoomParticipant({
+    roomSid: "some example string",
+    sid: "some example string",
+    status: RoomParticipantEnumStatus.Disconnected,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1RoomRoomParticipant
@@ -43614,11 +43897,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1PublishedTrack.fetchRoomParticipantPublishedTrack({
-  roomSid: "some example string",
-  participantSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.videoV1PublishedTrack
+  .fetchRoomParticipantPublishedTrack({
+    roomSid: "some example string",
+    participantSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1RoomRoomParticipantRoomParticipantPublishedTrack
@@ -43711,10 +43996,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1PublishedTrack.listRoomParticipantPublishedTrack({
-  roomSid: "some example string",
-  participantSid: "some example string",
-}).asApiResult();
+const result = await client.videoV1PublishedTrack
+  .listRoomParticipantPublishedTrack({
+    roomSid: "some example string",
+    participantSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListRoomParticipantPublishedTrackResponse
@@ -43809,9 +44096,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1RecordingApi.deleteRecording2({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.videoV1RecordingApi
+  .deleteRecording2({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -43949,7 +44236,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listRecording2(request: VideoV1RecordingApi.ListRecording2Request, options?: RequestOptions): ApiPromise&lt;ListRecordingResponse1, ApiError&gt;</code></summary>
+<summary><code>listRecording2(request?: VideoV1RecordingApi.ListRecording2Request, options?: RequestOptions): ApiPromise&lt;ListRecordingResponseTwilioVideo, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -43972,14 +44259,14 @@ List of all Track recordings.
 ```ts
 try {
   const response = await client.videoV1RecordingApi.listRecording2({
-    status: RecordingEnumStatus1.Completed,
+    status: RecordingEnumStatusTwilioVideo.Completed,
     sourceSid: "MTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     groupingSid: ["RMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
     dateCreatedAfter: new Date(Date.UTC(2017, 0, 1, 0, 0, 1)),
     dateCreatedBefore: new Date(Date.UTC(2017, 11, 31, 23, 59, 59)),
     mediaType: RecordingEnumType.Audio,
   });
-  // TODO: Handle 'response' of type ListRecordingResponse1
+  // TODO: Handle 'response' of type ListRecordingResponseTwilioVideo
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -43994,17 +44281,19 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1RecordingApi.listRecording2({
-  status: RecordingEnumStatus1.Completed,
-  sourceSid: "MTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  groupingSid: ["RMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
-  dateCreatedAfter: new Date(Date.UTC(2017, 0, 1, 0, 0, 1)),
-  dateCreatedBefore: new Date(Date.UTC(2017, 11, 31, 23, 59, 59)),
-  mediaType: RecordingEnumType.Audio,
-}).asApiResult();
+const result = await client.videoV1RecordingApi
+  .listRecording2({
+    status: RecordingEnumStatusTwilioVideo.Completed,
+    sourceSid: "MTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    groupingSid: ["RMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
+    dateCreatedAfter: new Date(Date.UTC(2017, 0, 1, 0, 0, 1)),
+    dateCreatedBefore: new Date(Date.UTC(2017, 11, 31, 23, 59, 59)),
+    mediaType: RecordingEnumType.Audio,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListRecordingResponse1
+  // TODO: Use 'result.value' of type ListRecordingResponseTwilioVideo
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -44020,7 +44309,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>status?</code> | <code>[RecordingEnumStatus1](src/models/recording-enum-status1.ts)</code> | Read only the recordings that have this status. Can be: `processing`, `completed`, or `deleted`. |
+| <code>status?</code> | <code>[RecordingEnumStatusTwilioVideo](src/models/recording-enum-status-twilio-video.ts)</code> | Read only the recordings that have this status. Can be: `processing`, `completed`, or `deleted`. |
 | <code>sourceSid?</code> | <code>string</code> | Read only the recordings that have this `source_sid`. |
 | <code>groupingSid?</code> | <code>string[]</code> | Read only recordings with this `grouping_sid`, which may include a `participant_sid` and/or a `room_sid`. |
 | <code>dateCreatedAfter?</code> | <code>Date</code> (date-time) | Read only recordings that started on or after this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time with time zone. |
@@ -44040,12 +44329,12 @@ if (result.ok) {
 
 **Direct**: `await client.videoV1RecordingApi.listRecording2(request)`
 
-- **OnSuccess**: <code>[ListRecordingResponse1](src/models/list-recording-response1.ts)</code>
+- **OnSuccess**: <code>[ListRecordingResponseTwilioVideo](src/models/list-recording-response-twilio-video.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.videoV1RecordingApi.listRecording2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListRecordingResponse1, ApiError&gt;</code>, with `result.value` of type <code>[ListRecordingResponse1](src/models/list-recording-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListRecordingResponseTwilioVideo, ApiError&gt;</code>, with `result.value` of type <code>[ListRecordingResponseTwilioVideo](src/models/list-recording-response-twilio-video.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -44103,9 +44392,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1RecordingRules.fetchRoomRecordingRule({
-  roomSid: "some example string",
-}).asApiResult();
+const result = await client.videoV1RecordingRules
+  .fetchRoomRecordingRule({ roomSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1RoomRoomRecordingRule
@@ -44196,10 +44485,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1RecordingRules.updateRoomRecordingRule({
-  roomSid: "some example string",
-  rules: "%5B%7B%22type%22%3A%22exclude%22%2C%22all%22%3A%20true%7D%5D",
-}).asApiResult();
+const result = await client.videoV1RecordingRules
+  .updateRoomRecordingRule({
+    roomSid: "some example string",
+    rules: "%5B%7B%22type%22%3A%22exclude%22%2C%22all%22%3A%20true%7D%5D",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1RoomRoomRecordingRule
@@ -44219,7 +44510,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>roomSid</code> | <code>string</code> | The SID of the Room resource where the recording rules to update apply. |
-| <code>rules?</code> | <code>Record&lt;string, unknown&gt;</code> | A JSON-encoded array of recording rules. |
+| <code>rules?</code> | <code>unknown</code> | A JSON-encoded array of recording rules. |
 
 </dd>
 </dl>
@@ -44299,14 +44590,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1RecordingSettingsApi.createRecordingSettings({
-  friendlyName: "friendly_name",
-  awsCredentialsSid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  encryptionKeySid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
-  awsS3Url: "https://my-super-duper-bucket.s3.amazonaws.com/my/path/",
-  awsStorageEnabled: true,
-  encryptionEnabled: true,
-}).asApiResult();
+const result = await client.videoV1RecordingSettingsApi
+  .createRecordingSettings({
+    friendlyName: "friendly_name",
+    awsCredentialsSid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    encryptionKeySid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+    awsS3Url: "https://my-super-duper-bucket.s3.amazonaws.com/my/path/",
+    awsStorageEnabled: true,
+    encryptionEnabled: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1RecordingSettings
@@ -44441,7 +44734,7 @@ if (result.ok) {
 > Source: [VideoV1RoomApi](src/resources/video-v1-room-api.ts)
 
 <details>
-<summary><code>createRoom(request: VideoV1RoomApi.CreateRoomRequest, options?: RequestOptions): ApiPromise&lt;VideoV1Room, ApiError&gt;</code></summary>
+<summary><code>createRoom(request?: VideoV1RoomApi.CreateRoomRequest, options?: RequestOptions): ApiPromise&lt;VideoV1Room, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -44485,13 +44778,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1RoomApi.createRoom({
-  type: RoomEnumRoomType.Go,
-  uniqueName: "room1",
-  maxParticipants: 90,
-  recordingRules: "%5B%7B%22type%22%3A%22exclude%22%2C%22all%22%3A%20true%7D%5D",
-  audioOnly: true,
-}).asApiResult();
+const result = await client.videoV1RoomApi
+  .createRoom({
+    type: RoomEnumRoomType.Go,
+    uniqueName: "room1",
+    maxParticipants: 90,
+    recordingRules: "%5B%7B%22type%22%3A%22exclude%22%2C%22all%22%3A%20true%7D%5D",
+    audioOnly: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1Room
@@ -44514,13 +44809,13 @@ if (result.ok) {
 | <code>type?</code> | <code>[RoomEnumRoomType](src/models/room-enum-room-type.ts)</code> | Type of room. Use `group` for new implementations. `go`, `peer-to-peer`, and `group-small` are deprecated. |
 | <code>uniqueName?</code> | <code>string</code> | An application-defined string that uniquely identifies the resource. It can be used as a `room_sid` in place of the resource's `sid` in the URL to address the resource, assuming it does not contain any [reserved characters](https://tools.ietf.org/html/rfc3986#section-2.2) that would need to be URL encoded. This value is unique for `in-progress` rooms. SDK clients can use this name to connect to the room. REST API clients can use this name in place of the Room SID to interact with the room as long as the room is `in-progress`. |
 | <code>statusCallback?</code> | <code>string</code> | The URL Twilio should call using the `status_callback_method` to send status information to your application on every room event. See [Status Callbacks](https://www.twilio.com/docs/video/api/status-callbacks) for more info. |
-| <code>statusCallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method Twilio should use to call `status_callback`. Can be `POST` or `GET`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodCreateRoom](src/models/status-callback-method-create-room.ts)</code> | The HTTP method Twilio should use to call `status_callback`. Can be `POST` or `GET`. |
 | <code>maxParticipants?</code> | <code>number</code> | The maximum number of concurrent Participants allowed in the room. The maximum allowed value is 50. |
 | <code>recordParticipantsOnConnect?</code> | <code>boolean</code> | Whether to start recording when Participants connect. |
 | <code>transcribeParticipantsOnConnect?</code> | <code>boolean</code> | Whether to start transcriptions when Participants connect. If TranscriptionsConfiguration is not provided, default settings will be used. |
 | <code>videoCodecs?</code> | <code>[RoomEnumVideoCodec](src/models/room-enum-video-codec.ts)[]</code> | An array of the video codecs that are supported when publishing a track in the room.  Can be: `VP8` and `H264`. |
 | <code>mediaRegion?</code> | <code>string</code> | The region for the Room's media server.  Can be one of the [available Media Regions](https://www.twilio.com/docs/video/ip-addresses#group-rooms-media-servers). |
-| <code>recordingRules?</code> | <code>Record&lt;string, unknown&gt;</code> | A collection of Recording Rules that describe how to include or exclude matching tracks for recording |
+| <code>recordingRules?</code> | <code>unknown</code> | A collection of Recording Rules that describe how to include or exclude matching tracks for recording |
 | <code>transcriptionsConfiguration?</code> | <code>Record&lt;string, unknown&gt;</code> | A collection of properties that describe transcription behaviour. If TranscribeParticipantsOnConnect is set to true and TranscriptionsConfiguration is not provided, default settings will be used. |
 | <code>audioOnly?</code> | <code>boolean</code> | When set to true, indicates that the participants in the room will only publish audio. No video tracks will be allowed. |
 | <code>maxParticipantDuration?</code> | <code>number</code> | The maximum number of seconds a Participant can be connected to the room. The maximum possible value is 86400 seconds (24 hours). The default is 14400 seconds (4 hours). |
@@ -44645,7 +44940,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listRoom(request: VideoV1RoomApi.ListRoomRequest, options?: RequestOptions): ApiPromise&lt;ListRoomResponse, ApiError&gt;</code></summary>
+<summary><code>listRoom(request?: VideoV1RoomApi.ListRoomRequest, options?: RequestOptions): ApiPromise&lt;ListRoomResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -44667,9 +44962,7 @@ Video rooms with one or more participants
 
 ```ts
 try {
-  const response = await client.videoV1RoomApi.listRoom({
-    status: RecordingTranscriptionEnumStatus.Completed,
-  });
+  const response = await client.videoV1RoomApi.listRoom({ status: RoomEnumRoomStatus.Completed });
   // TODO: Handle 'response' of type ListRoomResponse
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -44685,9 +44978,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1RoomApi.listRoom({
-  status: RecordingTranscriptionEnumStatus.Completed,
-}).asApiResult();
+const result = await client.videoV1RoomApi.listRoom({ status: RoomEnumRoomStatus.Completed }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListRoomResponse
@@ -44706,7 +44997,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>status?</code> | <code>[RecordingTranscriptionEnumStatus](src/models/recording-transcription-enum-status.ts)</code> | Read only the rooms with this status. Can be: `in-progress` (default) or `completed` |
+| <code>status?</code> | <code>[RoomEnumRoomStatus](src/models/room-enum-room-status.ts)</code> | Read only the rooms with this status. Can be: `in-progress` (default) or `completed` |
 | <code>uniqueName?</code> | <code>string</code> | Read only rooms with the this `unique_name`. |
 | <code>dateCreatedAfter?</code> | <code>Date</code> (date-time) | Read only rooms that started on or after this date, given as `YYYY-MM-DD`. |
 | <code>dateCreatedBefore?</code> | <code>Date</code> (date-time) | Read only rooms that started before this date, given as `YYYY-MM-DD`. |
@@ -44767,7 +45058,7 @@ Video rooms with one or more participants
 try {
   const response = await client.videoV1RoomApi.updateRoom({
     sid: "some example string",
-    status: RecordingTranscriptionEnumStatus.Completed,
+    status: RoomEnumRoomStatus.Completed,
   });
   // TODO: Handle 'response' of type VideoV1Room
 } catch (err) {
@@ -44784,10 +45075,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1RoomApi.updateRoom({
-  sid: "some example string",
-  status: RecordingTranscriptionEnumStatus.Completed,
-}).asApiResult();
+const result = await client.videoV1RoomApi
+  .updateRoom({ sid: "some example string", status: RoomEnumRoomStatus.Completed })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1Room
@@ -44807,7 +45097,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>string</code> | The SID of the Room resource to update. |
-| <code>status</code> | <code>[RecordingTranscriptionEnumStatus](src/models/recording-transcription-enum-status.ts)</code> | - |
+| <code>status</code> | <code>[RoomEnumRoomStatus](src/models/room-enum-room-status.ts)</code> | - |
 
 </dd>
 </dl>
@@ -44882,10 +45172,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1RoomRecording.deleteRoomRecording({
-  roomSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.videoV1RoomRecording
+  .deleteRoomRecording({ roomSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -44977,10 +45266,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1RoomRecording.fetchRoomRecording({
-  roomSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.videoV1RoomRecording
+  .fetchRoomRecording({ roomSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1RoomRoomRecording
@@ -45075,13 +45363,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1RoomRecording.listRoomRecording({
-  roomSid: "some example string",
-  status: RoomRecordingEnumStatus.Completed,
-  sourceSid: "MTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  dateCreatedAfter: new Date(Date.UTC(2017, 0, 1, 0, 0, 1)),
-  dateCreatedBefore: new Date(Date.UTC(2017, 11, 31, 23, 59, 59)),
-}).asApiResult();
+const result = await client.videoV1RoomRecording
+  .listRoomRecording({
+    roomSid: "some example string",
+    status: RoomRecordingEnumStatus.Completed,
+    sourceSid: "MTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    dateCreatedAfter: new Date(Date.UTC(2017, 0, 1, 0, 0, 1)),
+    dateCreatedBefore: new Date(Date.UTC(2017, 11, 31, 23, 59, 59)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListRoomRecordingResponse
@@ -45183,10 +45473,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1SubscribeRules.fetchRoomParticipantSubscribeRule({
-  roomSid: "some example string",
-  participantSid: "some example string",
-}).asApiResult();
+const result = await client.videoV1SubscribeRules
+  .fetchRoomParticipantSubscribeRule({
+    roomSid: "some example string",
+    participantSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1RoomRoomParticipantRoomParticipantSubscribeRule
@@ -45279,11 +45571,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1SubscribeRules.updateRoomParticipantSubscribeRule({
-  roomSid: "some example string",
-  participantSid: "some example string",
-  rules: "%5B%7B%22type%22%3A%22exclude%22%2C%22all%22%3A%20true%7D%5D",
-}).asApiResult();
+const result = await client.videoV1SubscribeRules
+  .updateRoomParticipantSubscribeRule({
+    roomSid: "some example string",
+    participantSid: "some example string",
+    rules: "%5B%7B%22type%22%3A%22exclude%22%2C%22all%22%3A%20true%7D%5D",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1RoomRoomParticipantRoomParticipantSubscribeRule
@@ -45304,7 +45598,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>roomSid</code> | <code>string</code> | The SID of the Room resource where the subscribe rules to update apply. |
 | <code>participantSid</code> | <code>string</code> | The SID of the Participant resource to update the Subscribe Rules. |
-| <code>rules?</code> | <code>Record&lt;string, unknown&gt;</code> | A JSON-encoded array of subscribe rules. See the [Specifying Subscribe Rules](https://www.twilio.com/docs/video/api/track-subscriptions#specifying-sr) section for further information. |
+| <code>rules?</code> | <code>unknown</code> | A JSON-encoded array of subscribe rules. See the [Specifying Subscribe Rules](https://www.twilio.com/docs/video/api/track-subscriptions#specifying-sr) section for further information. |
 
 </dd>
 </dl>
@@ -45381,11 +45675,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1SubscribedTrack.fetchRoomParticipantSubscribedTrack({
-  roomSid: "some example string",
-  participantSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.videoV1SubscribedTrack
+  .fetchRoomParticipantSubscribedTrack({
+    roomSid: "some example string",
+    participantSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack
@@ -45478,10 +45774,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1SubscribedTrack.listRoomParticipantSubscribedTrack({
-  roomSid: "some example string",
-  participantSid: "some example string",
-}).asApiResult();
+const result = await client.videoV1SubscribedTrack
+  .listRoomParticipantSubscribedTrack({
+    roomSid: "some example string",
+    participantSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListRoomParticipantSubscribedTrackResponse
@@ -45580,10 +45878,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1Transcriptions.createRoomTranscriptions({
-  roomSid: "some example string",
-  configuration: { LanguageCode: "EN-us", ProfanityFilter: true },
-}).asApiResult();
+const result = await client.videoV1Transcriptions
+  .createRoomTranscriptions({
+    roomSid: "some example string",
+    configuration: { LanguageCode: "EN-us", ProfanityFilter: true },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1RoomRoomTranscriptions
@@ -45675,10 +45975,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1Transcriptions.fetchRoomTranscriptions({
-  roomSid: "some example string",
-  ttid: "some example string",
-}).asApiResult();
+const result = await client.videoV1Transcriptions
+  .fetchRoomTranscriptions({ roomSid: "some example string", ttid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1RoomRoomTranscriptions
@@ -45769,9 +46068,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1Transcriptions.listRoomTranscriptions({
-  roomSid: "some example string",
-}).asApiResult();
+const result = await client.videoV1Transcriptions
+  .listRoomTranscriptions({ roomSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListRoomTranscriptionsResponse
@@ -45867,12 +46166,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.videoV1Transcriptions.updateRoomTranscriptions({
-  roomSid: "some example string",
-  ttid: "some example string",
-  status: RoomTranscriptionsEnumStatus.Stopped,
-  configuration: { LanguageCode: "EN-us", ProfanityFilter: true },
-}).asApiResult();
+const result = await client.videoV1Transcriptions
+  .updateRoomTranscriptions({
+    roomSid: "some example string",
+    ttid: "some example string",
+    status: RoomTranscriptionsEnumStatus.Stopped,
+    configuration: { LanguageCode: "EN-us", ProfanityFilter: true },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type VideoV1RoomRoomTranscriptions
@@ -45978,18 +46279,20 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1AddressConfiguration.createConfigurationAddress({
-  type: ConfigurationAddressEnumType.Sms,
-  address: "+37256123457",
-  friendlyName: "My Test Configuration",
-  autoCreationEnabled: true,
-  autoCreationType: ConfigurationAddressEnumAutoCreationType.Webhook,
-  autoCreationConversationServiceSid: "ISaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  autoCreationWebhookUrl: "https://example.com",
-  autoCreationWebhookMethod: ConfigurationAddressEnumMethod.Post,
-  autoCreationWebhookFilters: ["onParticipantAdded", "onMessageAdded"],
-  addressCountry: "CA",
-}).asApiResult();
+const result = await client.conversationsV1AddressConfiguration
+  .createConfigurationAddress({
+    type: ConfigurationAddressEnumType.Sms,
+    address: "+37256123457",
+    friendlyName: "My Test Configuration",
+    autoCreationEnabled: true,
+    autoCreationType: ConfigurationAddressEnumAutoCreationType.Webhook,
+    autoCreationConversationServiceSid: "ISaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    autoCreationWebhookUrl: "https://example.com",
+    autoCreationWebhookMethod: ConfigurationAddressEnumMethod.Post,
+    autoCreationWebhookFilters: ["onParticipantAdded", "onMessageAdded"],
+    addressCountry: "CA",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConfigurationAddress
@@ -46087,9 +46390,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1AddressConfiguration.deleteConfigurationAddress({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1AddressConfiguration
+  .deleteConfigurationAddress({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -46179,9 +46482,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1AddressConfiguration.fetchConfigurationAddress({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1AddressConfiguration
+  .fetchConfigurationAddress({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConfigurationAddress
@@ -46231,7 +46534,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listConfigurationAddress(request: ConversationsV1AddressConfiguration.ListConfigurationAddressRequest, options?: RequestOptions): ApiPromise&lt;ListConfigurationAddressResponse, ApiError&gt;</code></summary>
+<summary><code>listConfigurationAddress(request?: ConversationsV1AddressConfiguration.ListConfigurationAddressRequest, options?: RequestOptions): ApiPromise&lt;ListConfigurationAddressResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -46269,9 +46572,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1AddressConfiguration.listConfigurationAddress({
-  type: "sms",
-}).asApiResult();
+const result = await client.conversationsV1AddressConfiguration
+  .listConfigurationAddress({ type: "sms" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListConfigurationAddressResponse
@@ -46369,14 +46672,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1AddressConfiguration.updateConfigurationAddress({
-  sid: "some example string",
-  friendlyName: "My Test Configuration Updated",
-  autoCreationEnabled: false,
-  autoCreationType: ConfigurationAddressEnumAutoCreationType.Studio,
-  autoCreationStudioFlowSid: "FWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  autoCreationStudioRetryCount: 3,
-}).asApiResult();
+const result = await client.conversationsV1AddressConfiguration
+  .updateConfigurationAddress({
+    sid: "some example string",
+    friendlyName: "My Test Configuration Updated",
+    autoCreationEnabled: false,
+    autoCreationType: ConfigurationAddressEnumAutoCreationType.Studio,
+    autoCreationStudioFlowSid: "FWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    autoCreationStudioRetryCount: 3,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConfigurationAddress
@@ -46479,10 +46784,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Binding.deleteServiceBinding({
-  chatServiceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Binding
+  .deleteServiceBinding({ chatServiceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -46574,10 +46878,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Binding.fetchServiceBinding({
-  chatServiceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Binding
+  .fetchServiceBinding({ chatServiceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceBinding
@@ -46668,9 +46971,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Binding.listServiceBinding({
-  chatServiceSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Binding
+  .listServiceBinding({ chatServiceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListServiceBindingResponse
@@ -46845,9 +47148,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ConfigurationApi.fetchServiceConfiguration({
-  chatServiceSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1ConfigurationApi
+  .fetchServiceConfiguration({ chatServiceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConfiguration
@@ -46897,7 +47200,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>updateConfiguration(request: ConversationsV1ConfigurationApi.UpdateConfigurationRequest, options?: RequestOptions): ApiPromise&lt;ConversationsV1Configuration, ApiError&gt;</code></summary>
+<summary><code>updateConfiguration(request?: ConversationsV1ConfigurationApi.UpdateConfigurationRequest, options?: RequestOptions): ApiPromise&lt;ConversationsV1Configuration, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -46940,12 +47243,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ConfigurationApi.updateConfiguration({
-  defaultChatServiceSid: "ISaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  defaultMessagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  defaultInactiveTimer: "PT1M",
-  defaultClosedTimer: "PT10M",
-}).asApiResult();
+const result = await client.conversationsV1ConfigurationApi
+  .updateConfiguration({
+    defaultChatServiceSid: "ISaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    defaultMessagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    defaultInactiveTimer: "PT1M",
+    defaultClosedTimer: "PT10M",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1Configuration
@@ -47042,13 +47347,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ConfigurationApi.updateServiceConfiguration({
-  chatServiceSid: "some example string",
-  defaultConversationCreatorRoleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  defaultConversationRoleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  defaultChatServiceRoleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  reachabilityEnabled: false,
-}).asApiResult();
+const result = await client.conversationsV1ConfigurationApi
+  .updateServiceConfiguration({
+    chatServiceSid: "some example string",
+    defaultConversationCreatorRoleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    defaultConversationRoleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    defaultChatServiceRoleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    reachabilityEnabled: false,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConfiguration
@@ -47106,7 +47413,7 @@ if (result.ok) {
 > Source: [ConversationsV1ConversationApi](src/resources/conversations-v1-conversation-api.ts)
 
 <details>
-<summary><code>createConversation(request: ConversationsV1ConversationApi.CreateConversationRequest, options?: RequestOptions): ApiPromise&lt;ConversationsV1Conversation, ApiError&gt;</code></summary>
+<summary><code>createConversation(request?: ConversationsV1ConversationApi.CreateConversationRequest, options?: RequestOptions): ApiPromise&lt;ConversationsV1Conversation, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -47156,19 +47463,21 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ConversationApi.createConversation({
-  friendlyName: "friendly_name",
-  uniqueName: "unique_name",
-  dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
-  dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
-  messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  attributes: '{ "topic": "feedback" }',
-  state: ConversationEnumState.Inactive,
-  timersInactive: "PT1M",
-  timersClosed: "PT10M",
-  bindingsEmailAddress: "example@example.com",
-  bindingsEmailName: "Example",
-}).asApiResult();
+const result = await client.conversationsV1ConversationApi
+  .createConversation({
+    friendlyName: "friendly_name",
+    uniqueName: "unique_name",
+    dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
+    dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
+    messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    attributes: '{ "topic": "feedback" }',
+    state: ConversationEnumState.Inactive,
+    timersInactive: "PT1M",
+    timersClosed: "PT10M",
+    bindingsEmailAddress: "example@example.com",
+    bindingsEmailName: "Example",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1Conversation
@@ -47187,7 +47496,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ConversationEnumWebhookEnabledType](src/models/conversation-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>friendlyName?</code> | <code>string</code> | The human-readable name of this conversation, limited to 256 characters. Optional. |
 | <code>uniqueName?</code> | <code>string</code> | An application-defined string that uniquely identifies the resource. It can be used to address the resource in place of the resource's `sid` in the URL. |
 | <code>dateCreated?</code> | <code>Date</code> (date-time) | The date that this resource was created. |
@@ -47278,18 +47587,20 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ConversationApi.createServiceConversation({
-  chatServiceSid: "some example string",
-  friendlyName: "friendly_name",
-  uniqueName: "unique_name",
-  attributes: '{ "topic": "feedback" }',
-  messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
-  dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
-  state: ServiceConversationEnumState.Inactive,
-  timersInactive: "PT1M",
-  timersClosed: "PT10M",
-}).asApiResult();
+const result = await client.conversationsV1ConversationApi
+  .createServiceConversation({
+    chatServiceSid: "some example string",
+    friendlyName: "friendly_name",
+    uniqueName: "unique_name",
+    attributes: '{ "topic": "feedback" }',
+    messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
+    dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
+    state: ServiceConversationEnumState.Inactive,
+    timersInactive: "PT1M",
+    timersClosed: "PT10M",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConversation
@@ -47309,7 +47620,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>chatServiceSid</code> | <code>string</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Conversation resource is associated with. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ServiceConversationEnumWebhookEnabledType](src/models/service-conversation-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>friendlyName?</code> | <code>string</code> | The human-readable name of this conversation, limited to 256 characters. Optional. |
 | <code>uniqueName?</code> | <code>string</code> | An application-defined string that uniquely identifies the resource. It can be used to address the resource in place of the resource's `sid` in the URL. |
 | <code>attributes?</code> | <code>string</code> | An optional string metadata field you can use to store any data you wish. The string value must contain structurally valid JSON if specified.  **Note** that if the attributes are not set "{}" will be returned. |
@@ -47388,9 +47699,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ConversationApi.deleteConversation({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1ConversationApi
+  .deleteConversation({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -47410,7 +47721,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>string</code> | A 34 character string that uniquely identifies this resource. Can also be the `unique_name` of the Conversation. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ConversationEnumWebhookEnabledType](src/models/conversation-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 
 </dd>
 </dl>
@@ -47481,10 +47792,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ConversationApi.deleteServiceConversation({
-  chatServiceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1ConversationApi
+  .deleteServiceConversation({ chatServiceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -47505,7 +47815,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>chatServiceSid</code> | <code>string</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Conversation resource is associated with. |
 | <code>sid</code> | <code>string</code> | A 34 character string that uniquely identifies this resource. Can also be the `unique_name` of the Conversation. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ServiceConversationEnumWebhookEnabledType](src/models/service-conversation-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 
 </dd>
 </dl>
@@ -47576,9 +47886,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ConversationApi.fetchConversation({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1ConversationApi
+  .fetchConversation({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1Conversation
@@ -47669,10 +47979,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ConversationApi.fetchServiceConversation({
-  chatServiceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1ConversationApi
+  .fetchServiceConversation({ chatServiceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConversation
@@ -47723,7 +48032,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listConversation(request: ConversationsV1ConversationApi.ListConversationRequest, options?: RequestOptions): ApiPromise&lt;ListConversationResponse, ApiError&gt;</code></summary>
+<summary><code>listConversation(request?: ConversationsV1ConversationApi.ListConversationRequest, options?: RequestOptions): ApiPromise&lt;ListConversationResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -47856,9 +48165,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ConversationApi.listServiceConversation({
-  chatServiceSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1ConversationApi
+  .listServiceConversation({ chatServiceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListServiceConversationResponse
@@ -47963,18 +48272,20 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ConversationApi.updateConversation({
-  sid: "some example string",
-  friendlyName: "friendly_name",
-  dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
-  dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
-  attributes: '{ "topic": "feedback" }',
-  messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
-  state: ConversationEnumState.Inactive,
-  timersInactive: "PT1M",
-  timersClosed: "PT10M",
-  uniqueName: "unique_name",
-}).asApiResult();
+const result = await client.conversationsV1ConversationApi
+  .updateConversation({
+    sid: "some example string",
+    friendlyName: "friendly_name",
+    dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
+    dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
+    attributes: '{ "topic": "feedback" }',
+    messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+    state: ConversationEnumState.Inactive,
+    timersInactive: "PT1M",
+    timersClosed: "PT10M",
+    uniqueName: "unique_name",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1Conversation
@@ -47994,7 +48305,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>string</code> | A 34 character string that uniquely identifies this resource. Can also be the `unique_name` of the Conversation. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ConversationEnumWebhookEnabledType](src/models/conversation-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>friendlyName?</code> | <code>string</code> | The human-readable name of this conversation, limited to 256 characters. Optional. |
 | <code>dateCreated?</code> | <code>Date</code> (date-time) | The date that this resource was created. |
 | <code>dateUpdated?</code> | <code>Date</code> (date-time) | The date that this resource was last updated. |
@@ -48086,19 +48397,21 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ConversationApi.updateServiceConversation({
-  chatServiceSid: "some example string",
-  sid: "some example string",
-  friendlyName: "friendly_name",
-  dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
-  dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
-  attributes: '{ "topic": "feedback" }',
-  messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
-  state: ServiceConversationEnumState.Inactive,
-  timersInactive: "PT1M",
-  timersClosed: "PT10M",
-  uniqueName: "unique_name",
-}).asApiResult();
+const result = await client.conversationsV1ConversationApi
+  .updateServiceConversation({
+    chatServiceSid: "some example string",
+    sid: "some example string",
+    friendlyName: "friendly_name",
+    dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
+    dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
+    attributes: '{ "topic": "feedback" }',
+    messagingServiceSid: "MGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+    state: ServiceConversationEnumState.Inactive,
+    timersInactive: "PT1M",
+    timersClosed: "PT10M",
+    uniqueName: "unique_name",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConversation
@@ -48119,7 +48432,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>chatServiceSid</code> | <code>string</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Conversation resource is associated with. |
 | <code>sid</code> | <code>string</code> | A 34 character string that uniquely identifies this resource. Can also be the `unique_name` of the Conversation. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ServiceConversationEnumWebhookEnabledType](src/models/service-conversation-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>friendlyName?</code> | <code>string</code> | The human-readable name of this conversation, limited to 256 characters. Optional. |
 | <code>dateCreated?</code> | <code>Date</code> (date-time) | The date that this resource was created. |
 | <code>dateUpdated?</code> | <code>Date</code> (date-time) | The date that this resource was last updated. |
@@ -48165,7 +48478,7 @@ if (result.ok) {
 > Source: [ConversationsV1ConversationWithParticipantsApi](src/resources/conversations-v1-conversation-with-participants-api.ts)
 
 <details>
-<summary><code>createConversationWithParticipants(request: ConversationsV1ConversationWithParticipantsApi.CreateConversationWithParticipantsRequest, options?: RequestOptions): ApiPromise&lt;ConversationsV1ConversationWithParticipants, ApiError&gt;</code></summary>
+<summary><code>createConversationWithParticipants(request?: ConversationsV1ConversationWithParticipantsApi.CreateConversationWithParticipantsRequest, options?: RequestOptions): ApiPromise&lt;ConversationsV1ConversationWithParticipants, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -48215,8 +48528,8 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ConversationWithParticipantsApi.createConversationWithParticipants(
-  {
+const result = await client.conversationsV1ConversationWithParticipantsApi
+  .createConversationWithParticipants({
     friendlyName: "friendly_name",
     uniqueName: "unique_name",
     dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
@@ -48227,8 +48540,8 @@ const result = await client.conversationsV1ConversationWithParticipantsApi.creat
     timersInactive: "PT1M",
     timersClosed: "PT10M",
     participant: ['{ "identity": "user1" }', '{ "identity": "user2" }'],
-  },
-).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConversationWithParticipants
@@ -48247,7 +48560,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ConversationWithParticipantsEnumWebhookEnabledType](src/models/conversation-with-participants-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>friendlyName?</code> | <code>string</code> | The human-readable name of this conversation, limited to 256 characters. Optional. |
 | <code>uniqueName?</code> | <code>string</code> | An application-defined string that uniquely identifies the resource. It can be used to address the resource in place of the resource's `sid` in the URL. |
 | <code>dateCreated?</code> | <code>Date</code> (date-time) | The date that this resource was created. |
@@ -48341,8 +48654,8 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.conversationsV1ConversationWithParticipantsApi.createServiceConversationWithParticipants({
+const result = await client.conversationsV1ConversationWithParticipantsApi
+  .createServiceConversationWithParticipants({
     chatServiceSid: "some example string",
     friendlyName: "friendly_name",
     uniqueName: "unique_name",
@@ -48354,7 +48667,8 @@ const result =
     timersInactive: "PT1M",
     timersClosed: "PT10M",
     participant: ['{ "identity": "user1" }', '{ "identity": "user2" }'],
-  }).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConversationWithParticipants
@@ -48374,7 +48688,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>chatServiceSid</code> | <code>string</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Conversation resource is associated with. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ServiceConversationWithParticipantsEnumWebhookEnabledType](src/models/service-conversation-with-participants-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>friendlyName?</code> | <code>string</code> | The human-readable name of this conversation, limited to 256 characters. Optional. |
 | <code>uniqueName?</code> | <code>string</code> | An application-defined string that uniquely identifies the resource. It can be used to address the resource in place of the resource's `sid` in the URL. |
 | <code>dateCreated?</code> | <code>Date</code> (date-time) | The date that this resource was created. |
@@ -48461,9 +48775,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1CredentialApi.createCredential({
-  type: CredentialEnumPushType.Apn,
-}).asApiResult();
+const result = await client.conversationsV1CredentialApi
+  .createCredential({ type: CredentialEnumPushType.Apn })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1Credential
@@ -48556,9 +48870,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1CredentialApi.deleteCredential({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1CredentialApi
+  .deleteCredential({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -48646,9 +48960,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1CredentialApi.fetchCredential({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1CredentialApi
+  .fetchCredential({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1Credential
@@ -48698,7 +49012,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listCredential(request: ConversationsV1CredentialApi.ListCredentialRequest, options?: RequestOptions): ApiPromise&lt;ListCredentialResponse, ApiError&gt;</code></summary>
+<summary><code>listCredential(request?: ConversationsV1CredentialApi.ListCredentialRequest, options?: RequestOptions): ApiPromise&lt;ListCredentialResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -48829,10 +49143,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1CredentialApi.updateCredential({
-  sid: "some example string",
-  friendlyName: "Test slow create",
-}).asApiResult();
+const result = await client.conversationsV1CredentialApi
+  .updateCredential({ sid: "some example string", friendlyName: "Test slow create" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1Credential
@@ -48935,11 +49248,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1DeliveryReceipt.fetchConversationMessageReceipt({
-  conversationSid: "some example string",
-  messageSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1DeliveryReceipt
+  .fetchConversationMessageReceipt({
+    conversationSid: "some example string",
+    messageSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConversationConversationMessageConversationMessageReceipt
@@ -49034,12 +49349,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1DeliveryReceipt.fetchServiceConversationMessageReceipt({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  messageSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1DeliveryReceipt
+  .fetchServiceConversationMessageReceipt({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    messageSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ServiceConversationMessageReceipt
@@ -49133,10 +49450,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1DeliveryReceipt.listConversationMessageReceipt({
-  conversationSid: "some example string",
-  messageSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1DeliveryReceipt
+  .listConversationMessageReceipt({
+    conversationSid: "some example string",
+    messageSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListConversationMessageReceiptResponse
@@ -49232,11 +49551,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1DeliveryReceipt.listServiceConversationMessageReceipt({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  messageSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1DeliveryReceipt
+  .listServiceConversationMessageReceipt({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    messageSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListServiceConversationMessageReceiptResponse
@@ -49344,18 +49665,20 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Message.createConversationMessage({
-  conversationSid: "some example string",
-  author: "message author",
-  body2: "Hello",
-  dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
-  dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
-  attributes: '{ "importance": "high" }',
-  mediaSid: "MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  contentSid: "HXaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  contentVariables: '{"name": "John"}',
-  subject: "message subject",
-}).asApiResult();
+const result = await client.conversationsV1Message
+  .createConversationMessage({
+    conversationSid: "some example string",
+    author: "message author",
+    body2: "Hello",
+    dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
+    dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
+    attributes: '{ "importance": "high" }',
+    mediaSid: "MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    contentSid: "HXaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    contentVariables: '{"name": "John"}',
+    subject: "message subject",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConversationConversationMessage
@@ -49375,7 +49698,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>conversationSid</code> | <code>string</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this message. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ConversationMessageEnumWebhookEnabledType](src/models/conversation-message-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>author?</code> | <code>string</code> | The channel specific identifier of the message's author. Defaults to `system`. |
 | <code>body2?</code> | <code>string</code> | The content of the message, can be up to 1,600 characters long. |
 | <code>dateCreated?</code> | <code>Date</code> (date-time) | The date that this resource was created. |
@@ -49465,19 +49788,21 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Message.createServiceConversationMessage({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  author: "message author",
-  body2: "Hello",
-  dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
-  dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
-  attributes: '{ "importance": "high" }',
-  mediaSid: "MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  contentSid: "HXaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  contentVariables: '{"name": "John"}',
-  subject: "message subject",
-}).asApiResult();
+const result = await client.conversationsV1Message
+  .createServiceConversationMessage({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    author: "message author",
+    body2: "Hello",
+    dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
+    dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
+    attributes: '{ "importance": "high" }',
+    mediaSid: "MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    contentSid: "HXaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    contentVariables: '{"name": "John"}',
+    subject: "message subject",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConversationServiceConversationMessage
@@ -49498,7 +49823,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>chatServiceSid</code> | <code>string</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Participant resource is associated with. |
 | <code>conversationSid</code> | <code>string</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this message. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ServiceConversationMessageEnumWebhookEnabledType](src/models/service-conversation-message-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>author?</code> | <code>string</code> | The channel specific identifier of the message's author. Defaults to `system`. |
 | <code>body2?</code> | <code>string</code> | The content of the message, can be up to 1,600 characters long. |
 | <code>dateCreated?</code> | <code>Date</code> (date-time) | The date that this resource was created. |
@@ -49578,10 +49903,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Message.deleteConversationMessage({
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Message
+  .deleteConversationMessage({ conversationSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -49602,7 +49926,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>conversationSid</code> | <code>string</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this message. |
 | <code>sid</code> | <code>string</code> | A 34 character string that uniquely identifies this resource. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ConversationMessageEnumWebhookEnabledType](src/models/conversation-message-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 
 </dd>
 </dl>
@@ -49674,11 +49998,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Message.deleteServiceConversationMessage({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Message
+  .deleteServiceConversationMessage({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -49700,7 +50026,7 @@ if (result.ok) {
 | <code>chatServiceSid</code> | <code>string</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Participant resource is associated with. |
 | <code>conversationSid</code> | <code>string</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this message. |
 | <code>sid</code> | <code>string</code> | A 34 character string that uniquely identifies this resource. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ServiceConversationMessageEnumWebhookEnabledType](src/models/service-conversation-message-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 
 </dd>
 </dl>
@@ -49772,10 +50098,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Message.fetchConversationMessage({
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Message
+  .fetchConversationMessage({ conversationSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConversationConversationMessage
@@ -49868,11 +50193,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Message.fetchServiceConversationMessage({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Message
+  .fetchServiceConversationMessage({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConversationServiceConversationMessage
@@ -49948,7 +50275,7 @@ Retrieve a list of all messages in the conversation
 try {
   const response = await client.conversationsV1Message.listConversationMessage({
     conversationSid: "some example string",
-    order: ChallengeEnumListOrders.Desc,
+    order: ConversationMessageEnumOrderType.Desc,
   });
   // TODO: Handle 'response' of type ListConversationMessageResponse
 } catch (err) {
@@ -49965,10 +50292,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Message.listConversationMessage({
-  conversationSid: "some example string",
-  order: ChallengeEnumListOrders.Desc,
-}).asApiResult();
+const result = await client.conversationsV1Message
+  .listConversationMessage({
+    conversationSid: "some example string",
+    order: ConversationMessageEnumOrderType.Desc,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListConversationMessageResponse
@@ -49988,7 +50317,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>conversationSid</code> | <code>string</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for messages. |
-| <code>order?</code> | <code>[ChallengeEnumListOrders](src/models/challenge-enum-list-orders.ts)</code> | The sort order of the returned messages. Can be: `asc` (ascending) or `desc` (descending), with `asc` as the default. |
+| <code>order?</code> | <code>[ConversationMessageEnumOrderType](src/models/conversation-message-enum-order-type.ts)</code> | The sort order of the returned messages. Can be: `asc` (ascending) or `desc` (descending), with `asc` as the default. |
 | <code>pageSize?</code> | <code>number</code> | How many resources to return in each list page. The default is 50, and the maximum is 100. |
 | <code>page?</code> | <code>number</code> | The page index. This value is simply for client state. |
 | <code>pageToken?</code> | <code>string</code> | The page token. This is provided by the API. |
@@ -50047,7 +50376,7 @@ try {
   const response = await client.conversationsV1Message.listServiceConversationMessage({
     chatServiceSid: "some example string",
     conversationSid: "some example string",
-    order: ChallengeEnumListOrders.Desc,
+    order: ServiceConversationMessageEnumOrderType.Desc,
   });
   // TODO: Handle 'response' of type ListServiceConversationMessageResponse
 } catch (err) {
@@ -50064,11 +50393,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Message.listServiceConversationMessage({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  order: ChallengeEnumListOrders.Desc,
-}).asApiResult();
+const result = await client.conversationsV1Message
+  .listServiceConversationMessage({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    order: ServiceConversationMessageEnumOrderType.Desc,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListServiceConversationMessageResponse
@@ -50089,7 +50420,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>chatServiceSid</code> | <code>string</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Participant resource is associated with. |
 | <code>conversationSid</code> | <code>string</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for messages. |
-| <code>order?</code> | <code>[ChallengeEnumListOrders](src/models/challenge-enum-list-orders.ts)</code> | The sort order of the returned messages. Can be: `asc` (ascending) or `desc` (descending), with `asc` as the default. |
+| <code>order?</code> | <code>[ServiceConversationMessageEnumOrderType](src/models/service-conversation-message-enum-order-type.ts)</code> | The sort order of the returned messages. Can be: `asc` (ascending) or `desc` (descending), with `asc` as the default. |
 | <code>pageSize?</code> | <code>number</code> | How many resources to return in each list page. The default is 50, and the maximum is 100. |
 | <code>page?</code> | <code>number</code> | The page index. This value is simply for client state. |
 | <code>pageToken?</code> | <code>string</code> | The page token. This is provided by the API. |
@@ -50169,15 +50500,17 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Message.updateConversationMessage({
-  conversationSid: "some example string",
-  sid: "some example string",
-  author: "message author",
-  body2: "Hello",
-  dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
-  dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
-  attributes: '{ "importance": "high" }',
-}).asApiResult();
+const result = await client.conversationsV1Message
+  .updateConversationMessage({
+    conversationSid: "some example string",
+    sid: "some example string",
+    author: "message author",
+    body2: "Hello",
+    dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
+    dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
+    attributes: '{ "importance": "high" }',
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConversationConversationMessage
@@ -50198,7 +50531,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>conversationSid</code> | <code>string</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this message. |
 | <code>sid</code> | <code>string</code> | A 34 character string that uniquely identifies this resource. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ConversationMessageEnumWebhookEnabledType](src/models/conversation-message-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>author?</code> | <code>string</code> | The channel specific identifier of the message's author. Defaults to `system`. |
 | <code>body2?</code> | <code>string</code> | The content of the message, can be up to 1,600 characters long. |
 | <code>dateCreated?</code> | <code>Date</code> (date-time) | The date that this resource was created. |
@@ -50282,16 +50615,18 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Message.updateServiceConversationMessage({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  sid: "some example string",
-  author: "message author",
-  body2: "Hello",
-  dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
-  dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
-  attributes: '{ "importance": "high" }',
-}).asApiResult();
+const result = await client.conversationsV1Message
+  .updateServiceConversationMessage({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    sid: "some example string",
+    author: "message author",
+    body2: "Hello",
+    dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
+    dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
+    attributes: '{ "importance": "high" }',
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConversationServiceConversationMessage
@@ -50313,7 +50648,7 @@ if (result.ok) {
 | <code>chatServiceSid</code> | <code>string</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Participant resource is associated with. |
 | <code>conversationSid</code> | <code>string</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this message. |
 | <code>sid</code> | <code>string</code> | A 34 character string that uniquely identifies this resource. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ServiceConversationMessageEnumWebhookEnabledType](src/models/service-conversation-message-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>author?</code> | <code>string</code> | The channel specific identifier of the message's author. Defaults to `system`. |
 | <code>body2?</code> | <code>string</code> | The content of the message, can be up to 1,600 characters long. |
 | <code>dateCreated?</code> | <code>Date</code> (date-time) | The date that this resource was created. |
@@ -50394,9 +50729,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Notification.fetchServiceNotification({
-  chatServiceSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Notification
+  .fetchServiceNotification({ chatServiceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConfigurationServiceNotification
@@ -50500,23 +50835,25 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Notification.updateServiceNotification({
-  chatServiceSid: "some example string",
-  logEnabled: true,
-  newMessageEnabled: false,
-  newMessageTemplate: "You have a new message in ${CONVERSATION} from ${PARTICIPANT}: ${MESSAGE}",
-  newMessageSound: "ring",
-  newMessageBadgeCountEnabled: true,
-  addedToConversationEnabled: false,
-  addedToConversationTemplate: "You have been added to a Conversation: ${CONVERSATION}",
-  addedToConversationSound: "ring",
-  removedFromConversationEnabled: false,
-  removedFromConversationTemplate: "You have been removed from a Conversation: ${CONVERSATION}",
-  removedFromConversationSound: "ring",
-  newMessageWithMediaEnabled: false,
-  newMessageWithMediaTemplate:
-    "You have a new message in ${CONVERSATION} with ${MEDIA_COUNT} media files: ${MEDIA}",
-}).asApiResult();
+const result = await client.conversationsV1Notification
+  .updateServiceNotification({
+    chatServiceSid: "some example string",
+    logEnabled: true,
+    newMessageEnabled: false,
+    newMessageTemplate: "You have a new message in ${CONVERSATION} from ${PARTICIPANT}: ${MESSAGE}",
+    newMessageSound: "ring",
+    newMessageBadgeCountEnabled: true,
+    addedToConversationEnabled: false,
+    addedToConversationTemplate: "You have been added to a Conversation: ${CONVERSATION}",
+    addedToConversationSound: "ring",
+    removedFromConversationEnabled: false,
+    removedFromConversationTemplate: "You have been removed from a Conversation: ${CONVERSATION}",
+    removedFromConversationSound: "ring",
+    newMessageWithMediaEnabled: false,
+    newMessageWithMediaTemplate:
+      "You have a new message in ${CONVERSATION} with ${MEDIA_COUNT} media files: ${MEDIA}",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConfigurationServiceNotification
@@ -50631,17 +50968,19 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Participant.createConversationParticipant({
-  conversationSid: "some example string",
-  identity: "IDENTITY",
-  messagingBindingAddress: "+15558675310",
-  messagingBindingProxyAddress: "+15017122661",
-  dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
-  dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
-  attributes: '{ "role": "driver" }',
-  messagingBindingProjectedAddress: "+15017122661",
-  roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.conversationsV1Participant
+  .createConversationParticipant({
+    conversationSid: "some example string",
+    identity: "IDENTITY",
+    messagingBindingAddress: "+15558675310",
+    messagingBindingProxyAddress: "+15017122661",
+    dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
+    dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
+    attributes: '{ "role": "driver" }',
+    messagingBindingProjectedAddress: "+15017122661",
+    roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConversationConversationParticipant
@@ -50661,7 +51000,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>conversationSid</code> | <code>string</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this participant. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ConversationParticipantEnumWebhookEnabledType](src/models/conversation-participant-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>identity?</code> | <code>string</code> | A unique string identifier for the conversation participant as [Conversation User](https://www.twilio.com/docs/conversations/api/user-resource). This parameter is non-null if (and only if) the participant is using the Conversations SDK to communicate. Limited to 256 characters. |
 | <code>messagingBindingAddress?</code> | <code>string</code> | The address of the participant's device, e.g. a phone or WhatsApp number. Together with the Proxy address, this determines a participant uniquely. This field (with proxy_address) is only null when the participant is interacting from an SDK endpoint (see the 'identity' field). |
 | <code>messagingBindingProxyAddress?</code> | <code>string</code> | The address of the Twilio phone number (or WhatsApp number) that the participant is in contact with. This field, together with participant address, is only null when the participant is interacting from an SDK endpoint (see the 'identity' field). |
@@ -50749,18 +51088,20 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Participant.createServiceConversationParticipant({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  identity: "IDENTITY",
-  messagingBindingAddress: "+15558675310",
-  messagingBindingProxyAddress: "+15017122661",
-  dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
-  dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
-  attributes: '{ "role": "driver" }',
-  messagingBindingProjectedAddress: "+15017122661",
-  roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.conversationsV1Participant
+  .createServiceConversationParticipant({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    identity: "IDENTITY",
+    messagingBindingAddress: "+15558675310",
+    messagingBindingProxyAddress: "+15017122661",
+    dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
+    dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
+    attributes: '{ "role": "driver" }',
+    messagingBindingProjectedAddress: "+15017122661",
+    roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConversationServiceConversationParticipant
@@ -50781,7 +51122,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>chatServiceSid</code> | <code>string</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Participant resource is associated with. |
 | <code>conversationSid</code> | <code>string</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this participant. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ServiceConversationParticipantEnumWebhookEnabledType](src/models/service-conversation-participant-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>identity?</code> | <code>string</code> | A unique string identifier for the conversation participant as [Conversation User](https://www.twilio.com/docs/conversations/api/user-resource). This parameter is non-null if (and only if) the participant is using the [Conversation SDK](https://www.twilio.com/docs/conversations/sdk-overview) to communicate. Limited to 256 characters. |
 | <code>messagingBindingAddress?</code> | <code>string</code> | The address of the participant's device, e.g. a phone or WhatsApp number. Together with the Proxy address, this determines a participant uniquely. This field (with `proxy_address`) is only null when the participant is interacting from an SDK endpoint (see the `identity` field). |
 | <code>messagingBindingProxyAddress?</code> | <code>string</code> | The address of the Twilio phone number (or WhatsApp number) that the participant is in contact with. This field, together with participant address, is only null when the participant is interacting from an SDK endpoint (see the `identity` field). |
@@ -50860,10 +51201,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Participant.deleteConversationParticipant({
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Participant
+  .deleteConversationParticipant({ conversationSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -50884,7 +51224,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>conversationSid</code> | <code>string</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this participant. |
 | <code>sid</code> | <code>string</code> | A 34 character string that uniquely identifies this resource. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ConversationParticipantEnumWebhookEnabledType](src/models/conversation-participant-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 
 </dd>
 </dl>
@@ -50956,11 +51296,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Participant.deleteServiceConversationParticipant({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Participant
+  .deleteServiceConversationParticipant({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -50982,7 +51324,7 @@ if (result.ok) {
 | <code>chatServiceSid</code> | <code>string</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Participant resource is associated with. |
 | <code>conversationSid</code> | <code>string</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this participant. |
 | <code>sid</code> | <code>string</code> | A 34 character string that uniquely identifies this resource. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ServiceConversationParticipantEnumWebhookEnabledType](src/models/service-conversation-participant-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 
 </dd>
 </dl>
@@ -51054,10 +51396,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Participant.fetchConversationParticipant({
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Participant
+  .fetchConversationParticipant({ conversationSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConversationConversationParticipant
@@ -51150,11 +51491,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Participant.fetchServiceConversationParticipant({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Participant
+  .fetchServiceConversationParticipant({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConversationServiceConversationParticipant
@@ -51246,9 +51589,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Participant.listConversationParticipant({
-  conversationSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Participant
+  .listConversationParticipant({ conversationSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListConversationParticipantResponse
@@ -51342,10 +51685,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Participant.listServiceConversationParticipant({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Participant
+  .listServiceConversationParticipant({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListServiceConversationParticipantResponse
@@ -51445,15 +51790,17 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Participant.updateConversationParticipant({
-  conversationSid: "some example string",
-  sid: "some example string",
-  dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
-  dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
-  attributes: '{ "role": "driver" }',
-  roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  messagingBindingProjectedAddress: "+15017122661",
-}).asApiResult();
+const result = await client.conversationsV1Participant
+  .updateConversationParticipant({
+    conversationSid: "some example string",
+    sid: "some example string",
+    dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
+    dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
+    attributes: '{ "role": "driver" }',
+    roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    messagingBindingProjectedAddress: "+15017122661",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConversationConversationParticipant
@@ -51474,7 +51821,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>conversationSid</code> | <code>string</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this participant. |
 | <code>sid</code> | <code>string</code> | A 34 character string that uniquely identifies this resource. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ConversationParticipantEnumWebhookEnabledType](src/models/conversation-participant-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>dateCreated?</code> | <code>Date</code> (date-time) | The date that this resource was created. |
 | <code>dateUpdated?</code> | <code>Date</code> (date-time) | The date that this resource was last updated. |
 | <code>attributes?</code> | <code>string</code> | An optional string metadata field you can use to store any data you wish. The string value must contain structurally valid JSON if specified.  **Note** that if the attributes are not set "{}" will be returned. |
@@ -51561,16 +51908,18 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Participant.updateServiceConversationParticipant({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  sid: "some example string",
-  dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
-  dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
-  attributes: '{ "role": "driver" }',
-  roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  messagingBindingProjectedAddress: "+15017122661",
-}).asApiResult();
+const result = await client.conversationsV1Participant
+  .updateServiceConversationParticipant({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    sid: "some example string",
+    dateCreated: new Date(Date.UTC(2015, 11, 16, 22, 18, 37)),
+    dateUpdated: new Date(Date.UTC(2015, 11, 16, 22, 18, 38)),
+    attributes: '{ "role": "driver" }',
+    roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    messagingBindingProjectedAddress: "+15017122661",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConversationServiceConversationParticipant
@@ -51592,7 +51941,7 @@ if (result.ok) {
 | <code>chatServiceSid</code> | <code>string</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Participant resource is associated with. |
 | <code>conversationSid</code> | <code>string</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this participant. |
 | <code>sid</code> | <code>string</code> | A 34 character string that uniquely identifies this resource. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ServiceConversationParticipantEnumWebhookEnabledType](src/models/service-conversation-participant-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>dateCreated?</code> | <code>Date</code> (date-time) | The date on which this resource was created. |
 | <code>dateUpdated?</code> | <code>Date</code> (date-time) | The date on which this resource was last updated. |
 | <code>identity?</code> | <code>string</code> | A unique string identifier for the conversation participant as [Conversation User](https://www.twilio.com/docs/conversations/api/user-resource). This parameter is non-null if (and only if) the participant is using the [Conversation SDK](https://www.twilio.com/docs/conversations/sdk-overview) to communicate. Limited to 256 characters. |
@@ -51636,7 +51985,7 @@ if (result.ok) {
 > Source: [ConversationsV1ParticipantConversationApi](src/resources/conversations-v1-participant-conversation-api.ts)
 
 <details>
-<summary><code>listParticipantConversation(request: ConversationsV1ParticipantConversationApi.ListParticipantConversationRequest, options?: RequestOptions): ApiPromise&lt;ListParticipantConversationResponse, ApiError&gt;</code></summary>
+<summary><code>listParticipantConversation(request?: ConversationsV1ParticipantConversationApi.ListParticipantConversationRequest, options?: RequestOptions): ApiPromise&lt;ListParticipantConversationResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -51677,10 +52026,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ParticipantConversationApi.listParticipantConversation({
-  identity: "identity",
-  address: "+375255555555",
-}).asApiResult();
+const result = await client.conversationsV1ParticipantConversationApi
+  .listParticipantConversation({ identity: "identity", address: "+375255555555" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListParticipantConversationResponse
@@ -51776,11 +52124,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ParticipantConversationApi.listServiceParticipantConversation({
-  chatServiceSid: "some example string",
-  identity: "identity",
-  address: "+375255555555",
-}).asApiResult();
+const result = await client.conversationsV1ParticipantConversationApi
+  .listServiceParticipantConversation({
+    chatServiceSid: "some example string",
+    identity: "identity",
+    address: "+375255555555",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListServiceParticipantConversationResponse
@@ -51881,11 +52231,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1RoleApi.createRole({
-  friendlyName: "Conversation Role",
-  type: RoleEnumRoleType.Conversation,
-  permission: ["sendMessage"],
-}).asApiResult();
+const result = await client.conversationsV1RoleApi
+  .createRole({
+    friendlyName: "Conversation Role",
+    type: RoleEnumRoleType.Conversation,
+    permission: ["sendMessage"],
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1Role
@@ -51980,12 +52332,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1RoleApi.createServiceRole({
-  chatServiceSid: "some example string",
-  friendlyName: "Conversation Role",
-  type: ServiceRoleEnumRoleType.Conversation,
-  permission: ["sendMessage"],
-}).asApiResult();
+const result = await client.conversationsV1RoleApi
+  .createServiceRole({
+    chatServiceSid: "some example string",
+    friendlyName: "Conversation Role",
+    type: ServiceRoleEnumRoleType.Conversation,
+    permission: ["sendMessage"],
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceRole
@@ -52165,10 +52519,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1RoleApi.deleteServiceRole({
-  chatServiceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1RoleApi
+  .deleteServiceRole({ chatServiceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -52348,10 +52701,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1RoleApi.fetchServiceRole({
-  chatServiceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1RoleApi
+  .fetchServiceRole({ chatServiceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceRole
@@ -52402,7 +52754,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listRole(request: ConversationsV1RoleApi.ListRoleRequest, options?: RequestOptions): ApiPromise&lt;ListRoleResponse, ApiError&gt;</code></summary>
+<summary><code>listRole(request?: ConversationsV1RoleApi.ListRoleRequest, options?: RequestOptions): ApiPromise&lt;ListRoleResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -52532,9 +52884,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1RoleApi.listServiceRole({
-  chatServiceSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1RoleApi
+  .listServiceRole({ chatServiceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListServiceRoleResponse
@@ -52628,10 +52980,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1RoleApi.updateRole({
-  sid: "some example string",
-  permission: ["sendMessage"],
-}).asApiResult();
+const result = await client.conversationsV1RoleApi
+  .updateRole({ sid: "some example string", permission: ["sendMessage"] })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1Role
@@ -52724,11 +53075,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1RoleApi.updateServiceRole({
-  chatServiceSid: "some example string",
-  sid: "some example string",
-  permission: ["sendMessage"],
-}).asApiResult();
+const result = await client.conversationsV1RoleApi
+  .updateServiceRole({
+    chatServiceSid: "some example string",
+    sid: "some example string",
+    permission: ["sendMessage"],
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceRole
@@ -52822,9 +53175,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ServiceApi.createService3({
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.conversationsV1ServiceApi
+  .createService3({ friendlyName: "friendly_name" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1Service
@@ -52911,9 +53264,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ServiceApi.deleteService3({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1ServiceApi
+  .deleteService3({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -53001,9 +53354,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1ServiceApi.fetchService3({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1ServiceApi
+  .fetchService3({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1Service
@@ -53053,7 +53406,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listService3(request: ConversationsV1ServiceApi.ListService3Request, options?: RequestOptions): ApiPromise&lt;ListServiceResponse2, ApiError&gt;</code></summary>
+<summary><code>listService3(request?: ConversationsV1ServiceApi.ListService3Request, options?: RequestOptions): ApiPromise&lt;ListServiceResponseTwilioConversations, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -53076,7 +53429,7 @@ Retrieve a list of all conversation services on your account
 ```ts
 try {
   const response = await client.conversationsV1ServiceApi.listService3();
-  // TODO: Handle 'response' of type ListServiceResponse2
+  // TODO: Handle 'response' of type ListServiceResponseTwilioConversations
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -53094,7 +53447,7 @@ try {
 const result = await client.conversationsV1ServiceApi.listService3().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListServiceResponse2
+  // TODO: Use 'result.value' of type ListServiceResponseTwilioConversations
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -53124,12 +53477,12 @@ if (result.ok) {
 
 **Direct**: `await client.conversationsV1ServiceApi.listService3(request)`
 
-- **OnSuccess**: <code>[ListServiceResponse2](src/models/list-service-response2.ts)</code>
+- **OnSuccess**: <code>[ListServiceResponseTwilioConversations](src/models/list-service-response-twilio-conversations.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.conversationsV1ServiceApi.listService3(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListServiceResponse2, ApiError&gt;</code>, with `result.value` of type <code>[ListServiceResponse2](src/models/list-service-response2.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListServiceResponseTwilioConversations, ApiError&gt;</code>, with `result.value` of type <code>[ListServiceResponseTwilioConversations](src/models/list-service-response-twilio-conversations.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -53191,13 +53544,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserApi.createServiceUser({
-  chatServiceSid: "some example string",
-  identity: "admin",
-  friendlyName: "name",
-  attributes: '{ "duty": "tech" }',
-  roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.conversationsV1UserApi
+  .createServiceUser({
+    chatServiceSid: "some example string",
+    identity: "admin",
+    friendlyName: "name",
+    attributes: '{ "duty": "tech" }',
+    roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceUser
@@ -53217,7 +53572,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>chatServiceSid</code> | <code>string</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the User resource is associated with. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ServiceUserEnumWebhookEnabledType](src/models/service-user-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>identity</code> | <code>string</code> | The application-defined string that uniquely identifies the resource's User within the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource). This value is often a username or an email address, and is case-sensitive. |
 | <code>friendlyName?</code> | <code>string</code> | The string that you assigned to describe the resource. |
 | <code>attributes?</code> | <code>string</code> | The JSON Object string that stores application-specific data. If attributes have not been set, `{}` is returned. |
@@ -53295,12 +53650,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserApi.createUser({
-  identity: "admin",
-  friendlyName: "name",
-  attributes: '{ "duty": "tech" }',
-  roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.conversationsV1UserApi
+  .createUser({
+    identity: "admin",
+    friendlyName: "name",
+    attributes: '{ "duty": "tech" }',
+    roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1User
@@ -53319,7 +53676,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[UserEnumWebhookEnabledType](src/models/user-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>identity</code> | <code>string</code> | The application-defined string that uniquely identifies the resource's User within the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource). This value is often a username or an email address, and is case-sensitive. |
 | <code>friendlyName?</code> | <code>string</code> | The string that you assigned to describe the resource. |
 | <code>attributes?</code> | <code>string</code> | The JSON Object string that stores application-specific data. If attributes have not been set, `{}` is returned. |
@@ -53394,10 +53751,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserApi.deleteServiceUser({
-  chatServiceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1UserApi
+  .deleteServiceUser({ chatServiceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -53418,7 +53774,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>chatServiceSid</code> | <code>string</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) to delete the User resource from. |
 | <code>sid</code> | <code>string</code> | The SID of the User resource to delete. This value can be either the `sid` or the `identity` of the User resource to delete. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ServiceUserEnumWebhookEnabledType](src/models/service-user-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 
 </dd>
 </dl>
@@ -53506,7 +53862,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>string</code> | The SID of the User resource to delete. This value can be either the `sid` or the `identity` of the User resource to delete. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[UserEnumWebhookEnabledType](src/models/user-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 
 </dd>
 </dl>
@@ -53578,10 +53934,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserApi.fetchServiceUser({
-  chatServiceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1UserApi
+  .fetchServiceUser({ chatServiceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceUser
@@ -53760,9 +54115,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserApi.listServiceUser({
-  chatServiceSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1UserApi
+  .listServiceUser({ chatServiceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListServiceUserResponse
@@ -53815,7 +54170,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listUser(request: ConversationsV1UserApi.ListUserRequest, options?: RequestOptions): ApiPromise&lt;ListUserResponse, ApiError&gt;</code></summary>
+<summary><code>listUser(request?: ConversationsV1UserApi.ListUserRequest, options?: RequestOptions): ApiPromise&lt;ListUserResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -53949,13 +54304,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserApi.updateServiceUser({
-  chatServiceSid: "some example string",
-  sid: "some example string",
-  friendlyName: "new name",
-  attributes: '{ "duty": "tech", "team": "internals" }',
-  roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.conversationsV1UserApi
+  .updateServiceUser({
+    chatServiceSid: "some example string",
+    sid: "some example string",
+    friendlyName: "new name",
+    attributes: '{ "duty": "tech", "team": "internals" }',
+    roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceUser
@@ -53976,7 +54333,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>chatServiceSid</code> | <code>string</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the User resource is associated with. |
 | <code>sid</code> | <code>string</code> | The SID of the User resource to update. This value can be either the `sid` or the `identity` of the User resource to update. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[ServiceUserEnumWebhookEnabledType](src/models/service-user-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>friendlyName?</code> | <code>string</code> | The string that you assigned to describe the resource. |
 | <code>attributes?</code> | <code>string</code> | The JSON Object string that stores application-specific data. If attributes have not been set, `{}` is returned. |
 | <code>roleSid?</code> | <code>string</code> | The SID of a service-level [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the user. |
@@ -54053,12 +54410,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserApi.updateUser({
-  sid: "some example string",
-  friendlyName: "new name",
-  attributes: '{ "duty": "tech", "team": "internals" }',
-  roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.conversationsV1UserApi
+  .updateUser({
+    sid: "some example string",
+    friendlyName: "new name",
+    attributes: '{ "duty": "tech", "team": "internals" }',
+    roleSid: "RLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1User
@@ -54078,7 +54437,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>string</code> | The SID of the User resource to update. This value can be either the `sid` or the `identity` of the User resource to update. |
-| <code>xTwilioWebhookEnabled?</code> | <code>[Confirmation](src/models/confirmation.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
+| <code>xTwilioWebhookEnabled?</code> | <code>[UserEnumWebhookEnabledType](src/models/user-enum-webhook-enabled-type.ts)</code> | The X-Twilio-Webhook-Enabled HTTP request header |
 | <code>friendlyName?</code> | <code>string</code> | The string that you assigned to describe the resource. |
 | <code>attributes?</code> | <code>string</code> | The JSON Object string that stores application-specific data. If attributes have not been set, `{}` is returned. |
 | <code>roleSid?</code> | <code>string</code> | The SID of a service-level [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the user. |
@@ -54157,11 +54516,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserConversation.deleteServiceUserConversation({
-  chatServiceSid: "some example string",
-  userSid: "some example string",
-  conversationSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1UserConversation
+  .deleteServiceUserConversation({
+    chatServiceSid: "some example string",
+    userSid: "some example string",
+    conversationSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -54253,10 +54614,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserConversation.deleteUserConversation({
-  userSid: "some example string",
-  conversationSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1UserConversation
+  .deleteUserConversation({ userSid: "some example string", conversationSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -54349,11 +54709,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserConversation.fetchServiceUserConversation({
-  chatServiceSid: "some example string",
-  userSid: "some example string",
-  conversationSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1UserConversation
+  .fetchServiceUserConversation({
+    chatServiceSid: "some example string",
+    userSid: "some example string",
+    conversationSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceUserServiceUserConversation
@@ -54446,10 +54808,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserConversation.fetchUserConversation({
-  userSid: "some example string",
-  conversationSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1UserConversation
+  .fetchUserConversation({ userSid: "some example string", conversationSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1UserUserConversation
@@ -54541,10 +54902,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserConversation.listServiceUserConversation({
-  chatServiceSid: "some example string",
-  userSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1UserConversation
+  .listServiceUserConversation({ chatServiceSid: "some example string", userSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListServiceUserConversationResponse
@@ -54638,9 +54998,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserConversation.listUserConversation({
-  userSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1UserConversation
+  .listUserConversation({ userSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListUserConversationResponse
@@ -54738,14 +55098,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserConversation.updateServiceUserConversation({
-  chatServiceSid: "some example string",
-  userSid: "some example string",
-  conversationSid: "some example string",
-  notificationLevel: ServiceUserConversationEnumNotificationLevel.Default,
-  lastReadTimestamp: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
-  lastReadMessageIndex: 100,
-}).asApiResult();
+const result = await client.conversationsV1UserConversation
+  .updateServiceUserConversation({
+    chatServiceSid: "some example string",
+    userSid: "some example string",
+    conversationSid: "some example string",
+    notificationLevel: ServiceUserConversationEnumNotificationLevel.Default,
+    lastReadTimestamp: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
+    lastReadMessageIndex: 100,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceUserServiceUserConversation
@@ -54844,13 +55206,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1UserConversation.updateUserConversation({
-  userSid: "some example string",
-  conversationSid: "some example string",
-  notificationLevel: UserConversationEnumNotificationLevel.Default,
-  lastReadTimestamp: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
-  lastReadMessageIndex: 100,
-}).asApiResult();
+const result = await client.conversationsV1UserConversation
+  .updateUserConversation({
+    userSid: "some example string",
+    conversationSid: "some example string",
+    notificationLevel: UserConversationEnumNotificationLevel.Default,
+    lastReadTimestamp: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
+    lastReadMessageIndex: 100,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1UserUserConversation
@@ -54953,14 +55317,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Webhook.createConversationScopedWebhook({
-  conversationSid: "some example string",
-  target: ConversationScopedWebhookEnumTarget.Webhook,
-  configurationUrl: "https://example.com",
-  configurationMethod: ConversationScopedWebhookEnumMethod.Get,
-  configurationFilters: ["onMessageSent", "onConversationDestroyed"],
-  configurationReplayAfter: 7,
-}).asApiResult();
+const result = await client.conversationsV1Webhook
+  .createConversationScopedWebhook({
+    conversationSid: "some example string",
+    target: ConversationScopedWebhookEnumTarget.Webhook,
+    configurationUrl: "https://example.com",
+    configurationMethod: ConversationScopedWebhookEnumMethod.Get,
+    configurationFilters: ["onMessageSent", "onConversationDestroyed"],
+    configurationReplayAfter: 7,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConversationConversationScopedWebhook
@@ -55063,15 +55429,17 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Webhook.createServiceConversationScopedWebhook({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  target: ServiceConversationScopedWebhookEnumTarget.Webhook,
-  configurationUrl: "https://example.com",
-  configurationMethod: ServiceConversationScopedWebhookEnumMethod.Get,
-  configurationFilters: ["onMessageSent", "onConversationDestroyed"],
-  configurationReplayAfter: 7,
-}).asApiResult();
+const result = await client.conversationsV1Webhook
+  .createServiceConversationScopedWebhook({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    target: ServiceConversationScopedWebhookEnumTarget.Webhook,
+    configurationUrl: "https://example.com",
+    configurationMethod: ServiceConversationScopedWebhookEnumMethod.Get,
+    configurationFilters: ["onMessageSent", "onConversationDestroyed"],
+    configurationReplayAfter: 7,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConversationServiceConversationScopedWebhook
@@ -55169,10 +55537,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Webhook.deleteConversationScopedWebhook({
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Webhook
+  .deleteConversationScopedWebhook({ conversationSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -55264,11 +55631,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Webhook.deleteServiceConversationScopedWebhook({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Webhook
+  .deleteServiceConversationScopedWebhook({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -55437,10 +55806,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Webhook.fetchConversationScopedWebhook({
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Webhook
+  .fetchConversationScopedWebhook({ conversationSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConversationConversationScopedWebhook
@@ -55533,11 +55901,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Webhook.fetchServiceConversationScopedWebhook({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Webhook
+  .fetchServiceConversationScopedWebhook({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConversationServiceConversationScopedWebhook
@@ -55629,9 +55999,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Webhook.fetchServiceWebhookConfiguration({
-  chatServiceSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Webhook
+  .fetchServiceWebhookConfiguration({ chatServiceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConfigurationServiceWebhookConfiguration
@@ -55721,9 +56091,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Webhook.listConversationScopedWebhook({
-  conversationSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Webhook
+  .listConversationScopedWebhook({ conversationSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListConversationScopedWebhookResponse
@@ -55817,10 +56187,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Webhook.listServiceConversationScopedWebhook({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV1Webhook
+  .listServiceConversationScopedWebhook({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListServiceConversationScopedWebhookResponse
@@ -55874,7 +56246,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>updateConfigurationWebhook(request: ConversationsV1Webhook.UpdateConfigurationWebhookRequest, options?: RequestOptions): ApiPromise&lt;ConversationsV1ConfigurationConfigurationWebhook, ApiError&gt;</code></summary>
+<summary><code>updateConfigurationWebhook(request?: ConversationsV1Webhook.UpdateConfigurationWebhookRequest, options?: RequestOptions): ApiPromise&lt;ConversationsV1ConfigurationConfigurationWebhook, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -55918,13 +56290,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Webhook.updateConfigurationWebhook({
-  method: "GET",
-  filters: ["onConversationUpdated"],
-  preWebhookUrl: "https://example.com/pre",
-  postWebhookUrl: "https://example.com/post",
-  target: ConfigurationWebhookEnumTarget.Webhook,
-}).asApiResult();
+const result = await client.conversationsV1Webhook
+  .updateConfigurationWebhook({
+    method: "GET",
+    filters: ["onConversationUpdated"],
+    preWebhookUrl: "https://example.com/pre",
+    postWebhookUrl: "https://example.com/post",
+    target: ConfigurationWebhookEnumTarget.Webhook,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConfigurationConfigurationWebhook
@@ -56022,13 +56396,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Webhook.updateConversationScopedWebhook({
-  conversationSid: "some example string",
-  sid: "some example string",
-  configurationUrl: "https://example.com",
-  configurationMethod: ConversationScopedWebhookEnumMethod.Post,
-  configurationTriggers: ["keyword1", "keyword2"],
-}).asApiResult();
+const result = await client.conversationsV1Webhook
+  .updateConversationScopedWebhook({
+    conversationSid: "some example string",
+    sid: "some example string",
+    configurationUrl: "https://example.com",
+    configurationMethod: ConversationScopedWebhookEnumMethod.Post,
+    configurationTriggers: ["keyword1", "keyword2"],
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ConversationConversationScopedWebhook
@@ -56129,14 +56505,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Webhook.updateServiceConversationScopedWebhook({
-  chatServiceSid: "some example string",
-  conversationSid: "some example string",
-  sid: "some example string",
-  configurationUrl: "https://example.com",
-  configurationMethod: ServiceConversationScopedWebhookEnumMethod.Post,
-  configurationTriggers: ["keyword1", "keyword2"],
-}).asApiResult();
+const result = await client.conversationsV1Webhook
+  .updateServiceConversationScopedWebhook({
+    chatServiceSid: "some example string",
+    conversationSid: "some example string",
+    sid: "some example string",
+    configurationUrl: "https://example.com",
+    configurationMethod: ServiceConversationScopedWebhookEnumMethod.Post,
+    configurationTriggers: ["keyword1", "keyword2"],
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConversationServiceConversationScopedWebhook
@@ -56237,13 +56615,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV1Webhook.updateServiceWebhookConfiguration({
-  chatServiceSid: "some example string",
-  preWebhookUrl: "https://www.example.com/pre",
-  postWebhookUrl: "https://www.example.com/post",
-  filters: ["onMessageRemoved", "onParticipantAdded"],
-  method: "GET",
-}).asApiResult();
+const result = await client.conversationsV1Webhook
+  .updateServiceWebhookConfiguration({
+    chatServiceSid: "some example string",
+    preWebhookUrl: "https://www.example.com/pre",
+    postWebhookUrl: "https://www.example.com/post",
+    filters: ["onMessageRemoved", "onParticipantAdded"],
+    method: "GET",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV1ServiceServiceConfigurationServiceWebhookConfiguration
@@ -56301,7 +56681,7 @@ if (result.ok) {
 > Source: [ConversationsV2ConfigurationApi](src/resources/conversations-v2-configuration-api.ts)
 
 <details>
-<summary><code>createConfiguration(request: ConversationsV2ConfigurationApi.CreateConfigurationRequest, options?: RequestOptions): ApiPromise&lt;ConversationsV2OperationAccepted, ConversationsV2ConfigurationApi.CreateConfigurationError&gt;</code></summary>
+<summary><code>createConfiguration(request?: ConversationsV2ConfigurationApi.CreateConfigurationRequest, options?: RequestOptions): ApiPromise&lt;ConversationsV2OperationAccepted, ConversationsV2ConfigurationApi.CreateConfigurationError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -56341,9 +56721,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ConfigurationApi.createConfiguration({
-  idempotencyKey: "01890a5d-aa0f-7c80-b8e6-0242ac140004",
-}).asApiResult();
+const result = await client.conversationsV2ConfigurationApi
+  .createConfiguration({ idempotencyKey: "01890a5d-aa0f-7c80-b8e6-0242ac140004" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2OperationAccepted
@@ -56435,10 +56815,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ConfigurationApi.deleteConfiguration({
-  sid: "some example string",
-  idempotencyKey: "01890a5d-aa0f-7c80-b8e6-0242ac140004",
-}).asApiResult();
+const result = await client.conversationsV2ConfigurationApi
+  .deleteConfiguration({ sid: "some example string", idempotencyKey: "01890a5d-aa0f-7c80-b8e6-0242ac140004" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2OperationAccepted
@@ -56529,9 +56908,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ConfigurationApi.fetchConfiguration2({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV2ConfigurationApi
+  .fetchConfiguration2({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2Configuration
@@ -56581,7 +56960,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listConfiguration(request: ConversationsV2ConfigurationApi.ListConfigurationRequest, options?: RequestOptions): ApiPromise&lt;V2ControlPlaneConfigurationsResponse, ConversationsV2ConfigurationApi.ListConfigurationError&gt;</code></summary>
+<summary><code>listConfiguration(request?: ConversationsV2ConfigurationApi.ListConfigurationRequest, options?: RequestOptions): ApiPromise&lt;V2ControlPlaneConfigurationsResponse, ConversationsV2ConfigurationApi.ListConfigurationError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -56623,11 +57002,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ConfigurationApi.listConfiguration({
-  pageSize: 50,
-  pageToken: "eyJwYWdlIjoyLCJxdWVyeSI6ImJvb2tzIn0=",
-  memoryStoreId: "mem_store_01k1etk2y5f1y9fpe2epfdtvv2",
-}).asApiResult();
+const result = await client.conversationsV2ConfigurationApi
+  .listConfiguration({
+    pageSize: 50,
+    pageToken: "eyJwYWdlIjoyLCJxdWVyeSI6ImJvb2tzIn0=",
+    memoryStoreId: "mem_store_01k1etk2y5f1y9fpe2epfdtvv2",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type V2ControlPlaneConfigurationsResponse
@@ -56720,10 +57101,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ConfigurationApi.updateConfiguration2({
-  sid: "some example string",
-  idempotencyKey: "01890a5d-aa0f-7c80-b8e6-0242ac140004",
-}).asApiResult();
+const result = await client.conversationsV2ConfigurationApi
+  .updateConfiguration2({
+    sid: "some example string",
+    idempotencyKey: "01890a5d-aa0f-7c80-b8e6-0242ac140004",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2OperationAccepted
@@ -56744,7 +57127,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>sid</code> | <code>string</code> | - |
 | <code>idempotencyKey?</code> | <code>string</code> | Client-generated UUID key to ensure idempotent behavior. Submitting the same key returns the original response without creating a duplicate operation. Keys are scoped to account + region with a 24-hour TTL. |
-| <code>body?</code> | <code>[V2ControlPlaneConfigurationsRequest1](src/models/v2-control-plane-configurations-request1.ts)</code> | The configuration to update |
+| <code>body?</code> | <code>[V2ControlPlaneConfigurationsRequestUpdateConfiguration](src/models/v2-control-plane-configurations-request-update-configuration.ts)</code> | The configuration to update |
 
 </dd>
 </dl>
@@ -56779,7 +57162,7 @@ if (result.ok) {
 > Source: [ConversationsV2ConversationApi](src/resources/conversations-v2-conversation-api.ts)
 
 <details>
-<summary><code>createConversationWithConfig(request: ConversationsV2ConversationApi.CreateConversationWithConfigRequest, options?: RequestOptions): ApiPromise&lt;ConversationsV2Conversation, ConversationsV2ConversationApi.CreateConversationWithConfigError&gt;</code></summary>
+<summary><code>createConversationWithConfig(request?: ConversationsV2ConversationApi.CreateConversationWithConfigRequest, options?: RequestOptions): ApiPromise&lt;ConversationsV2Conversation, ConversationsV2ConversationApi.CreateConversationWithConfigError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -56910,10 +57293,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ConversationApi.deleteConversationAsync({
-  sid: "some example string",
-  idempotencyKey: "01890a5d-aa0f-7c80-b8e6-0242ac140004",
-}).asApiResult();
+const result = await client.conversationsV2ConversationApi
+  .deleteConversationAsync({
+    sid: "some example string",
+    idempotencyKey: "01890a5d-aa0f-7c80-b8e6-0242ac140004",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2OperationAccepted
@@ -57004,9 +57389,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ConversationApi.fetchConversation2({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV2ConversationApi
+  .fetchConversation2({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2Conversation
@@ -57056,7 +57441,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listConversationByAccount(request: ConversationsV2ConversationApi.ListConversationByAccountRequest, options?: RequestOptions): ApiPromise&lt;V2ConversationsResponse, ConversationsV2ConversationApi.ListConversationByAccountError&gt;</code></summary>
+<summary><code>listConversationByAccount(request?: ConversationsV2ConversationApi.ListConversationByAccountRequest, options?: RequestOptions): ApiPromise&lt;V2ConversationsResponse, ConversationsV2ConversationApi.ListConversationByAccountError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -57097,10 +57482,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ConversationApi.listConversationByAccount({
-  pageSize: 50,
-  pageToken: "eyJwYWdlIjoyLCJxdWVyeSI6ImJvb2tzIn0=",
-}).asApiResult();
+const result = await client.conversationsV2ConversationApi
+  .listConversationByAccount({ pageSize: 50, pageToken: "eyJwYWdlIjoyLCJxdWVyeSI6ImJvb2tzIn0=" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type V2ConversationsResponse
@@ -57119,7 +57503,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>status?</code> | <code>[Status31](src/models/status31.ts)[]</code> | Filters for specific statuses |
+| <code>status?</code> | <code>[StatusListConversationByAccount](src/models/status-list-conversation-by-account.ts)[]</code> | Filters for specific statuses |
 | <code>channelId?</code> | <code>string</code> | The resource identifier (such as callSid or messageSid) to filter conversations. |
 | <code>pageSize?</code> | <code>number</code> | Maximum number of items to return in a single response<br>**Default**: 50 |
 | <code>pageToken?</code> | <code>string</code> | A URL-safe, base64-encoded token representing the page of results to return |
@@ -57193,9 +57577,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ConversationApi.patchConversationById({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV2ConversationApi
+  .patchConversationById({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2Conversation
@@ -57215,7 +57599,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>string</code> | - |
-| <code>body?</code> | <code>[V2ConversationsRequest2](src/models/v2-conversations-request2.ts)</code> | The conversation fields to update |
+| <code>body?</code> | <code>[V2ConversationsRequestPatchConversationById](src/models/v2-conversations-request-patch-conversation-by-id.ts)</code> | The conversation fields to update |
 
 </dd>
 </dl>
@@ -57286,9 +57670,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ConversationApi.updateConversationById({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV2ConversationApi
+  .updateConversationById({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2Conversation
@@ -57308,7 +57692,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>string</code> | - |
-| <code>body?</code> | <code>[V2ConversationsRequest1](src/models/v2-conversations-request1.ts)</code> | The conversation to update |
+| <code>body?</code> | <code>[V2ConversationsRequestUpdateConversationById](src/models/v2-conversations-request-update-conversation-by-id.ts)</code> | The conversation to update |
 
 </dd>
 </dl>
@@ -57383,9 +57767,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ParticipantApi.createParticipantInConversation({
-  conversationSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV2ParticipantApi
+  .createParticipantInConversation({ conversationSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2Participant
@@ -57477,10 +57861,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ParticipantApi.fetchParticipant2({
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV2ParticipantApi
+  .fetchParticipant2({ conversationSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2Participant
@@ -57572,10 +57955,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ParticipantApi.listParticipantByConversation({
-  conversationSid: "some example string",
-  pageSize: 50,
-}).asApiResult();
+const result = await client.conversationsV2ParticipantApi
+  .listParticipantByConversation({ conversationSid: "some example string", pageSize: 50 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type V2ConversationsParticipantsResponse
@@ -57668,10 +58050,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ParticipantApi.updateParticipantInConversation({
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV2ParticipantApi
+  .updateParticipantInConversation({ conversationSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2Participant
@@ -57692,7 +58073,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>conversationSid</code> | <code>string</code> | - |
 | <code>sid</code> | <code>string</code> | - |
-| <code>body?</code> | <code>[V2ConversationsParticipantsRequest1](src/models/v2-conversations-participants-request1.ts)</code> | - |
+| <code>body?</code> | <code>[V2ConversationsParticipantsRequestUpdateParticipantInConversation](src/models/v2-conversations-participants-request-update-participant-in-conversation.ts)</code> | - |
 
 </dd>
 </dl>
@@ -57767,9 +58148,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2CommunicationApi.createCommunicationInConversation({
-  conversationSid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV2CommunicationApi
+  .createCommunicationInConversation({ conversationSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2Communication
@@ -57861,10 +58242,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2CommunicationApi.fetchCommunication({
-  conversationSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV2CommunicationApi
+  .fetchCommunication({ conversationSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2Communication
@@ -57956,10 +58336,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2CommunicationApi.listCommunicationByConversation({
-  conversationSid: "some example string",
-  pageSize: 50,
-}).asApiResult();
+const result = await client.conversationsV2CommunicationApi
+  .listCommunicationByConversation({ conversationSid: "some example string", pageSize: 50 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type V2ConversationsCommunicationsResponse
@@ -58048,8 +58427,8 @@ try {
     body: {
       type: "SEND_MESSAGE",
       payload: {
-        from: { address: "+18005550100", channel: Channel3.Sms },
-        to: [{ address: "+18005550199", channel: Channel3.Sms }],
+        from: { address: "+18005550100", channel: ChannelConversationsV2SendMessageParticipant.Sms },
+        to: [{ address: "+18005550199", channel: ChannelConversationsV2SendMessageParticipant.Sms }],
         content: { text: "Hello from the Actions API!" },
       },
     },
@@ -58069,17 +58448,19 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ActionApi.createConversationAction({
-  conversationId: "some example string",
-  body: {
-    type: "SEND_MESSAGE",
-    payload: {
-      from: { address: "+18005550100", channel: Channel3.Sms },
-      to: [{ address: "+18005550199", channel: Channel3.Sms }],
-      content: { text: "Hello from the Actions API!" },
+const result = await client.conversationsV2ActionApi
+  .createConversationAction({
+    conversationId: "some example string",
+    body: {
+      type: "SEND_MESSAGE",
+      payload: {
+        from: { address: "+18005550100", channel: ChannelConversationsV2SendMessageParticipant.Sms },
+        to: [{ address: "+18005550199", channel: ChannelConversationsV2SendMessageParticipant.Sms }],
+        content: { text: "Hello from the Actions API!" },
+      },
     },
-  },
-}).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2Action
@@ -58171,10 +58552,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2ActionApi.fetchConversationAction({
-  conversationId: "some example string",
-  actionId: "some example string",
-}).asApiResult();
+const result = await client.conversationsV2ActionApi
+  .fetchConversationAction({ conversationId: "some example string", actionId: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2Action
@@ -58269,9 +58649,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.conversationsV2Operation.fetchOperationStatus({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.conversationsV2Operation
+  .fetchOperationStatus({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ConversationsV2OperationStatus
@@ -58357,11 +58737,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Activity.createActivity({
-  workspaceSid: "some example string",
-  friendlyName: "friendly_name",
-  available: true,
-}).asApiResult();
+const result = await client.taskrouterV1Activity
+  .createActivity({ workspaceSid: "some example string", friendlyName: "friendly_name", available: true })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceActivity
@@ -58443,10 +58821,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Activity.deleteActivity({
-  workspaceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1Activity
+  .deleteActivity({ workspaceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -58528,10 +58905,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Activity.fetchActivity({
-  workspaceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1Activity
+  .fetchActivity({ workspaceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceActivity
@@ -58614,11 +58990,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Activity.listActivity({
-  workspaceSid: "some example string",
-  friendlyName: "friendly_name",
-  available: "true",
-}).asApiResult();
+const result = await client.taskrouterV1Activity
+  .listActivity({ workspaceSid: "some example string", friendlyName: "friendly_name", available: "true" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListActivityResponse
@@ -58705,11 +59079,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Activity.updateActivity({
-  workspaceSid: "some example string",
-  sid: "some example string",
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.taskrouterV1Activity
+  .updateActivity({
+    workspaceSid: "some example string",
+    sid: "some example string",
+    friendlyName: "friendly_name",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceActivity
@@ -58796,10 +59172,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Event.fetchEvent({
-  workspaceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1Event
+  .fetchEvent({ workspaceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceEvent
@@ -58888,17 +59263,19 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Event.listEvent({
-  workspaceSid: "some example string",
-  endDate: new Date(Date.UTC(2008, 0, 3, 0, 0, 0)),
-  eventType: "reservation.created",
-  reservationSid: "WRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  startDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-  taskQueueSid: "WQaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  taskSid: "WTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  workerSid: "WKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  workflowSid: "WWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.taskrouterV1Event
+  .listEvent({
+    workspaceSid: "some example string",
+    endDate: new Date(Date.UTC(2008, 0, 3, 0, 0, 0)),
+    eventType: "reservation.created",
+    reservationSid: "WRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    startDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+    taskQueueSid: "WQaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    taskSid: "WTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    workerSid: "WKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    workflowSid: "WWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListEventResponse
@@ -59005,18 +59382,20 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Task.createTask({
-  workspaceSid: "some example string",
-  timeout: 1,
-  priority: 1,
-  taskChannel: "channel",
-  workflowSid: "WWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  attributes: '{"body": "attributes"}',
-  virtualStartTime: new Date(Date.UTC(2014, 4, 14, 18, 50, 2)),
-  routingTarget: "WKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  ignoreCapacity: "false",
-  taskQueueSid: "WQaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.taskrouterV1Task
+  .createTask({
+    workspaceSid: "some example string",
+    timeout: 1,
+    priority: 1,
+    taskChannel: "channel",
+    workflowSid: "WWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    attributes: '{"body": "attributes"}',
+    virtualStartTime: new Date(Date.UTC(2014, 4, 14, 18, 50, 2)),
+    routingTarget: "WKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    ignoreCapacity: "false",
+    taskQueueSid: "WQaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTask
@@ -59105,10 +59484,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Task.deleteTask({
-  workspaceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1Task
+  .deleteTask({ workspaceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -59191,10 +59569,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Task.fetchTask({
-  workspaceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1Task
+  .fetchTask({ workspaceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTask
@@ -59282,16 +59659,18 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Task.listTask({
-  workspaceSid: "some example string",
-  priority: 1,
-  assignmentStatus: ["pending,reserved"],
-  workflowSid: "WWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  workflowName: "workflow_name",
-  taskQueueSid: "WQaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  taskQueueName: "task_queue_name",
-  routingTarget: "WKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.taskrouterV1Task
+  .listTask({
+    workspaceSid: "some example string",
+    priority: 1,
+    assignmentStatus: ["pending,reserved"],
+    workflowSid: "WWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    workflowName: "workflow_name",
+    taskQueueSid: "WQaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    taskQueueName: "task_queue_name",
+    routingTarget: "WKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListTaskResponse
@@ -59390,15 +59769,17 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Task.updateTask({
-  workspaceSid: "some example string",
-  sid: "some example string",
-  attributes: "attributes",
-  assignmentStatus: TaskEnumStatus.Pending,
-  reason: "reason",
-  priority: 1,
-  virtualStartTime: new Date(Date.UTC(2023, 7, 2, 12, 34, 56)),
-}).asApiResult();
+const result = await client.taskrouterV1Task
+  .updateTask({
+    workspaceSid: "some example string",
+    sid: "some example string",
+    attributes: "attributes",
+    assignmentStatus: TaskEnumStatus.Pending,
+    reason: "reason",
+    priority: 1,
+    virtualStartTime: new Date(Date.UTC(2023, 7, 2, 12, 34, 56)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTask
@@ -59502,11 +59883,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskChannel.createTaskChannel({
-  workspaceSid: "some example string",
-  friendlyName: "Outbound Voice",
-  uniqueName: "ovoice",
-}).asApiResult();
+const result = await client.taskrouterV1TaskChannel
+  .createTaskChannel({
+    workspaceSid: "some example string",
+    friendlyName: "Outbound Voice",
+    uniqueName: "ovoice",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTaskChannel
@@ -59599,10 +59982,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskChannel.deleteTaskChannel({
-  workspaceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1TaskChannel
+  .deleteTaskChannel({ workspaceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -59694,10 +60076,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskChannel.fetchTaskChannel({
-  workspaceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1TaskChannel
+  .fetchTaskChannel({ workspaceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTaskChannel
@@ -59788,9 +60169,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskChannel.listTaskChannel({
-  workspaceSid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1TaskChannel
+  .listTaskChannel({ workspaceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListTaskChannelResponse
@@ -59886,12 +60267,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskChannel.updateTaskChannel({
-  workspaceSid: "some example string",
-  sid: "some example string",
-  friendlyName: "Outbound Voice",
-  channelOptimizedRouting: true,
-}).asApiResult();
+const result = await client.taskrouterV1TaskChannel
+  .updateTaskChannel({
+    workspaceSid: "some example string",
+    sid: "some example string",
+    friendlyName: "Outbound Voice",
+    channelOptimizedRouting: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTaskChannel
@@ -59983,14 +60366,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskQueue.createTaskQueue({
-  workspaceSid: "some example string",
-  friendlyName: "friendly_name",
-  targetWorkers: "target_workers",
-  maxReservedWorkers: 1,
-  reservationActivitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  assignmentActivitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.taskrouterV1TaskQueue
+  .createTaskQueue({
+    workspaceSid: "some example string",
+    friendlyName: "friendly_name",
+    targetWorkers: "target_workers",
+    maxReservedWorkers: 1,
+    reservationActivitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    assignmentActivitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTaskQueue
@@ -60076,10 +60461,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskQueue.deleteTaskQueue({
-  workspaceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1TaskQueue
+  .deleteTaskQueue({ workspaceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -60161,10 +60545,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskQueue.fetchTaskQueue({
-  workspaceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1TaskQueue
+  .fetchTaskQueue({ workspaceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTaskQueue
@@ -60247,11 +60630,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskQueue.listTaskQueue({
-  workspaceSid: "some example string",
-  friendlyName: "friendly_name",
-  evaluateWorkerAttributes: "evaluate_worker_attributes",
-}).asApiResult();
+const result = await client.taskrouterV1TaskQueue
+  .listTaskQueue({
+    workspaceSid: "some example string",
+    friendlyName: "friendly_name",
+    evaluateWorkerAttributes: "evaluate_worker_attributes",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListTaskQueueResponse
@@ -60344,15 +60729,17 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskQueue.updateTaskQueue({
-  workspaceSid: "some example string",
-  sid: "some example string",
-  friendlyName: "friendly_name",
-  targetWorkers: "target_workers",
-  reservationActivitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  assignmentActivitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  maxReservedWorkers: 1,
-}).asApiResult();
+const result = await client.taskrouterV1TaskQueue
+  .updateTaskQueue({
+    workspaceSid: "some example string",
+    sid: "some example string",
+    friendlyName: "friendly_name",
+    targetWorkers: "target_workers",
+    reservationActivitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    assignmentActivitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    maxReservedWorkers: 1,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTaskQueue
@@ -60454,9 +60841,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskQueueBulkRealTimeStatistics.createTaskQueueBulkRealTimeStatistics(
-  { workspaceSid: "some example string" },
-).asApiResult();
+const result = await client.taskrouterV1TaskQueueBulkRealTimeStatistics
+  .createTaskQueueBulkRealTimeStatistics({ workspaceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics
@@ -60544,12 +60931,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskQueueCumulativeStatistics.fetchTaskQueueCumulativeStatistics({
-  workspaceSid: "some example string",
-  taskQueueSid: "some example string",
-  endDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
-  startDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
-}).asApiResult();
+const result = await client.taskrouterV1TaskQueueCumulativeStatistics
+  .fetchTaskQueueCumulativeStatistics({
+    workspaceSid: "some example string",
+    taskQueueSid: "some example string",
+    endDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
+    startDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics
@@ -60641,11 +61030,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskQueueRealTimeStatistics.fetchTaskQueueRealTimeStatistics({
-  workspaceSid: "some example string",
-  taskQueueSid: "some example string",
-  taskChannel: "voice",
-}).asApiResult();
+const result = await client.taskrouterV1TaskQueueRealTimeStatistics
+  .fetchTaskQueueRealTimeStatistics({
+    workspaceSid: "some example string",
+    taskQueueSid: "some example string",
+    taskChannel: "voice",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics
@@ -60735,13 +61126,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskQueueStatistics.fetchTaskQueueStatistics({
-  workspaceSid: "some example string",
-  taskQueueSid: "some example string",
-  endDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-  minutes: 1,
-  startDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-}).asApiResult();
+const result = await client.taskrouterV1TaskQueueStatistics
+  .fetchTaskQueueStatistics({
+    workspaceSid: "some example string",
+    taskQueueSid: "some example string",
+    endDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+    minutes: 1,
+    startDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTaskQueueTaskQueueStatistics
@@ -60835,13 +61228,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskQueuesStatistics.listTaskQueuesStatistics({
-  workspaceSid: "some example string",
-  endDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-  friendlyName: "friendly_name",
-  minutes: 1,
-  startDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-}).asApiResult();
+const result = await client.taskrouterV1TaskQueuesStatistics
+  .listTaskQueuesStatistics({
+    workspaceSid: "some example string",
+    endDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+    friendlyName: "friendly_name",
+    minutes: 1,
+    startDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListTaskQueuesStatisticsResponse
@@ -60946,11 +61341,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskReservation.fetchTaskReservation({
-  workspaceSid: "some example string",
-  taskSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1TaskReservation
+  .fetchTaskReservation({
+    workspaceSid: "some example string",
+    taskSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTaskTaskReservation
@@ -61043,10 +61440,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskReservation.listTaskReservation({
-  workspaceSid: "some example string",
-  taskSid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1TaskReservation
+  .listTaskReservation({ workspaceSid: "some example string", taskSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListTaskReservationResponse
@@ -61148,15 +61544,17 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1TaskReservation.updateTaskReservation({
-  workspaceSid: "some example string",
-  taskSid: "some example string",
-  sid: "some example string",
-  reservationStatus: TaskReservationEnumStatus.Accepted,
-  instruction: "supervise",
-  supervisorMode: TaskReservationEnumSupervisorMode.Monitor,
-  supervisor: "WKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.taskrouterV1TaskReservation
+  .updateTaskReservation({
+    workspaceSid: "some example string",
+    taskSid: "some example string",
+    sid: "some example string",
+    reservationStatus: TaskReservationEnumStatus.Accepted,
+    instruction: "supervise",
+    supervisorMode: TaskReservationEnumSupervisorMode.Monitor,
+    supervisor: "WKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceTaskTaskReservation
@@ -61201,8 +61599,8 @@ if (result.ok) {
 | <code>to?</code> | <code>string</code> | The Contact URI of the worker when executing a Conference instruction. Can be the URI of the Twilio Client, the SIP URI for Programmable SIP, or the [E.164](https://www.twilio.com/docs/glossary/what-e164) formatted phone number, depending on the destination. |
 | <code>from?</code> | <code>string</code> | The Caller ID of the call to the worker when executing a Conference instruction. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application. |
-| <code>statusCallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`. |
-| <code>statusCallbackEvent?</code> | <code>[CallEnumEvent](src/models/call-enum-event.ts)[]</code> | The call progress events that we will send to `status_callback`. Can be: `initiated`, `ringing`, `answered`, or `completed`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodVariantXpqrof](src/models/status-callback-method-variant-xpqrof.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`. |
+| <code>statusCallbackEvent?</code> | <code>[TaskReservationEnumCallStatus](src/models/task-reservation-enum-call-status.ts)[]</code> | The call progress events that we will send to `status_callback`. Can be: `initiated`, `ringing`, `answered`, or `completed`. |
 | <code>timeout?</code> | <code>number</code> | Timeout for call when executing a Conference instruction. |
 | <code>record?</code> | <code>boolean</code> | Whether to record the participant and their conferences, including the time between conferences. The default is `false`. |
 | <code>muted?</code> | <code>boolean</code> | Whether the agent is muted in the conference. The default is `false`. |
@@ -61210,19 +61608,19 @@ if (result.ok) {
 | <code>startConferenceOnEnter?</code> | <code>boolean</code> | Whether to start the conference when the participant joins, if it has not already started. The default is `true`. If `false` and the conference has not started, the participant is muted and hears background music until another participant starts the conference. |
 | <code>endConferenceOnExit?</code> | <code>boolean</code> | Whether to end the conference when the agent leaves. |
 | <code>waitUrl?</code> | <code>string</code> | The URL we should call using the `wait_method` for the music to play while participants are waiting for the conference to start. The default value is the URL of our standard hold music. [Learn more about hold music](https://www.twilio.com/labs/twimlets/holdmusic). |
-| <code>waitMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a static audio file, this should be `GET` so that we can cache the file. |
+| <code>waitMethod?</code> | <code>[WaitMethod](src/models/wait-method.ts)</code> | The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a static audio file, this should be `GET` so that we can cache the file. |
 | <code>earlyMedia?</code> | <code>boolean</code> | Whether to allow an agent to hear the state of the outbound call, including ringing or disconnect messages. The default is `true`. |
 | <code>maxParticipants?</code> | <code>number</code> | The maximum number of participants in the conference. Can be a positive integer from `2` to `250`. The default value is `250`. |
 | <code>conferenceStatusCallback?</code> | <code>string</code> | The URL we should call using the `conference_status_callback_method` when the conference events in `conference_status_callback_event` occur. Only the value set by the first participant to join the conference is used. Subsequent `conference_status_callback` values are ignored. |
-| <code>conferenceStatusCallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `conference_status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>conferenceStatusCallbackMethod?</code> | <code>[ConferenceStatusCallbackMethod](src/models/conference-status-callback-method.ts)</code> | The HTTP method we should use to call `conference_status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>conferenceStatusCallbackEvent?</code> | <code>[TaskReservationEnumConferenceEvent](src/models/task-reservation-enum-conference-event.ts)[]</code> | The conference status events that we will send to `conference_status_callback`. Can be: `start`, `end`, `join`, `leave`, `mute`, `hold`, `speaker`. |
 | <code>conferenceRecord?</code> | <code>string</code> | Whether to record the conference the participant is joining or when to record the conference. Can be: `true`, `false`, `record-from-start`, and `do-not-record`. The default value is `false`. |
 | <code>conferenceTrim?</code> | <code>string</code> | How to trim the leading and trailing silence from your recorded conference audio files. Can be: `trim-silence` or `do-not-trim` and defaults to `trim-silence`. |
 | <code>recordingChannels?</code> | <code>string</code> | The recording channels for the final recording. Can be: `mono` or `dual` and the default is `mono`. |
 | <code>recordingStatusCallback?</code> | <code>string</code> | The URL that we should call using the `recording_status_callback_method` when the recording status changes. |
-| <code>recordingStatusCallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>recordingStatusCallbackMethod?</code> | <code>[RecordingStatusCallbackMethodCreateParticipant](src/models/recording-status-callback-method-create-participant.ts)</code> | The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>conferenceRecordingStatusCallback?</code> | <code>string</code> | The URL we should call using the `conference_recording_status_callback_method` when the conference recording is available. |
-| <code>conferenceRecordingStatusCallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `conference_recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>conferenceRecordingStatusCallbackMethod?</code> | <code>[ConferenceRecordingStatusCallbackMethod](src/models/conference-recording-status-callback-method.ts)</code> | The HTTP method we should use to call `conference_recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>region?</code> | <code>string</code> | The [region](https://support.twilio.com/hc/en-us/articles/223132167-How-global-low-latency-routing-and-region-selection-work-for-conferences-and-Client-calls) where we should mix the recorded audio. Can be:`us1`, `us2`, `ie1`, `de1`, `sg1`, `br1`, `au1`, or `jp1`. |
 | <code>sipAuthUsername?</code> | <code>string</code> | The SIP username used for authentication. |
 | <code>sipAuthPassword?</code> | <code>string</code> | The SIP password for authentication. |
@@ -61300,12 +61698,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Worker.createWorker({
-  workspaceSid: "some example string",
-  friendlyName: "friendly_name",
-  activitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  attributes: "attributes",
-}).asApiResult();
+const result = await client.taskrouterV1Worker
+  .createWorker({
+    workspaceSid: "some example string",
+    friendlyName: "friendly_name",
+    activitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    attributes: "attributes",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorker
@@ -61388,10 +61788,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Worker.deleteWorker({
-  workspaceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1Worker
+  .deleteWorker({ workspaceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -61474,10 +61873,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Worker.fetchWorker({
-  workspaceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1Worker
+  .fetchWorker({ workspaceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorker
@@ -61565,16 +61963,18 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Worker.listWorker({
-  workspaceSid: "some example string",
-  activityName: "activity_name",
-  activitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  available: "available",
-  friendlyName: "friendly_name",
-  targetWorkersExpression: "target_workers_expression",
-  taskQueueName: "task_queue_name",
-  taskQueueSid: "WQaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.taskrouterV1Worker
+  .listWorker({
+    workspaceSid: "some example string",
+    activityName: "activity_name",
+    activitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    available: "available",
+    friendlyName: "friendly_name",
+    targetWorkersExpression: "target_workers_expression",
+    taskQueueName: "task_queue_name",
+    taskQueueSid: "WQaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListWorkerResponse
@@ -61669,13 +62069,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Worker.updateWorker({
-  workspaceSid: "some example string",
-  sid: "some example string",
-  activitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  attributes: "attributes",
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.taskrouterV1Worker
+  .updateWorker({
+    workspaceSid: "some example string",
+    sid: "some example string",
+    activitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    attributes: "attributes",
+    friendlyName: "friendly_name",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorker
@@ -61767,11 +62169,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkerChannel.fetchWorkerChannel({
-  workspaceSid: "some example string",
-  workerSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1WorkerChannel
+  .fetchWorkerChannel({
+    workspaceSid: "some example string",
+    workerSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkerWorkerChannel
@@ -61854,10 +62258,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkerChannel.listWorkerChannel({
-  workspaceSid: "some example string",
-  workerSid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1WorkerChannel
+  .listWorkerChannel({ workspaceSid: "some example string", workerSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListWorkerChannelResponse
@@ -61944,12 +62347,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkerChannel.updateWorkerChannel({
-  workspaceSid: "some example string",
-  workerSid: "some example string",
-  sid: "some example string",
-  capacity: 3,
-}).asApiResult();
+const result = await client.taskrouterV1WorkerChannel
+  .updateWorkerChannel({
+    workspaceSid: "some example string",
+    workerSid: "some example string",
+    sid: "some example string",
+    capacity: 3,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkerWorkerChannel
@@ -62049,11 +62454,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkerReservation.fetchWorkerReservation({
-  workspaceSid: "some example string",
-  workerSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1WorkerReservation
+  .fetchWorkerReservation({
+    workspaceSid: "some example string",
+    workerSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkerWorkerReservation
@@ -62146,10 +62553,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkerReservation.listWorkerReservation({
-  workspaceSid: "some example string",
-  workerSid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1WorkerReservation
+  .listWorkerReservation({ workspaceSid: "some example string", workerSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListWorkerReservationResponse
@@ -62247,12 +62653,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkerReservation.updateWorkerReservation({
-  workspaceSid: "some example string",
-  workerSid: "some example string",
-  sid: "some example string",
-  reservationStatus: WorkerReservationEnumStatus.Accepted,
-}).asApiResult();
+const result = await client.taskrouterV1WorkerReservation
+  .updateWorkerReservation({
+    workspaceSid: "some example string",
+    workerSid: "some example string",
+    sid: "some example string",
+    reservationStatus: WorkerReservationEnumStatus.Accepted,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkerWorkerReservation
@@ -62297,8 +62705,8 @@ if (result.ok) {
 | <code>to?</code> | <code>string</code> | The Contact URI of the worker when executing a Conference instruction. Can be the URI of the Twilio Client, the SIP URI for Programmable SIP, or the [E.164](https://www.twilio.com/docs/glossary/what-e164) formatted phone number, depending on the destination. |
 | <code>from?</code> | <code>string</code> | The caller ID of the call to the worker when executing a Conference instruction. |
 | <code>statusCallback?</code> | <code>string</code> | The URL we should call using the `status_callback_method` to send status information to your application. |
-| <code>statusCallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`. |
-| <code>statusCallbackEvent?</code> | <code>[CallEnumEvent](src/models/call-enum-event.ts)[]</code> | The call progress events that we will send to `status_callback`. Can be: `initiated`, `ringing`, `answered`, or `completed`. |
+| <code>statusCallbackMethod?</code> | <code>[StatusCallbackMethodVariantXpqrof](src/models/status-callback-method-variant-xpqrof.ts)</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`. |
+| <code>statusCallbackEvent?</code> | <code>[WorkerReservationEnumCallStatus](src/models/worker-reservation-enum-call-status.ts)[]</code> | The call progress events that we will send to `status_callback`. Can be: `initiated`, `ringing`, `answered`, or `completed`. |
 | <code>timeout?</code> | <code>number</code> | The timeout for a call when executing a Conference instruction. |
 | <code>record?</code> | <code>boolean</code> | Whether to record the participant and their conferences, including the time between conferences. Can be `true` or `false` and the default is `false`. |
 | <code>muted?</code> | <code>boolean</code> | Whether the agent is muted in the conference. Defaults to `false`. |
@@ -62306,19 +62714,19 @@ if (result.ok) {
 | <code>startConferenceOnEnter?</code> | <code>boolean</code> | Whether to start the conference when the participant joins, if it has not already started. Can be: `true` or `false` and the default is `true`. If `false` and the conference has not started, the participant is muted and hears background music until another participant starts the conference. |
 | <code>endConferenceOnExit?</code> | <code>boolean</code> | Whether to end the conference when the agent leaves. |
 | <code>waitUrl?</code> | <code>string</code> | The URL we should call using the `wait_method` for the music to play while participants are waiting for the conference to start. The default value is the URL of our standard hold music. [Learn more about hold music](https://www.twilio.com/labs/twimlets/holdmusic). |
-| <code>waitMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a static audio file, this should be `GET` so that we can cache the file. |
+| <code>waitMethod?</code> | <code>[WaitMethod](src/models/wait-method.ts)</code> | The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a static audio file, this should be `GET` so that we can cache the file. |
 | <code>earlyMedia?</code> | <code>boolean</code> | Whether to allow an agent to hear the state of the outbound call, including ringing or disconnect messages. The default is `true`. |
 | <code>maxParticipants?</code> | <code>number</code> | The maximum number of participants allowed in the conference. Can be a positive integer from `2` to `250`. The default value is `250`. |
 | <code>conferenceStatusCallback?</code> | <code>string</code> | The URL we should call using the `conference_status_callback_method` when the conference events in `conference_status_callback_event` occur. Only the value set by the first participant to join the conference is used. Subsequent `conference_status_callback` values are ignored. |
-| <code>conferenceStatusCallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `conference_status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>conferenceStatusCallbackMethod?</code> | <code>[ConferenceStatusCallbackMethod](src/models/conference-status-callback-method.ts)</code> | The HTTP method we should use to call `conference_status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>conferenceStatusCallbackEvent?</code> | <code>[WorkerReservationEnumConferenceEvent](src/models/worker-reservation-enum-conference-event.ts)[]</code> | The conference status events that we will send to `conference_status_callback`. Can be: `start`, `end`, `join`, `leave`, `mute`, `hold`, `speaker`. |
 | <code>conferenceRecord?</code> | <code>string</code> | Whether to record the conference the participant is joining or when to record the conference. Can be: `true`, `false`, `record-from-start`, and `do-not-record`. The default value is `false`. |
 | <code>conferenceTrim?</code> | <code>string</code> | Whether to trim leading and trailing silence from your recorded conference audio files. Can be: `trim-silence` or `do-not-trim` and defaults to `trim-silence`. |
 | <code>recordingChannels?</code> | <code>string</code> | The recording channels for the final recording. Can be: `mono` or `dual` and the default is `mono`. |
 | <code>recordingStatusCallback?</code> | <code>string</code> | The URL that we should call using the `recording_status_callback_method` when the recording status changes. |
-| <code>recordingStatusCallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>recordingStatusCallbackMethod?</code> | <code>[RecordingStatusCallbackMethodCreateParticipant](src/models/recording-status-callback-method-create-participant.ts)</code> | The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>conferenceRecordingStatusCallback?</code> | <code>string</code> | The URL we should call using the `conference_recording_status_callback_method` when the conference recording is available. |
-| <code>conferenceRecordingStatusCallbackMethod?</code> | <code>[AmdStatusCallbackMethod](src/models/amd-status-callback-method.ts)</code> | The HTTP method we should use to call `conference_recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
+| <code>conferenceRecordingStatusCallbackMethod?</code> | <code>[ConferenceRecordingStatusCallbackMethod](src/models/conference-recording-status-callback-method.ts)</code> | The HTTP method we should use to call `conference_recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`. |
 | <code>region?</code> | <code>string</code> | The [region](https://support.twilio.com/hc/en-us/articles/223132167-How-global-low-latency-routing-and-region-selection-work-for-conferences-and-Client-calls) where we should mix the recorded audio. Can be:`us1`, `us2`, `ie1`, `de1`, `sg1`, `br1`, `au1`, or `jp1`. |
 | <code>sipAuthUsername?</code> | <code>string</code> | The SIP username used for authentication. |
 | <code>sipAuthPassword?</code> | <code>string</code> | The SIP password for authentication. |
@@ -62395,13 +62803,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkerStatistics.fetchWorkerInstanceStatistics({
-  workspaceSid: "some example string",
-  workerSid: "some example string",
-  minutes: 1,
-  startDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-  endDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-}).asApiResult();
+const result = await client.taskrouterV1WorkerStatistics
+  .fetchWorkerInstanceStatistics({
+    workspaceSid: "some example string",
+    workerSid: "some example string",
+    minutes: 1,
+    startDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+    endDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkerWorkerInstanceStatistics
@@ -62492,11 +62902,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkersCumulativeStatistics.fetchWorkersCumulativeStatistics({
-  workspaceSid: "some example string",
-  endDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
-  startDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
-}).asApiResult();
+const result = await client.taskrouterV1WorkersCumulativeStatistics
+  .fetchWorkersCumulativeStatistics({
+    workspaceSid: "some example string",
+    endDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
+    startDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkerWorkersCumulativeStatistics
@@ -62585,10 +62997,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkersRealTimeStatistics.fetchWorkersRealTimeStatistics({
-  workspaceSid: "some example string",
-  taskChannel: "voice",
-}).asApiResult();
+const result = await client.taskrouterV1WorkersRealTimeStatistics
+  .fetchWorkersRealTimeStatistics({ workspaceSid: "some example string", taskChannel: "voice" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkerWorkersRealTimeStatistics
@@ -62676,12 +63087,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkersStatistics.fetchWorkerStatistics({
-  workspaceSid: "some example string",
-  minutes: 1,
-  startDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-  endDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-}).asApiResult();
+const result = await client.taskrouterV1WorkersStatistics
+  .fetchWorkerStatistics({
+    workspaceSid: "some example string",
+    minutes: 1,
+    startDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+    endDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkerWorkerStatistics
@@ -62777,14 +63190,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Workflow.createWorkflow({
-  workspaceSid: "some example string",
-  friendlyName: "friendly_name",
-  configuration: "configuration",
-  assignmentCallbackUrl: "http://example.com",
-  fallbackAssignmentCallbackUrl: "http://example.com",
-  taskReservationTimeout: 1,
-}).asApiResult();
+const result = await client.taskrouterV1Workflow
+  .createWorkflow({
+    workspaceSid: "some example string",
+    friendlyName: "friendly_name",
+    configuration: "configuration",
+    assignmentCallbackUrl: "http://example.com",
+    fallbackAssignmentCallbackUrl: "http://example.com",
+    taskReservationTimeout: 1,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkflow
@@ -62869,10 +63284,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Workflow.deleteWorkflow({
-  workspaceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1Workflow
+  .deleteWorkflow({ workspaceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -62954,10 +63368,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Workflow.fetchWorkflow({
-  workspaceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1Workflow
+  .fetchWorkflow({ workspaceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkflow
@@ -63039,10 +63452,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Workflow.listWorkflow({
-  workspaceSid: "some example string",
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.taskrouterV1Workflow
+  .listWorkflow({ workspaceSid: "some example string", friendlyName: "friendly_name" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListWorkflowResponse
@@ -63133,16 +63545,18 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1Workflow.updateWorkflow({
-  workspaceSid: "some example string",
-  sid: "some example string",
-  friendlyName: "friendly_name",
-  assignmentCallbackUrl: "http://example.com",
-  fallbackAssignmentCallbackUrl: "http://example.com",
-  configuration: "configuration",
-  taskReservationTimeout: 1,
-  reEvaluateTasks: "false",
-}).asApiResult();
+const result = await client.taskrouterV1Workflow
+  .updateWorkflow({
+    workspaceSid: "some example string",
+    sid: "some example string",
+    friendlyName: "friendly_name",
+    assignmentCallbackUrl: "http://example.com",
+    fallbackAssignmentCallbackUrl: "http://example.com",
+    configuration: "configuration",
+    taskReservationTimeout: 1,
+    reEvaluateTasks: "false",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkflow
@@ -63236,12 +63650,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkflowCumulativeStatistics.fetchWorkflowCumulativeStatistics({
-  workspaceSid: "some example string",
-  workflowSid: "some example string",
-  endDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
-  startDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
-}).asApiResult();
+const result = await client.taskrouterV1WorkflowCumulativeStatistics
+  .fetchWorkflowCumulativeStatistics({
+    workspaceSid: "some example string",
+    workflowSid: "some example string",
+    endDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
+    startDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics
@@ -63333,11 +63749,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkflowRealTimeStatistics.fetchWorkflowRealTimeStatistics({
-  workspaceSid: "some example string",
-  workflowSid: "some example string",
-  taskChannel: "voice",
-}).asApiResult();
+const result = await client.taskrouterV1WorkflowRealTimeStatistics
+  .fetchWorkflowRealTimeStatistics({
+    workspaceSid: "some example string",
+    workflowSid: "some example string",
+    taskChannel: "voice",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics
@@ -63427,13 +63845,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkflowStatistics.fetchWorkflowStatistics({
-  workspaceSid: "some example string",
-  workflowSid: "some example string",
-  minutes: 1,
-  startDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-  endDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-}).asApiResult();
+const result = await client.taskrouterV1WorkflowStatistics
+  .fetchWorkflowStatistics({
+    workspaceSid: "some example string",
+    workflowSid: "some example string",
+    minutes: 1,
+    startDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+    endDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkflowWorkflowStatistics
@@ -63525,11 +63945,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkspaceApi.createWorkspace({
-  friendlyName: "friendly_name",
-  eventCallbackUrl: "/example",
-  template: "template",
-}).asApiResult();
+const result = await client.taskrouterV1WorkspaceApi
+  .createWorkspace({ friendlyName: "friendly_name", eventCallbackUrl: "/example", template: "template" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1Workspace
@@ -63611,9 +64029,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkspaceApi.deleteWorkspace({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1WorkspaceApi
+  .deleteWorkspace({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -63691,9 +64109,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkspaceApi.fetchWorkspace({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.taskrouterV1WorkspaceApi
+  .fetchWorkspace({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1Workspace
@@ -63743,7 +64161,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listWorkspace(request: TaskrouterV1WorkspaceApi.ListWorkspaceRequest, options?: RequestOptions): ApiPromise&lt;ListWorkspaceResponse, ApiError&gt;</code></summary>
+<summary><code>listWorkspace(request?: TaskrouterV1WorkspaceApi.ListWorkspaceRequest, options?: RequestOptions): ApiPromise&lt;ListWorkspaceResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -63771,9 +64189,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkspaceApi.listWorkspace({
-  friendlyName: "friendly_name",
-}).asApiResult();
+const result = await client.taskrouterV1WorkspaceApi
+  .listWorkspace({ friendlyName: "friendly_name" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListWorkspaceResponse
@@ -63860,13 +64278,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkspaceApi.updateWorkspace({
-  sid: "some example string",
-  defaultActivitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  eventCallbackUrl: "/example",
-  friendlyName: "friendly_name",
-  timeoutActivitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.taskrouterV1WorkspaceApi
+  .updateWorkspace({
+    sid: "some example string",
+    defaultActivitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    eventCallbackUrl: "/example",
+    friendlyName: "friendly_name",
+    timeoutActivitySid: "WAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1Workspace
@@ -63959,11 +64379,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkspaceCumulativeStatistics.fetchWorkspaceCumulativeStatistics({
-  workspaceSid: "some example string",
-  endDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
-  startDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
-}).asApiResult();
+const result = await client.taskrouterV1WorkspaceCumulativeStatistics
+  .fetchWorkspaceCumulativeStatistics({
+    workspaceSid: "some example string",
+    endDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
+    startDate: new Date(Date.UTC(2015, 6, 30, 20, 0, 0)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkspaceCumulativeStatistics
@@ -64053,10 +64475,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkspaceRealTimeStatistics.fetchWorkspaceRealTimeStatistics({
-  workspaceSid: "some example string",
-  taskChannel: "voice",
-}).asApiResult();
+const result = await client.taskrouterV1WorkspaceRealTimeStatistics
+  .fetchWorkspaceRealTimeStatistics({ workspaceSid: "some example string", taskChannel: "voice" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkspaceRealTimeStatistics
@@ -64144,12 +64565,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.taskrouterV1WorkspaceStatistics.fetchWorkspaceStatistics({
-  workspaceSid: "some example string",
-  minutes: 1,
-  startDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-  endDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
-}).asApiResult();
+const result = await client.taskrouterV1WorkspaceStatistics
+  .fetchWorkspaceStatistics({
+    workspaceSid: "some example string",
+    minutes: 1,
+    startDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+    endDate: new Date(Date.UTC(2008, 0, 2, 0, 0, 0)),
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TaskrouterV1WorkspaceWorkspaceStatistics
@@ -64208,7 +64631,7 @@ if (result.ok) {
 > Source: [TrusthubV1ComplianceInquiries](src/resources/trusthub-v1-compliance-inquiries.ts)
 
 <details>
-<summary><code>createComplianceInquiry(request: TrusthubV1ComplianceInquiries.CreateComplianceInquiryRequest, options?: RequestOptions): ApiPromise&lt;TrusthubV1ComplianceInquiry, ApiError&gt;</code></summary>
+<summary><code>createComplianceInquiry(request?: TrusthubV1ComplianceInquiries.CreateComplianceInquiryRequest, options?: RequestOptions): ApiPromise&lt;TrusthubV1ComplianceInquiry, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -64250,11 +64673,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1ComplianceInquiries.createComplianceInquiry({
-  notificationEmail: "pfarnsworth@twilio.com",
-  themeSetId: "th_xxxxx",
-  primaryProfileSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.trusthubV1ComplianceInquiries
+  .createComplianceInquiry({
+    notificationEmail: "pfarnsworth@twilio.com",
+    themeSetId: "th_xxxxx",
+    primaryProfileSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1ComplianceInquiry
@@ -64348,11 +64773,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1ComplianceInquiries.updateComplianceInquiry({
-  customerId: "some example string",
-  primaryProfileSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  themeSetId: "th_xxxxx",
-}).asApiResult();
+const result = await client.trusthubV1ComplianceInquiries
+  .updateComplianceInquiry({
+    customerId: "some example string",
+    primaryProfileSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    themeSetId: "th_xxxxx",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1ComplianceInquiry
@@ -64431,7 +64858,7 @@ Create a new Compliance Registration Inquiry for the authenticated account. This
 ```ts
 try {
   const response = await client.trusthubV1ComplianceRegistrationInquiries.createComplianceRegistration({
-    endUserType: CustomerType.Individual,
+    endUserType: ComplianceRegistrationEnumEndUserType.Individual,
     phoneNumberType: ComplianceRegistrationEnumPhoneNumberType.National,
     businessIdentityType: ComplianceRegistrationEnumBusinessIdentityType.DirectCustomer,
     businessRegistrationAuthority: ComplianceRegistrationEnumBusinessRegistrationAuthority.UkCrn,
@@ -64486,47 +64913,49 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1ComplianceRegistrationInquiries.createComplianceRegistration({
-  endUserType: CustomerType.Individual,
-  phoneNumberType: ComplianceRegistrationEnumPhoneNumberType.National,
-  businessIdentityType: ComplianceRegistrationEnumBusinessIdentityType.DirectCustomer,
-  businessRegistrationAuthority: ComplianceRegistrationEnumBusinessRegistrationAuthority.UkCrn,
-  businessLegalName: "Owl, Inc.",
-  notificationEmail: "test@test.com",
-  acceptedNotificationReceipt: true,
-  businessRegistrationNumber: "123456789",
-  businessWebsiteUrl: "https://twilio.co",
-  friendlyName: "Owl",
-  authorizedRepresentative1FirstName: "firstname",
-  authorizedRepresentative1LastName: "lastname",
-  authorizedRepresentative1Phone: "+9199992222222",
-  authorizedRepresentative1Email: "test@test.com",
-  authorizedRepresentative1DateOfBirth: "1990-01-01",
-  addressStreet: "123 Main St",
-  addressStreetSecondary: "Apt 1",
-  addressCity: "San Francisco",
-  addressSubdivision: "CA",
-  addressPostalCode: "94107",
-  addressCountryCode: "US",
-  emergencyAddressStreet: "123 Main St",
-  emergencyAddressStreetSecondary: "Apt 1",
-  emergencyAddressCity: "San Francisco",
-  emergencyAddressSubdivision: "CA",
-  emergencyAddressPostalCode: "94107",
-  emergencyAddressCountryCode: "US",
-  useAddressAsEmergencyAddress: true,
-  fileName: "fileName",
-  file: "file",
-  firstName: "firstname",
-  lastName: "lastname",
-  dateOfBirth: "1990-01-01",
-  individualEmail: "test@test.com",
-  individualPhone: "123456",
-  isIsvEmbed: true,
-  isvRegisteringForSelfOrTenant: "my_customer",
-  statusCallbackUrl: "https://status.com",
-  themeSetId: "th_xxxxx",
-}).asApiResult();
+const result = await client.trusthubV1ComplianceRegistrationInquiries
+  .createComplianceRegistration({
+    endUserType: ComplianceRegistrationEnumEndUserType.Individual,
+    phoneNumberType: ComplianceRegistrationEnumPhoneNumberType.National,
+    businessIdentityType: ComplianceRegistrationEnumBusinessIdentityType.DirectCustomer,
+    businessRegistrationAuthority: ComplianceRegistrationEnumBusinessRegistrationAuthority.UkCrn,
+    businessLegalName: "Owl, Inc.",
+    notificationEmail: "test@test.com",
+    acceptedNotificationReceipt: true,
+    businessRegistrationNumber: "123456789",
+    businessWebsiteUrl: "https://twilio.co",
+    friendlyName: "Owl",
+    authorizedRepresentative1FirstName: "firstname",
+    authorizedRepresentative1LastName: "lastname",
+    authorizedRepresentative1Phone: "+9199992222222",
+    authorizedRepresentative1Email: "test@test.com",
+    authorizedRepresentative1DateOfBirth: "1990-01-01",
+    addressStreet: "123 Main St",
+    addressStreetSecondary: "Apt 1",
+    addressCity: "San Francisco",
+    addressSubdivision: "CA",
+    addressPostalCode: "94107",
+    addressCountryCode: "US",
+    emergencyAddressStreet: "123 Main St",
+    emergencyAddressStreetSecondary: "Apt 1",
+    emergencyAddressCity: "San Francisco",
+    emergencyAddressSubdivision: "CA",
+    emergencyAddressPostalCode: "94107",
+    emergencyAddressCountryCode: "US",
+    useAddressAsEmergencyAddress: true,
+    fileName: "fileName",
+    file: "file",
+    firstName: "firstname",
+    lastName: "lastname",
+    dateOfBirth: "1990-01-01",
+    individualEmail: "test@test.com",
+    individualPhone: "123456",
+    isIsvEmbed: true,
+    isvRegisteringForSelfOrTenant: "my_customer",
+    statusCallbackUrl: "https://status.com",
+    themeSetId: "th_xxxxx",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1ComplianceRegistration
@@ -64545,7 +64974,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>endUserType</code> | <code>[CustomerType](src/models/customer-type.ts)</code> | The type of End User the regulation requires - can be `Individual` or `Business`. |
+| <code>endUserType</code> | <code>[ComplianceRegistrationEnumEndUserType](src/models/compliance-registration-enum-end-user-type.ts)</code> | The type of End User the regulation requires - can be `Individual` or `Business`. |
 | <code>phoneNumberType</code> | <code>[ComplianceRegistrationEnumPhoneNumberType](src/models/compliance-registration-enum-phone-number-type.ts)</code> | The type of phone number of the Bundle's ownership request.  Can be `local`, `mobile`, `national`, or `toll-free`. |
 | <code>businessIdentityType?</code> | <code>[ComplianceRegistrationEnumBusinessIdentityType](src/models/compliance-registration-enum-business-identity-type.ts)</code> | The type of business identity.  Can be `direct customer` or `ISV`. |
 | <code>businessRegistrationAuthority?</code> | <code>[ComplianceRegistrationEnumBusinessRegistrationAuthority](src/models/compliance-registration-enum-business-registration-authority.ts)</code> | The authority that registered the business |
@@ -64656,11 +65085,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1ComplianceRegistrationInquiries.updateComplianceRegistration({
-  registrationId: "some example string",
-  isIsvEmbed: true,
-  themeSetId: "th_xxxxx",
-}).asApiResult();
+const result = await client.trusthubV1ComplianceRegistrationInquiries
+  .updateComplianceRegistration({
+    registrationId: "some example string",
+    isIsvEmbed: true,
+    themeSetId: "th_xxxxx",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1ComplianceRegistration
@@ -64770,7 +65201,7 @@ try {
     businessRegistrationNumber: "BRN123456",
     businessRegistrationAuthority: "Some Authority",
     businessRegistrationCountry: "US",
-    businessType: TollfreeVerificationEnumBusinessType.NonProfit,
+    businessType: ComplianceTollfreeInquiryEnumBusinessType.NonProfit,
     doingBusinessAs: "John's Coffee Shop",
     optInConfirmationMessage: "Thank you for opting in!",
     helpMessageSample: "Reply HELP for help, STOP to unsubscribe.",
@@ -64797,50 +65228,52 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1ComplianceTollfreeInquiries.createComplianceTollfreeInquiry({
-  tollfreePhoneNumber: "+123445566",
-  notificationEmail: "jeff@twilio.com",
-  customerProfileSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  businessName: "Owl, Inc.",
-  businessWebsite: "http://www.company.com",
-  useCaseCategories: ["TWO_FACTOR_AUTHENTICATION", "MARKETING"],
-  useCaseSummary:
-    "This number is used to send out promotional offers and coupons to the customers of John's Coffee Shop",
-  productionMessageSample: "lorem ipsum",
-  optInImageUrls: [
-    "https://testbusiness.com/images/image1.jpg",
-    "https://testbusiness.com/images/image2.jpg",
-  ],
-  optInType: ComplianceTollfreeInquiryEnumOptInType.Verbal,
-  messageVolume: "10",
-  businessStreetAddress: "123 Main Street",
-  businessStreetAddress2: "Suite 101",
-  businessCity: "Anytown",
-  businessStateProvinceRegion: "AA",
-  businessPostalCode: "11111",
-  businessCountry: "US",
-  additionalInformation: "see our privacy policy here www.johnscoffeeshop.com/privacypolicy",
-  businessContactFirstName: "firstname",
-  businessContactLastName: "lastname",
-  businessContactEmail: "email@company.com",
-  businessContactPhone: "+1231231234",
-  themeSetId: "theme_set_id",
-  skipMessagingUseCase: true,
-  businessRegistrationNumber: "BRN123456",
-  businessRegistrationAuthority: "Some Authority",
-  businessRegistrationCountry: "US",
-  businessType: TollfreeVerificationEnumBusinessType.NonProfit,
-  doingBusinessAs: "John's Coffee Shop",
-  optInConfirmationMessage: "Thank you for opting in!",
-  helpMessageSample: "Reply HELP for help, STOP to unsubscribe.",
-  privacyPolicyUrl: "http://www.company.com/privacy",
-  termsAndConditionsUrl: "http://www.company.com/terms",
-  ageGatedContent: false,
-  externalReferenceId: "EXT123456",
-  optInKeywords: ["JOIN", "SUBSCRIBE"],
-  vettingId: "VI123456",
-  vettingProvider: "VettingProvider",
-}).asApiResult();
+const result = await client.trusthubV1ComplianceTollfreeInquiries
+  .createComplianceTollfreeInquiry({
+    tollfreePhoneNumber: "+123445566",
+    notificationEmail: "jeff@twilio.com",
+    customerProfileSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    businessName: "Owl, Inc.",
+    businessWebsite: "http://www.company.com",
+    useCaseCategories: ["TWO_FACTOR_AUTHENTICATION", "MARKETING"],
+    useCaseSummary:
+      "This number is used to send out promotional offers and coupons to the customers of John's Coffee Shop",
+    productionMessageSample: "lorem ipsum",
+    optInImageUrls: [
+      "https://testbusiness.com/images/image1.jpg",
+      "https://testbusiness.com/images/image2.jpg",
+    ],
+    optInType: ComplianceTollfreeInquiryEnumOptInType.Verbal,
+    messageVolume: "10",
+    businessStreetAddress: "123 Main Street",
+    businessStreetAddress2: "Suite 101",
+    businessCity: "Anytown",
+    businessStateProvinceRegion: "AA",
+    businessPostalCode: "11111",
+    businessCountry: "US",
+    additionalInformation: "see our privacy policy here www.johnscoffeeshop.com/privacypolicy",
+    businessContactFirstName: "firstname",
+    businessContactLastName: "lastname",
+    businessContactEmail: "email@company.com",
+    businessContactPhone: "+1231231234",
+    themeSetId: "theme_set_id",
+    skipMessagingUseCase: true,
+    businessRegistrationNumber: "BRN123456",
+    businessRegistrationAuthority: "Some Authority",
+    businessRegistrationCountry: "US",
+    businessType: ComplianceTollfreeInquiryEnumBusinessType.NonProfit,
+    doingBusinessAs: "John's Coffee Shop",
+    optInConfirmationMessage: "Thank you for opting in!",
+    helpMessageSample: "Reply HELP for help, STOP to unsubscribe.",
+    privacyPolicyUrl: "http://www.company.com/privacy",
+    termsAndConditionsUrl: "http://www.company.com/terms",
+    ageGatedContent: false,
+    externalReferenceId: "EXT123456",
+    optInKeywords: ["JOIN", "SUBSCRIBE"],
+    vettingId: "VI123456",
+    vettingProvider: "VettingProvider",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1ComplianceTollfreeInquiry
@@ -64886,7 +65319,7 @@ if (result.ok) {
 | <code>businessRegistrationNumber?</code> | <code>string</code> | The Business Registration Number of the business or organization. |
 | <code>businessRegistrationAuthority?</code> | <code>string</code> | The Business Registration Authority of the business or organization. |
 | <code>businessRegistrationCountry?</code> | <code>string</code> | The Business Registration Country of the business or organization. |
-| <code>businessType?</code> | <code>[TollfreeVerificationEnumBusinessType](src/models/tollfree-verification-enum-business-type.ts)</code> | Type of Business. |
+| <code>businessType?</code> | <code>[ComplianceTollfreeInquiryEnumBusinessType](src/models/compliance-tollfree-inquiry-enum-business-type.ts)</code> | Type of Business. |
 | <code>doingBusinessAs?</code> | <code>string</code> | Trade name, sub entity, or downstream business name of business being submitted for verification. |
 | <code>optInConfirmationMessage?</code> | <code>string</code> | The confirmation message sent to users when they opt in to receive messages. |
 | <code>helpMessageSample?</code> | <code>string</code> | A sample help message provided to users. |
@@ -64974,12 +65407,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1CustomerProfiles.createCustomerProfile({
-  friendlyName: "friendly_name",
-  email: "email",
-  policySid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  statusCallback: "http://www.example.com",
-}).asApiResult();
+const result = await client.trusthubV1CustomerProfiles
+  .createCustomerProfile({
+    friendlyName: "friendly_name",
+    email: "email",
+    policySid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    statusCallback: "http://www.example.com",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1CustomerProfile
@@ -65069,9 +65504,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1CustomerProfiles.deleteCustomerProfile({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1CustomerProfiles
+  .deleteCustomerProfile({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -65161,9 +65596,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1CustomerProfiles.fetchCustomerProfile({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1CustomerProfiles
+  .fetchCustomerProfile({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1CustomerProfile
@@ -65213,7 +65648,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listCustomerProfile(request: TrusthubV1CustomerProfiles.ListCustomerProfileRequest, options?: RequestOptions): ApiPromise&lt;ListCustomerProfileResponse, ApiError&gt;</code></summary>
+<summary><code>listCustomerProfile(request?: TrusthubV1CustomerProfiles.ListCustomerProfileRequest, options?: RequestOptions): ApiPromise&lt;ListCustomerProfileResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -65255,11 +65690,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1CustomerProfiles.listCustomerProfile({
-  status: CustomerProfileEnumStatus.Draft,
-  friendlyName: "friendly_name",
-  policySid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.trusthubV1CustomerProfiles
+  .listCustomerProfile({
+    status: CustomerProfileEnumStatus.Draft,
+    friendlyName: "friendly_name",
+    policySid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListCustomerProfileResponse
@@ -65358,13 +65795,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1CustomerProfiles.updateCustomerProfile({
-  sid: "some example string",
-  status: CustomerProfileEnumStatus.PendingReview,
-  statusCallback: "http://www.example.com",
-  friendlyName: "friendly_name",
-  email: "notification@email.com",
-}).asApiResult();
+const result = await client.trusthubV1CustomerProfiles
+  .updateCustomerProfile({
+    sid: "some example string",
+    status: CustomerProfileEnumStatus.PendingReview,
+    statusCallback: "http://www.example.com",
+    friendlyName: "friendly_name",
+    email: "notification@email.com",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1CustomerProfile
@@ -65467,14 +65906,13 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.trusthubV1CustomerProfilesChannelEndpointAssignment.createCustomerProfileChannelEndpointAssignment(
-    {
-      customerProfileSid: "some example string",
-      channelEndpointType: "phone-number",
-      channelEndpointSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    },
-  ).asApiResult();
+const result = await client.trusthubV1CustomerProfilesChannelEndpointAssignment
+  .createCustomerProfileChannelEndpointAssignment({
+    customerProfileSid: "some example string",
+    channelEndpointType: "phone-number",
+    channelEndpointSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1CustomerProfileCustomerProfileChannelEndpointAssignment
@@ -65565,10 +66003,12 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.trusthubV1CustomerProfilesChannelEndpointAssignment.deleteCustomerProfileChannelEndpointAssignment(
-    { customerProfileSid: "some example string", sid: "some example string" },
-  ).asApiResult();
+const result = await client.trusthubV1CustomerProfilesChannelEndpointAssignment
+  .deleteCustomerProfileChannelEndpointAssignment({
+    customerProfileSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -65660,10 +66100,12 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.trusthubV1CustomerProfilesChannelEndpointAssignment.fetchCustomerProfileChannelEndpointAssignment(
-    { customerProfileSid: "some example string", sid: "some example string" },
-  ).asApiResult();
+const result = await client.trusthubV1CustomerProfilesChannelEndpointAssignment
+  .fetchCustomerProfileChannelEndpointAssignment({
+    customerProfileSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1CustomerProfileCustomerProfileChannelEndpointAssignment
@@ -65755,10 +66197,12 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.trusthubV1CustomerProfilesChannelEndpointAssignment.listCustomerProfileChannelEndpointAssignment(
-    { customerProfileSid: "some example string", channelEndpointSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
-  ).asApiResult();
+const result = await client.trusthubV1CustomerProfilesChannelEndpointAssignment
+  .listCustomerProfileChannelEndpointAssignment({
+    customerProfileSid: "some example string",
+    channelEndpointSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListCustomerProfileChannelEndpointAssignmentResponse
@@ -65859,9 +66303,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1CustomerProfilesEntityAssignments.createCustomerProfileEntityAssignment(
-  { customerProfileSid: "some example string", objectSid: "ITaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
-).asApiResult();
+const result = await client.trusthubV1CustomerProfilesEntityAssignments
+  .createCustomerProfileEntityAssignment({
+    customerProfileSid: "some example string",
+    objectSid: "ITaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1CustomerProfileCustomerProfileEntityAssignment
@@ -65952,9 +66399,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1CustomerProfilesEntityAssignments.deleteCustomerProfileEntityAssignment(
-  { customerProfileSid: "some example string", sid: "some example string" },
-).asApiResult();
+const result = await client.trusthubV1CustomerProfilesEntityAssignments
+  .deleteCustomerProfileEntityAssignment({
+    customerProfileSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -66047,10 +66497,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1CustomerProfilesEntityAssignments.fetchCustomerProfileEntityAssignment({
-  customerProfileSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1CustomerProfilesEntityAssignments
+  .fetchCustomerProfileEntityAssignment({
+    customerProfileSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1CustomerProfileCustomerProfileEntityAssignment
@@ -66142,9 +66594,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1CustomerProfilesEntityAssignments.listCustomerProfileEntityAssignment({
-  customerProfileSid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1CustomerProfilesEntityAssignments
+  .listCustomerProfileEntityAssignment({ customerProfileSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListCustomerProfileEntityAssignmentResponse
@@ -66243,10 +66695,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1CustomerProfilesEvaluations.createCustomerProfileEvaluation({
-  customerProfileSid: "some example string",
-  policySid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.trusthubV1CustomerProfilesEvaluations
+  .createCustomerProfileEvaluation({
+    customerProfileSid: "some example string",
+    policySid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1CustomerProfileCustomerProfileEvaluation
@@ -66338,10 +66792,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1CustomerProfilesEvaluations.fetchCustomerProfileEvaluation({
-  customerProfileSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1CustomerProfilesEvaluations
+  .fetchCustomerProfileEvaluation({ customerProfileSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1CustomerProfileCustomerProfileEvaluation
@@ -66432,9 +66885,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1CustomerProfilesEvaluations.listCustomerProfileEvaluation({
-  customerProfileSid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1CustomerProfilesEvaluations
+  .listCustomerProfileEvaluation({ customerProfileSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListCustomerProfileEvaluationResponse
@@ -66533,11 +66986,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1EndUserApi.createEndUser2({
-  friendlyName: "auth_rep_1",
-  type: "authorized_representative_1",
-  attributes: {},
-}).asApiResult();
+const result = await client.trusthubV1EndUserApi
+  .createEndUser2({ friendlyName: "auth_rep_1", type: "authorized_representative_1", attributes: {} })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1EndUser
@@ -66558,7 +67009,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>friendlyName</code> | <code>string</code> | The string that you assigned to describe the resource. |
 | <code>type</code> | <code>string</code> | The type of end user of the Bundle resource - can be `individual` or `business`. |
-| <code>attributes?</code> | <code>Record&lt;string, unknown&gt;</code> | The set of parameters that are the attributes of the End User resource which are derived End User Types. |
+| <code>attributes?</code> | <code>unknown</code> | The set of parameters that are the attributes of the End User resource which are derived End User Types. |
 
 </dd>
 </dl>
@@ -66764,7 +67215,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listEndUser2(request: TrusthubV1EndUserApi.ListEndUser2Request, options?: RequestOptions): ApiPromise&lt;ListEndUserResponse1, ApiError&gt;</code></summary>
+<summary><code>listEndUser2(request?: TrusthubV1EndUserApi.ListEndUser2Request, options?: RequestOptions): ApiPromise&lt;ListEndUserResponseTwilioTrusthub, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -66787,7 +67238,7 @@ Retrieve a list of all End User for an account.
 ```ts
 try {
   const response = await client.trusthubV1EndUserApi.listEndUser2();
-  // TODO: Handle 'response' of type ListEndUserResponse1
+  // TODO: Handle 'response' of type ListEndUserResponseTwilioTrusthub
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -66805,7 +67256,7 @@ try {
 const result = await client.trusthubV1EndUserApi.listEndUser2().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListEndUserResponse1
+  // TODO: Use 'result.value' of type ListEndUserResponseTwilioTrusthub
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -66835,12 +67286,12 @@ if (result.ok) {
 
 **Direct**: `await client.trusthubV1EndUserApi.listEndUser2(request)`
 
-- **OnSuccess**: <code>[ListEndUserResponse1](src/models/list-end-user-response1.ts)</code>
+- **OnSuccess**: <code>[ListEndUserResponseTwilioTrusthub](src/models/list-end-user-response-twilio-trusthub.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.trusthubV1EndUserApi.listEndUser2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListEndUserResponse1, ApiError&gt;</code>, with `result.value` of type <code>[ListEndUserResponse1](src/models/list-end-user-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListEndUserResponseTwilioTrusthub, ApiError&gt;</code>, with `result.value` of type <code>[ListEndUserResponseTwilioTrusthub](src/models/list-end-user-response-twilio-trusthub.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -66896,11 +67347,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1EndUserApi.updateEndUser2({
-  sid: "some example string",
-  friendlyName: "friendly_name",
-  attributes: {},
-}).asApiResult();
+const result = await client.trusthubV1EndUserApi
+  .updateEndUser2({ sid: "some example string", friendlyName: "friendly_name", attributes: {} })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1EndUser
@@ -66921,7 +67370,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>sid</code> | <code>string</code> | The unique string created by Twilio to identify the End User resource. |
 | <code>friendlyName?</code> | <code>string</code> | The string that you assigned to describe the resource. |
-| <code>attributes?</code> | <code>Record&lt;string, unknown&gt;</code> | The set of parameters that are the attributes of the End User resource which are derived End User Types. |
+| <code>attributes?</code> | <code>unknown</code> | The set of parameters that are the attributes of the End User resource which are derived End User Types. |
 
 </dd>
 </dl>
@@ -66951,12 +67400,12 @@ if (result.ok) {
 
 </details>
 
-## TrusthubV1EndUserType
+## TrusthubV1EndUserTypeApi
 
-> Source: [TrusthubV1EndUserType](src/resources/trusthub-v1-end-user-type.ts)
+> Source: [TrusthubV1EndUserTypeApi](src/resources/trusthub-v1-end-user-type-api.ts)
 
 <details>
-<summary><code>fetchEndUserType2(request: TrusthubV1EndUserType.FetchEndUserType2Request, options?: RequestOptions): ApiPromise&lt;NumbersV2RegulatoryComplianceEndUserType, ApiError&gt;</code></summary>
+<summary><code>fetchEndUserType2(request: TrusthubV1EndUserTypeApi.FetchEndUserType2Request, options?: RequestOptions): ApiPromise&lt;TrusthubV1EndUserType, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -66978,8 +67427,8 @@ Fetch a specific End-User Type Instance.
 
 ```ts
 try {
-  const response = await client.trusthubV1EndUserType.fetchEndUserType2({ sid: "some example string" });
-  // TODO: Handle 'response' of type NumbersV2RegulatoryComplianceEndUserType
+  const response = await client.trusthubV1EndUserTypeApi.fetchEndUserType2({ sid: "some example string" });
+  // TODO: Handle 'response' of type TrusthubV1EndUserType
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -66994,12 +67443,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1EndUserType.fetchEndUserType2({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1EndUserTypeApi
+  .fetchEndUserType2({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceEndUserType
+  // TODO: Use 'result.value' of type TrusthubV1EndUserType
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -67025,14 +67474,14 @@ if (result.ok) {
 <dl>
 <dd>
 
-**Direct**: `await client.trusthubV1EndUserType.fetchEndUserType2(request)`
+**Direct**: `await client.trusthubV1EndUserTypeApi.fetchEndUserType2(request)`
 
-- **OnSuccess**: <code>[NumbersV2RegulatoryComplianceEndUserType](src/models/numbers-v2-regulatory-compliance-end-user-type.ts)</code>
+- **OnSuccess**: <code>[TrusthubV1EndUserType](src/models/trusthub-v1-end-user-type.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
-**As ApiResult**: `await client.trusthubV1EndUserType.fetchEndUserType2(request).asApiResult()`
+**As ApiResult**: `await client.trusthubV1EndUserTypeApi.fetchEndUserType2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;NumbersV2RegulatoryComplianceEndUserType, ApiError&gt;</code>, with `result.value` of type <code>[NumbersV2RegulatoryComplianceEndUserType](src/models/numbers-v2-regulatory-compliance-end-user-type.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;TrusthubV1EndUserType, ApiError&gt;</code>, with `result.value` of type <code>[TrusthubV1EndUserType](src/models/trusthub-v1-end-user-type.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -67046,7 +67495,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listEndUserType2(request: TrusthubV1EndUserType.ListEndUserType2Request, options?: RequestOptions): ApiPromise&lt;ListEndUserTypeResponse, ApiError&gt;</code></summary>
+<summary><code>listEndUserType2(request?: TrusthubV1EndUserTypeApi.ListEndUserType2Request, options?: RequestOptions): ApiPromise&lt;ListEndUserTypeResponseTwilioTrusthub, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -67068,8 +67517,8 @@ Retrieve a list of all End-User Types.
 
 ```ts
 try {
-  const response = await client.trusthubV1EndUserType.listEndUserType2();
-  // TODO: Handle 'response' of type ListEndUserTypeResponse
+  const response = await client.trusthubV1EndUserTypeApi.listEndUserType2();
+  // TODO: Handle 'response' of type ListEndUserTypeResponseTwilioTrusthub
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -67084,10 +67533,10 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1EndUserType.listEndUserType2().asApiResult();
+const result = await client.trusthubV1EndUserTypeApi.listEndUserType2().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListEndUserTypeResponse
+  // TODO: Use 'result.value' of type ListEndUserTypeResponseTwilioTrusthub
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -67115,14 +67564,14 @@ if (result.ok) {
 <dl>
 <dd>
 
-**Direct**: `await client.trusthubV1EndUserType.listEndUserType2(request)`
+**Direct**: `await client.trusthubV1EndUserTypeApi.listEndUserType2(request)`
 
-- **OnSuccess**: <code>[ListEndUserTypeResponse](src/models/list-end-user-type-response.ts)</code>
+- **OnSuccess**: <code>[ListEndUserTypeResponseTwilioTrusthub](src/models/list-end-user-type-response-twilio-trusthub.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
-**As ApiResult**: `await client.trusthubV1EndUserType.listEndUserType2(request).asApiResult()`
+**As ApiResult**: `await client.trusthubV1EndUserTypeApi.listEndUserType2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListEndUserTypeResponse, ApiError&gt;</code>, with `result.value` of type <code>[ListEndUserTypeResponse](src/models/list-end-user-type-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListEndUserTypeResponseTwilioTrusthub, ApiError&gt;</code>, with `result.value` of type <code>[ListEndUserTypeResponseTwilioTrusthub](src/models/list-end-user-type-response-twilio-trusthub.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -67228,7 +67677,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listPolicies(request: TrusthubV1PoliciesApi.ListPoliciesRequest, options?: RequestOptions): ApiPromise&lt;ListPoliciesResponse, ApiError&gt;</code></summary>
+<summary><code>listPolicies(request?: TrusthubV1PoliciesApi.ListPoliciesRequest, options?: RequestOptions): ApiPromise&lt;ListPoliciesResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -67364,11 +67813,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1SupportingDocumentApi.createSupportingDocument2({
-  friendlyName: "Business-profile-physical-address",
-  type: "customer_profile_address",
-  attributes: {},
-}).asApiResult();
+const result = await client.trusthubV1SupportingDocumentApi
+  .createSupportingDocument2({
+    friendlyName: "Business-profile-physical-address",
+    type: "customer_profile_address",
+    attributes: {},
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1SupportingDocument
@@ -67389,7 +67840,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>friendlyName</code> | <code>string</code> | The string that you assigned to describe the resource. |
 | <code>type</code> | <code>string</code> | The type of the Supporting Document. |
-| <code>attributes?</code> | <code>Record&lt;string, unknown&gt;</code> | The set of parameters that are the attributes of the Supporting Documents resource which are derived Supporting Document Types. |
+| <code>attributes?</code> | <code>unknown</code> | The set of parameters that are the attributes of the Supporting Documents resource which are derived Supporting Document Types. |
 
 </dd>
 </dl>
@@ -67457,9 +67908,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1SupportingDocumentApi.deleteSupportingDocument2({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1SupportingDocumentApi
+  .deleteSupportingDocument2({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -67549,9 +68000,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1SupportingDocumentApi.fetchSupportingDocument2({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1SupportingDocumentApi
+  .fetchSupportingDocument2({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1SupportingDocument
@@ -67601,7 +68052,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listSupportingDocument2(request: TrusthubV1SupportingDocumentApi.ListSupportingDocument2Request, options?: RequestOptions): ApiPromise&lt;ListSupportingDocumentResponse1, ApiError&gt;</code></summary>
+<summary><code>listSupportingDocument2(request?: TrusthubV1SupportingDocumentApi.ListSupportingDocument2Request, options?: RequestOptions): ApiPromise&lt;ListSupportingDocumentResponseTwilioTrusthub, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -67624,7 +68075,7 @@ Retrieve a list of all Supporting Document for an account.
 ```ts
 try {
   const response = await client.trusthubV1SupportingDocumentApi.listSupportingDocument2();
-  // TODO: Handle 'response' of type ListSupportingDocumentResponse1
+  // TODO: Handle 'response' of type ListSupportingDocumentResponseTwilioTrusthub
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -67642,7 +68093,7 @@ try {
 const result = await client.trusthubV1SupportingDocumentApi.listSupportingDocument2().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListSupportingDocumentResponse1
+  // TODO: Use 'result.value' of type ListSupportingDocumentResponseTwilioTrusthub
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -67672,12 +68123,12 @@ if (result.ok) {
 
 **Direct**: `await client.trusthubV1SupportingDocumentApi.listSupportingDocument2(request)`
 
-- **OnSuccess**: <code>[ListSupportingDocumentResponse1](src/models/list-supporting-document-response1.ts)</code>
+- **OnSuccess**: <code>[ListSupportingDocumentResponseTwilioTrusthub](src/models/list-supporting-document-response-twilio-trusthub.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.trusthubV1SupportingDocumentApi.listSupportingDocument2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListSupportingDocumentResponse1, ApiError&gt;</code>, with `result.value` of type <code>[ListSupportingDocumentResponse1](src/models/list-supporting-document-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListSupportingDocumentResponseTwilioTrusthub, ApiError&gt;</code>, with `result.value` of type <code>[ListSupportingDocumentResponseTwilioTrusthub](src/models/list-supporting-document-response-twilio-trusthub.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -67733,11 +68184,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1SupportingDocumentApi.updateSupportingDocument2({
-  sid: "some example string",
-  friendlyName: "friendly_name",
-  attributes: {},
-}).asApiResult();
+const result = await client.trusthubV1SupportingDocumentApi
+  .updateSupportingDocument2({ sid: "some example string", friendlyName: "friendly_name", attributes: {} })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1SupportingDocument
@@ -67758,7 +68207,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>sid</code> | <code>string</code> | The unique string created by Twilio to identify the Supporting Document resource. |
 | <code>friendlyName?</code> | <code>string</code> | The string that you assigned to describe the resource. |
-| <code>attributes?</code> | <code>Record&lt;string, unknown&gt;</code> | The set of parameters that are the attributes of the Supporting Document resource which are derived Supporting Document Types. |
+| <code>attributes?</code> | <code>unknown</code> | The set of parameters that are the attributes of the Supporting Document resource which are derived Supporting Document Types. |
 
 </dd>
 </dl>
@@ -67788,12 +68237,12 @@ if (result.ok) {
 
 </details>
 
-## TrusthubV1SupportingDocumentType
+## TrusthubV1SupportingDocumentTypeApi
 
-> Source: [TrusthubV1SupportingDocumentType](src/resources/trusthub-v1-supporting-document-type.ts)
+> Source: [TrusthubV1SupportingDocumentTypeApi](src/resources/trusthub-v1-supporting-document-type-api.ts)
 
 <details>
-<summary><code>fetchSupportingDocumentType2(request: TrusthubV1SupportingDocumentType.FetchSupportingDocumentType2Request, options?: RequestOptions): ApiPromise&lt;NumbersV2RegulatoryComplianceEndUserType, ApiError&gt;</code></summary>
+<summary><code>fetchSupportingDocumentType2(request: TrusthubV1SupportingDocumentTypeApi.FetchSupportingDocumentType2Request, options?: RequestOptions): ApiPromise&lt;TrusthubV1SupportingDocumentType, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -67815,10 +68264,10 @@ Fetch a specific Supporting Document Type Instance.
 
 ```ts
 try {
-  const response = await client.trusthubV1SupportingDocumentType.fetchSupportingDocumentType2({
+  const response = await client.trusthubV1SupportingDocumentTypeApi.fetchSupportingDocumentType2({
     sid: "some example string",
   });
-  // TODO: Handle 'response' of type NumbersV2RegulatoryComplianceEndUserType
+  // TODO: Handle 'response' of type TrusthubV1SupportingDocumentType
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -67833,12 +68282,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1SupportingDocumentType.fetchSupportingDocumentType2({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1SupportingDocumentTypeApi
+  .fetchSupportingDocumentType2({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type NumbersV2RegulatoryComplianceEndUserType
+  // TODO: Use 'result.value' of type TrusthubV1SupportingDocumentType
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -67864,14 +68313,14 @@ if (result.ok) {
 <dl>
 <dd>
 
-**Direct**: `await client.trusthubV1SupportingDocumentType.fetchSupportingDocumentType2(request)`
+**Direct**: `await client.trusthubV1SupportingDocumentTypeApi.fetchSupportingDocumentType2(request)`
 
-- **OnSuccess**: <code>[NumbersV2RegulatoryComplianceEndUserType](src/models/numbers-v2-regulatory-compliance-end-user-type.ts)</code>
+- **OnSuccess**: <code>[TrusthubV1SupportingDocumentType](src/models/trusthub-v1-supporting-document-type.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
-**As ApiResult**: `await client.trusthubV1SupportingDocumentType.fetchSupportingDocumentType2(request).asApiResult()`
+**As ApiResult**: `await client.trusthubV1SupportingDocumentTypeApi.fetchSupportingDocumentType2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;NumbersV2RegulatoryComplianceEndUserType, ApiError&gt;</code>, with `result.value` of type <code>[NumbersV2RegulatoryComplianceEndUserType](src/models/numbers-v2-regulatory-compliance-end-user-type.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;TrusthubV1SupportingDocumentType, ApiError&gt;</code>, with `result.value` of type <code>[TrusthubV1SupportingDocumentType](src/models/trusthub-v1-supporting-document-type.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -67885,7 +68334,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listSupportingDocumentType2(request: TrusthubV1SupportingDocumentType.ListSupportingDocumentType2Request, options?: RequestOptions): ApiPromise&lt;ListSupportingDocumentTypeResponse1, ApiError&gt;</code></summary>
+<summary><code>listSupportingDocumentType2(request?: TrusthubV1SupportingDocumentTypeApi.ListSupportingDocumentType2Request, options?: RequestOptions): ApiPromise&lt;ListSupportingDocumentTypeResponseTwilioTrusthub, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -67907,8 +68356,8 @@ Retrieve a list of all Supporting Document Types.
 
 ```ts
 try {
-  const response = await client.trusthubV1SupportingDocumentType.listSupportingDocumentType2();
-  // TODO: Handle 'response' of type ListSupportingDocumentTypeResponse1
+  const response = await client.trusthubV1SupportingDocumentTypeApi.listSupportingDocumentType2();
+  // TODO: Handle 'response' of type ListSupportingDocumentTypeResponseTwilioTrusthub
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -67923,10 +68372,10 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1SupportingDocumentType.listSupportingDocumentType2().asApiResult();
+const result = await client.trusthubV1SupportingDocumentTypeApi.listSupportingDocumentType2().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListSupportingDocumentTypeResponse1
+  // TODO: Use 'result.value' of type ListSupportingDocumentTypeResponseTwilioTrusthub
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -67954,14 +68403,14 @@ if (result.ok) {
 <dl>
 <dd>
 
-**Direct**: `await client.trusthubV1SupportingDocumentType.listSupportingDocumentType2(request)`
+**Direct**: `await client.trusthubV1SupportingDocumentTypeApi.listSupportingDocumentType2(request)`
 
-- **OnSuccess**: <code>[ListSupportingDocumentTypeResponse1](src/models/list-supporting-document-type-response1.ts)</code>
+- **OnSuccess**: <code>[ListSupportingDocumentTypeResponseTwilioTrusthub](src/models/list-supporting-document-type-response-twilio-trusthub.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
-**As ApiResult**: `await client.trusthubV1SupportingDocumentType.listSupportingDocumentType2(request).asApiResult()`
+**As ApiResult**: `await client.trusthubV1SupportingDocumentTypeApi.listSupportingDocumentType2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListSupportingDocumentTypeResponse1, ApiError&gt;</code>, with `result.value` of type <code>[ListSupportingDocumentTypeResponse1](src/models/list-supporting-document-type-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListSupportingDocumentTypeResponseTwilioTrusthub, ApiError&gt;</code>, with `result.value` of type <code>[ListSupportingDocumentTypeResponseTwilioTrusthub](src/models/list-supporting-document-type-response-twilio-trusthub.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -68022,12 +68471,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1TrustProducts.createTrustProduct({
-  friendlyName: "friendly_name",
-  email: "notification@email.com",
-  policySid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  statusCallback: "http://www.example.com",
-}).asApiResult();
+const result = await client.trusthubV1TrustProducts
+  .createTrustProduct({
+    friendlyName: "friendly_name",
+    email: "notification@email.com",
+    policySid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    statusCallback: "http://www.example.com",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1TrustProduct
@@ -68117,9 +68568,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1TrustProducts.deleteTrustProduct({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1TrustProducts
+  .deleteTrustProduct({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -68207,9 +68658,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1TrustProducts.fetchTrustProduct({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1TrustProducts
+  .fetchTrustProduct({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1TrustProduct
@@ -68259,7 +68710,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listTrustProduct(request: TrusthubV1TrustProducts.ListTrustProductRequest, options?: RequestOptions): ApiPromise&lt;ListTrustProductResponse, ApiError&gt;</code></summary>
+<summary><code>listTrustProduct(request?: TrusthubV1TrustProducts.ListTrustProductRequest, options?: RequestOptions): ApiPromise&lt;ListTrustProductResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -68301,11 +68752,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1TrustProducts.listTrustProduct({
-  status: TrustProductEnumStatus.Draft,
-  friendlyName: "friendly_name",
-  policySid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.trusthubV1TrustProducts
+  .listTrustProduct({
+    status: TrustProductEnumStatus.Draft,
+    friendlyName: "friendly_name",
+    policySid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListTrustProductResponse
@@ -68404,13 +68857,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1TrustProducts.updateTrustProduct({
-  sid: "some example string",
-  status: TrustProductEnumStatus.PendingReview,
-  statusCallback: "http://www.example.com",
-  friendlyName: "friendly_name",
-  email: "notification@email.com",
-}).asApiResult();
+const result = await client.trusthubV1TrustProducts
+  .updateTrustProduct({
+    sid: "some example string",
+    status: TrustProductEnumStatus.PendingReview,
+    statusCallback: "http://www.example.com",
+    friendlyName: "friendly_name",
+    email: "notification@email.com",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1TrustProduct
@@ -68513,12 +68968,13 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.trusthubV1TrustProductsChannelEndpointAssignment.createTrustProductChannelEndpointAssignment({
+const result = await client.trusthubV1TrustProductsChannelEndpointAssignment
+  .createTrustProductChannelEndpointAssignment({
     trustProductSid: "some example string",
     channelEndpointType: "phone-number",
     channelEndpointSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  }).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1TrustProductTrustProductChannelEndpointAssignment
@@ -68610,11 +69066,12 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.trusthubV1TrustProductsChannelEndpointAssignment.deleteTrustProductChannelEndpointAssignment({
+const result = await client.trusthubV1TrustProductsChannelEndpointAssignment
+  .deleteTrustProductChannelEndpointAssignment({
     trustProductSid: "some example string",
     sid: "some example string",
-  }).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -68707,11 +69164,12 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.trusthubV1TrustProductsChannelEndpointAssignment.fetchTrustProductChannelEndpointAssignment({
+const result = await client.trusthubV1TrustProductsChannelEndpointAssignment
+  .fetchTrustProductChannelEndpointAssignment({
     trustProductSid: "some example string",
     sid: "some example string",
-  }).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1TrustProductTrustProductChannelEndpointAssignment
@@ -68804,11 +69262,12 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.trusthubV1TrustProductsChannelEndpointAssignment.listTrustProductChannelEndpointAssignment({
+const result = await client.trusthubV1TrustProductsChannelEndpointAssignment
+  .listTrustProductChannelEndpointAssignment({
     trustProductSid: "some example string",
     channelEndpointSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  }).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListTrustProductChannelEndpointAssignmentResponse
@@ -68908,10 +69367,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1TrustProductsEntityAssignments.createTrustProductEntityAssignment({
-  trustProductSid: "some example string",
-  objectSid: "ITaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.trusthubV1TrustProductsEntityAssignments
+  .createTrustProductEntityAssignment({
+    trustProductSid: "some example string",
+    objectSid: "ITaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1TrustProductTrustProductEntityAssignment
@@ -69002,10 +69463,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1TrustProductsEntityAssignments.deleteTrustProductEntityAssignment({
-  trustProductSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1TrustProductsEntityAssignments
+  .deleteTrustProductEntityAssignment({ trustProductSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -69097,10 +69557,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1TrustProductsEntityAssignments.fetchTrustProductEntityAssignment({
-  trustProductSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1TrustProductsEntityAssignments
+  .fetchTrustProductEntityAssignment({ trustProductSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1TrustProductTrustProductEntityAssignment
@@ -69191,9 +69650,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1TrustProductsEntityAssignments.listTrustProductEntityAssignment({
-  trustProductSid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1TrustProductsEntityAssignments
+  .listTrustProductEntityAssignment({ trustProductSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListTrustProductEntityAssignmentResponse
@@ -69292,10 +69751,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1TrustProductsEvaluations.createTrustProductEvaluation({
-  trustProductSid: "some example string",
-  policySid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.trusthubV1TrustProductsEvaluations
+  .createTrustProductEvaluation({
+    trustProductSid: "some example string",
+    policySid: "RNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1TrustProductTrustProductEvaluation
@@ -69387,10 +69848,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1TrustProductsEvaluations.fetchTrustProductEvaluation({
-  trustProductSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1TrustProductsEvaluations
+  .fetchTrustProductEvaluation({ trustProductSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TrusthubV1TrustProductTrustProductEvaluation
@@ -69481,9 +69941,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.trusthubV1TrustProductsEvaluations.listTrustProductEvaluation({
-  trustProductSid: "some example string",
-}).asApiResult();
+const result = await client.trusthubV1TrustProductsEvaluations
+  .listTrustProductEvaluation({ trustProductSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListTrustProductEvaluationResponse
@@ -69581,11 +70041,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1Interaction.deleteInteraction({
-  serviceSid: "some example string",
-  sessionSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.proxyV1Interaction
+  .deleteInteraction({
+    serviceSid: "some example string",
+    sessionSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -69679,11 +70141,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1Interaction.fetchInteraction({
-  serviceSid: "some example string",
-  sessionSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.proxyV1Interaction
+  .fetchInteraction({
+    serviceSid: "some example string",
+    sessionSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ProxyV1ServiceSessionInteraction
@@ -69776,10 +70240,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1Interaction.listInteraction({
-  serviceSid: "some example string",
-  sessionSid: "some example string",
-}).asApiResult();
+const result = await client.proxyV1Interaction
+  .listInteraction({ serviceSid: "some example string", sessionSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListInteractionResponse
@@ -69880,12 +70343,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1MessageInteraction.createMessageInteraction({
-  serviceSid: "some example string",
-  sessionSid: "some example string",
-  participantSid: "some example string",
-  body2: "some message",
-}).asApiResult();
+const result = await client.proxyV1MessageInteraction
+  .createMessageInteraction({
+    serviceSid: "some example string",
+    sessionSid: "some example string",
+    participantSid: "some example string",
+    body2: "some message",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ProxyV1ServiceSessionParticipantMessageInteraction
@@ -69972,12 +70437,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1MessageInteraction.fetchMessageInteraction({
-  serviceSid: "some example string",
-  sessionSid: "some example string",
-  participantSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.proxyV1MessageInteraction
+  .fetchMessageInteraction({
+    serviceSid: "some example string",
+    sessionSid: "some example string",
+    participantSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ProxyV1ServiceSessionParticipantMessageInteraction
@@ -70062,11 +70529,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1MessageInteraction.listMessageInteraction({
-  serviceSid: "some example string",
-  sessionSid: "some example string",
-  participantSid: "some example string",
-}).asApiResult();
+const result = await client.proxyV1MessageInteraction
+  .listMessageInteraction({
+    serviceSid: "some example string",
+    sessionSid: "some example string",
+    participantSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListMessageInteractionResponse
@@ -70169,13 +70638,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1Participant.createParticipant2({
-  serviceSid: "some example string",
-  sessionSid: "some example string",
-  identifier: "+14155551212",
-  friendlyName: "friendly_name",
-  proxyIdentifier: "messenger:987654532",
-}).asApiResult();
+const result = await client.proxyV1Participant
+  .createParticipant2({
+    serviceSid: "some example string",
+    sessionSid: "some example string",
+    identifier: "+14155551212",
+    friendlyName: "friendly_name",
+    proxyIdentifier: "messenger:987654532",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ProxyV1ServiceSessionParticipant
@@ -70271,11 +70742,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1Participant.deleteParticipant2({
-  serviceSid: "some example string",
-  sessionSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.proxyV1Participant
+  .deleteParticipant2({
+    serviceSid: "some example string",
+    sessionSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -70369,11 +70842,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1Participant.fetchParticipant3({
-  serviceSid: "some example string",
-  sessionSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.proxyV1Participant
+  .fetchParticipant3({
+    serviceSid: "some example string",
+    sessionSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ProxyV1ServiceSessionParticipant
@@ -70425,7 +70900,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listParticipant2(request: ProxyV1Participant.ListParticipant2Request, options?: RequestOptions): ApiPromise&lt;ListParticipantResponse1, ApiError&gt;</code></summary>
+<summary><code>listParticipant2(request: ProxyV1Participant.ListParticipant2Request, options?: RequestOptions): ApiPromise&lt;ListParticipantResponseTwilioProxy, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -70451,7 +70926,7 @@ try {
     serviceSid: "some example string",
     sessionSid: "some example string",
   });
-  // TODO: Handle 'response' of type ListParticipantResponse1
+  // TODO: Handle 'response' of type ListParticipantResponseTwilioProxy
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -70466,13 +70941,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1Participant.listParticipant2({
-  serviceSid: "some example string",
-  sessionSid: "some example string",
-}).asApiResult();
+const result = await client.proxyV1Participant
+  .listParticipant2({ serviceSid: "some example string", sessionSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListParticipantResponse1
+  // TODO: Use 'result.value' of type ListParticipantResponseTwilioProxy
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -70504,12 +70978,12 @@ if (result.ok) {
 
 **Direct**: `await client.proxyV1Participant.listParticipant2(request)`
 
-- **OnSuccess**: <code>[ListParticipantResponse1](src/models/list-participant-response1.ts)</code>
+- **OnSuccess**: <code>[ListParticipantResponseTwilioProxy](src/models/list-participant-response-twilio-proxy.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.proxyV1Participant.listParticipant2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListParticipantResponse1, ApiError&gt;</code>, with `result.value` of type <code>[ListParticipantResponse1](src/models/list-participant-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListParticipantResponseTwilioProxy, ApiError&gt;</code>, with `result.value` of type <code>[ListParticipantResponseTwilioProxy](src/models/list-participant-response-twilio-proxy.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -70568,10 +71042,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1PhoneNumber.createPhoneNumber2({
-  serviceSid: "some example string",
-  sid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.proxyV1PhoneNumber
+  .createPhoneNumber2({ serviceSid: "some example string", sid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ProxyV1ServicePhoneNumber
@@ -70664,10 +71137,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1PhoneNumber.deletePhoneNumber2({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.proxyV1PhoneNumber
+  .deletePhoneNumber2({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -70759,10 +71231,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1PhoneNumber.fetchPhoneNumber4({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.proxyV1PhoneNumber
+  .fetchPhoneNumber4({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ProxyV1ServicePhoneNumber
@@ -70813,7 +71284,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listPhoneNumber2(request: ProxyV1PhoneNumber.ListPhoneNumber2Request, options?: RequestOptions): ApiPromise&lt;ListPhoneNumberResponse1, ApiError&gt;</code></summary>
+<summary><code>listPhoneNumber2(request: ProxyV1PhoneNumber.ListPhoneNumber2Request, options?: RequestOptions): ApiPromise&lt;ListPhoneNumberResponseTwilioProxy, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -70836,7 +71307,7 @@ Retrieve a list of all Phone Numbers in the Proxy Number Pool for a Service. A m
 ```ts
 try {
   const response = await client.proxyV1PhoneNumber.listPhoneNumber2({ serviceSid: "some example string" });
-  // TODO: Handle 'response' of type ListPhoneNumberResponse1
+  // TODO: Handle 'response' of type ListPhoneNumberResponseTwilioProxy
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -70851,12 +71322,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1PhoneNumber.listPhoneNumber2({
-  serviceSid: "some example string",
-}).asApiResult();
+const result = await client.proxyV1PhoneNumber
+  .listPhoneNumber2({ serviceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListPhoneNumberResponse1
+  // TODO: Use 'result.value' of type ListPhoneNumberResponseTwilioProxy
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -70887,12 +71358,12 @@ if (result.ok) {
 
 **Direct**: `await client.proxyV1PhoneNumber.listPhoneNumber2(request)`
 
-- **OnSuccess**: <code>[ListPhoneNumberResponse1](src/models/list-phone-number-response1.ts)</code>
+- **OnSuccess**: <code>[ListPhoneNumberResponseTwilioProxy](src/models/list-phone-number-response-twilio-proxy.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.proxyV1PhoneNumber.listPhoneNumber2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListPhoneNumberResponse1, ApiError&gt;</code>, with `result.value` of type <code>[ListPhoneNumberResponse1](src/models/list-phone-number-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListPhoneNumberResponseTwilioProxy, ApiError&gt;</code>, with `result.value` of type <code>[ListPhoneNumberResponseTwilioProxy](src/models/list-phone-number-response-twilio-proxy.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -70948,11 +71419,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1PhoneNumber.updatePhoneNumber({
-  serviceSid: "some example string",
-  sid: "some example string",
-  isReserved: true,
-}).asApiResult();
+const result = await client.proxyV1PhoneNumber
+  .updatePhoneNumber({ serviceSid: "some example string", sid: "some example string", isReserved: true })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ProxyV1ServicePhoneNumber
@@ -71051,12 +71520,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1ServiceApi.createService4({
-  uniqueName: "My Service",
-  defaultTtl: 3600,
-  callbackUrl: "http://www.example.com",
-  chatInstanceSid: "ISaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.proxyV1ServiceApi
+  .createService4({
+    uniqueName: "My Service",
+    defaultTtl: 3600,
+    callbackUrl: "http://www.example.com",
+    chatInstanceSid: "ISaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ProxyV1Service
@@ -71288,7 +71759,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listService4(request: ProxyV1ServiceApi.ListService4Request, options?: RequestOptions): ApiPromise&lt;ListServiceResponse3, ApiError&gt;</code></summary>
+<summary><code>listService4(request?: ProxyV1ServiceApi.ListService4Request, options?: RequestOptions): ApiPromise&lt;ListServiceResponseTwilioProxy, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -71311,7 +71782,7 @@ Retrieve a list of all Services for Twilio Proxy. A maximum of 100 records will 
 ```ts
 try {
   const response = await client.proxyV1ServiceApi.listService4();
-  // TODO: Handle 'response' of type ListServiceResponse3
+  // TODO: Handle 'response' of type ListServiceResponseTwilioProxy
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -71329,7 +71800,7 @@ try {
 const result = await client.proxyV1ServiceApi.listService4().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListServiceResponse3
+  // TODO: Use 'result.value' of type ListServiceResponseTwilioProxy
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -71359,12 +71830,12 @@ if (result.ok) {
 
 **Direct**: `await client.proxyV1ServiceApi.listService4(request)`
 
-- **OnSuccess**: <code>[ListServiceResponse3](src/models/list-service-response3.ts)</code>
+- **OnSuccess**: <code>[ListServiceResponseTwilioProxy](src/models/list-service-response-twilio-proxy.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.proxyV1ServiceApi.listService4(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListServiceResponse3, ApiError&gt;</code>, with `result.value` of type <code>[ListServiceResponse3](src/models/list-service-response3.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListServiceResponseTwilioProxy, ApiError&gt;</code>, with `result.value` of type <code>[ListServiceResponseTwilioProxy](src/models/list-service-response-twilio-proxy.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -71422,13 +71893,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1ServiceApi.updateService3({
-  sid: "some example string",
-  uniqueName: "My Service",
-  defaultTtl: 3600,
-  callbackUrl: "http://www.example.com",
-  chatInstanceSid: "ISaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.proxyV1ServiceApi
+  .updateService3({
+    sid: "some example string",
+    uniqueName: "My Service",
+    defaultTtl: 3600,
+    callbackUrl: "http://www.example.com",
+    chatInstanceSid: "ISaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ProxyV1Service
@@ -71532,11 +72005,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1Session.createSession({
-  serviceSid: "some example string",
-  uniqueName: "Order #1234",
-  ttl: 3600,
-}).asApiResult();
+const result = await client.proxyV1Session
+  .createSession({ serviceSid: "some example string", uniqueName: "Order #1234", ttl: 3600 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ProxyV1ServiceSession
@@ -71561,7 +72032,7 @@ if (result.ok) {
 | <code>ttl?</code> | <code>number</code> | The time, in seconds, when the session will expire. The time is measured from the last Session create or the Session's last Interaction. |
 | <code>mode?</code> | <code>[SessionEnumMode](src/models/session-enum-mode.ts)</code> | The Mode of the Session. Can be: `message-only`, `voice-only`, or `voice-and-message`. |
 | <code>status?</code> | <code>[SessionEnumStatus](src/models/session-enum-status.ts)</code> | The status of the Session. Can be: `open`, `in-progress`, `closed`, `failed`, or `unknown`. |
-| <code>participants?</code> | <code>Record&lt;string, unknown&gt;[]</code> | The Participant objects to include in the new session. |
+| <code>participants?</code> | <code>unknown[]</code> | The Participant objects to include in the new session. |
 
 </dd>
 </dl>
@@ -71632,10 +72103,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1Session.deleteSession({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.proxyV1Session
+  .deleteSession({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -71727,10 +72197,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1Session.fetchSession({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.proxyV1Session
+  .fetchSession({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ProxyV1ServiceSession
@@ -71915,12 +72384,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.proxyV1Session.updateSession({
-  serviceSid: "some example string",
-  sid: "some example string",
-  ttl: 3600,
-  status: SessionEnumStatus.InProgress,
-}).asApiResult();
+const result = await client.proxyV1Session
+  .updateSession({
+    serviceSid: "some example string",
+    sid: "some example string",
+    ttl: 3600,
+    status: SessionEnumStatus.InProgress,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ProxyV1ServiceSession
@@ -72021,12 +72492,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1Engagement.createEngagement({
-  flowSid: "some example string",
-  to: "+18001234567",
-  from: "+18007654321",
-  parameters: { first_name: "Foo" },
-}).asApiResult();
+const result = await client.studioV1Engagement
+  .createEngagement({
+    flowSid: "some example string",
+    to: "+18001234567",
+    from: "+18007654321",
+    parameters: { first_name: "Foo" },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV1FlowEngagement
@@ -72048,7 +72521,7 @@ if (result.ok) {
 | <code>flowSid</code> | <code>string</code> | The SID of the Flow. |
 | <code>to</code> | <code>string</code> | The Contact phone number to start a Studio Flow Engagement, available as variable `{{contact.channel.address}}`. |
 | <code>from</code> | <code>string</code> | The Twilio phone number to send messages or initiate calls from during the Flow Engagement. Available as variable `{{flow.channel.address}}` |
-| <code>parameters?</code> | <code>Record&lt;string, unknown&gt;</code> | A JSON string we will add to your flow's context and that you can access as variables inside your flow. For example, if you pass in `Parameters={'name':'Zeke'}` then inside a widget you can reference the variable `{{flow.data.name}}` which will return the string 'Zeke'. Note: the JSON value must explicitly be passed as a string, not as a hash object. Depending on your particular HTTP library, you may need to add quotes or URL encode your JSON string. |
+| <code>parameters?</code> | <code>unknown</code> | A JSON string we will add to your flow's context and that you can access as variables inside your flow. For example, if you pass in `Parameters={'name':'Zeke'}` then inside a widget you can reference the variable `{{flow.data.name}}` which will return the string 'Zeke'. Note: the JSON value must explicitly be passed as a string, not as a hash object. Depending on your particular HTTP library, you may need to add quotes or URL encode your JSON string. |
 
 </dd>
 </dl>
@@ -72119,10 +72592,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1Engagement.deleteEngagement({
-  flowSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.studioV1Engagement
+  .deleteEngagement({ flowSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -72214,10 +72686,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1Engagement.fetchEngagement({
-  flowSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.studioV1Engagement
+  .fetchEngagement({ flowSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV1FlowEngagement
@@ -72306,9 +72777,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1Engagement.listEngagement({
-  flowSid: "some example string",
-}).asApiResult();
+const result = await client.studioV1Engagement
+  .listEngagement({ flowSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListEngagementResponse
@@ -72406,10 +72877,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1EngagementContext.fetchEngagementContext({
-  flowSid: "some example string",
-  engagementSid: "some example string",
-}).asApiResult();
+const result = await client.studioV1EngagementContext
+  .fetchEngagementContext({ flowSid: "some example string", engagementSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV1FlowEngagementEngagementContext
@@ -72507,12 +72977,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1Execution.createExecution({
-  flowSid: "some example string",
-  to: "+18001234567",
-  from: "+18007654321",
-  parameters: { first_name: "Foo" },
-}).asApiResult();
+const result = await client.studioV1Execution
+  .createExecution({
+    flowSid: "some example string",
+    to: "+18001234567",
+    from: "+18007654321",
+    parameters: { first_name: "Foo" },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV1FlowExecution
@@ -72534,7 +73006,7 @@ if (result.ok) {
 | <code>flowSid</code> | <code>string</code> | The SID of the Excecution's Flow. |
 | <code>to</code> | <code>string</code> | The Contact phone number to start a Studio Flow Execution, available as variable `{{contact.channel.address}}`. |
 | <code>from</code> | <code>string</code> | The Twilio phone number to send messages or initiate calls from during the Flow's Execution. Available as variable `{{flow.channel.address}}`. For SMS, this can also be a Messaging Service SID. |
-| <code>parameters?</code> | <code>Record&lt;string, unknown&gt;</code> | JSON data that will be added to the Flow's context and that can be accessed as variables inside your Flow. For example, if you pass in `Parameters={"name":"Zeke"}`, a widget in your Flow can reference the variable `{{flow.data.name}}`, which returns "Zeke". Note: the JSON value must explicitly be passed as a string, not as a hash object. Depending on your particular HTTP library, you may need to add quotes or URL encode the JSON string. |
+| <code>parameters?</code> | <code>unknown</code> | JSON data that will be added to the Flow's context and that can be accessed as variables inside your Flow. For example, if you pass in `Parameters={"name":"Zeke"}`, a widget in your Flow can reference the variable `{{flow.data.name}}`, which returns "Zeke". Note: the JSON value must explicitly be passed as a string, not as a hash object. Depending on your particular HTTP library, you may need to add quotes or URL encode the JSON string. |
 
 </dd>
 </dl>
@@ -72605,10 +73077,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1Execution.deleteExecution({
-  flowSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.studioV1Execution
+  .deleteExecution({ flowSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -72700,10 +73171,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1Execution.fetchExecution({
-  flowSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.studioV1Execution
+  .fetchExecution({ flowSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV1FlowExecution
@@ -72889,11 +73359,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1Execution.updateExecution({
-  flowSid: "some example string",
-  sid: "some example string",
-  status: ExecutionEnumStatus.Ended,
-}).asApiResult();
+const result = await client.studioV1Execution
+  .updateExecution({
+    flowSid: "some example string",
+    sid: "some example string",
+    status: ExecutionEnumStatus.Ended,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV1FlowExecution
@@ -72990,10 +73462,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1ExecutionContext.fetchExecutionContext({
-  flowSid: "some example string",
-  executionSid: "some example string",
-}).asApiResult();
+const result = await client.studioV1ExecutionContext
+  .fetchExecutionContext({ flowSid: "some example string", executionSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV1FlowExecutionExecutionContext
@@ -73090,11 +73561,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1ExecutionStep.fetchExecutionStep({
-  flowSid: "some example string",
-  executionSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.studioV1ExecutionStep
+  .fetchExecutionStep({
+    flowSid: "some example string",
+    executionSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV1FlowExecutionExecutionStep
@@ -73187,10 +73660,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1ExecutionStep.listExecutionStep({
-  flowSid: "some example string",
-  executionSid: "some example string",
-}).asApiResult();
+const result = await client.studioV1ExecutionStep
+  .listExecutionStep({ flowSid: "some example string", executionSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListExecutionStepResponse
@@ -73290,11 +73762,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1ExecutionStepContext.fetchExecutionStepContext({
-  flowSid: "some example string",
-  executionSid: "some example string",
-  stepSid: "some example string",
-}).asApiResult();
+const result = await client.studioV1ExecutionStepContext
+  .fetchExecutionStepContext({
+    flowSid: "some example string",
+    executionSid: "some example string",
+    stepSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV1FlowExecutionExecutionStepExecutionStepContext
@@ -73525,7 +73999,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listFlow(request: StudioV1FlowApi.ListFlowRequest, options?: RequestOptions): ApiPromise&lt;ListFlowResponse, ApiError&gt;</code></summary>
+<summary><code>listFlow(request?: StudioV1FlowApi.ListFlowRequest, options?: RequestOptions): ApiPromise&lt;ListFlowResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -73661,11 +74135,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1Step.fetchStep({
-  flowSid: "some example string",
-  engagementSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.studioV1Step
+  .fetchStep({
+    flowSid: "some example string",
+    engagementSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV1FlowEngagementStep
@@ -73758,10 +74234,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1Step.listStep({
-  flowSid: "some example string",
-  engagementSid: "some example string",
-}).asApiResult();
+const result = await client.studioV1Step
+  .listStep({ flowSid: "some example string", engagementSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListStepResponse
@@ -73861,11 +74336,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV1StepContext.fetchStepContext({
-  flowSid: "some example string",
-  engagementSid: "some example string",
-  stepSid: "some example string",
-}).asApiResult();
+const result = await client.studioV1StepContext
+  .fetchStepContext({
+    flowSid: "some example string",
+    engagementSid: "some example string",
+    stepSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV1FlowEngagementStepStepContext
@@ -73964,12 +74441,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2Execution.createExecution2({
-  flowSid: "some example string",
-  to: "+18001234567",
-  from: "+18007654321",
-  parameters: { first_name: "Foo" },
-}).asApiResult();
+const result = await client.studioV2Execution
+  .createExecution2({
+    flowSid: "some example string",
+    to: "+18001234567",
+    from: "+18007654321",
+    parameters: { first_name: "Foo" },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV2FlowExecution
@@ -73991,7 +74470,7 @@ if (result.ok) {
 | <code>flowSid</code> | <code>string</code> | The SID of the Excecution's Flow. |
 | <code>to</code> | <code>string</code> | The Contact phone number to start a Studio Flow Execution, available as variable `{{contact.channel.address}}`. |
 | <code>from</code> | <code>string</code> | The Twilio phone number to send messages or initiate calls from during the Flow's Execution. Available as variable `{{flow.channel.address}}`. For SMS, this can also be a Messaging Service SID. |
-| <code>parameters?</code> | <code>Record&lt;string, unknown&gt;</code> | JSON data that will be added to the Flow's context and that can be accessed as variables inside your Flow. For example, if you pass in `Parameters={"name":"Zeke"}`, a widget in your Flow can reference the variable `{{flow.data.name}}`, which returns "Zeke". Note: the JSON value must explicitly be passed as a string, not as a hash object. Depending on your particular HTTP library, you may need to add quotes or URL encode the JSON string. |
+| <code>parameters?</code> | <code>unknown</code> | JSON data that will be added to the Flow's context and that can be accessed as variables inside your Flow. For example, if you pass in `Parameters={"name":"Zeke"}`, a widget in your Flow can reference the variable `{{flow.data.name}}`, which returns "Zeke". Note: the JSON value must explicitly be passed as a string, not as a hash object. Depending on your particular HTTP library, you may need to add quotes or URL encode the JSON string. |
 
 </dd>
 </dl>
@@ -74062,10 +74541,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2Execution.deleteExecution2({
-  flowSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.studioV2Execution
+  .deleteExecution2({ flowSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -74157,10 +74635,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2Execution.fetchExecution2({
-  flowSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.studioV2Execution
+  .fetchExecution2({ flowSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV2FlowExecution
@@ -74211,7 +74688,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listExecution2(request: StudioV2Execution.ListExecution2Request, options?: RequestOptions): ApiPromise&lt;ListExecutionResponse1, ApiError&gt;</code></summary>
+<summary><code>listExecution2(request: StudioV2Execution.ListExecution2Request, options?: RequestOptions): ApiPromise&lt;ListExecutionResponseTwilioStudio, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -74234,7 +74711,7 @@ Retrieve a list of all Executions for the Flow.
 ```ts
 try {
   const response = await client.studioV2Execution.listExecution2({ flowSid: "some example string" });
-  // TODO: Handle 'response' of type ListExecutionResponse1
+  // TODO: Handle 'response' of type ListExecutionResponseTwilioStudio
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -74249,12 +74726,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2Execution.listExecution2({
-  flowSid: "some example string",
-}).asApiResult();
+const result = await client.studioV2Execution
+  .listExecution2({ flowSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListExecutionResponse1
+  // TODO: Use 'result.value' of type ListExecutionResponseTwilioStudio
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -74271,7 +74748,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>flowSid</code> | <code>string</code> | The SID of the Flow with the Execution resources to read. |
-| <code>status?</code> | <code>[EngagementEnumStatus](src/models/engagement-enum-status.ts)</code> | Only show Execution resources with the given status. Can be: `active` or `ended`. |
+| <code>status?</code> | <code>[ExecutionEnumStatus](src/models/execution-enum-status.ts)</code> | Only show Execution resources with the given status. Can be: `active` or `ended`. |
 | <code>dateCreatedFrom?</code> | <code>Date</code> (date-time) | Only show Execution resources starting on or after this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time, given as `YYYY-MM-DDThh:mm:ss-hh:mm`. |
 | <code>dateCreatedTo?</code> | <code>Date</code> (date-time) | Only show Execution resources starting before this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time, given as `YYYY-MM-DDThh:mm:ss-hh:mm`. |
 | <code>pageSize?</code> | <code>number</code> | How many resources to return in each list page. The default is 50, and the maximum is 1000. |
@@ -74288,12 +74765,12 @@ if (result.ok) {
 
 **Direct**: `await client.studioV2Execution.listExecution2(request)`
 
-- **OnSuccess**: <code>[ListExecutionResponse1](src/models/list-execution-response1.ts)</code>
+- **OnSuccess**: <code>[ListExecutionResponseTwilioStudio](src/models/list-execution-response-twilio-studio.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.studioV2Execution.listExecution2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListExecutionResponse1, ApiError&gt;</code>, with `result.value` of type <code>[ListExecutionResponse1](src/models/list-execution-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListExecutionResponseTwilioStudio, ApiError&gt;</code>, with `result.value` of type <code>[ListExecutionResponseTwilioStudio](src/models/list-execution-response-twilio-studio.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -74332,7 +74809,7 @@ try {
   const response = await client.studioV2Execution.updateExecution2({
     flowSid: "some example string",
     sid: "some example string",
-    status: EngagementEnumStatus.Ended,
+    status: ExecutionEnumStatus.Ended,
   });
   // TODO: Handle 'response' of type StudioV2FlowExecution
 } catch (err) {
@@ -74349,11 +74826,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2Execution.updateExecution2({
-  flowSid: "some example string",
-  sid: "some example string",
-  status: EngagementEnumStatus.Ended,
-}).asApiResult();
+const result = await client.studioV2Execution
+  .updateExecution2({
+    flowSid: "some example string",
+    sid: "some example string",
+    status: ExecutionEnumStatus.Ended,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV2FlowExecution
@@ -74374,7 +74853,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>flowSid</code> | <code>string</code> | The SID of the Flow with the Execution resources to update. |
 | <code>sid</code> | <code>string</code> | The SID of the Execution resource to update. |
-| <code>status</code> | <code>[EngagementEnumStatus](src/models/engagement-enum-status.ts)</code> | The status of the Execution. Can be: `active` or `ended`. |
+| <code>status</code> | <code>[ExecutionEnumStatus](src/models/execution-enum-status.ts)</code> | The status of the Execution. Can be: `active` or `ended`. |
 
 </dd>
 </dl>
@@ -74409,7 +74888,7 @@ if (result.ok) {
 > Source: [StudioV2ExecutionContext](src/resources/studio-v2-execution-context.ts)
 
 <details>
-<summary><code>fetchExecutionContext2(request: StudioV2ExecutionContext.FetchExecutionContext2Request, options?: RequestOptions): ApiPromise&lt;StudioV1FlowExecutionExecutionContext, ApiError&gt;</code></summary>
+<summary><code>fetchExecutionContext2(request: StudioV2ExecutionContext.FetchExecutionContext2Request, options?: RequestOptions): ApiPromise&lt;StudioV2FlowExecutionExecutionContext, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -74435,7 +74914,7 @@ try {
     flowSid: "some example string",
     executionSid: "some example string",
   });
-  // TODO: Handle 'response' of type StudioV1FlowExecutionExecutionContext
+  // TODO: Handle 'response' of type StudioV2FlowExecutionExecutionContext
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -74450,13 +74929,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2ExecutionContext.fetchExecutionContext2({
-  flowSid: "some example string",
-  executionSid: "some example string",
-}).asApiResult();
+const result = await client.studioV2ExecutionContext
+  .fetchExecutionContext2({ flowSid: "some example string", executionSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type StudioV1FlowExecutionExecutionContext
+  // TODO: Use 'result.value' of type StudioV2FlowExecutionExecutionContext
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -74485,12 +74963,12 @@ if (result.ok) {
 
 **Direct**: `await client.studioV2ExecutionContext.fetchExecutionContext2(request)`
 
-- **OnSuccess**: <code>[StudioV1FlowExecutionExecutionContext](src/models/studio-v1-flow-execution-execution-context.ts)</code>
+- **OnSuccess**: <code>[StudioV2FlowExecutionExecutionContext](src/models/studio-v2-flow-execution-execution-context.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.studioV2ExecutionContext.fetchExecutionContext2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;StudioV1FlowExecutionExecutionContext, ApiError&gt;</code>, with `result.value` of type <code>[StudioV1FlowExecutionExecutionContext](src/models/studio-v1-flow-execution-execution-context.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;StudioV2FlowExecutionExecutionContext, ApiError&gt;</code>, with `result.value` of type <code>[StudioV2FlowExecutionExecutionContext](src/models/studio-v2-flow-execution-execution-context.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -74508,7 +74986,7 @@ if (result.ok) {
 > Source: [StudioV2ExecutionStep](src/resources/studio-v2-execution-step.ts)
 
 <details>
-<summary><code>fetchExecutionStep2(request: StudioV2ExecutionStep.FetchExecutionStep2Request, options?: RequestOptions): ApiPromise&lt;StudioV1FlowExecutionExecutionStep, ApiError&gt;</code></summary>
+<summary><code>fetchExecutionStep2(request: StudioV2ExecutionStep.FetchExecutionStep2Request, options?: RequestOptions): ApiPromise&lt;StudioV2FlowExecutionExecutionStep, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -74535,7 +75013,7 @@ try {
     executionSid: "some example string",
     sid: "some example string",
   });
-  // TODO: Handle 'response' of type StudioV1FlowExecutionExecutionStep
+  // TODO: Handle 'response' of type StudioV2FlowExecutionExecutionStep
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -74550,14 +75028,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2ExecutionStep.fetchExecutionStep2({
-  flowSid: "some example string",
-  executionSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.studioV2ExecutionStep
+  .fetchExecutionStep2({
+    flowSid: "some example string",
+    executionSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type StudioV1FlowExecutionExecutionStep
+  // TODO: Use 'result.value' of type StudioV2FlowExecutionExecutionStep
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -74587,12 +75067,12 @@ if (result.ok) {
 
 **Direct**: `await client.studioV2ExecutionStep.fetchExecutionStep2(request)`
 
-- **OnSuccess**: <code>[StudioV1FlowExecutionExecutionStep](src/models/studio-v1-flow-execution-execution-step.ts)</code>
+- **OnSuccess**: <code>[StudioV2FlowExecutionExecutionStep](src/models/studio-v2-flow-execution-execution-step.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.studioV2ExecutionStep.fetchExecutionStep2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;StudioV1FlowExecutionExecutionStep, ApiError&gt;</code>, with `result.value` of type <code>[StudioV1FlowExecutionExecutionStep](src/models/studio-v1-flow-execution-execution-step.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;StudioV2FlowExecutionExecutionStep, ApiError&gt;</code>, with `result.value` of type <code>[StudioV2FlowExecutionExecutionStep](src/models/studio-v2-flow-execution-execution-step.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -74606,7 +75086,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listExecutionStep2(request: StudioV2ExecutionStep.ListExecutionStep2Request, options?: RequestOptions): ApiPromise&lt;ListExecutionStepResponse, ApiError&gt;</code></summary>
+<summary><code>listExecutionStep2(request: StudioV2ExecutionStep.ListExecutionStep2Request, options?: RequestOptions): ApiPromise&lt;ListExecutionStepResponseTwilioStudio, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -74632,7 +75112,7 @@ try {
     flowSid: "some example string",
     executionSid: "some example string",
   });
-  // TODO: Handle 'response' of type ListExecutionStepResponse
+  // TODO: Handle 'response' of type ListExecutionStepResponseTwilioStudio
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -74647,13 +75127,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2ExecutionStep.listExecutionStep2({
-  flowSid: "some example string",
-  executionSid: "some example string",
-}).asApiResult();
+const result = await client.studioV2ExecutionStep
+  .listExecutionStep2({ flowSid: "some example string", executionSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListExecutionStepResponse
+  // TODO: Use 'result.value' of type ListExecutionStepResponseTwilioStudio
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -74685,12 +75164,12 @@ if (result.ok) {
 
 **Direct**: `await client.studioV2ExecutionStep.listExecutionStep2(request)`
 
-- **OnSuccess**: <code>[ListExecutionStepResponse](src/models/list-execution-step-response.ts)</code>
+- **OnSuccess**: <code>[ListExecutionStepResponseTwilioStudio](src/models/list-execution-step-response-twilio-studio.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.studioV2ExecutionStep.listExecutionStep2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListExecutionStepResponse, ApiError&gt;</code>, with `result.value` of type <code>[ListExecutionStepResponse](src/models/list-execution-step-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListExecutionStepResponseTwilioStudio, ApiError&gt;</code>, with `result.value` of type <code>[ListExecutionStepResponseTwilioStudio](src/models/list-execution-step-response-twilio-studio.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -74708,7 +75187,7 @@ if (result.ok) {
 > Source: [StudioV2ExecutionStepContext](src/resources/studio-v2-execution-step-context.ts)
 
 <details>
-<summary><code>fetchExecutionStepContext2(request: StudioV2ExecutionStepContext.FetchExecutionStepContext2Request, options?: RequestOptions): ApiPromise&lt;StudioV1FlowExecutionExecutionStepExecutionStepContext, ApiError&gt;</code></summary>
+<summary><code>fetchExecutionStepContext2(request: StudioV2ExecutionStepContext.FetchExecutionStepContext2Request, options?: RequestOptions): ApiPromise&lt;StudioV2FlowExecutionExecutionStepExecutionStepContext, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -74735,7 +75214,7 @@ try {
     executionSid: "some example string",
     stepSid: "some example string",
   });
-  // TODO: Handle 'response' of type StudioV1FlowExecutionExecutionStepExecutionStepContext
+  // TODO: Handle 'response' of type StudioV2FlowExecutionExecutionStepExecutionStepContext
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -74750,14 +75229,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2ExecutionStepContext.fetchExecutionStepContext2({
-  flowSid: "some example string",
-  executionSid: "some example string",
-  stepSid: "some example string",
-}).asApiResult();
+const result = await client.studioV2ExecutionStepContext
+  .fetchExecutionStepContext2({
+    flowSid: "some example string",
+    executionSid: "some example string",
+    stepSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type StudioV1FlowExecutionExecutionStepExecutionStepContext
+  // TODO: Use 'result.value' of type StudioV2FlowExecutionExecutionStepExecutionStepContext
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -74787,12 +75268,12 @@ if (result.ok) {
 
 **Direct**: `await client.studioV2ExecutionStepContext.fetchExecutionStepContext2(request)`
 
-- **OnSuccess**: <code>[StudioV1FlowExecutionExecutionStepExecutionStepContext](src/models/studio-v1-flow-execution-execution-step-execution-step-context.ts)</code>
+- **OnSuccess**: <code>[StudioV2FlowExecutionExecutionStepExecutionStepContext](src/models/studio-v2-flow-execution-execution-step-execution-step-context.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.studioV2ExecutionStepContext.fetchExecutionStepContext2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;StudioV1FlowExecutionExecutionStepExecutionStepContext, ApiError&gt;</code>, with `result.value` of type <code>[StudioV1FlowExecutionExecutionStepExecutionStepContext](src/models/studio-v1-flow-execution-execution-step-execution-step-context.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;StudioV2FlowExecutionExecutionStepExecutionStepContext, ApiError&gt;</code>, with `result.value` of type <code>[StudioV2FlowExecutionExecutionStepExecutionStepContext](src/models/studio-v2-flow-execution-execution-step-execution-step-context.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -74852,11 +75333,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2FlowApi.createFlow({
-  friendlyName: "Test Flow",
-  status: FlowEnumStatus.Published,
-  definition: { initial_state: "Trigger" },
-}).asApiResult();
+const result = await client.studioV2FlowApi
+  .createFlow({
+    friendlyName: "Test Flow",
+    status: FlowEnumStatus.Published,
+    definition: { initial_state: "Trigger" },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV2Flow
@@ -74877,7 +75360,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>friendlyName</code> | <code>string</code> | The string that you assigned to describe the Flow. |
 | <code>status</code> | <code>[FlowEnumStatus](src/models/flow-enum-status.ts)</code> | The status of the Flow. Can be: `draft` or `published`. |
-| <code>definition</code> | <code>Record&lt;string, unknown&gt;</code> | JSON representation of flow definition. |
+| <code>definition</code> | <code>unknown</code> | JSON representation of flow definition. |
 | <code>commitMessage?</code> | <code>string</code> | Description of change made in the revision. |
 | <code>authorSid?</code> | <code>string</code> | The SID of the User that created the Flow. |
 
@@ -75085,7 +75568,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listFlow2(request: StudioV2FlowApi.ListFlow2Request, options?: RequestOptions): ApiPromise&lt;ListFlowResponse1, ApiError&gt;</code></summary>
+<summary><code>listFlow2(request?: StudioV2FlowApi.ListFlow2Request, options?: RequestOptions): ApiPromise&lt;ListFlowResponseTwilioStudio, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -75108,7 +75591,7 @@ Retrieve a list of all Flows.
 ```ts
 try {
   const response = await client.studioV2FlowApi.listFlow2();
-  // TODO: Handle 'response' of type ListFlowResponse1
+  // TODO: Handle 'response' of type ListFlowResponseTwilioStudio
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -75126,7 +75609,7 @@ try {
 const result = await client.studioV2FlowApi.listFlow2().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListFlowResponse1
+  // TODO: Use 'result.value' of type ListFlowResponseTwilioStudio
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -75156,12 +75639,12 @@ if (result.ok) {
 
 **Direct**: `await client.studioV2FlowApi.listFlow2(request)`
 
-- **OnSuccess**: <code>[ListFlowResponse1](src/models/list-flow-response1.ts)</code>
+- **OnSuccess**: <code>[ListFlowResponseTwilioStudio](src/models/list-flow-response-twilio-studio.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.studioV2FlowApi.listFlow2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListFlowResponse1, ApiError&gt;</code>, with `result.value` of type <code>[ListFlowResponse1](src/models/list-flow-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListFlowResponseTwilioStudio, ApiError&gt;</code>, with `result.value` of type <code>[ListFlowResponseTwilioStudio](src/models/list-flow-response-twilio-studio.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -75218,12 +75701,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2FlowApi.updateFlow({
-  sid: "some example string",
-  status: FlowEnumStatus.Published,
-  friendlyName: "Test Flow",
-  definition: { initial_state: "Trigger" },
-}).asApiResult();
+const result = await client.studioV2FlowApi
+  .updateFlow({
+    sid: "some example string",
+    status: FlowEnumStatus.Published,
+    friendlyName: "Test Flow",
+    definition: { initial_state: "Trigger" },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV2Flow
@@ -75245,7 +75730,7 @@ if (result.ok) {
 | <code>sid</code> | <code>string</code> | The SID of the Flow resource to fetch. |
 | <code>status</code> | <code>[FlowEnumStatus](src/models/flow-enum-status.ts)</code> | The status of the Flow. Can be: `draft` or `published`. |
 | <code>friendlyName?</code> | <code>string</code> | The string that you assigned to describe the Flow. |
-| <code>definition?</code> | <code>Record&lt;string, unknown&gt;</code> | JSON representation of flow definition. |
+| <code>definition?</code> | <code>unknown</code> | JSON representation of flow definition. |
 | <code>commitMessage?</code> | <code>string</code> | Description of change made in the revision. |
 | <code>authorSid?</code> | <code>string</code> | The SID of the User that created or last updated the Flow. |
 
@@ -75323,10 +75808,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2FlowRevision.fetchFlowRevision({
-  sid: "some example string",
-  revision: "some example string",
-}).asApiResult();
+const result = await client.studioV2FlowRevision
+  .fetchFlowRevision({ sid: "some example string", revision: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV2FlowFlowRevision
@@ -75415,9 +75899,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2FlowRevision.listFlowRevision({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.studioV2FlowRevision
+  .listFlowRevision({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListFlowRevisionResponse
@@ -75512,9 +75996,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2FlowTestUserApi.fetchTestUser({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.studioV2FlowTestUserApi
+  .fetchTestUser({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV2FlowTestUser
@@ -75605,10 +76089,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2FlowTestUserApi.updateTestUser({
-  sid: "some example string",
-  testUsers: ["user1", "user2"],
-}).asApiResult();
+const result = await client.studioV2FlowTestUserApi
+  .updateTestUser({ sid: "some example string", testUsers: ["user1", "user2"] })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV2FlowTestUser
@@ -75687,7 +76170,7 @@ Validate flow JSON definition
 try {
   const response = await client.studioV2FlowValidateApi.updateFlowValidate({
     friendlyName: "Test Flow",
-    status: FlowEnumStatus.Published,
+    status: FlowValidateEnumStatus.Published,
     definition: { initial_state: "Trigger" },
   });
   // TODO: Handle 'response' of type StudioV2FlowValidate
@@ -75705,11 +76188,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.studioV2FlowValidateApi.updateFlowValidate({
-  friendlyName: "Test Flow",
-  status: FlowEnumStatus.Published,
-  definition: { initial_state: "Trigger" },
-}).asApiResult();
+const result = await client.studioV2FlowValidateApi
+  .updateFlowValidate({
+    friendlyName: "Test Flow",
+    status: FlowValidateEnumStatus.Published,
+    definition: { initial_state: "Trigger" },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type StudioV2FlowValidate
@@ -75729,8 +76214,8 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>friendlyName</code> | <code>string</code> | The string that you assigned to describe the Flow. |
-| <code>status</code> | <code>[FlowEnumStatus](src/models/flow-enum-status.ts)</code> | The status of the Flow. Can be: `draft` or `published`. |
-| <code>definition</code> | <code>Record&lt;string, unknown&gt;</code> | JSON representation of flow definition. |
+| <code>status</code> | <code>[FlowValidateEnumStatus](src/models/flow-validate-enum-status.ts)</code> | The status of the Flow. Can be: `draft` or `published`. |
+| <code>definition</code> | <code>unknown</code> | JSON representation of flow definition. |
 | <code>commitMessage?</code> | <code>string</code> | Description of change made in the revision. |
 
 </dd>
@@ -75809,12 +76294,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1Document.createDocument({
-  serviceSid: "some example string",
-  uniqueName: "unique_name",
-  data: {},
-  ttl: 3600,
-}).asApiResult();
+const result = await client.syncV1Document
+  .createDocument({ serviceSid: "some example string", uniqueName: "unique_name", data: {}, ttl: 3600 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceDocument
@@ -75835,7 +76317,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>serviceSid</code> | <code>string</code> | The SID of the [Sync Service](https://www.twilio.com/docs/sync/api/service) to create the new Document resource in. |
 | <code>uniqueName?</code> | <code>string</code> | An application-defined string that uniquely identifies the Sync Document |
-| <code>data?</code> | <code>Record&lt;string, unknown&gt;</code> | A JSON string that represents an arbitrary, schema-less object that the Sync Document stores. Can be up to 16 KiB in length. |
+| <code>data?</code> | <code>unknown</code> | A JSON string that represents an arbitrary, schema-less object that the Sync Document stores. Can be up to 16 KiB in length. |
 | <code>ttl?</code> | <code>number</code> | How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the Sync Document expires and is deleted (the Sync Document's time-to-live). |
 
 </dd>
@@ -75907,10 +76389,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1Document.deleteDocument({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.syncV1Document
+  .deleteDocument({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -76002,10 +76483,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1Document.fetchDocument({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.syncV1Document
+  .fetchDocument({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceDocument
@@ -76190,12 +76670,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1Document.updateDocument({
-  serviceSid: "some example string",
-  sid: "some example string",
-  data: {},
-  ttl: 3600,
-}).asApiResult();
+const result = await client.syncV1Document
+  .updateDocument({ serviceSid: "some example string", sid: "some example string", data: {}, ttl: 3600 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceDocument
@@ -76217,7 +76694,7 @@ if (result.ok) {
 | <code>serviceSid</code> | <code>string</code> | The SID of the [Sync Service](https://www.twilio.com/docs/sync/api/service) with the Document resource to update. |
 | <code>sid</code> | <code>string</code> | The SID of the Document resource to update. Can be the Document resource's `sid` or its `unique_name`. |
 | <code>ifMatch?</code> | <code>string</code> | The If-Match HTTP request header |
-| <code>data?</code> | <code>Record&lt;string, unknown&gt;</code> | A JSON string that represents an arbitrary, schema-less object that the Sync Document stores. Can be up to 16 KiB in length. |
+| <code>data?</code> | <code>unknown</code> | A JSON string that represents an arbitrary, schema-less object that the Sync Document stores. Can be up to 16 KiB in length. |
 | <code>ttl?</code> | <code>number</code> | How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the Sync Document expires and is deleted (time-to-live). |
 
 </dd>
@@ -76294,11 +76771,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1DocumentPermission.deleteDocumentPermission({
-  serviceSid: "some example string",
-  documentSid: "some example string",
-  identity: "some example string",
-}).asApiResult();
+const result = await client.syncV1DocumentPermission
+  .deleteDocumentPermission({
+    serviceSid: "some example string",
+    documentSid: "some example string",
+    identity: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -76392,11 +76871,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1DocumentPermission.fetchDocumentPermission({
-  serviceSid: "some example string",
-  documentSid: "some example string",
-  identity: "some example string",
-}).asApiResult();
+const result = await client.syncV1DocumentPermission
+  .fetchDocumentPermission({
+    serviceSid: "some example string",
+    documentSid: "some example string",
+    identity: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceDocumentDocumentPermission
@@ -76489,10 +76970,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1DocumentPermission.listDocumentPermission({
-  serviceSid: "some example string",
-  documentSid: "some example string",
-}).asApiResult();
+const result = await client.syncV1DocumentPermission
+  .listDocumentPermission({ serviceSid: "some example string", documentSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListDocumentPermissionResponse
@@ -76591,14 +77071,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1DocumentPermission.updateDocumentPermission({
-  serviceSid: "some example string",
-  documentSid: "some example string",
-  identity: "some example string",
-  read: true,
-  write: true,
-  manage: true,
-}).asApiResult();
+const result = await client.syncV1DocumentPermission
+  .updateDocumentPermission({
+    serviceSid: "some example string",
+    documentSid: "some example string",
+    identity: "some example string",
+    read: true,
+    write: true,
+    manage: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceDocumentDocumentPermission
@@ -76657,7 +77139,7 @@ if (result.ok) {
 > Source: [SyncV1ServiceApi](src/resources/sync-v1-service-api.ts)
 
 <details>
-<summary><code>createService5(request: SyncV1ServiceApi.CreateService5Request, options?: RequestOptions): ApiPromise&lt;SyncV1Service, ApiError&gt;</code></summary>
+<summary><code>createService5(request?: SyncV1ServiceApi.CreateService5Request, options?: RequestOptions): ApiPromise&lt;SyncV1Service, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -76700,12 +77182,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1ServiceApi.createService5({
-  friendlyName: "friendly_name",
-  webhookUrl: "http://www.example.com",
-  aclEnabled: true,
-  reachabilityDebouncingWindow: 5000,
-}).asApiResult();
+const result = await client.syncV1ServiceApi
+  .createService5({
+    friendlyName: "friendly_name",
+    webhookUrl: "http://www.example.com",
+    aclEnabled: true,
+    reachabilityDebouncingWindow: 5000,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1Service
@@ -76936,7 +77420,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listService5(request: SyncV1ServiceApi.ListService5Request, options?: RequestOptions): ApiPromise&lt;ListServiceResponse4, ApiError&gt;</code></summary>
+<summary><code>listService5(request?: SyncV1ServiceApi.ListService5Request, options?: RequestOptions): ApiPromise&lt;ListServiceResponseTwilioSync, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -76959,7 +77443,7 @@ Containers for sync objects
 ```ts
 try {
   const response = await client.syncV1ServiceApi.listService5();
-  // TODO: Handle 'response' of type ListServiceResponse4
+  // TODO: Handle 'response' of type ListServiceResponseTwilioSync
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -76977,7 +77461,7 @@ try {
 const result = await client.syncV1ServiceApi.listService5().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListServiceResponse4
+  // TODO: Use 'result.value' of type ListServiceResponseTwilioSync
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -77007,12 +77491,12 @@ if (result.ok) {
 
 **Direct**: `await client.syncV1ServiceApi.listService5(request)`
 
-- **OnSuccess**: <code>[ListServiceResponse4](src/models/list-service-response4.ts)</code>
+- **OnSuccess**: <code>[ListServiceResponseTwilioSync](src/models/list-service-response-twilio-sync.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.syncV1ServiceApi.listService5(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListServiceResponse4, ApiError&gt;</code>, with `result.value` of type <code>[ListServiceResponse4](src/models/list-service-response4.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListServiceResponseTwilioSync, ApiError&gt;</code>, with `result.value` of type <code>[ListServiceResponseTwilioSync](src/models/list-service-response-twilio-sync.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -77069,12 +77553,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1ServiceApi.updateService4({
-  sid: "some example string",
-  webhookUrl: "http://www.example.com",
-  friendlyName: "friendly_name",
-  aclEnabled: true,
-}).asApiResult();
+const result = await client.syncV1ServiceApi
+  .updateService4({
+    sid: "some example string",
+    webhookUrl: "http://www.example.com",
+    friendlyName: "friendly_name",
+    aclEnabled: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1Service
@@ -77177,11 +77663,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1StreamMessage.createStreamMessage({
-  serviceSid: "some example string",
-  streamSid: "some example string",
-  data: {},
-}).asApiResult();
+const result = await client.syncV1StreamMessage
+  .createStreamMessage({ serviceSid: "some example string", streamSid: "some example string", data: {} })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncStreamStreamMessage
@@ -77202,7 +77686,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>serviceSid</code> | <code>string</code> | The SID of the [Sync Service](https://www.twilio.com/docs/sync/api/service) to create the new Stream Message in. |
 | <code>streamSid</code> | <code>string</code> | The SID of the Sync Stream to create the new Stream Message resource for. |
-| <code>data</code> | <code>Record&lt;string, unknown&gt;</code> | A JSON string that represents an arbitrary, schema-less object that makes up the Stream Message body. Can be up to 4 KiB in length. |
+| <code>data</code> | <code>unknown</code> | A JSON string that represents an arbitrary, schema-less object that makes up the Stream Message body. Can be up to 4 KiB in length. |
 
 </dd>
 </dl>
@@ -77279,11 +77763,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncList.createSyncList({
-  serviceSid: "some example string",
-  uniqueName: "unique_name",
-  ttl: 3600,
-}).asApiResult();
+const result = await client.syncV1SyncList
+  .createSyncList({ serviceSid: "some example string", uniqueName: "unique_name", ttl: 3600 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncList
@@ -77376,10 +77858,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncList.deleteSyncList({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncList
+  .deleteSyncList({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -77471,10 +77952,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncList.fetchSyncList({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncList
+  .fetchSyncList({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncList
@@ -77658,11 +78138,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncList.updateSyncList({
-  serviceSid: "some example string",
-  sid: "some example string",
-  ttl: 3600,
-}).asApiResult();
+const result = await client.syncV1SyncList
+  .updateSyncList({ serviceSid: "some example string", sid: "some example string", ttl: 3600 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncList
@@ -77762,12 +78240,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncListItem.createSyncListItem({
-  serviceSid: "some example string",
-  listSid: "some example string",
-  data: {},
-  ttl: 3600,
-}).asApiResult();
+const result = await client.syncV1SyncListItem
+  .createSyncListItem({
+    serviceSid: "some example string",
+    listSid: "some example string",
+    data: {},
+    ttl: 3600,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncListSyncListItem
@@ -77788,7 +78268,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>serviceSid</code> | <code>string</code> | The SID of the [Sync Service](https://www.twilio.com/docs/sync/api/service) to create the new List Item in. |
 | <code>listSid</code> | <code>string</code> | The SID of the Sync List to add the new List Item to. Can be the Sync List resource's `sid` or its `unique_name`. |
-| <code>data</code> | <code>Record&lt;string, unknown&gt;</code> | A JSON string that represents an arbitrary, schema-less object that the List Item stores. Can be up to 16 KiB in length. |
+| <code>data</code> | <code>unknown</code> | A JSON string that represents an arbitrary, schema-less object that the List Item stores. Can be up to 16 KiB in length. |
 | <code>ttl?</code> | <code>number</code> | An alias for `item_ttl`. If both parameters are provided, this value is ignored. |
 | <code>itemTtl?</code> | <code>number</code> | How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the List Item expires (time-to-live) and is deleted. |
 | <code>collectionTtl?</code> | <code>number</code> | How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the List Item's parent Sync List expires (time-to-live) and is deleted. |
@@ -77863,11 +78343,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncListItem.deleteSyncListItem({
-  serviceSid: "some example string",
-  listSid: "some example string",
-  index: 1,
-}).asApiResult();
+const result = await client.syncV1SyncListItem
+  .deleteSyncListItem({ serviceSid: "some example string", listSid: "some example string", index: 1 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -77962,11 +78440,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncListItem.fetchSyncListItem({
-  serviceSid: "some example string",
-  listSid: "some example string",
-  index: 1,
-}).asApiResult();
+const result = await client.syncV1SyncListItem
+  .fetchSyncListItem({ serviceSid: "some example string", listSid: "some example string", index: 1 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncListSyncListItem
@@ -78043,7 +78519,7 @@ try {
   const response = await client.syncV1SyncListItem.listSyncListItem({
     serviceSid: "some example string",
     listSid: "some example string",
-    order: ChallengeEnumListOrders.Asc,
+    order: SyncListItemEnumQueryResultOrder.Asc,
     from: "from",
     bounds: SyncListItemEnumQueryFromBoundType.Inclusive,
   });
@@ -78062,13 +78538,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncListItem.listSyncListItem({
-  serviceSid: "some example string",
-  listSid: "some example string",
-  order: ChallengeEnumListOrders.Asc,
-  from: "from",
-  bounds: SyncListItemEnumQueryFromBoundType.Inclusive,
-}).asApiResult();
+const result = await client.syncV1SyncListItem
+  .listSyncListItem({
+    serviceSid: "some example string",
+    listSid: "some example string",
+    order: SyncListItemEnumQueryResultOrder.Asc,
+    from: "from",
+    bounds: SyncListItemEnumQueryFromBoundType.Inclusive,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSyncListItemResponse
@@ -78089,7 +78567,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>serviceSid</code> | <code>string</code> | The SID of the [Sync Service](https://www.twilio.com/docs/sync/api/service) with the List Item resources to read. |
 | <code>listSid</code> | <code>string</code> | The SID of the Sync List with the List Items to read. Can be the Sync List resource's `sid` or its `unique_name`. |
-| <code>order?</code> | <code>[ChallengeEnumListOrders](src/models/challenge-enum-list-orders.ts)</code> | How to order the List Items returned by their `index` value. Can be: `asc` (ascending) or `desc` (descending) and the default is ascending. |
+| <code>order?</code> | <code>[SyncListItemEnumQueryResultOrder](src/models/sync-list-item-enum-query-result-order.ts)</code> | How to order the List Items returned by their `index` value. Can be: `asc` (ascending) or `desc` (descending) and the default is ascending. |
 | <code>from?</code> | <code>string</code> | The `index` of the first Sync List Item resource to read. See also `bounds`. |
 | <code>bounds?</code> | <code>[SyncListItemEnumQueryFromBoundType](src/models/sync-list-item-enum-query-from-bound-type.ts)</code> | Whether to include the List Item referenced by the `from` parameter. Can be: `inclusive` to include the List Item referenced by the `from` parameter or `exclusive` to start with the next List Item. The default value is `inclusive`. |
 | <code>pageSize?</code> | <code>number</code> | How many resources to return in each list page. The default is 50, and the maximum is 100. |
@@ -78169,13 +78647,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncListItem.updateSyncListItem({
-  serviceSid: "some example string",
-  listSid: "some example string",
-  index: 1,
-  data: {},
-  ttl: 3600,
-}).asApiResult();
+const result = await client.syncV1SyncListItem
+  .updateSyncListItem({
+    serviceSid: "some example string",
+    listSid: "some example string",
+    index: 1,
+    data: {},
+    ttl: 3600,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncListSyncListItem
@@ -78198,7 +78678,7 @@ if (result.ok) {
 | <code>listSid</code> | <code>string</code> | The SID of the Sync List with the Sync List Item resource to update. Can be the Sync List resource's `sid` or its `unique_name`. |
 | <code>index</code> | <code>number</code> | The index of the Sync List Item resource to update. |
 | <code>ifMatch?</code> | <code>string</code> | If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match). |
-| <code>data?</code> | <code>Record&lt;string, unknown&gt;</code> | A JSON string that represents an arbitrary, schema-less object that the List Item stores. Can be up to 16 KiB in length. |
+| <code>data?</code> | <code>unknown</code> | A JSON string that represents an arbitrary, schema-less object that the List Item stores. Can be up to 16 KiB in length. |
 | <code>ttl?</code> | <code>number</code> | An alias for `item_ttl`. If both parameters are provided, this value is ignored. |
 | <code>itemTtl?</code> | <code>number</code> | How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the List Item expires (time-to-live) and is deleted. |
 | <code>collectionTtl?</code> | <code>number</code> | How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the List Item's parent Sync List expires (time-to-live) and is deleted. This parameter can only be used when the List Item's `data` or `ttl` is updated in the same request. |
@@ -78277,11 +78757,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncListPermission.deleteSyncListPermission({
-  serviceSid: "some example string",
-  listSid: "some example string",
-  identity: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncListPermission
+  .deleteSyncListPermission({
+    serviceSid: "some example string",
+    listSid: "some example string",
+    identity: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -78375,11 +78857,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncListPermission.fetchSyncListPermission({
-  serviceSid: "some example string",
-  listSid: "some example string",
-  identity: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncListPermission
+  .fetchSyncListPermission({
+    serviceSid: "some example string",
+    listSid: "some example string",
+    identity: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncListSyncListPermission
@@ -78472,10 +78956,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncListPermission.listSyncListPermission({
-  serviceSid: "some example string",
-  listSid: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncListPermission
+  .listSyncListPermission({ serviceSid: "some example string", listSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSyncListPermissionResponse
@@ -78574,14 +79057,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncListPermission.updateSyncListPermission({
-  serviceSid: "some example string",
-  listSid: "some example string",
-  identity: "some example string",
-  read: true,
-  write: true,
-  manage: true,
-}).asApiResult();
+const result = await client.syncV1SyncListPermission
+  .updateSyncListPermission({
+    serviceSid: "some example string",
+    listSid: "some example string",
+    identity: "some example string",
+    read: true,
+    write: true,
+    manage: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncListSyncListPermission
@@ -78682,11 +79167,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncMap.createSyncMap({
-  serviceSid: "some example string",
-  uniqueName: "unique_name",
-  ttl: 3600,
-}).asApiResult();
+const result = await client.syncV1SyncMap
+  .createSyncMap({ serviceSid: "some example string", uniqueName: "unique_name", ttl: 3600 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncMap
@@ -78776,10 +79259,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncMap.deleteSyncMap({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncMap
+  .deleteSyncMap({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -78871,10 +79353,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncMap.fetchSyncMap({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncMap
+  .fetchSyncMap({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncMap
@@ -79058,11 +79539,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncMap.updateSyncMap({
-  serviceSid: "some example string",
-  sid: "some example string",
-  ttl: 3600,
-}).asApiResult();
+const result = await client.syncV1SyncMap
+  .updateSyncMap({ serviceSid: "some example string", sid: "some example string", ttl: 3600 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncMap
@@ -79163,13 +79642,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncMapItem.createSyncMapItem({
-  serviceSid: "some example string",
-  mapSid: "some example string",
-  key: "key",
-  data: {},
-  ttl: 3600,
-}).asApiResult();
+const result = await client.syncV1SyncMapItem
+  .createSyncMapItem({
+    serviceSid: "some example string",
+    mapSid: "some example string",
+    key: "key",
+    data: {},
+    ttl: 3600,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncMapSyncMapItem
@@ -79191,7 +79672,7 @@ if (result.ok) {
 | <code>serviceSid</code> | <code>string</code> | The SID of the [Sync Service](https://www.twilio.com/docs/sync/api/service) to create the Map Item in. |
 | <code>mapSid</code> | <code>string</code> | The SID of the Sync Map to add the new Map Item to. Can be the Sync Map resource's `sid` or its `unique_name`. |
 | <code>key</code> | <code>string</code> | The unique, user-defined key for the Map Item. Can be up to 320 characters long. |
-| <code>data</code> | <code>Record&lt;string, unknown&gt;</code> | A JSON string that represents an arbitrary, schema-less object that the Map Item stores. Can be up to 16 KiB in length. |
+| <code>data</code> | <code>unknown</code> | A JSON string that represents an arbitrary, schema-less object that the Map Item stores. Can be up to 16 KiB in length. |
 | <code>ttl?</code> | <code>number</code> | An alias for `item_ttl`. If both parameters are provided, this value is ignored. |
 | <code>itemTtl?</code> | <code>number</code> | How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the Map Item expires (time-to-live) and is deleted. |
 | <code>collectionTtl?</code> | <code>number</code> | How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the Map Item's parent Sync Map expires (time-to-live) and is deleted. |
@@ -79266,11 +79747,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncMapItem.deleteSyncMapItem({
-  serviceSid: "some example string",
-  mapSid: "some example string",
-  key: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncMapItem
+  .deleteSyncMapItem({
+    serviceSid: "some example string",
+    mapSid: "some example string",
+    key: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -79365,11 +79848,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncMapItem.fetchSyncMapItem({
-  serviceSid: "some example string",
-  mapSid: "some example string",
-  key: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncMapItem
+  .fetchSyncMapItem({
+    serviceSid: "some example string",
+    mapSid: "some example string",
+    key: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncMapSyncMapItem
@@ -79446,7 +79931,7 @@ try {
   const response = await client.syncV1SyncMapItem.listSyncMapItem({
     serviceSid: "some example string",
     mapSid: "some example string",
-    order: ChallengeEnumListOrders.Asc,
+    order: SyncMapItemEnumQueryResultOrder.Asc,
     from: "from",
     bounds: SyncMapItemEnumQueryFromBoundType.Inclusive,
   });
@@ -79465,13 +79950,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncMapItem.listSyncMapItem({
-  serviceSid: "some example string",
-  mapSid: "some example string",
-  order: ChallengeEnumListOrders.Asc,
-  from: "from",
-  bounds: SyncMapItemEnumQueryFromBoundType.Inclusive,
-}).asApiResult();
+const result = await client.syncV1SyncMapItem
+  .listSyncMapItem({
+    serviceSid: "some example string",
+    mapSid: "some example string",
+    order: SyncMapItemEnumQueryResultOrder.Asc,
+    from: "from",
+    bounds: SyncMapItemEnumQueryFromBoundType.Inclusive,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSyncMapItemResponse
@@ -79492,7 +79979,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>serviceSid</code> | <code>string</code> | The SID of the [Sync Service](https://www.twilio.com/docs/sync/api/service) with the Map Item resources to read. |
 | <code>mapSid</code> | <code>string</code> | The SID of the Sync Map with the Sync Map Item resource to fetch. Can be the Sync Map resource's `sid` or its `unique_name`. |
-| <code>order?</code> | <code>[ChallengeEnumListOrders](src/models/challenge-enum-list-orders.ts)</code> | How to order the Map Items returned by their `key` value. Can be: `asc` (ascending) or `desc` (descending) and the default is ascending. Map Items are [ordered lexicographically](https://en.wikipedia.org/wiki/Lexicographical_order) by Item key. |
+| <code>order?</code> | <code>[SyncMapItemEnumQueryResultOrder](src/models/sync-map-item-enum-query-result-order.ts)</code> | How to order the Map Items returned by their `key` value. Can be: `asc` (ascending) or `desc` (descending) and the default is ascending. Map Items are [ordered lexicographically](https://en.wikipedia.org/wiki/Lexicographical_order) by Item key. |
 | <code>from?</code> | <code>string</code> | The `key` of the first Sync Map Item resource to read. See also `bounds`. |
 | <code>bounds?</code> | <code>[SyncMapItemEnumQueryFromBoundType](src/models/sync-map-item-enum-query-from-bound-type.ts)</code> | Whether to include the Map Item referenced by the `from` parameter. Can be: `inclusive` to include the Map Item referenced by the `from` parameter or `exclusive` to start with the next Map Item. The default value is `inclusive`. |
 | <code>pageSize?</code> | <code>number</code> | How many resources to return in each list page. The default is 50, and the maximum is 100. |
@@ -79572,13 +80059,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncMapItem.updateSyncMapItem({
-  serviceSid: "some example string",
-  mapSid: "some example string",
-  key: "some example string",
-  data: {},
-  ttl: 3600,
-}).asApiResult();
+const result = await client.syncV1SyncMapItem
+  .updateSyncMapItem({
+    serviceSid: "some example string",
+    mapSid: "some example string",
+    key: "some example string",
+    data: {},
+    ttl: 3600,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncMapSyncMapItem
@@ -79601,7 +80090,7 @@ if (result.ok) {
 | <code>mapSid</code> | <code>string</code> | The SID of the Sync Map with the Sync Map Item resource to update. Can be the Sync Map resource's `sid` or its `unique_name`. |
 | <code>key</code> | <code>string</code> | The `key` value of the Sync Map Item resource to update. |
 | <code>ifMatch?</code> | <code>string</code> | If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match). |
-| <code>data?</code> | <code>Record&lt;string, unknown&gt;</code> | A JSON string that represents an arbitrary, schema-less object that the Map Item stores. Can be up to 16 KiB in length. |
+| <code>data?</code> | <code>unknown</code> | A JSON string that represents an arbitrary, schema-less object that the Map Item stores. Can be up to 16 KiB in length. |
 | <code>ttl?</code> | <code>number</code> | An alias for `item_ttl`. If both parameters are provided, this value is ignored. |
 | <code>itemTtl?</code> | <code>number</code> | How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the Map Item expires (time-to-live) and is deleted. |
 | <code>collectionTtl?</code> | <code>number</code> | How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the Map Item's parent Sync Map expires (time-to-live) and is deleted. This parameter can only be used when the Map Item's `data` or `ttl` is updated in the same request. |
@@ -79680,11 +80169,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncMapPermission.deleteSyncMapPermission({
-  serviceSid: "some example string",
-  mapSid: "some example string",
-  identity: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncMapPermission
+  .deleteSyncMapPermission({
+    serviceSid: "some example string",
+    mapSid: "some example string",
+    identity: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -79778,11 +80269,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncMapPermission.fetchSyncMapPermission({
-  serviceSid: "some example string",
-  mapSid: "some example string",
-  identity: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncMapPermission
+  .fetchSyncMapPermission({
+    serviceSid: "some example string",
+    mapSid: "some example string",
+    identity: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncMapSyncMapPermission
@@ -79875,10 +80368,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncMapPermission.listSyncMapPermission({
-  serviceSid: "some example string",
-  mapSid: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncMapPermission
+  .listSyncMapPermission({ serviceSid: "some example string", mapSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSyncMapPermissionResponse
@@ -79977,14 +80469,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncMapPermission.updateSyncMapPermission({
-  serviceSid: "some example string",
-  mapSid: "some example string",
-  identity: "some example string",
-  read: true,
-  write: true,
-  manage: true,
-}).asApiResult();
+const result = await client.syncV1SyncMapPermission
+  .updateSyncMapPermission({
+    serviceSid: "some example string",
+    mapSid: "some example string",
+    identity: "some example string",
+    read: true,
+    write: true,
+    manage: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncMapSyncMapPermission
@@ -80085,11 +80579,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncStream.createSyncStream({
-  serviceSid: "some example string",
-  uniqueName: "unique_name",
-  ttl: 3600,
-}).asApiResult();
+const result = await client.syncV1SyncStream
+  .createSyncStream({ serviceSid: "some example string", uniqueName: "unique_name", ttl: 3600 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncStream
@@ -80181,10 +80673,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncStream.deleteSyncStream({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncStream
+  .deleteSyncStream({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -80276,10 +80767,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncStream.fetchSyncStream({
-  serviceSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncStream
+  .fetchSyncStream({ serviceSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncStream
@@ -80368,9 +80858,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncStream.listSyncStream({
-  serviceSid: "some example string",
-}).asApiResult();
+const result = await client.syncV1SyncStream
+  .listSyncStream({ serviceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListSyncStreamResponse
@@ -80465,11 +80955,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.syncV1SyncStream.updateSyncStream({
-  serviceSid: "some example string",
-  sid: "some example string",
-  ttl: 3600,
-}).asApiResult();
+const result = await client.syncV1SyncStream
+  .updateSyncStream({ serviceSid: "some example string", sid: "some example string", ttl: 3600 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SyncV1ServiceSyncStream
@@ -80574,18 +81062,20 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1Assessments.createInsightsAssessments({
-  categorySid: "FYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  categoryName: "Good for Training",
-  segmentId: "dbdf1f7b-c776-5e78-9676-98a397fb3cdc",
-  agentId: "583fcaa6-a4ef-5447-9077-900421e37a61",
-  offset: 6.985619,
-  metricId: "GEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  metricName: "Active listening",
-  answerText: "Fair",
-  answerId: "ed8697d3-558d-46c3-9b73-cd21cd93cbb3",
-  questionnaireSid: "GMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.flexV1Assessments
+  .createInsightsAssessments({
+    categorySid: "FYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    categoryName: "Good for Training",
+    segmentId: "dbdf1f7b-c776-5e78-9676-98a397fb3cdc",
+    agentId: "583fcaa6-a4ef-5447-9077-900421e37a61",
+    offset: 6.985619,
+    metricId: "GEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    metricName: "Active listening",
+    answerText: "Fair",
+    answerId: "ed8697d3-558d-46c3-9b73-cd21cd93cbb3",
+    questionnaireSid: "GMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InsightsAssessments
@@ -80645,7 +81135,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listInsightsAssessments(request: FlexV1Assessments.ListInsightsAssessmentsRequest, options?: RequestOptions): ApiPromise&lt;ListInsightsAssessmentsResponse, ApiError&gt;</code></summary>
+<summary><code>listInsightsAssessments(request?: FlexV1Assessments.ListInsightsAssessmentsRequest, options?: RequestOptions): ApiPromise&lt;ListInsightsAssessmentsResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -80685,9 +81175,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1Assessments.listInsightsAssessments({
-  segmentId: "dbdf1f7b-c776-5e78-9676-98a397fb3cdc",
-}).asApiResult();
+const result = await client.flexV1Assessments
+  .listInsightsAssessments({ segmentId: "dbdf1f7b-c776-5e78-9676-98a397fb3cdc" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListInsightsAssessmentsResponse
@@ -80784,12 +81274,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1Assessments.updateInsightsAssessments({
-  assessmentSid: "some example string",
-  offset: 6.985619,
-  answerText: "Fair",
-  answerId: "ed8697d3-558d-46c3-9b73-cd21cd93cbb3",
-}).asApiResult();
+const result = await client.flexV1Assessments
+  .updateInsightsAssessments({
+    assessmentSid: "some example string",
+    offset: 6.985619,
+    answerText: "Fair",
+    answerId: "ed8697d3-558d-46c3-9b73-cd21cd93cbb3",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InsightsAssessments
@@ -80896,18 +81388,20 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1ChannelApi.createChannel({
-  flexFlowSid: "FOaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  identity: "abc",
-  chatUserFriendlyName: "friendly2",
-  chatFriendlyName: "friendly1",
-  target: "def",
-  chatUniqueName: "unique",
-  preEngagementData: "{}",
-  taskSid: "WTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  taskAttributes: "{}",
-  longLived: true,
-}).asApiResult();
+const result = await client.flexV1ChannelApi
+  .createChannel({
+    flexFlowSid: "FOaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    identity: "abc",
+    chatUserFriendlyName: "friendly2",
+    chatFriendlyName: "friendly1",
+    target: "def",
+    chatUniqueName: "unique",
+    preEngagementData: "{}",
+    taskSid: "WTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    taskAttributes: "{}",
+    longLived: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1Channel
@@ -81141,7 +81635,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listChannel(request: FlexV1ChannelApi.ListChannelRequest, options?: RequestOptions): ApiPromise&lt;ListChannelResponse, ApiError&gt;</code></summary>
+<summary><code>listChannel(request?: FlexV1ChannelApi.ListChannelRequest, options?: RequestOptions): ApiPromise&lt;ListChannelResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -81235,7 +81729,7 @@ if (result.ok) {
 > Source: [FlexV1ConfigurationApi](src/resources/flex-v1-configuration-api.ts)
 
 <details>
-<summary><code>fetchConfiguration3(request: FlexV1ConfigurationApi.FetchConfiguration3Request, options?: RequestOptions): ApiPromise&lt;FlexV1Configuration, ApiError&gt;</code></summary>
+<summary><code>fetchConfiguration3(request?: FlexV1ConfigurationApi.FetchConfiguration3Request, options?: RequestOptions): ApiPromise&lt;FlexV1Configuration, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -81323,7 +81817,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>updateConfiguration3(request: FlexV1ConfigurationApi.UpdateConfiguration3Request, options?: RequestOptions): ApiPromise&lt;FlexV1Configuration, ApiError&gt;</code></summary>
+<summary><code>updateConfiguration3(request?: FlexV1ConfigurationApi.UpdateConfiguration3Request, options?: RequestOptions): ApiPromise&lt;FlexV1Configuration, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -81446,10 +81940,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1ConfiguredPlugin.fetchConfiguredPlugin({
-  configurationSid: "some example string",
-  pluginSid: "some example string",
-}).asApiResult();
+const result = await client.flexV1ConfiguredPlugin
+  .fetchConfiguredPlugin({ configurationSid: "some example string", pluginSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1PluginConfigurationConfiguredPlugin
@@ -81531,9 +82024,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1ConfiguredPlugin.listConfiguredPlugin({
-  configurationSid: "some example string",
-}).asApiResult();
+const result = await client.flexV1ConfiguredPlugin
+  .listConfiguredPlugin({ configurationSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListConfiguredPluginResponse
@@ -81640,18 +82133,20 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1FlexFlowApi.createFlexFlow({
-  friendlyName: "friendly_name",
-  chatServiceSid: "ISaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  channelType: FlexFlowEnumChannelType.Sms,
-  contactIdentity: "12345",
-  enabled: true,
-  integrationType: FlexFlowEnumIntegrationType.Studio,
-  integrationFlowSid: "FWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  longLived: true,
-  janitorEnabled: true,
-  integrationRetryCount: 1,
-}).asApiResult();
+const result = await client.flexV1FlexFlowApi
+  .createFlexFlow({
+    friendlyName: "friendly_name",
+    chatServiceSid: "ISaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    channelType: FlexFlowEnumChannelType.Sms,
+    contactIdentity: "12345",
+    enabled: true,
+    integrationType: FlexFlowEnumIntegrationType.Studio,
+    integrationFlowSid: "FWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    longLived: true,
+    janitorEnabled: true,
+    integrationRetryCount: 1,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1FlexFlow
@@ -81892,7 +82387,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listFlexFlow(request: FlexV1FlexFlowApi.ListFlexFlowRequest, options?: RequestOptions): ApiPromise&lt;ListFlexFlowResponse, ApiError&gt;</code></summary>
+<summary><code>listFlexFlow(request?: FlexV1FlexFlowApi.ListFlexFlowRequest, options?: RequestOptions): ApiPromise&lt;ListFlexFlowResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -82033,19 +82528,21 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1FlexFlowApi.updateFlexFlow({
-  sid: "some example string",
-  friendlyName: "friendly_name",
-  chatServiceSid: "ISaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  channelType: FlexFlowEnumChannelType.Sms,
-  contactIdentity: "12345",
-  enabled: true,
-  integrationType: FlexFlowEnumIntegrationType.Studio,
-  integrationFlowSid: "FWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  longLived: true,
-  janitorEnabled: true,
-  integrationRetryCount: 1,
-}).asApiResult();
+const result = await client.flexV1FlexFlowApi
+  .updateFlexFlow({
+    sid: "some example string",
+    friendlyName: "friendly_name",
+    chatServiceSid: "ISaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    channelType: FlexFlowEnumChannelType.Sms,
+    contactIdentity: "12345",
+    enabled: true,
+    integrationType: FlexFlowEnumIntegrationType.Studio,
+    integrationFlowSid: "FWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    longLived: true,
+    janitorEnabled: true,
+    integrationRetryCount: 1,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1FlexFlow
@@ -82161,14 +82658,16 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsAssessmentsCommentApi.createInsightsAssessmentsComment({
-  categoryId: "4b4e78e4-4f05-49e2-bf52-0973c5cde418",
-  categoryName: "Good for Training",
-  comment: "log0zu0268",
-  segmentId: "dbdf1f7b-c776-5e78-9676-98a397fb3cdc",
-  agentId: "583fcaa6-a4ef-5447-9077-900421e37a61",
-  offset: 6.985619,
-}).asApiResult();
+const result = await client.flexV1InsightsAssessmentsCommentApi
+  .createInsightsAssessmentsComment({
+    categoryId: "4b4e78e4-4f05-49e2-bf52-0973c5cde418",
+    categoryName: "Good for Training",
+    comment: "log0zu0268",
+    segmentId: "dbdf1f7b-c776-5e78-9676-98a397fb3cdc",
+    agentId: "583fcaa6-a4ef-5447-9077-900421e37a61",
+    offset: 6.985619,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InsightsAssessmentsComment
@@ -82224,7 +82723,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listInsightsAssessmentsComment(request: FlexV1InsightsAssessmentsCommentApi.ListInsightsAssessmentsCommentRequest, options?: RequestOptions): ApiPromise&lt;ListInsightsAssessmentsCommentResponse, ApiError&gt;</code></summary>
+<summary><code>listInsightsAssessmentsComment(request?: FlexV1InsightsAssessmentsCommentApi.ListInsightsAssessmentsCommentRequest, options?: RequestOptions): ApiPromise&lt;ListInsightsAssessmentsCommentResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -82265,10 +82764,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsAssessmentsCommentApi.listInsightsAssessmentsComment({
-  segmentId: "0105be7a-9b87-51f1-8df8-aa74ddb9c4a7",
-  agentId: "5d80ee80-7608-55df-b2b2-5ab5608b9831",
-}).asApiResult();
+const result = await client.flexV1InsightsAssessmentsCommentApi
+  .listInsightsAssessmentsComment({
+    segmentId: "0105be7a-9b87-51f1-8df8-aa74ddb9c4a7",
+    agentId: "5d80ee80-7608-55df-b2b2-5ab5608b9831",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListInsightsAssessmentsCommentResponse
@@ -82327,7 +82828,7 @@ if (result.ok) {
 > Source: [FlexV1InsightsConversationsApi](src/resources/flex-v1-insights-conversations-api.ts)
 
 <details>
-<summary><code>listInsightsConversations(request: FlexV1InsightsConversationsApi.ListInsightsConversationsRequest, options?: RequestOptions): ApiPromise&lt;ListInsightsConversationsResponse, ApiError&gt;</code></summary>
+<summary><code>listInsightsConversations(request?: FlexV1InsightsConversationsApi.ListInsightsConversationsRequest, options?: RequestOptions): ApiPromise&lt;ListInsightsConversationsResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -82367,9 +82868,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsConversationsApi.listInsightsConversations({
-  segmentId: "02dd8a65-c9e3-550b-9e98-5b11abb9b3a4",
-}).asApiResult();
+const result = await client.flexV1InsightsConversationsApi
+  .listInsightsConversations({ segmentId: "02dd8a65-c9e3-550b-9e98-5b11abb9b3a4" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListInsightsConversationsResponse
@@ -82470,12 +82971,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsQuestionnairesApi.createInsightsQuestionnaires({
-  name: "abc",
-  description: "description",
-  active: false,
-  questionSids: ["GEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "GEeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"],
-}).asApiResult();
+const result = await client.flexV1InsightsQuestionnairesApi
+  .createInsightsQuestionnaires({
+    name: "abc",
+    description: "description",
+    active: false,
+    questionSids: ["GEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "GEeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"],
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InsightsQuestionnaires
@@ -82568,9 +83071,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsQuestionnairesApi.deleteInsightsQuestionnaires({
-  questionnaireSid: "some example string",
-}).asApiResult();
+const result = await client.flexV1InsightsQuestionnairesApi
+  .deleteInsightsQuestionnaires({ questionnaireSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -82661,9 +83164,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsQuestionnairesApi.fetchInsightsQuestionnaires({
-  questionnaireSid: "some example string",
-}).asApiResult();
+const result = await client.flexV1InsightsQuestionnairesApi
+  .fetchInsightsQuestionnaires({ questionnaireSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InsightsQuestionnaires
@@ -82714,7 +83217,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listInsightsQuestionnaires(request: FlexV1InsightsQuestionnairesApi.ListInsightsQuestionnairesRequest, options?: RequestOptions): ApiPromise&lt;ListInsightsQuestionnairesResponse, ApiError&gt;</code></summary>
+<summary><code>listInsightsQuestionnaires(request?: FlexV1InsightsQuestionnairesApi.ListInsightsQuestionnairesRequest, options?: RequestOptions): ApiPromise&lt;ListInsightsQuestionnairesResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -82754,9 +83257,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsQuestionnairesApi.listInsightsQuestionnaires({
-  includeInactive: true,
-}).asApiResult();
+const result = await client.flexV1InsightsQuestionnairesApi
+  .listInsightsQuestionnaires({ includeInactive: true })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListInsightsQuestionnairesResponse
@@ -82854,13 +83357,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsQuestionnairesApi.updateInsightsQuestionnaires({
-  questionnaireSid: "some example string",
-  active: true,
-  name: "abc",
-  description: "description",
-  questionSids: ["GEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "GEeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"],
-}).asApiResult();
+const result = await client.flexV1InsightsQuestionnairesApi
+  .updateInsightsQuestionnaires({
+    questionnaireSid: "some example string",
+    active: true,
+    name: "abc",
+    description: "description",
+    questionSids: ["GEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "GEeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"],
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InsightsQuestionnaires
@@ -82959,9 +83464,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsQuestionnairesCategoryApi.createInsightsQuestionnairesCategory({
-  name: "abc",
-}).asApiResult();
+const result = await client.flexV1InsightsQuestionnairesCategoryApi
+  .createInsightsQuestionnairesCategory({ name: "abc" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InsightsQuestionnairesCategory
@@ -83041,9 +83546,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsQuestionnairesCategoryApi.deleteInsightsQuestionnairesCategory({
-  categorySid: "some example string",
-}).asApiResult();
+const result = await client.flexV1InsightsQuestionnairesCategoryApi
+  .deleteInsightsQuestionnairesCategory({ categorySid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -83094,7 +83599,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listInsightsQuestionnairesCategory(request: FlexV1InsightsQuestionnairesCategoryApi.ListInsightsQuestionnairesCategoryRequest, options?: RequestOptions): ApiPromise&lt;ListInsightsQuestionnairesCategoryResponse, ApiError&gt;</code></summary>
+<summary><code>listInsightsQuestionnairesCategory(request?: FlexV1InsightsQuestionnairesCategoryApi.ListInsightsQuestionnairesCategoryRequest, options?: RequestOptions): ApiPromise&lt;ListInsightsQuestionnairesCategoryResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -83132,8 +83637,9 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.flexV1InsightsQuestionnairesCategoryApi.listInsightsQuestionnairesCategory().asApiResult();
+const result = await client.flexV1InsightsQuestionnairesCategoryApi
+  .listInsightsQuestionnairesCategory()
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListInsightsQuestionnairesCategoryResponse
@@ -83227,10 +83733,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsQuestionnairesCategoryApi.updateInsightsQuestionnairesCategory({
-  categorySid: "some example string",
-  name: "abcd",
-}).asApiResult();
+const result = await client.flexV1InsightsQuestionnairesCategoryApi
+  .updateInsightsQuestionnairesCategory({ categorySid: "some example string", name: "abcd" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InsightsQuestionnairesCategory
@@ -83330,13 +83835,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsQuestionnairesQuestionApi.createInsightsQuestionnairesQuestion({
-  categorySid: "FYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  question: "What is the total time",
-  answerSetId: "a6a8a54f-5305-4aec-b92c-a6e429932f58",
-  allowNa: false,
-  description: "time spent",
-}).asApiResult();
+const result = await client.flexV1InsightsQuestionnairesQuestionApi
+  .createInsightsQuestionnairesQuestion({
+    categorySid: "FYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    question: "What is the total time",
+    answerSetId: "a6a8a54f-5305-4aec-b92c-a6e429932f58",
+    allowNa: false,
+    description: "time spent",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InsightsQuestionnairesQuestion
@@ -83420,9 +83927,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsQuestionnairesQuestionApi.deleteInsightsQuestionnairesQuestion({
-  questionSid: "some example string",
-}).asApiResult();
+const result = await client.flexV1InsightsQuestionnairesQuestionApi
+  .deleteInsightsQuestionnairesQuestion({ questionSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -83473,7 +83980,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listInsightsQuestionnairesQuestion(request: FlexV1InsightsQuestionnairesQuestionApi.ListInsightsQuestionnairesQuestionRequest, options?: RequestOptions): ApiPromise&lt;ListInsightsQuestionnairesQuestionResponse, ApiError&gt;</code></summary>
+<summary><code>listInsightsQuestionnairesQuestion(request?: FlexV1InsightsQuestionnairesQuestionApi.ListInsightsQuestionnairesQuestionRequest, options?: RequestOptions): ApiPromise&lt;ListInsightsQuestionnairesQuestionResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -83513,9 +84020,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsQuestionnairesQuestionApi.listInsightsQuestionnairesQuestion({
-  categorySid: ["FYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
-}).asApiResult();
+const result = await client.flexV1InsightsQuestionnairesQuestionApi
+  .listInsightsQuestionnairesQuestion({ categorySid: ["FYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"] })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListInsightsQuestionnairesQuestionResponse
@@ -83613,13 +84120,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsQuestionnairesQuestionApi.updateInsightsQuestionnairesQuestion({
-  questionSid: "some example string",
-  allowNa: false,
-  question: "What is the total time",
-  description: "time spent",
-  answerSetId: "a6a8a54f-5305-4aec-b92c-a6e429932f58",
-}).asApiResult();
+const result = await client.flexV1InsightsQuestionnairesQuestionApi
+  .updateInsightsQuestionnairesQuestion({
+    questionSid: "some example string",
+    allowNa: false,
+    question: "What is the total time",
+    description: "time spent",
+    answerSetId: "a6a8a54f-5305-4aec-b92c-a6e429932f58",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InsightsQuestionnairesQuestion
@@ -83679,7 +84188,7 @@ if (result.ok) {
 > Source: [FlexV1InsightsSegmentsApi](src/resources/flex-v1-insights-segments-api.ts)
 
 <details>
-<summary><code>listInsightsSegments(request: FlexV1InsightsSegmentsApi.ListInsightsSegmentsRequest, options?: RequestOptions): ApiPromise&lt;ListInsightsSegmentsResponse, ApiError&gt;</code></summary>
+<summary><code>listInsightsSegments(request?: FlexV1InsightsSegmentsApi.ListInsightsSegmentsRequest, options?: RequestOptions): ApiPromise&lt;ListInsightsSegmentsResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -83720,10 +84229,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InsightsSegmentsApi.listInsightsSegments({
-  segmentId: "02dd8a65-c9e3-550b-9e98-5b11abb9b3a5",
-  reservationId: ["WReeeff42d5326cfdaa0f7a1181d00f1b1"],
-}).asApiResult();
+const result = await client.flexV1InsightsSegmentsApi
+  .listInsightsSegments({
+    segmentId: "02dd8a65-c9e3-550b-9e98-5b11abb9b3a5",
+    reservationId: ["WReeeff42d5326cfdaa0f7a1181d00f1b1"],
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListInsightsSegmentsResponse
@@ -83782,7 +84293,7 @@ if (result.ok) {
 > Source: [FlexV1InsightsSessionApi](src/resources/flex-v1-insights-session-api.ts)
 
 <details>
-<summary><code>createInsightsSession(request: FlexV1InsightsSessionApi.CreateInsightsSessionRequest, options?: RequestOptions): ApiPromise&lt;FlexV1InsightsSession, ApiError&gt;</code></summary>
+<summary><code>createInsightsSession(request?: FlexV1InsightsSessionApi.CreateInsightsSessionRequest, options?: RequestOptions): ApiPromise&lt;FlexV1InsightsSession, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -83874,7 +84385,7 @@ if (result.ok) {
 > Source: [FlexV1InsightsSettingsAnswerSetsApi](src/resources/flex-v1-insights-settings-answer-sets-api.ts)
 
 <details>
-<summary><code>fetchInsightsSettingsAnswersets(request: FlexV1InsightsSettingsAnswerSetsApi.FetchInsightsSettingsAnswersetsRequest, options?: RequestOptions): ApiPromise&lt;FlexV1InsightsSettingsAnswersets, ApiError&gt;</code></summary>
+<summary><code>fetchInsightsSettingsAnswersets(request?: FlexV1InsightsSettingsAnswerSetsApi.FetchInsightsSettingsAnswersetsRequest, options?: RequestOptions): ApiPromise&lt;FlexV1InsightsSettingsAnswersets, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -83912,8 +84423,9 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.flexV1InsightsSettingsAnswerSetsApi.fetchInsightsSettingsAnswersets().asApiResult();
+const result = await client.flexV1InsightsSettingsAnswerSetsApi
+  .fetchInsightsSettingsAnswersets()
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InsightsSettingsAnswersets
@@ -83967,7 +84479,7 @@ if (result.ok) {
 > Source: [FlexV1InsightsSettingsCommentApi](src/resources/flex-v1-insights-settings-comment-api.ts)
 
 <details>
-<summary><code>fetchInsightsSettingsComment(request: FlexV1InsightsSettingsCommentApi.FetchInsightsSettingsCommentRequest, options?: RequestOptions): ApiPromise&lt;FlexV1InsightsSettingsComment, ApiError&gt;</code></summary>
+<summary><code>fetchInsightsSettingsComment(request?: FlexV1InsightsSettingsCommentApi.FetchInsightsSettingsCommentRequest, options?: RequestOptions): ApiPromise&lt;FlexV1InsightsSettingsComment, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -84059,7 +84571,7 @@ if (result.ok) {
 > Source: [FlexV1InsightsUserRolesApi](src/resources/flex-v1-insights-user-roles-api.ts)
 
 <details>
-<summary><code>fetchInsightsUserRoles(request: FlexV1InsightsUserRolesApi.FetchInsightsUserRolesRequest, options?: RequestOptions): ApiPromise&lt;FlexV1InsightsUserRoles, ApiError&gt;</code></summary>
+<summary><code>fetchInsightsUserRoles(request?: FlexV1InsightsUserRolesApi.FetchInsightsUserRolesRequest, options?: RequestOptions): ApiPromise&lt;FlexV1InsightsUserRoles, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -84193,11 +84705,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InteractionApi.createInteraction({
-  channel: { type: "sms", initiated_by: "customer" },
-  routing: {},
-  webhookTtid: "flex_interactionwebhook_00000000000000000000000000",
-}).asApiResult();
+const result = await client.flexV1InteractionApi
+  .createInteraction({
+    channel: { type: "sms", initiated_by: "customer" },
+    routing: {},
+    webhookTtid: "flex_interactionwebhook_00000000000000000000000000",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1Interaction
@@ -84216,8 +84730,8 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>channel</code> | <code>Record&lt;string, unknown&gt;</code> | The Interaction's channel. |
-| <code>routing?</code> | <code>Record&lt;string, unknown&gt;</code> | The Interaction's routing logic. |
+| <code>channel</code> | <code>unknown</code> | The Interaction's channel. |
+| <code>routing?</code> | <code>unknown</code> | The Interaction's routing logic. |
 | <code>interactionContextSid?</code> | <code>string</code> | The Interaction context sid is used for adding a context lookup sid |
 | <code>webhookTtid?</code> | <code>string</code> | The unique identifier for Interaction level webhook |
 
@@ -84278,9 +84792,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InteractionApi.fetchInteraction2({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.flexV1InteractionApi
+  .fetchInteraction2({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1Interaction
@@ -84371,10 +84885,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InteractionApi.updateInteraction({
-  sid: "some example string",
-  webhookTtid: "flex_interactionwebhook_01jke8z8vte4ette30t5w9h081",
-}).asApiResult();
+const result = await client.flexV1InteractionApi
+  .updateInteraction({
+    sid: "some example string",
+    webhookTtid: "flex_interactionwebhook_01jke8z8vte4ette30t5w9h081",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1Interaction
@@ -84470,10 +84986,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InteractionChannel.fetchInteractionChannel({
-  interactionSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.flexV1InteractionChannel
+  .fetchInteractionChannel({ interactionSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InteractionInteractionChannel
@@ -84564,9 +85079,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InteractionChannel.listInteractionChannel({
-  interactionSid: "some example string",
-}).asApiResult();
+const result = await client.flexV1InteractionChannel
+  .listInteractionChannel({ interactionSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListInteractionChannelResponse
@@ -84662,12 +85177,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InteractionChannel.updateInteractionChannel({
-  interactionSid: "some example string",
-  sid: "some example string",
-  status: InteractionChannelEnumUpdateChannelStatus.Closed,
-  routing: { status: "closed" },
-}).asApiResult();
+const result = await client.flexV1InteractionChannel
+  .updateInteractionChannel({
+    interactionSid: "some example string",
+    sid: "some example string",
+    status: InteractionChannelEnumUpdateChannelStatus.Closed,
+    routing: { status: "closed" },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InteractionInteractionChannel
@@ -84689,7 +85206,7 @@ if (result.ok) {
 | <code>interactionSid</code> | <code>string</code> | The unique string created by Twilio to identify an Interaction resource, prefixed with KD. |
 | <code>sid</code> | <code>string</code> | The unique string created by Twilio to identify an Interaction Channel resource, prefixed with UO. |
 | <code>status</code> | <code>[InteractionChannelEnumUpdateChannelStatus](src/models/interaction-channel-enum-update-channel-status.ts)</code> | - |
-| <code>routing?</code> | <code>Record&lt;string, unknown&gt;</code> | It changes the state of associated tasks. Routing status is required, When the channel status is set to `inactive`. Allowed Value for routing status is `closed`. Otherwise Optional, if not specified, all tasks will be set to `wrapping`. |
+| <code>routing?</code> | <code>unknown</code> | It changes the state of associated tasks. Routing status is required, When the channel status is set to `inactive`. Allowed Value for routing status is `closed`. Otherwise Optional, if not specified, all tasks will be set to `wrapping`. |
 
 </dd>
 </dl>
@@ -84774,19 +85291,21 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InteractionChannelInvite.createInteractionChannelInvite({
-  interactionSid: "some example string",
-  channelSid: "some example string",
-  routing: {
-    properties: {
-      workspace_sid: "WSaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      workflow_sid: "WWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      worker_sid: "WKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      queue_sid: "WQaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      attributes: { customerName: "customer name", customerAddress: "customer email address" },
+const result = await client.flexV1InteractionChannelInvite
+  .createInteractionChannelInvite({
+    interactionSid: "some example string",
+    channelSid: "some example string",
+    routing: {
+      properties: {
+        workspace_sid: "WSaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        workflow_sid: "WWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        worker_sid: "WKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        queue_sid: "WQaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        attributes: { customerName: "customer name", customerAddress: "customer email address" },
+      },
     },
-  },
-}).asApiResult();
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InteractionInteractionChannelInteractionChannelInvite
@@ -84807,7 +85326,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>interactionSid</code> | <code>string</code> | The Interaction SID for this Channel. |
 | <code>channelSid</code> | <code>string</code> | The Channel SID for this Invite. |
-| <code>routing</code> | <code>Record&lt;string, unknown&gt;</code> | The Interaction's routing logic. |
+| <code>routing</code> | <code>unknown</code> | The Interaction's routing logic. |
 
 </dd>
 </dl>
@@ -84879,10 +85398,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InteractionChannelInvite.listInteractionChannelInvite({
-  interactionSid: "some example string",
-  channelSid: "some example string",
-}).asApiResult();
+const result = await client.flexV1InteractionChannelInvite
+  .listInteractionChannelInvite({ interactionSid: "some example string", channelSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListInteractionChannelInviteResponse
@@ -84988,17 +85506,19 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InteractionChannelParticipant.createInteractionChannelParticipant({
-  interactionSid: "some example string",
-  channelSid: "some example string",
-  type: InteractionChannelParticipantEnumType.Customer,
-  mediaProperties: { level: "to", name: "Random Person test", address: "random@person.com", type: "email" },
-  routingProperties: {
-    task_sid: "WTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    worker_sid: "WKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    reservation_sid: "WRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  },
-}).asApiResult();
+const result = await client.flexV1InteractionChannelParticipant
+  .createInteractionChannelParticipant({
+    interactionSid: "some example string",
+    channelSid: "some example string",
+    type: InteractionChannelParticipantEnumType.Customer,
+    mediaProperties: { level: "to", name: "Random Person test", address: "random@person.com", type: "email" },
+    routingProperties: {
+      task_sid: "WTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      worker_sid: "WKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      reservation_sid: "WRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InteractionInteractionChannelInteractionChannelParticipant
@@ -85020,8 +85540,8 @@ if (result.ok) {
 | <code>interactionSid</code> | <code>string</code> | The Interaction Sid for the new Channel Participant. |
 | <code>channelSid</code> | <code>string</code> | The Channel Sid for the new Channel Participant. |
 | <code>type</code> | <code>[InteractionChannelParticipantEnumType](src/models/interaction-channel-participant-enum-type.ts)</code> | Participant type. Can be: `agent`, `customer`, `supervisor`, `external`, `unknown` |
-| <code>mediaProperties</code> | <code>Record&lt;string, unknown&gt;</code> | JSON representing the Media Properties for the new Participant. |
-| <code>routingProperties?</code> | <code>Record&lt;string, unknown&gt;</code> | Object representing the Routing Properties for the new Participant. |
+| <code>mediaProperties</code> | <code>unknown</code> | JSON representing the Media Properties for the new Participant. |
+| <code>routingProperties?</code> | <code>unknown</code> | Object representing the Routing Properties for the new Participant. |
 
 </dd>
 </dl>
@@ -85093,10 +85613,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InteractionChannelParticipant.listInteractionChannelParticipant({
-  interactionSid: "some example string",
-  channelSid: "some example string",
-}).asApiResult();
+const result = await client.flexV1InteractionChannelParticipant
+  .listInteractionChannelParticipant({
+    interactionSid: "some example string",
+    channelSid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListInteractionChannelParticipantResponse
@@ -85193,12 +85715,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InteractionChannelParticipant.updateInteractionChannelParticipant({
-  interactionSid: "some example string",
-  channelSid: "some example string",
-  sid: "some example string",
-  status: InteractionChannelParticipantEnumStatus.Closed,
-}).asApiResult();
+const result = await client.flexV1InteractionChannelParticipant
+  .updateInteractionChannelParticipant({
+    interactionSid: "some example string",
+    channelSid: "some example string",
+    sid: "some example string",
+    status: InteractionChannelParticipantEnumStatus.Closed,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InteractionInteractionChannelInteractionChannelParticipant
@@ -85296,10 +85820,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InteractionTransfer.createInteractionTransfer({
-  interactionSid: "some example string",
-  channelSid: "some example string",
-}).asApiResult();
+const result = await client.flexV1InteractionTransfer
+  .createInteractionTransfer({ interactionSid: "some example string", channelSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InteractionInteractionChannelInteractionTransfer
@@ -85393,11 +85916,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InteractionTransfer.fetchInteractionTransfer({
-  interactionSid: "some example string",
-  channelSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.flexV1InteractionTransfer
+  .fetchInteractionTransfer({
+    interactionSid: "some example string",
+    channelSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InteractionInteractionChannelInteractionTransfer
@@ -85491,11 +86016,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1InteractionTransfer.updateInteractionTransfer({
-  interactionSid: "some example string",
-  channelSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.flexV1InteractionTransfer
+  .updateInteractionTransfer({
+    interactionSid: "some example string",
+    channelSid: "some example string",
+    sid: "some example string",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1InteractionInteractionChannelInteractionTransfer
@@ -85584,11 +86111,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1PluginApi.createPlugin({
-  uniqueName: "unique-name",
-  friendlyName: "friendly name",
-  description: "description",
-}).asApiResult();
+const result = await client.flexV1PluginApi
+  .createPlugin({ uniqueName: "unique-name", friendlyName: "friendly name", description: "description" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1Plugin
@@ -85720,7 +86245,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listPlugin(request: FlexV1PluginApi.ListPluginRequest, options?: RequestOptions): ApiPromise&lt;ListPluginResponse, ApiError&gt;</code></summary>
+<summary><code>listPlugin(request?: FlexV1PluginApi.ListPluginRequest, options?: RequestOptions): ApiPromise&lt;ListPluginResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -85833,11 +86358,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1PluginApi.updatePlugin({
-  sid: "some example string",
-  friendlyName: "friendly name update",
-  description: "description update",
-}).asApiResult();
+const result = await client.flexV1PluginApi
+  .updatePlugin({
+    sid: "some example string",
+    friendlyName: "friendly name update",
+    description: "description update",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1Plugin
@@ -85922,9 +86449,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1PluginArchiveApi.updatePluginArchive({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.flexV1PluginArchiveApi
+  .updatePluginArchive({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1PluginArchive
@@ -85993,7 +86520,7 @@ if (result.ok) {
 try {
   const response = await client.flexV1PluginConfigurationApi.createPluginConfiguration({
     name: "some name",
-    plugins: [{ plugin_version: "FVaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", phase: 3 }],
+    plugins: ['{"plugin_version": "FVaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "phase": 3}'],
     description: "description",
   });
   // TODO: Handle 'response' of type FlexV1PluginConfiguration
@@ -86011,11 +86538,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1PluginConfigurationApi.createPluginConfiguration({
-  name: "some name",
-  plugins: [{ plugin_version: "FVaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", phase: 3 }],
-  description: "description",
-}).asApiResult();
+const result = await client.flexV1PluginConfigurationApi
+  .createPluginConfiguration({
+    name: "some name",
+    plugins: ['{"plugin_version": "FVaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "phase": 3}'],
+    description: "description",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1PluginConfiguration
@@ -86036,7 +86565,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>flexMetadata?</code> | <code>string</code> | The Flex-Metadata HTTP request header |
 | <code>name</code> | <code>string</code> | The Flex Plugin Configuration's name. |
-| <code>plugins?</code> | <code>Record&lt;string, unknown&gt;[]</code> | A list of objects that describe the plugin versions included in the configuration. Each object contains the sid of the plugin version. |
+| <code>plugins?</code> | <code>unknown[]</code> | A list of objects that describe the plugin versions included in the configuration. Each object contains the sid of the plugin version. |
 | <code>description?</code> | <code>string</code> | The Flex Plugin Configuration's description. |
 
 </dd>
@@ -86098,9 +86627,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1PluginConfigurationApi.fetchPluginConfiguration({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.flexV1PluginConfigurationApi
+  .fetchPluginConfiguration({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1PluginConfiguration
@@ -86151,7 +86680,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listPluginConfiguration(request: FlexV1PluginConfigurationApi.ListPluginConfigurationRequest, options?: RequestOptions): ApiPromise&lt;ListPluginConfigurationResponse, ApiError&gt;</code></summary>
+<summary><code>listPluginConfiguration(request?: FlexV1PluginConfigurationApi.ListPluginConfigurationRequest, options?: RequestOptions): ApiPromise&lt;ListPluginConfigurationResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -86266,9 +86795,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1PluginConfigurationArchiveApi.updatePluginConfigurationArchive({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.flexV1PluginConfigurationArchiveApi
+  .updatePluginConfigurationArchive({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1PluginConfigurationArchive
@@ -86353,9 +86882,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1PluginReleaseApi.createPluginRelease({
-  configurationId: "FJaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-}).asApiResult();
+const result = await client.flexV1PluginReleaseApi
+  .createPluginRelease({ configurationId: "FJaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1PluginRelease
@@ -86434,9 +86963,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1PluginReleaseApi.fetchPluginRelease({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.flexV1PluginReleaseApi
+  .fetchPluginRelease({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1PluginRelease
@@ -86487,7 +87016,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listPluginRelease(request: FlexV1PluginReleaseApi.ListPluginReleaseRequest, options?: RequestOptions): ApiPromise&lt;ListPluginReleaseResponse, ApiError&gt;</code></summary>
+<summary><code>listPluginRelease(request?: FlexV1PluginReleaseApi.ListPluginReleaseRequest, options?: RequestOptions): ApiPromise&lt;ListPluginReleaseResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -86603,10 +87132,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1PluginVersionArchiveApi.updatePluginVersionArchive({
-  pluginSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.flexV1PluginVersionArchiveApi
+  .updatePluginVersionArchive({ pluginSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1PluginVersionArchive
@@ -86698,15 +87226,17 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1PluginVersions.createPluginVersion({
-  pluginSid: "some example string",
-  version: "1.0.0",
-  pluginUrl: "https://sample.twil.io/plugin.js",
-  changelog: "the changelog",
-  private: true,
-  cliVersion: "6.3.2",
-  validateStatus: "success",
-}).asApiResult();
+const result = await client.flexV1PluginVersions
+  .createPluginVersion({
+    pluginSid: "some example string",
+    version: "1.0.0",
+    pluginUrl: "https://sample.twil.io/plugin.js",
+    changelog: "the changelog",
+    private: true,
+    cliVersion: "6.3.2",
+    validateStatus: "success",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1PluginPluginVersion
@@ -86794,10 +87324,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1PluginVersions.fetchPluginVersion({
-  pluginSid: "some example string",
-  sid: "some example string",
-}).asApiResult();
+const result = await client.flexV1PluginVersions
+  .fetchPluginVersion({ pluginSid: "some example string", sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1PluginPluginVersion
@@ -86877,9 +87406,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1PluginVersions.listPluginVersion({
-  pluginSid: "some example string",
-}).asApiResult();
+const result = await client.flexV1PluginVersions
+  .listPluginVersion({ pluginSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListPluginVersionResponse
@@ -87051,13 +87580,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1WebChannelApi.createWebChannel({
-  flexFlowSid: "FOaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  identity: "abc",
-  customerFriendlyName: "friendly2",
-  chatFriendlyName: "firendly1",
-  preEngagementData: "{}",
-}).asApiResult();
+const result = await client.flexV1WebChannelApi
+  .createWebChannel({
+    flexFlowSid: "FOaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    identity: "abc",
+    customerFriendlyName: "friendly2",
+    chatFriendlyName: "firendly1",
+    preEngagementData: "{}",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1WebChannel
@@ -87139,9 +87670,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1WebChannelApi.deleteWebChannel({
-  sid: "some example string",
-}).asApiResult();
+const result = await client.flexV1WebChannelApi
+  .deleteWebChannel({ sid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -87269,7 +87800,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listWebChannel(request: FlexV1WebChannelApi.ListWebChannelRequest, options?: RequestOptions): ApiPromise&lt;ListWebChannelResponse, ApiError&gt;</code></summary>
+<summary><code>listWebChannel(request?: FlexV1WebChannelApi.ListWebChannelRequest, options?: RequestOptions): ApiPromise&lt;ListWebChannelResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -87381,11 +87912,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV1WebChannelApi.updateWebChannel({
-  sid: "some example string",
-  chatStatus: WebChannelEnumChatStatus.Inactive,
-  postEngagementData: "{}",
-}).asApiResult();
+const result = await client.flexV1WebChannelApi
+  .updateWebChannel({
+    sid: "some example string",
+    chatStatus: WebChannelEnumChatStatus.Inactive,
+    postEngagementData: "{}",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV1WebChannel
@@ -87482,10 +88015,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV2FlexUserApi.fetchFlexUser({
-  instanceSid: "some example string",
-  flexUserSid: "some example string",
-}).asApiResult();
+const result = await client.flexV2FlexUserApi
+  .fetchFlexUser({ instanceSid: "some example string", flexUserSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV2FlexUser
@@ -87578,11 +88110,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV2FlexUserApi.updateFlexUser({
-  instanceSid: "some example string",
-  flexUserSid: "some example string",
-  email: "sample@example.com",
-}).asApiResult();
+const result = await client.flexV2FlexUserApi
+  .updateFlexUser({
+    instanceSid: "some example string",
+    flexUserSid: "some example string",
+    email: "sample@example.com",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV2FlexUser
@@ -87673,12 +88207,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.flexV2WebChannels.createWebChannel2({
-  addressSid: "IGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  chatFriendlyName: "LoquaciousLarry",
-  customerFriendlyName: "LarryDavid",
-  identity: "seinfeld",
-}).asApiResult();
+const result = await client.flexV2WebChannels
+  .createWebChannel2({
+    addressSid: "IGaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    chatFriendlyName: "LoquaciousLarry",
+    customerFriendlyName: "LarryDavid",
+    identity: "seinfeld",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FlexV2WebChannel
@@ -87775,9 +88311,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1Annotation.fetchAnnotation({
-  callSid: "some example string",
-}).asApiResult();
+const result = await client.insightsV1Annotation
+  .fetchAnnotation({ callSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type InsightsV1CallAnnotation
@@ -87874,16 +88410,18 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1Annotation.updateAnnotation({
-  callSid: "some example string",
-  answeredBy: AnnotationEnumAnsweredBy.Human,
-  connectivityIssue: AnnotationEnumConnectivityIssue.InvalidNumber,
-  qualityIssues: "low_volume,choppy_robotic",
-  spam: true,
-  callScore: 2,
-  comment: "this is a call",
-  incident: "https://twilio.zendesk.com/support/tickets/17353089",
-}).asApiResult();
+const result = await client.insightsV1Annotation
+  .updateAnnotation({
+    callSid: "some example string",
+    answeredBy: AnnotationEnumAnsweredBy.Human,
+    connectivityIssue: AnnotationEnumConnectivityIssue.InvalidNumber,
+    qualityIssues: "low_volume,choppy_robotic",
+    spam: true,
+    callScore: 2,
+    comment: "this is a call",
+    incident: "https://twilio.zendesk.com/support/tickets/17353089",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type InsightsV1CallAnnotation
@@ -88026,7 +88564,7 @@ if (result.ok) {
 > Source: [InsightsV1CallSummariesApi](src/resources/insights-v1-call-summaries-api.ts)
 
 <details>
-<summary><code>listCallSummaries(request: InsightsV1CallSummariesApi.ListCallSummariesRequest, options?: RequestOptions): ApiPromise&lt;ListCallSummariesResponse, ApiError&gt;</code></summary>
+<summary><code>listCallSummaries(request?: InsightsV1CallSummariesApi.ListCallSummariesRequest, options?: RequestOptions): ApiPromise&lt;ListCallSummariesResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -88082,25 +88620,27 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1CallSummariesApi.listCallSummaries({
-  toCarrier: "AT&T Wireless",
-  verifiedCaller: true,
-  hasTag: true,
-  startTime: "4h",
-  callType: "client",
-  callState: "completed",
-  direction: "outbound_api,outbound_dial,trunking_terminating",
-  subaccount: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
-  abnormalSession: true,
-  answeredBy: CallSummariesEnumAnsweredBy.MachineStart,
-  answeredByAnnotation: "human",
-  connectivityIssueAnnotation: "invalid_number,dropped_call",
-  qualityIssueAnnotation: "choppy_robotic,echo",
-  spamAnnotation: true,
-  callScoreAnnotation: "1,2",
-  brandedEnabled: true,
-  voiceIntegrityEnabled: true,
-}).asApiResult();
+const result = await client.insightsV1CallSummariesApi
+  .listCallSummaries({
+    toCarrier: "AT&T Wireless",
+    verifiedCaller: true,
+    hasTag: true,
+    startTime: "4h",
+    callType: "client",
+    callState: "completed",
+    direction: "outbound_api,outbound_dial,trunking_terminating",
+    subaccount: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+    abnormalSession: true,
+    answeredBy: CallSummariesEnumAnsweredBy.MachineStart,
+    answeredByAnnotation: "human",
+    connectivityIssueAnnotation: "invalid_number,dropped_call",
+    qualityIssueAnnotation: "choppy_robotic,echo",
+    spamAnnotation: true,
+    callScoreAnnotation: "1,2",
+    brandedEnabled: true,
+    voiceIntegrityEnabled: true,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListCallSummariesResponse
@@ -88230,9 +88770,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1CallSummaryApi.fetchSummary({
-  callSid: "some example string",
-}).asApiResult();
+const result = await client.insightsV1CallSummaryApi
+  .fetchSummary({ callSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type InsightsV1CallSummary
@@ -88327,9 +88867,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1ConferenceApi.fetchConference2({
-  conferenceSid: "some example string",
-}).asApiResult();
+const result = await client.insightsV1ConferenceApi
+  .fetchConference2({ conferenceSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type InsightsV1Conference
@@ -88379,7 +88919,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listConference2(request: InsightsV1ConferenceApi.ListConference2Request, options?: RequestOptions): ApiPromise&lt;ListConferenceResponse1, ApiError&gt;</code></summary>
+<summary><code>listConference2(request?: InsightsV1ConferenceApi.ListConference2Request, options?: RequestOptions): ApiPromise&lt;ListConferenceResponseTwilioInsights, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -88411,7 +88951,7 @@ try {
     detectedIssues: "call_quality",
     endReason: "participant_with_end_conference_on_exit_left",
   });
-  // TODO: Handle 'response' of type ListConferenceResponse1
+  // TODO: Handle 'response' of type ListConferenceResponseTwilioInsights
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -88426,19 +88966,21 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1ConferenceApi.listConference2({
-  friendlyName: "outboundConfCallTransferThrice_1",
-  status: "not_started",
-  createdAfter: "2021-10-09T17:20:53Z",
-  createdBefore: "2021-10-12T18:37:53Z",
-  mixerRegion: "au1",
-  tags: "duplicate_identity",
-  detectedIssues: "call_quality",
-  endReason: "participant_with_end_conference_on_exit_left",
-}).asApiResult();
+const result = await client.insightsV1ConferenceApi
+  .listConference2({
+    friendlyName: "outboundConfCallTransferThrice_1",
+    status: "not_started",
+    createdAfter: "2021-10-09T17:20:53Z",
+    createdBefore: "2021-10-12T18:37:53Z",
+    mixerRegion: "au1",
+    tags: "duplicate_identity",
+    detectedIssues: "call_quality",
+    endReason: "participant_with_end_conference_on_exit_left",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListConferenceResponse1
+  // TODO: Use 'result.value' of type ListConferenceResponseTwilioInsights
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -88478,12 +89020,12 @@ if (result.ok) {
 
 **Direct**: `await client.insightsV1ConferenceApi.listConference2(request)`
 
-- **OnSuccess**: <code>[ListConferenceResponse1](src/models/list-conference-response1.ts)</code>
+- **OnSuccess**: <code>[ListConferenceResponseTwilioInsights](src/models/list-conference-response-twilio-insights.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.insightsV1ConferenceApi.listConference2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListConferenceResponse1, ApiError&gt;</code>, with `result.value` of type <code>[ListConferenceResponse1](src/models/list-conference-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListConferenceResponseTwilioInsights, ApiError&gt;</code>, with `result.value` of type <code>[ListConferenceResponseTwilioInsights](src/models/list-conference-response-twilio-insights.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -88542,10 +89084,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1ConferenceParticipant.fetchConferenceParticipant({
-  conferenceSid: "some example string",
-  participantSid: "some example string",
-}).asApiResult();
+const result = await client.insightsV1ConferenceParticipant
+  .fetchConferenceParticipant({ conferenceSid: "some example string", participantSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type InsightsV1ConferenceConferenceParticipant
@@ -88639,10 +89180,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1ConferenceParticipant.listConferenceParticipant({
-  conferenceSid: "some example string",
-  label: "client",
-}).asApiResult();
+const result = await client.insightsV1ConferenceParticipant
+  .listConferenceParticipant({ conferenceSid: "some example string", label: "client" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListConferenceParticipantResponse
@@ -88702,7 +89242,7 @@ if (result.ok) {
 > Source: [InsightsV1Event](src/resources/insights-v1-event.ts)
 
 <details>
-<summary><code>listEvent2(request: InsightsV1Event.ListEvent2Request, options?: RequestOptions): ApiPromise&lt;ListEventResponse1, ApiError&gt;</code></summary>
+<summary><code>listEvent2(request: InsightsV1Event.ListEvent2Request, options?: RequestOptions): ApiPromise&lt;ListEventResponseTwilioInsights, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -88725,7 +89265,7 @@ Get a list of Call Insight Events for a Call.
 ```ts
 try {
   const response = await client.insightsV1Event.listEvent2({ callSid: "some example string" });
-  // TODO: Handle 'response' of type ListEventResponse1
+  // TODO: Handle 'response' of type ListEventResponseTwilioInsights
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -88743,7 +89283,7 @@ try {
 const result = await client.insightsV1Event.listEvent2({ callSid: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ListEventResponse1
+  // TODO: Use 'result.value' of type ListEventResponseTwilioInsights
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -88775,12 +89315,12 @@ if (result.ok) {
 
 **Direct**: `await client.insightsV1Event.listEvent2(request)`
 
-- **OnSuccess**: <code>[ListEventResponse1](src/models/list-event-response1.ts)</code>
+- **OnSuccess**: <code>[ListEventResponseTwilioInsights](src/models/list-event-response-twilio-insights.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.insightsV1Event.listEvent2(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListEventResponse1, ApiError&gt;</code>, with `result.value` of type <code>[ListEventResponse1](src/models/list-event-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ListEventResponseTwilioInsights, ApiError&gt;</code>, with `result.value` of type <code>[ListEventResponseTwilioInsights](src/models/list-event-response-twilio-insights.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[TwilioSdkError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -88840,11 +89380,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1Metric.listMetric({
-  callSid: "some example string",
-  edge: MetricEnumTwilioEdge.SdkEdge,
-  direction: MetricEnumStreamDirection.Both,
-}).asApiResult();
+const result = await client.insightsV1Metric
+  .listMetric({
+    callSid: "some example string",
+    edge: MetricEnumTwilioEdge.SdkEdge,
+    direction: MetricEnumStreamDirection.Both,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListMetricResponse
@@ -88944,10 +89486,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1Participant.fetchVideoParticipantSummary({
-  roomSid: "some example string",
-  participantSid: "some example string",
-}).asApiResult();
+const result = await client.insightsV1Participant
+  .fetchVideoParticipantSummary({ roomSid: "some example string", participantSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type InsightsV1VideoRoomSummaryVideoParticipantSummary
@@ -89038,9 +89579,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1Participant.listVideoParticipantSummary({
-  roomSid: "some example string",
-}).asApiResult();
+const result = await client.insightsV1Participant
+  .listVideoParticipantSummary({ roomSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListVideoParticipantSummaryResponse
@@ -89135,9 +89676,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1Room.fetchVideoRoomSummary({
-  roomSid: "some example string",
-}).asApiResult();
+const result = await client.insightsV1Room
+  .fetchVideoRoomSummary({ roomSid: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type InsightsV1VideoRoomSummary
@@ -89187,7 +89728,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listVideoRoomSummary(request: InsightsV1Room.ListVideoRoomSummaryRequest, options?: RequestOptions): ApiPromise&lt;ListVideoRoomSummaryResponse, ApiError&gt;</code></summary>
+<summary><code>listVideoRoomSummary(request?: InsightsV1Room.ListVideoRoomSummaryRequest, options?: RequestOptions): ApiPromise&lt;ListVideoRoomSummaryResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -89286,7 +89827,7 @@ if (result.ok) {
 > Source: [InsightsV1Setting](src/resources/insights-v1-setting.ts)
 
 <details>
-<summary><code>fetchAccountSettings(request: InsightsV1Setting.FetchAccountSettingsRequest, options?: RequestOptions): ApiPromise&lt;InsightsV1AccountSettings, ApiError&gt;</code></summary>
+<summary><code>fetchAccountSettings(request?: InsightsV1Setting.FetchAccountSettingsRequest, options?: RequestOptions): ApiPromise&lt;InsightsV1AccountSettings, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -89374,7 +89915,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>updateAccountSettings(request: InsightsV1Setting.UpdateAccountSettingsRequest, options?: RequestOptions): ApiPromise&lt;InsightsV1AccountSettings, ApiError&gt;</code></summary>
+<summary><code>updateAccountSettings(request?: InsightsV1Setting.UpdateAccountSettingsRequest, options?: RequestOptions): ApiPromise&lt;InsightsV1AccountSettings, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -89416,11 +89957,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1Setting.updateAccountSettings({
-  advancedFeatures: true,
-  voiceTrace: true,
-  subaccountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
-}).asApiResult();
+const result = await client.insightsV1Setting
+  .updateAccountSettings({
+    advancedFeatures: true,
+    voiceTrace: true,
+    subaccountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type InsightsV1AccountSettings
@@ -89476,7 +90019,7 @@ if (result.ok) {
 > Source: [InsightsV1CreateAccountReport](src/resources/insights-v1-create-account-report.ts)
 
 <details>
-<summary><code>createAccountReport(request: InsightsV1CreateAccountReport.CreateAccountReportRequest, options?: RequestOptions): ApiPromise&lt;InsightsV2CreateReportResponse, ApiError&gt;</code></summary>
+<summary><code>createAccountReport(request?: InsightsV1CreateAccountReport.CreateAccountReportRequest, options?: RequestOptions): ApiPromise&lt;InsightsV2CreateReportResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -89608,9 +90151,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1GetAccountReport.fetchAccountReport({
-  reportId: "some example string",
-}).asApiResult();
+const result = await client.insightsV1GetAccountReport
+  .fetchAccountReport({ reportId: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type InsightsV2AccountReport
@@ -89664,7 +90207,7 @@ if (result.ok) {
 > Source: [InsightsV1CreateInboundPhoneNumbersReport](src/resources/insights-v1-create-inbound-phone-numbers-report.ts)
 
 <details>
-<summary><code>createInboundPhoneNumbersReport(request: InsightsV1CreateInboundPhoneNumbersReport.CreateInboundPhoneNumbersReportRequest, options?: RequestOptions): ApiPromise&lt;InsightsV2CreateReportResponse, ApiError&gt;</code></summary>
+<summary><code>createInboundPhoneNumbersReport(request?: InsightsV1CreateInboundPhoneNumbersReport.CreateInboundPhoneNumbersReportRequest, options?: RequestOptions): ApiPromise&lt;InsightsV2CreateReportResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -89702,8 +90245,9 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.insightsV1CreateInboundPhoneNumbersReport.createInboundPhoneNumbersReport().asApiResult();
+const result = await client.insightsV1CreateInboundPhoneNumbersReport
+  .createInboundPhoneNumbersReport()
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type InsightsV2CreateReportResponse
@@ -89797,9 +90341,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1GetInboundPhoneNumbersReport.listInboundPhoneNumbersReport({
-  reportId: "some example string",
-}).asApiResult();
+const result = await client.insightsV1GetInboundPhoneNumbersReport
+  .listInboundPhoneNumbersReport({ reportId: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListInboundPhoneNumbersReports
@@ -89856,7 +90400,7 @@ if (result.ok) {
 > Source: [InsightsV1CreateOutboundPhoneNumbersReport](src/resources/insights-v1-create-outbound-phone-numbers-report.ts)
 
 <details>
-<summary><code>createOutboundPhoneNumbersReport(request: InsightsV1CreateOutboundPhoneNumbersReport.CreateOutboundPhoneNumbersReportRequest, options?: RequestOptions): ApiPromise&lt;InsightsV2CreateReportResponse, ApiError&gt;</code></summary>
+<summary><code>createOutboundPhoneNumbersReport(request?: InsightsV1CreateOutboundPhoneNumbersReport.CreateOutboundPhoneNumbersReportRequest, options?: RequestOptions): ApiPromise&lt;InsightsV2CreateReportResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -89894,8 +90438,9 @@ try {
 <dd>
 
 ```ts
-const result =
-  await client.insightsV1CreateOutboundPhoneNumbersReport.createOutboundPhoneNumbersReport().asApiResult();
+const result = await client.insightsV1CreateOutboundPhoneNumbersReport
+  .createOutboundPhoneNumbersReport()
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type InsightsV2CreateReportResponse
@@ -89989,9 +90534,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.insightsV1GetOutboundPhoneNumbersReport.listOutboundPhoneNumbersReport({
-  reportId: "some example string",
-}).asApiResult();
+const result = await client.insightsV1GetOutboundPhoneNumbersReport
+  .listOutboundPhoneNumbersReport({ reportId: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ListOutboundPhoneNumbersReports
@@ -90086,10 +90631,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.twilioInsights.createQueryResults({
-  pageSize: 20,
-  body: { query: {} },
-}).asApiResult();
+const result = await client.twilioInsights
+  .createQueryResults({ pageSize: 20, body: { query: {} } })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type InsightsQueryResponse
@@ -90246,9 +90790,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.twilioInsights.fetchQueryResults({
-  pageToken: "eyJwYWdlIjoyLCJxdWVyeSI6ImJvb2tzIn0=",
-}).asApiResult();
+const result = await client.twilioInsights
+  .fetchQueryResults({ pageToken: "eyJwYWdlIjoyLCJxdWVyeSI6ImJvb2tzIn0=" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type InsightsQueryResponse

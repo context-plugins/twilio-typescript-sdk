@@ -24,11 +24,11 @@ Accessor: `client.api20100401Domain` · Source: `src/resources/api20100401-domai
 | `domainName` | `form` | `DomainName` | `string` | yes |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
 | `voiceUrl` | `form` | `VoiceUrl` | `string` | no |
-| `voiceMethod` | `form` | `VoiceMethod` | `VoiceMethod7` | no |
+| `voiceMethod` | `form` | `VoiceMethod` | `VoiceMethodVariantVtdubx` | no |
 | `voiceFallbackUrl` | `form` | `VoiceFallbackUrl` | `string` | no |
-| `voiceFallbackMethod` | `form` | `VoiceFallbackMethod` | `VoiceFallbackMethod7` | no |
+| `voiceFallbackMethod` | `form` | `VoiceFallbackMethod` | `VoiceFallbackMethodVariantSsuqwc` | no |
 | `voiceStatusCallbackUrl` | `form` | `VoiceStatusCallbackUrl` | `string` | no |
-| `voiceStatusCallbackMethod` | `form` | `VoiceStatusCallbackMethod` | `VoiceStatusCallbackMethod1` | no |
+| `voiceStatusCallbackMethod` | `form` | `VoiceStatusCallbackMethod` | `VoiceStatusCallbackMethodVariantQqkszq` | no |
 | `sipRegistration` | `form` | `SipRegistration` | `boolean` | no |
 | `emergencyCallingEnabled` | `form` | `EmergencyCallingEnabled` | `boolean` | no |
 | `secure` | `form` | `Secure` | `boolean` | no |
@@ -37,9 +37,9 @@ Accessor: `client.api20100401Domain` · Source: `src/resources/api20100401-domai
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `VoiceMethod7` | `voiceMethod7Schema` | `src/models/voice-method7.ts` |
-| `VoiceFallbackMethod7` | `voiceFallbackMethod7Schema` | `src/models/voice-fallback-method7.ts` |
-| `VoiceStatusCallbackMethod1` | `voiceStatusCallbackMethod1Schema` | `src/models/voice-status-callback-method1.ts` |
+| `VoiceMethodVariantVtdubx` | `voiceMethodVariantVtdubxSchema` | `src/models/voice-method-variant-vtdubx.ts` |
+| `VoiceFallbackMethodVariantSsuqwc` | `voiceFallbackMethodVariantSsuqwcSchema` | `src/models/voice-fallback-method-variant-ssuqwc.ts` |
+| `VoiceStatusCallbackMethodVariantQqkszq` | `voiceStatusCallbackMethodVariantQqkszqSchema` | `src/models/voice-status-callback-method-variant-qqkszq.ts` |
 | `ApiV2010AccountSipSipDomain` | `apiV2010AccountSipSipDomainSchema` | `src/models/api-v2010-account-sip-sip-domain.ts` |
 
 ### deleteSipDomain
@@ -118,10 +118,10 @@ Accessor: `client.api20100401Domain` · Source: `src/resources/api20100401-domai
 | `accountSid` | `path` | `AccountSid` | `string` | yes |
 | `sid` | `path` | `Sid` | `string` | yes |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
-| `voiceFallbackMethod` | `form` | `VoiceFallbackMethod` | `VoiceFallbackMethod7` | no |
+| `voiceFallbackMethod` | `form` | `VoiceFallbackMethod` | `VoiceFallbackMethodVariantSsuqwc` | no |
 | `voiceFallbackUrl` | `form` | `VoiceFallbackUrl` | `string` | no |
-| `voiceMethod` | `form` | `VoiceMethod` | `VoiceMethod15` | no |
-| `voiceStatusCallbackMethod` | `form` | `VoiceStatusCallbackMethod` | `VoiceStatusCallbackMethod1` | no |
+| `voiceMethod` | `form` | `VoiceMethod` | `VoiceMethodUpdateSipDomain` | no |
+| `voiceStatusCallbackMethod` | `form` | `VoiceStatusCallbackMethod` | `VoiceStatusCallbackMethodVariantQqkszq` | no |
 | `voiceStatusCallbackUrl` | `form` | `VoiceStatusCallbackUrl` | `string` | no |
 | `voiceUrl` | `form` | `VoiceUrl` | `string` | no |
 | `sipRegistration` | `form` | `SipRegistration` | `boolean` | no |
@@ -133,8 +133,8 @@ Accessor: `client.api20100401Domain` · Source: `src/resources/api20100401-domai
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `VoiceFallbackMethod7` | `voiceFallbackMethod7Schema` | `src/models/voice-fallback-method7.ts` |
-| `VoiceMethod15` | `voiceMethod15Schema` | `src/models/voice-method15.ts` |
-| `VoiceStatusCallbackMethod1` | `voiceStatusCallbackMethod1Schema` | `src/models/voice-status-callback-method1.ts` |
+| `VoiceFallbackMethodVariantSsuqwc` | `voiceFallbackMethodVariantSsuqwcSchema` | `src/models/voice-fallback-method-variant-ssuqwc.ts` |
+| `VoiceMethodUpdateSipDomain` | `voiceMethodUpdateSipDomainSchema` | `src/models/voice-method-update-sip-domain.ts` |
+| `VoiceStatusCallbackMethodVariantQqkszq` | `voiceStatusCallbackMethodVariantQqkszqSchema` | `src/models/voice-status-callback-method-variant-qqkszq.ts` |
 | `ApiV2010AccountSipSipDomain` | `apiV2010AccountSipSipDomainSchema` | `src/models/api-v2010-account-sip-sip-domain.ts` |
 

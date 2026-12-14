@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listTaskChannelResponseSchema,
+  listTaskChannelResponseInternalSchema,
   type ListTaskChannelResponse,
 } from "../models/list-task-channel-response.js";
 import {
-  taskrouterV1WorkspaceTaskChannelSchema,
+  taskrouterV1WorkspaceTaskChannelInternalSchema,
   type TaskrouterV1WorkspaceTaskChannel,
 } from "../models/taskrouter-v1-workspace-task-channel.js";
 import type { Servers } from "../servers.js";
@@ -44,7 +45,7 @@ export class TaskrouterV1TaskChannel {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/TaskChannels"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/TaskChannels"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [],
@@ -63,7 +64,7 @@ export class TaskrouterV1TaskChannel {
         },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceTaskChannelSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceTaskChannelInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -88,7 +89,9 @@ export class TaskrouterV1TaskChannel {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/TaskChannels/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
+          "/v1/Workspaces/{WorkspaceSid}/TaskChannels/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -124,7 +127,9 @@ export class TaskrouterV1TaskChannel {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/TaskChannels/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
+          "/v1/Workspaces/{WorkspaceSid}/TaskChannels/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -135,7 +140,7 @@ export class TaskrouterV1TaskChannel {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceTaskChannelSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceTaskChannelInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -160,7 +165,7 @@ export class TaskrouterV1TaskChannel {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/TaskChannels"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter("/v1/Workspaces/{WorkspaceSid}/TaskChannels"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() }],
         query: [
@@ -172,7 +177,7 @@ export class TaskrouterV1TaskChannel {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listTaskChannelResponseSchema },
+        success: { kind: "json", schema: listTaskChannelResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -197,7 +202,9 @@ export class TaskrouterV1TaskChannel {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default8("/v1/Workspaces/{WorkspaceSid}/TaskChannels/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTaskrouter(
+          "/v1/Workspaces/{WorkspaceSid}/TaskChannels/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "WorkspaceSid", value: request.workspaceSid, schema: s.string() },
@@ -218,7 +225,7 @@ export class TaskrouterV1TaskChannel {
         },
       },
       {
-        success: { kind: "json", schema: taskrouterV1WorkspaceTaskChannelSchema },
+        success: { kind: "json", schema: taskrouterV1WorkspaceTaskChannelInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -247,6 +254,15 @@ export namespace TaskrouterV1TaskChannel {
     channelOptimizedRouting?: boolean;
   };
 
+  export const createTaskChannelRequestSchema: Schema<CreateTaskChannelRequest> = s.lazySchema(() =>
+    s.object<CreateTaskChannelRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      friendlyName: s.string(),
+      uniqueName: s.string(),
+      channelOptimizedRouting: s.optional(s.boolean()),
+    }),
+  );
+
   export type DeleteTaskChannelRequest = {
     /** The SID of the Workspace with the Task Channel to delete. */
     workspaceSid: string;
@@ -254,12 +270,26 @@ export namespace TaskrouterV1TaskChannel {
     sid: string;
   };
 
+  export const deleteTaskChannelRequestSchema: Schema<DeleteTaskChannelRequest> = s.lazySchema(() =>
+    s.object<DeleteTaskChannelRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+    }),
+  );
+
   export type FetchTaskChannelRequest = {
     /** The SID of the Workspace with the Task Channel to fetch. */
     workspaceSid: string;
     /** The SID of the Task Channel resource to fetch. */
     sid: string;
   };
+
+  export const fetchTaskChannelRequestSchema: Schema<FetchTaskChannelRequest> = s.lazySchema(() =>
+    s.object<FetchTaskChannelRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+    }),
+  );
 
   export type ListTaskChannelRequest = {
     /** The SID of the Workspace with the Task Channel to read. */
@@ -273,6 +303,15 @@ export namespace TaskrouterV1TaskChannel {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listTaskChannelRequestSchema: Schema<ListTaskChannelRequest> = s.lazySchema(() =>
+    s.object<ListTaskChannelRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateTaskChannelRequest = {
     /** The SID of the Workspace with the Task Channel to update. */
@@ -290,4 +329,13 @@ export namespace TaskrouterV1TaskChannel {
      */
     channelOptimizedRouting?: boolean;
   };
+
+  export const updateTaskChannelRequestSchema: Schema<UpdateTaskChannelRequest> = s.lazySchema(() =>
+    s.object<UpdateTaskChannelRequest>({
+      workspaceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^WS[0-9a-fA-F]{32}$")),
+      sid: s.string(),
+      friendlyName: s.optional(s.string()),
+      channelOptimizedRouting: s.optional(s.boolean()),
+    }),
+  );
 }

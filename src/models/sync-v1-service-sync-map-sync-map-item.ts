@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type SyncV1ServiceSyncMapSyncMapItem = {
   /** The unique, user-defined key for the Map Item. */
@@ -21,7 +21,7 @@ export type SyncV1ServiceSyncMapSyncMapItem = {
   /** The current revision of the Map Item, represented as a string. */
   revision?: string | null;
   /** An arbitrary, schema-less object that the Map Item stores. Can be up to 16 KiB in length. */
-  data?: Record<string, unknown> | null;
+  data?: unknown;
   /**
    * The date and time in GMT when the Map Item expires and will be deleted, specified in [ISO
    * 8601](https://en.wikipedia.org/wiki/ISO_8601) format. If the Map Item does not expire, this
@@ -44,28 +44,54 @@ export type SyncV1ServiceSyncMapSyncMapItem = {
    * API, the value is `system`.
    */
   createdBy?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const syncV1ServiceSyncMapSyncMapItemSchema: Schema<SyncV1ServiceSyncMapSyncMapItem> =
-  s.object<SyncV1ServiceSyncMapSyncMapItem>({
-    key: s.optionalNullable(s.string()),
-    accountSid: s.optionalNullable(s.string()),
-    serviceSid: s.optionalNullable(s.string()),
-    mapSid: s.optionalNullable(s.string()),
-    url: s.optionalNullable(s.string()),
-    revision: s.optionalNullable(s.string()),
-    data: s.optionalNullable(s.record(s.string(), s.unknown())),
-    dateExpires: s.optionalNullable(s.dateTime()),
-    dateCreated: s.optionalNullable(s.dateTime()),
-    dateUpdated: s.optionalNullable(s.dateTime()),
-    createdBy: s.optionalNullable(s.string()),
-    _keysMap: {
-      accountSid: "account_sid",
-      serviceSid: "service_sid",
-      mapSid: "map_sid",
-      dateExpires: "date_expires",
-      dateCreated: "date_created",
-      dateUpdated: "date_updated",
-      createdBy: "created_by",
-    },
+const syncV1ServiceSyncMapSyncMapItemProperties: s.Shape<SyncV1ServiceSyncMapSyncMapItem> = {
+  key: s.optionalNullable(s.string()),
+  accountSid: s.optionalNullable(s.string()),
+  serviceSid: s.optionalNullable(s.string()),
+  mapSid: s.optionalNullable(s.string()),
+  url: s.optionalNullable(s.string()),
+  revision: s.optionalNullable(s.string()),
+  data: s.optional(s.unknown()),
+  dateExpires: s.optionalNullable(s.dateTime()),
+  dateCreated: s.optionalNullable(s.dateTime()),
+  dateUpdated: s.optionalNullable(s.dateTime()),
+  createdBy: s.optionalNullable(s.string()),
+  _keysMap: {
+    accountSid: "account_sid",
+    serviceSid: "service_sid",
+    mapSid: "map_sid",
+    dateExpires: "date_expires",
+    dateCreated: "date_created",
+    dateUpdated: "date_updated",
+    createdBy: "created_by",
+  },
+};
+
+export const syncV1ServiceSyncMapSyncMapItemInternalSchema: Schema<SyncV1ServiceSyncMapSyncMapItem> =
+  s.object<SyncV1ServiceSyncMapSyncMapItem>(syncV1ServiceSyncMapSyncMapItemProperties, {
+    additionalProperties: s.json(),
   });
+
+export const syncV1ServiceSyncMapSyncMapItemSchema: Schema<SyncV1ServiceSyncMapSyncMapItem> = s.lazySchema(
+  () =>
+    s.object<SyncV1ServiceSyncMapSyncMapItem>(
+      {
+        ...syncV1ServiceSyncMapSyncMapItemProperties,
+        accountSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+        ),
+        serviceSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^IS[0-9a-fA-F]{32}$")),
+        ),
+        mapSid: s.optionalNullable(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^MP[0-9a-fA-F]{32}$")),
+        ),
+        url: s.optionalNullable(s.string().check(s.url())),
+      },
+      { additionalProperties: s.json() },
+    ),
+);

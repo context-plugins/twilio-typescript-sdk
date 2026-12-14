@@ -8,7 +8,7 @@ Accessor: `client.numbersV2BundleCopy` · Source: `src/resources/numbers-v2-bund
 
 ### createBundleCopy
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createBundleCopy(request: NumbersV2BundleCopy.CreateBundleCopyRequest, options?: RequestOptions): ApiPromise<NumbersV2RegulatoryComplianceBundleBundleCopy, ApiError>`
 - **Wire**: `POST /v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies`
 - **Auth**: `accountSidAuthToken`
@@ -30,7 +30,7 @@ Accessor: `client.numbersV2BundleCopy` · Source: `src/resources/numbers-v2-bund
 
 ### listBundleCopy
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listBundleCopy(request: NumbersV2BundleCopy.ListBundleCopyRequest, options?: RequestOptions): ApiPromise<ListBundleCopyResponse, ApiError>`
 - **Wire**: `GET /v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies`
 - **Auth**: `accountSidAuthToken`

@@ -8,7 +8,7 @@ Accessor: `client.flexV1ChannelApi` · Source: `src/resources/flex-v1-channel-ap
 
 ### createChannel
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createChannel(request: FlexV1ChannelApi.CreateChannelRequest, options?: RequestOptions): ApiPromise<FlexV1Channel, ApiError>`
 - **Wire**: `POST /v1/Channels`
 - **Auth**: `accountSidAuthToken`
@@ -38,7 +38,7 @@ Accessor: `client.flexV1ChannelApi` · Source: `src/resources/flex-v1-channel-ap
 
 ### deleteChannel
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteChannel(request: FlexV1ChannelApi.DeleteChannelRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Channels/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -55,7 +55,7 @@ Accessor: `client.flexV1ChannelApi` · Source: `src/resources/flex-v1-channel-ap
 
 ### fetchChannel
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchChannel(request: FlexV1ChannelApi.FetchChannelRequest, options?: RequestOptions): ApiPromise<FlexV1Channel, ApiError>`
 - **Wire**: `GET /v1/Channels/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -75,8 +75,8 @@ Accessor: `client.flexV1ChannelApi` · Source: `src/resources/flex-v1-channel-ap
 
 ### listChannel
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listChannel(request: FlexV1ChannelApi.ListChannelRequest, options?: RequestOptions): ApiPromise<ListChannelResponse, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listChannel(request?: FlexV1ChannelApi.ListChannelRequest, options?: RequestOptions): ApiPromise<ListChannelResponse, ApiError>`
 - **Wire**: `GET /v1/Channels`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

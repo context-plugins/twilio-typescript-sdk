@@ -1,31 +1,43 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
+import { badRequestModelSchema, type BadRequestModel } from "../models/bad-request-model.js";
+import { conflictModelSchema, type ConflictModel } from "../models/conflict-model.js";
 import {
-  accountsCallsRecordingsSidJson201041408Error1Schema,
-  type AccountsCallsRecordingsSidJson201041408Error1,
-} from "../models/accounts-calls-recordings-sid-json201041408-error1.js";
-import {
-  conversationsV2ConfigurationSchema,
+  conversationsV2ConfigurationInternalSchema,
   type ConversationsV2Configuration,
 } from "../models/conversations-v2-configuration.js";
 import {
-  conversationsV2OperationAcceptedSchema,
+  conversationsV2OperationAcceptedInternalSchema,
   type ConversationsV2OperationAccepted,
 } from "../models/conversations-v2-operation-accepted.js";
 import {
+  internalServerErrorModelSchema,
+  type InternalServerErrorModel,
+} from "../models/internal-server-error-model.js";
+import { notFoundModelSchema, type NotFoundModel } from "../models/not-found-model.js";
+import {
+  serviceUnavailableModelSchema,
+  type ServiceUnavailableModel,
+} from "../models/service-unavailable-model.js";
+import { tooManyRequestsModelSchema, type TooManyRequestsModel } from "../models/too-many-requests-model.js";
+import {
+  v2ControlPlaneConfigurationsRequestUpdateConfigurationInternalSchema,
+  v2ControlPlaneConfigurationsRequestUpdateConfigurationSchema,
+  type V2ControlPlaneConfigurationsRequestUpdateConfiguration,
+} from "../models/v2-control-plane-configurations-request-update-configuration.js";
+import {
+  v2ControlPlaneConfigurationsRequestInternalSchema,
   v2ControlPlaneConfigurationsRequestSchema,
   type V2ControlPlaneConfigurationsRequest,
 } from "../models/v2-control-plane-configurations-request.js";
 import {
-  v2ControlPlaneConfigurationsRequest1Schema,
-  type V2ControlPlaneConfigurationsRequest1,
-} from "../models/v2-control-plane-configurations-request1.js";
-import {
-  v2ControlPlaneConfigurationsResponseSchema,
+  v2ControlPlaneConfigurationsResponseInternalSchema,
   type V2ControlPlaneConfigurationsResponse,
 } from "../models/v2-control-plane-configurations-response.js";
 import type { Servers } from "../servers.js";
@@ -62,13 +74,13 @@ export class ConversationsV2ConfigurationApi {
    * could not be obtained
    */
   createConfiguration(
-    request: ConversationsV2ConfigurationApi.CreateConfigurationRequest,
+    request: ConversationsV2ConfigurationApi.CreateConfigurationRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ConversationsV2OperationAccepted, ConversationsV2ConfigurationApi.CreateConfigurationError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default7("/v2/ControlPlane/Configurations"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v2/ControlPlane/Configurations"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -76,11 +88,11 @@ export class ConversationsV2ConfigurationApi {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => v2ControlPlaneConfigurationsRequestSchema)),
+          schema: s.optional(s.lazy(() => v2ControlPlaneConfigurationsRequestInternalSchema)),
         },
       },
       {
-        success: { kind: "json", schema: conversationsV2OperationAcceptedSchema },
+        success: { kind: "json", schema: conversationsV2OperationAcceptedInternalSchema },
         errorFactory: ConversationsV2ConfigurationApi.CreateConfigurationError,
       },
       options,
@@ -109,7 +121,7 @@ export class ConversationsV2ConfigurationApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default7("/v2/ControlPlane/Configurations/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v2/ControlPlane/Configurations/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -117,7 +129,7 @@ export class ConversationsV2ConfigurationApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: conversationsV2OperationAcceptedSchema },
+        success: { kind: "json", schema: conversationsV2OperationAcceptedInternalSchema },
         errorFactory: ConversationsV2ConfigurationApi.DeleteConfigurationError,
       },
       options,
@@ -146,7 +158,7 @@ export class ConversationsV2ConfigurationApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v2/ControlPlane/Configurations/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v2/ControlPlane/Configurations/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -154,7 +166,7 @@ export class ConversationsV2ConfigurationApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: conversationsV2ConfigurationSchema },
+        success: { kind: "json", schema: conversationsV2ConfigurationInternalSchema },
         errorFactory: ConversationsV2ConfigurationApi.FetchConfiguration2Error,
       },
       options,
@@ -177,7 +189,7 @@ export class ConversationsV2ConfigurationApi {
    * could not be obtained
    */
   listConfiguration(
-    request: ConversationsV2ConfigurationApi.ListConfigurationRequest,
+    request: ConversationsV2ConfigurationApi.ListConfigurationRequest = {},
     options?: RequestOptions,
   ): ApiPromise<
     V2ControlPlaneConfigurationsResponse,
@@ -186,7 +198,7 @@ export class ConversationsV2ConfigurationApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default7("/v2/ControlPlane/Configurations"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v2/ControlPlane/Configurations"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
@@ -198,7 +210,7 @@ export class ConversationsV2ConfigurationApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: v2ControlPlaneConfigurationsResponseSchema },
+        success: { kind: "json", schema: v2ControlPlaneConfigurationsResponseInternalSchema },
         errorFactory: ConversationsV2ConfigurationApi.ListConfigurationError,
       },
       options,
@@ -227,7 +239,7 @@ export class ConversationsV2ConfigurationApi {
     return this.#rawClient.execute(
       {
         method: "PUT",
-        urlTemplate: this.#servers.default7("/v2/ControlPlane/Configurations/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioConversations("/v2/ControlPlane/Configurations/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -235,11 +247,13 @@ export class ConversationsV2ConfigurationApi {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => v2ControlPlaneConfigurationsRequest1Schema)),
+          schema: s.optional(
+            s.lazy(() => v2ControlPlaneConfigurationsRequestUpdateConfigurationInternalSchema),
+          ),
         },
       },
       {
-        success: { kind: "json", schema: conversationsV2OperationAcceptedSchema },
+        success: { kind: "json", schema: conversationsV2OperationAcceptedInternalSchema },
         errorFactory: ConversationsV2ConfigurationApi.UpdateConfiguration2Error,
       },
       options,
@@ -259,55 +273,39 @@ export namespace ConversationsV2ConfigurationApi {
     body?: V2ControlPlaneConfigurationsRequest;
   };
 
+  export const createConfigurationRequestSchema: Schema<CreateConfigurationRequest> = s.lazySchema(() =>
+    s.object<CreateConfigurationRequest>({
+      idempotencyKey: s.optional(
+        s
+          .string()
+          .check(s.pattern("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")),
+      ),
+      body: s.optional(s.lazy(() => v2ControlPlaneConfigurationsRequestSchema)),
+    }),
+  );
+
   export class CreateConfigurationError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error13",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error14",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error15",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-    >;
+    declare readonly payload:
+      | Declared<"badRequestModel", BadRequestModel>
+      | Declared<"conflictModel", ConflictModel>
+      | Declared<"tooManyRequestsModel", TooManyRequestsModel>
+      | Declared<"internalServerErrorModel", InternalServerErrorModel>
+      | Declared<"serviceUnavailableModel", ServiceUnavailableModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateConfigurationError> = [
-      {
-        on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 409,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 429,
-        kind: "accountsCallsRecordingsSidJson201041408Error13",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
+      { on: 400, kind: "badRequestModel", decode: { kind: "json", schema: badRequestModelSchema } },
+      { on: 409, kind: "conflictModel", decode: { kind: "json", schema: conflictModelSchema } },
+      { on: 429, kind: "tooManyRequestsModel", decode: { kind: "json", schema: tooManyRequestsModelSchema } },
       {
         on: 500,
-        kind: "accountsCallsRecordingsSidJson201041408Error14",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "internalServerErrorModel",
+        decode: { kind: "json", schema: internalServerErrorModelSchema },
       },
       {
         on: 503,
-        kind: "accountsCallsRecordingsSidJson201041408Error15",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "serviceUnavailableModel",
+        decode: { kind: "json", schema: serviceUnavailableModelSchema },
       },
     ];
   }
@@ -322,55 +320,39 @@ export namespace ConversationsV2ConfigurationApi {
     idempotencyKey?: string;
   };
 
+  export const deleteConfigurationRequestSchema: Schema<DeleteConfigurationRequest> = s.lazySchema(() =>
+    s.object<DeleteConfigurationRequest>({
+      sid: s.string(),
+      idempotencyKey: s.optional(
+        s
+          .string()
+          .check(s.pattern("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")),
+      ),
+    }),
+  );
+
   export class DeleteConfigurationError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error13",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error14",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error15",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-    >;
+    declare readonly payload:
+      | Declared<"notFoundModel", NotFoundModel>
+      | Declared<"conflictModel", ConflictModel>
+      | Declared<"tooManyRequestsModel", TooManyRequestsModel>
+      | Declared<"internalServerErrorModel", InternalServerErrorModel>
+      | Declared<"serviceUnavailableModel", ServiceUnavailableModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<DeleteConfigurationError> = [
-      {
-        on: 404,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 409,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 429,
-        kind: "accountsCallsRecordingsSidJson201041408Error13",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
+      { on: 404, kind: "notFoundModel", decode: { kind: "json", schema: notFoundModelSchema } },
+      { on: 409, kind: "conflictModel", decode: { kind: "json", schema: conflictModelSchema } },
+      { on: 429, kind: "tooManyRequestsModel", decode: { kind: "json", schema: tooManyRequestsModelSchema } },
       {
         on: 500,
-        kind: "accountsCallsRecordingsSidJson201041408Error14",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "internalServerErrorModel",
+        decode: { kind: "json", schema: internalServerErrorModelSchema },
       },
       {
         on: 503,
-        kind: "accountsCallsRecordingsSidJson201041408Error15",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "serviceUnavailableModel",
+        decode: { kind: "json", schema: serviceUnavailableModelSchema },
       },
     ];
   }
@@ -380,45 +362,25 @@ export namespace ConversationsV2ConfigurationApi {
   };
 
   export class FetchConfiguration2Error extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error13",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error14",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-    >;
+    declare readonly payload:
+      | Declared<"notFoundModel", NotFoundModel>
+      | Declared<"tooManyRequestsModel", TooManyRequestsModel>
+      | Declared<"internalServerErrorModel", InternalServerErrorModel>
+      | Declared<"serviceUnavailableModel", ServiceUnavailableModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<FetchConfiguration2Error> = [
-      {
-        on: 404,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 429,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
+      { on: 404, kind: "notFoundModel", decode: { kind: "json", schema: notFoundModelSchema } },
+      { on: 429, kind: "tooManyRequestsModel", decode: { kind: "json", schema: tooManyRequestsModelSchema } },
       {
         on: 500,
-        kind: "accountsCallsRecordingsSidJson201041408Error13",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "internalServerErrorModel",
+        decode: { kind: "json", schema: internalServerErrorModelSchema },
       },
       {
         on: 503,
-        kind: "accountsCallsRecordingsSidJson201041408Error14",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "serviceUnavailableModel",
+        decode: { kind: "json", schema: serviceUnavailableModelSchema },
       },
     ];
   }
@@ -432,55 +394,36 @@ export namespace ConversationsV2ConfigurationApi {
     memoryStoreId?: string;
   };
 
+  export const listConfigurationRequestSchema: Schema<ListConfigurationRequest> = s.lazySchema(() =>
+    s.object<ListConfigurationRequest>({
+      pageSize: s.defaulted(s.int().check(s.gte(1), s.lte(1000)), 50),
+      pageToken: s.optional(s.string()),
+      memoryStoreId: s.optional(s.string().check(s.pattern("^mem_(store|service)_[0-7][0-9a-z]{25}$"))),
+    }),
+  );
+
   export class ListConfigurationError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error13",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error14",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error15",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-    >;
+    declare readonly payload:
+      | Declared<"badRequestModel", BadRequestModel>
+      | Declared<"notFoundModel", NotFoundModel>
+      | Declared<"tooManyRequestsModel", TooManyRequestsModel>
+      | Declared<"internalServerErrorModel", InternalServerErrorModel>
+      | Declared<"serviceUnavailableModel", ServiceUnavailableModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<ListConfigurationError> = [
-      {
-        on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 404,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 429,
-        kind: "accountsCallsRecordingsSidJson201041408Error13",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
+      { on: 400, kind: "badRequestModel", decode: { kind: "json", schema: badRequestModelSchema } },
+      { on: 404, kind: "notFoundModel", decode: { kind: "json", schema: notFoundModelSchema } },
+      { on: 429, kind: "tooManyRequestsModel", decode: { kind: "json", schema: tooManyRequestsModelSchema } },
       {
         on: 500,
-        kind: "accountsCallsRecordingsSidJson201041408Error14",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "internalServerErrorModel",
+        decode: { kind: "json", schema: internalServerErrorModelSchema },
       },
       {
         on: 503,
-        kind: "accountsCallsRecordingsSidJson201041408Error15",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "serviceUnavailableModel",
+        decode: { kind: "json", schema: serviceUnavailableModelSchema },
       },
     ];
   }
@@ -494,67 +437,45 @@ export namespace ConversationsV2ConfigurationApi {
      */
     idempotencyKey?: string;
     /** The configuration to update */
-    body?: V2ControlPlaneConfigurationsRequest1;
+    body?: V2ControlPlaneConfigurationsRequestUpdateConfiguration;
   };
 
+  export const updateConfiguration2RequestSchema: Schema<UpdateConfiguration2Request> = s.lazySchema(() =>
+    s.object<UpdateConfiguration2Request>({
+      sid: s.string(),
+      idempotencyKey: s.optional(
+        s
+          .string()
+          .check(s.pattern("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")),
+      ),
+      body: s.optional(s.lazy(() => v2ControlPlaneConfigurationsRequestUpdateConfigurationSchema)),
+    }),
+  );
+
   export class UpdateConfiguration2Error extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error1",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error12",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error13",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error14",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error15",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-      | Declared<
-          "accountsCallsRecordingsSidJson201041408Error16",
-          AccountsCallsRecordingsSidJson201041408Error1
-        >
-    >;
+    declare readonly payload:
+      | Declared<"badRequestModel", BadRequestModel>
+      | Declared<"notFoundModel", NotFoundModel>
+      | Declared<"conflictModel", ConflictModel>
+      | Declared<"tooManyRequestsModel", TooManyRequestsModel>
+      | Declared<"internalServerErrorModel", InternalServerErrorModel>
+      | Declared<"serviceUnavailableModel", ServiceUnavailableModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateConfiguration2Error> = [
-      {
-        on: 400,
-        kind: "accountsCallsRecordingsSidJson201041408Error1",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 404,
-        kind: "accountsCallsRecordingsSidJson201041408Error12",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 409,
-        kind: "accountsCallsRecordingsSidJson201041408Error13",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
-      {
-        on: 429,
-        kind: "accountsCallsRecordingsSidJson201041408Error14",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
-      },
+      { on: 400, kind: "badRequestModel", decode: { kind: "json", schema: badRequestModelSchema } },
+      { on: 404, kind: "notFoundModel", decode: { kind: "json", schema: notFoundModelSchema } },
+      { on: 409, kind: "conflictModel", decode: { kind: "json", schema: conflictModelSchema } },
+      { on: 429, kind: "tooManyRequestsModel", decode: { kind: "json", schema: tooManyRequestsModelSchema } },
       {
         on: 500,
-        kind: "accountsCallsRecordingsSidJson201041408Error15",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "internalServerErrorModel",
+        decode: { kind: "json", schema: internalServerErrorModelSchema },
       },
       {
         on: 503,
-        kind: "accountsCallsRecordingsSidJson201041408Error16",
-        decode: { kind: "json", schema: accountsCallsRecordingsSidJson201041408Error1Schema },
+        kind: "serviceUnavailableModel",
+        decode: { kind: "json", schema: serviceUnavailableModelSchema },
       },
     ];
   }

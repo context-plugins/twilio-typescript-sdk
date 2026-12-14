@@ -5,13 +5,17 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listRecordingResponse1Schema,
-  type ListRecordingResponse1,
-} from "../models/list-recording-response1.js";
-import { recordingEnumStatus1Schema, type RecordingEnumStatus1 } from "../models/recording-enum-status1.js";
+  listRecordingResponseTwilioVideoInternalSchema,
+  type ListRecordingResponseTwilioVideo,
+} from "../models/list-recording-response-twilio-video.js";
+import {
+  recordingEnumStatusTwilioVideoSchema,
+  type RecordingEnumStatusTwilioVideo,
+} from "../models/recording-enum-status-twilio-video.js";
 import { recordingEnumTypeSchema, type RecordingEnumType } from "../models/recording-enum-type.js";
-import { videoV1RecordingSchema, type VideoV1Recording } from "../models/video-v1-recording.js";
+import { videoV1RecordingInternalSchema, type VideoV1Recording } from "../models/video-v1-recording.js";
 import type { Servers } from "../servers.js";
 
 export class VideoV1RecordingApi {
@@ -46,7 +50,7 @@ export class VideoV1RecordingApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default6("/v1/Recordings/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Recordings/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -82,7 +86,7 @@ export class VideoV1RecordingApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6("/v1/Recordings/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Recordings/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "Sid", value: request.sid, schema: s.string() }],
         query: [],
@@ -90,7 +94,7 @@ export class VideoV1RecordingApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: videoV1RecordingSchema },
+        success: { kind: "json", schema: videoV1RecordingInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -112,20 +116,20 @@ export class VideoV1RecordingApi {
    * could not be obtained
    */
   listRecording2(
-    request: VideoV1RecordingApi.ListRecording2Request,
+    request: VideoV1RecordingApi.ListRecording2Request = {},
     options?: RequestOptions,
-  ): ApiPromise<ListRecordingResponse1, ApiError> {
+  ): ApiPromise<ListRecordingResponseTwilioVideo, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6("/v1/Recordings"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/Recordings"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [
           {
             name: "Status",
             value: request.status,
-            schema: s.optional(s.lazy(() => recordingEnumStatus1Schema)),
+            schema: s.optional(s.lazy(() => recordingEnumStatusTwilioVideoSchema)),
           },
           { name: "SourceSid", value: request.sourceSid, schema: s.optional(s.string()) },
           { name: "GroupingSid", value: request.groupingSid, schema: s.optional(s.array(s.string())) },
@@ -144,7 +148,7 @@ export class VideoV1RecordingApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listRecordingResponse1Schema },
+        success: { kind: "json", schema: listRecordingResponseTwilioVideoInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -158,17 +162,29 @@ export namespace VideoV1RecordingApi {
     sid: string;
   };
 
+  export const deleteRecording2RequestSchema: Schema<DeleteRecording2Request> = s.lazySchema(() =>
+    s.object<DeleteRecording2Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RT[0-9a-fA-F]{32}$")),
+    }),
+  );
+
   export type FetchRecording2Request = {
     /** The SID of the Recording resource to fetch. */
     sid: string;
   };
+
+  export const fetchRecording2RequestSchema: Schema<FetchRecording2Request> = s.lazySchema(() =>
+    s.object<FetchRecording2Request>({
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^RT[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListRecording2Request = {
     /**
      * Read only the recordings that have this status. Can be: `processing`, `completed`, or
      * `deleted`.
      */
-    status?: RecordingEnumStatus1;
+    status?: RecordingEnumStatusTwilioVideo;
     /** Read only the recordings that have this `source_sid`. */
     sourceSid?: string;
     /**
@@ -196,4 +212,24 @@ export namespace VideoV1RecordingApi {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listRecording2RequestSchema: Schema<ListRecording2Request> = s.lazySchema(() =>
+    s.object<ListRecording2Request>({
+      status: s.optional(s.lazy(() => recordingEnumStatusTwilioVideoSchema)),
+      sourceSid: s.optional(
+        s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+      ),
+      groupingSid: s.optional(
+        s.array(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+        ),
+      ),
+      dateCreatedAfter: s.optional(s.dateTime()),
+      dateCreatedBefore: s.optional(s.dateTime()),
+      mediaType: s.optional(s.lazy(() => recordingEnumTypeSchema)),
+      pageSize: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 50),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

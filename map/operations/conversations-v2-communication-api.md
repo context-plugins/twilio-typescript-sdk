@@ -8,7 +8,7 @@ Accessor: `client.conversationsV2CommunicationApi` · Source: `src/resources/con
 
 ### createCommunicationInConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createCommunicationInConversation(request: ConversationsV2CommunicationApi.CreateCommunicationInConversationRequest, options?: RequestOptions): ApiPromise<ConversationsV2Communication, ConversationsV2CommunicationApi.CreateCommunicationInConversationError>`
 - **Wire**: `POST /v2/Conversations/{ConversationSid}/Communications`
 - **Auth**: `accountSidAuthToken`
@@ -16,7 +16,7 @@ Accessor: `client.conversationsV2CommunicationApi` · Source: `src/resources/con
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ConversationsV2Communication`
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `ConversationsV2CommunicationApi.CreateCommunicationInConversationError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [400] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error12"` [404] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error13"` [429] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error14"` [500] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error15"` [503] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"badRequestModel"` [400] `BadRequestModel` · `"notFoundModel"` [404] `NotFoundModel` · `"tooManyRequestsModel"` [429] `TooManyRequestsModel` · `"internalServerErrorModel"` [500] `InternalServerErrorModel` · `"serviceUnavailableModel"` [503] `ServiceUnavailableModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `ConversationsV2CommunicationApi.CreateCommunicationInConversationRequest` (2):
 
@@ -29,18 +29,22 @@ Accessor: `client.conversationsV2CommunicationApi` · Source: `src/resources/con
 | --- | --- | --- |
 | `V2ConversationsCommunicationsRequest` | `v2ConversationsCommunicationsRequestSchema` | `src/models/v2-conversations-communications-request.ts` |
 | `ConversationsV2Communication` | `conversationsV2CommunicationSchema` | `src/models/conversations-v2-communication.ts` |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `BadRequestModel` | `badRequestModelSchema` | `src/models/bad-request-model.ts` |
+| `NotFoundModel` | `notFoundModelSchema` | `src/models/not-found-model.ts` |
+| `TooManyRequestsModel` | `tooManyRequestsModelSchema` | `src/models/too-many-requests-model.ts` |
+| `InternalServerErrorModel` | `internalServerErrorModelSchema` | `src/models/internal-server-error-model.ts` |
+| `ServiceUnavailableModel` | `serviceUnavailableModelSchema` | `src/models/service-unavailable-model.ts` |
 
 ### fetchCommunication
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchCommunication(request: ConversationsV2CommunicationApi.FetchCommunicationRequest, options?: RequestOptions): ApiPromise<ConversationsV2Communication, ConversationsV2CommunicationApi.FetchCommunicationError>`
 - **Wire**: `GET /v2/Conversations/{ConversationSid}/Communications/{Sid}`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `ConversationsV2Communication`
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `ConversationsV2CommunicationApi.FetchCommunicationError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [400] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error12"` [404] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error13"` [429] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error14"` [500] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error15"` [503] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"badRequestModel"` [400] `BadRequestModel` · `"notFoundModel"` [404] `NotFoundModel` · `"tooManyRequestsModel"` [429] `TooManyRequestsModel` · `"internalServerErrorModel"` [500] `InternalServerErrorModel` · `"serviceUnavailableModel"` [503] `ServiceUnavailableModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `ConversationsV2CommunicationApi.FetchCommunicationRequest` (2):
 
@@ -52,18 +56,22 @@ Accessor: `client.conversationsV2CommunicationApi` · Source: `src/resources/con
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ConversationsV2Communication` | `conversationsV2CommunicationSchema` | `src/models/conversations-v2-communication.ts` |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `BadRequestModel` | `badRequestModelSchema` | `src/models/bad-request-model.ts` |
+| `NotFoundModel` | `notFoundModelSchema` | `src/models/not-found-model.ts` |
+| `TooManyRequestsModel` | `tooManyRequestsModelSchema` | `src/models/too-many-requests-model.ts` |
+| `InternalServerErrorModel` | `internalServerErrorModelSchema` | `src/models/internal-server-error-model.ts` |
+| `ServiceUnavailableModel` | `serviceUnavailableModelSchema` | `src/models/service-unavailable-model.ts` |
 
 ### listCommunicationByConversation
 
-- **Server**: `default7` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioConversations` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listCommunicationByConversation(request: ConversationsV2CommunicationApi.ListCommunicationByConversationRequest, options?: RequestOptions): ApiPromise<V2ConversationsCommunicationsResponse, ConversationsV2CommunicationApi.ListCommunicationByConversationError>`
 - **Wire**: `GET /v2/Conversations/{ConversationSid}/Communications`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `V2ConversationsCommunicationsResponse`
 - **Error**: `TwilioSdkError` with `kind: "api"`, an instance of `ConversationsV2CommunicationApi.ListCommunicationByConversationError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"accountsCallsRecordingsSidJson201041408Error1"` [400] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error12"` [404] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error13"` [429] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error14"` [500] `AccountsCallsRecordingsSidJson201041408Error1` · `"accountsCallsRecordingsSidJson201041408Error15"` [503] `AccountsCallsRecordingsSidJson201041408Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"badRequestModel"` [400] `BadRequestModel` · `"notFoundModel"` [404] `NotFoundModel` · `"tooManyRequestsModel"` [429] `TooManyRequestsModel` · `"internalServerErrorModel"` [500] `InternalServerErrorModel` · `"serviceUnavailableModel"` [503] `ServiceUnavailableModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `ConversationsV2CommunicationApi.ListCommunicationByConversationRequest` (4):
 
@@ -77,5 +85,9 @@ Accessor: `client.conversationsV2CommunicationApi` · Source: `src/resources/con
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `V2ConversationsCommunicationsResponse` | `v2ConversationsCommunicationsResponseSchema` | `src/models/v2-conversations-communications-response.ts` |
-| `AccountsCallsRecordingsSidJson201041408Error1` | `accountsCallsRecordingsSidJson201041408Error1Schema` | `src/models/accounts-calls-recordings-sid-json201041408-error1.ts` |
+| `BadRequestModel` | `badRequestModelSchema` | `src/models/bad-request-model.ts` |
+| `NotFoundModel` | `notFoundModelSchema` | `src/models/not-found-model.ts` |
+| `TooManyRequestsModel` | `tooManyRequestsModelSchema` | `src/models/too-many-requests-model.ts` |
+| `InternalServerErrorModel` | `internalServerErrorModelSchema` | `src/models/internal-server-error-model.ts` |
+| `ServiceUnavailableModel` | `serviceUnavailableModelSchema` | `src/models/service-unavailable-model.ts` |
 

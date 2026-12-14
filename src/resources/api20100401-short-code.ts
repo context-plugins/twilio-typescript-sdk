@@ -5,16 +5,23 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountShortCodeSchema,
+  apiV2010AccountShortCodeInternalSchema,
   type ApiV2010AccountShortCode,
 } from "../models/api-v2010-account-short-code.js";
 import {
-  listShortCodeResponseSchema,
+  listShortCodeResponseInternalSchema,
   type ListShortCodeResponse,
 } from "../models/list-short-code-response.js";
-import { smsFallbackMethod14Schema, type SmsFallbackMethod14 } from "../models/sms-fallback-method14.js";
-import { smsMethod14Schema, type SmsMethod14 } from "../models/sms-method14.js";
+import {
+  smsFallbackMethodUpdateShortCodeSchema,
+  type SmsFallbackMethodUpdateShortCode,
+} from "../models/sms-fallback-method-update-short-code.js";
+import {
+  smsMethodUpdateShortCodeSchema,
+  type SmsMethodUpdateShortCode,
+} from "../models/sms-method-update-short-code.js";
 import type { Servers } from "../servers.js";
 
 export class Api20100401ShortCode {
@@ -60,7 +67,7 @@ export class Api20100401ShortCode {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountShortCodeSchema },
+        success: { kind: "json", schema: apiV2010AccountShortCodeInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -102,7 +109,7 @@ export class Api20100401ShortCode {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listShortCodeResponseSchema },
+        success: { kind: "json", schema: listShortCodeResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -147,19 +154,19 @@ export class Api20100401ShortCode {
             {
               name: "SmsMethod",
               value: request.smsMethod,
-              schema: s.optional(s.lazy(() => smsMethod14Schema)),
+              schema: s.optional(s.lazy(() => smsMethodUpdateShortCodeSchema)),
             },
             { name: "SmsFallbackUrl", value: request.smsFallbackUrl, schema: s.optional(s.string()) },
             {
               name: "SmsFallbackMethod",
               value: request.smsFallbackMethod,
-              schema: s.optional(s.lazy(() => smsFallbackMethod14Schema)),
+              schema: s.optional(s.lazy(() => smsFallbackMethodUpdateShortCodeSchema)),
             },
           ],
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountShortCodeSchema },
+        success: { kind: "json", schema: apiV2010AccountShortCodeInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -177,6 +184,13 @@ export namespace Api20100401ShortCode {
     /** The Twilio-provided string that uniquely identifies the ShortCode resource to fetch */
     sid: string;
   };
+
+  export const fetchShortCodeRequestSchema: Schema<FetchShortCodeRequest> = s.lazySchema(() =>
+    s.object<FetchShortCodeRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SC[0-9a-fA-F]{32}$")),
+    }),
+  );
 
   export type ListShortCodeRequest = {
     /**
@@ -201,6 +215,17 @@ export namespace Api20100401ShortCode {
     pageToken?: string;
   };
 
+  export const listShortCodeRequestSchema: Schema<ListShortCodeRequest> = s.lazySchema(() =>
+    s.object<ListShortCodeRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      shortCode: s.optional(s.string()),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
+
   export type UpdateShortCodeRequest = {
     /**
      * The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the
@@ -221,7 +246,7 @@ export namespace Api20100401ShortCode {
     /** The URL we should call when receiving an incoming SMS message to this short code. */
     smsUrl?: string;
     /** The HTTP method we should use when calling the `sms_url`. Can be: `GET` or `POST`. */
-    smsMethod?: SmsMethod14;
+    smsMethod?: SmsMethodUpdateShortCode;
     /**
      * The URL that we should call if an error occurs while retrieving or executing the TwiML from
      * `sms_url`.
@@ -230,6 +255,19 @@ export namespace Api20100401ShortCode {
     /**
      * The HTTP method that we should use to call the `sms_fallback_url`. Can be: `GET` or `POST`.
      */
-    smsFallbackMethod?: SmsFallbackMethod14;
+    smsFallbackMethod?: SmsFallbackMethodUpdateShortCode;
   };
+
+  export const updateShortCodeRequestSchema: Schema<UpdateShortCodeRequest> = s.lazySchema(() =>
+    s.object<UpdateShortCodeRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^SC[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+      apiVersion: s.optional(s.string()),
+      smsUrl: s.optional(s.string().check(s.url())),
+      smsMethod: s.optional(s.lazy(() => smsMethodUpdateShortCodeSchema)),
+      smsFallbackUrl: s.optional(s.string().check(s.url())),
+      smsFallbackMethod: s.optional(s.lazy(() => smsFallbackMethodUpdateShortCodeSchema)),
+    }),
+  );
 }

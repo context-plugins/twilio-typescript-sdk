@@ -4,8 +4,9 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listCallEventResponseSchema,
+  listCallEventResponseInternalSchema,
   type ListCallEventResponse,
 } from "../models/list-call-event-response.js";
 import type { Servers } from "../servers.js";
@@ -57,7 +58,7 @@ export class Api20100401Event {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listCallEventResponseSchema },
+        success: { kind: "json", schema: listCallEventResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -80,4 +81,14 @@ export namespace Api20100401Event {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listCallEventRequestSchema: Schema<ListCallEventRequest> = s.lazySchema(() =>
+    s.object<ListCallEventRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      callSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CA[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 }

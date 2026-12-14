@@ -8,7 +8,7 @@ Accessor: `client.trusthubV1TrustProductsChannelEndpointAssignment` · Source: `
 
 ### createTrustProductChannelEndpointAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createTrustProductChannelEndpointAssignment(request: TrusthubV1TrustProductsChannelEndpointAssignment.CreateTrustProductChannelEndpointAssignmentRequest, options?: RequestOptions): ApiPromise<TrusthubV1TrustProductTrustProductChannelEndpointAssignment, ApiError>`
 - **Wire**: `POST /v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments`
 - **Auth**: `accountSidAuthToken`
@@ -31,7 +31,7 @@ Accessor: `client.trusthubV1TrustProductsChannelEndpointAssignment` · Source: `
 
 ### deleteTrustProductChannelEndpointAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteTrustProductChannelEndpointAssignment(request: TrusthubV1TrustProductsChannelEndpointAssignment.DeleteTrustProductChannelEndpointAssignmentRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -49,7 +49,7 @@ Accessor: `client.trusthubV1TrustProductsChannelEndpointAssignment` · Source: `
 
 ### fetchTrustProductChannelEndpointAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchTrustProductChannelEndpointAssignment(request: TrusthubV1TrustProductsChannelEndpointAssignment.FetchTrustProductChannelEndpointAssignmentRequest, options?: RequestOptions): ApiPromise<TrusthubV1TrustProductTrustProductChannelEndpointAssignment, ApiError>`
 - **Wire**: `GET /v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -70,7 +70,7 @@ Accessor: `client.trusthubV1TrustProductsChannelEndpointAssignment` · Source: `
 
 ### listTrustProductChannelEndpointAssignment
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listTrustProductChannelEndpointAssignment(request: TrusthubV1TrustProductsChannelEndpointAssignment.ListTrustProductChannelEndpointAssignmentRequest, options?: RequestOptions): ApiPromise<ListTrustProductChannelEndpointAssignmentResponse, ApiError>`
 - **Wire**: `GET /v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments`
 - **Auth**: `accountSidAuthToken`

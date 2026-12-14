@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type VoiceIntegrityCallsPerBundle = {
   /** Voice Integrity Approved Profile Sid. */
@@ -17,20 +17,25 @@ export type VoiceIntegrityCallsPerBundle = {
    * answered by Human per each use case for Branded bundled calls.
    */
   humanAnswerRate?: number;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const voiceIntegrityCallsPerBundleSchema: Schema<VoiceIntegrityCallsPerBundle> =
-  s.object<VoiceIntegrityCallsPerBundle>({
-    bundleSid: s.optional(s.string()),
-    enabledPhonenumbers: s.optional(s.int()),
-    totalCalls: s.optional(s.int()),
-    answerRate: s.optional(s.float64()),
-    humanAnswerRate: s.optional(s.float64()),
-    _keysMap: {
-      bundleSid: "bundle_sid",
-      enabledPhonenumbers: "enabled_phonenumbers",
-      totalCalls: "total_calls",
-      answerRate: "answer_rate",
-      humanAnswerRate: "human_answer_rate",
+  s.object<VoiceIntegrityCallsPerBundle>(
+    {
+      bundleSid: s.optional(s.string()),
+      enabledPhonenumbers: s.optional(s.int()),
+      totalCalls: s.optional(s.int()),
+      answerRate: s.optional(s.float64()),
+      humanAnswerRate: s.optional(s.float64()),
+      _keysMap: {
+        bundleSid: "bundle_sid",
+        enabledPhonenumbers: "enabled_phonenumbers",
+        totalCalls: "total_calls",
+        answerRate: "answer_rate",
+        humanAnswerRate: "human_answer_rate",
+      },
     },
-  });
+    { additionalProperties: s.json() },
+  );

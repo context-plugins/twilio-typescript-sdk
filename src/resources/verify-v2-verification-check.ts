@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  verifyV2ServiceVerificationCheckSchema,
+  verifyV2ServiceVerificationCheckInternalSchema,
   type VerifyV2ServiceVerificationCheck,
 } from "../models/verify-v2-service-verification-check.js";
 import type { Servers } from "../servers.js";
@@ -43,7 +44,7 @@ export class VerifyV2VerificationCheck {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/Services/{ServiceSid}/VerificationCheck"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/Services/{ServiceSid}/VerificationCheck"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "ServiceSid", value: request.serviceSid, schema: s.string() }],
         query: [],
@@ -61,7 +62,7 @@ export class VerifyV2VerificationCheck {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2ServiceVerificationCheckSchema },
+        success: { kind: "json", schema: verifyV2ServiceVerificationCheckInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -105,4 +106,19 @@ export namespace VerifyV2VerificationCheck {
      */
     snaClientToken?: string;
   };
+
+  export const createVerificationCheckRequestSchema: Schema<CreateVerificationCheckRequest> = s.lazySchema(
+    () =>
+      s.object<CreateVerificationCheckRequest>({
+        serviceSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VA[0-9a-fA-F]{32}$")),
+        code: s.optional(s.string()),
+        to: s.optional(s.string()),
+        verificationSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^VE[0-9a-fA-F]{32}$")),
+        ),
+        amount: s.optional(s.string()),
+        payee: s.optional(s.string()),
+        snaClientToken: s.optional(s.string()),
+      }),
+  );
 }

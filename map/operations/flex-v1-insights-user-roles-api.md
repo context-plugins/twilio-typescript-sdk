@@ -8,8 +8,8 @@ Accessor: `client.flexV1InsightsUserRolesApi` · Source: `src/resources/flex-v1-
 
 ### fetchInsightsUserRoles
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `fetchInsightsUserRoles(request: FlexV1InsightsUserRolesApi.FetchInsightsUserRolesRequest, options?: RequestOptions): ApiPromise<FlexV1InsightsUserRoles, ApiError>`
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `fetchInsightsUserRoles(request?: FlexV1InsightsUserRolesApi.FetchInsightsUserRolesRequest, options?: RequestOptions): ApiPromise<FlexV1InsightsUserRoles, ApiError>`
 - **Wire**: `GET /v1/Insights/UserRoles`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent

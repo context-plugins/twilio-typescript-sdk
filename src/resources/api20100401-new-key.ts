@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  apiV2010AccountNewKeySchema,
+  apiV2010AccountNewKeyInternalSchema,
   type ApiV2010AccountNewKey,
 } from "../models/api-v2010-account-new-key.js";
 import type { Servers } from "../servers.js";
@@ -51,7 +52,7 @@ export class Api20100401NewKey {
         },
       },
       {
-        success: { kind: "json", schema: apiV2010AccountNewKeySchema },
+        success: { kind: "json", schema: apiV2010AccountNewKeyInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -72,4 +73,11 @@ export namespace Api20100401NewKey {
      */
     friendlyName?: string;
   };
+
+  export const createNewKeyRequestSchema: Schema<CreateNewKeyRequest> = s.lazySchema(() =>
+    s.object<CreateNewKeyRequest>({
+      accountSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AC[0-9a-fA-F]{32}$")),
+      friendlyName: s.optional(s.string()),
+    }),
+  );
 }

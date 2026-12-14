@@ -8,7 +8,7 @@ Accessor: `client.verifyV2Notification` · Source: `src/resources/verify-v2-noti
 
 ### createNotification
 
-- **Server**: `default3` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioVerify` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createNotification(request: VerifyV2Notification.CreateNotificationRequest, options?: RequestOptions): ApiPromise<VerifyV2ServiceEntityChallengeNotification, ApiError>`
 - **Wire**: `POST /v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{ChallengeSid}/Notifications`
 - **Auth**: `accountSidAuthToken`

@@ -8,7 +8,7 @@ Accessor: `client.messagingV1UsecaseApi` · Source: `src/resources/messaging-v1-
 
 ### fetchUsecase
 
-- **Server**: `default1` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioMessaging` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchUsecase(options?: RequestOptions): ApiPromise<MessagingV1Usecase, ApiError>`
 - **Wire**: `GET /v1/Services/Usecases`
 - **Auth**: `accountSidAuthToken`

@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  videoV1CompositionSettingsSchema,
+  videoV1CompositionSettingsInternalSchema,
   type VideoV1CompositionSettings,
 } from "../models/video-v1-composition-settings.js";
 import type { Servers } from "../servers.js";
@@ -40,7 +41,7 @@ export class VideoV1CompositionSettingsApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default6("/v1/CompositionSettings/Default"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/CompositionSettings/Default"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -58,7 +59,7 @@ export class VideoV1CompositionSettingsApi {
         },
       },
       {
-        success: { kind: "json", schema: videoV1CompositionSettingsSchema },
+        success: { kind: "json", schema: videoV1CompositionSettingsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -80,7 +81,7 @@ export class VideoV1CompositionSettingsApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default6("/v1/CompositionSettings/Default"),
+        urlTemplate: this.#servers.defaultTwilioVideo("/v1/CompositionSettings/Default"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -88,7 +89,7 @@ export class VideoV1CompositionSettingsApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: videoV1CompositionSettingsSchema },
+        success: { kind: "json", schema: videoV1CompositionSettingsInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -123,4 +124,20 @@ export namespace VideoV1CompositionSettingsApi {
     /** Whether all compositions should be stored in an encrypted form. The default is `false`. */
     encryptionEnabled?: boolean;
   };
+
+  export const createCompositionSettingsRequestSchema: Schema<CreateCompositionSettingsRequest> =
+    s.lazySchema(() =>
+      s.object<CreateCompositionSettingsRequest>({
+        friendlyName: s.string(),
+        awsCredentialsSid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+        ),
+        encryptionKeySid: s.optional(
+          s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^CR[0-9a-fA-F]{32}$")),
+        ),
+        awsS3Url: s.optional(s.string().check(s.url())),
+        awsStorageEnabled: s.optional(s.boolean()),
+        encryptionEnabled: s.optional(s.boolean()),
+      }),
+    );
 }

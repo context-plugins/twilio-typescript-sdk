@@ -5,8 +5,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  flexV1InteractionInteractionChannelSchema,
+  flexV1InteractionInteractionChannelInternalSchema,
   type FlexV1InteractionInteractionChannel,
 } from "../models/flex-v1-interaction-interaction-channel.js";
 import {
@@ -14,7 +15,7 @@ import {
   type InteractionChannelEnumUpdateChannelStatus,
 } from "../models/interaction-channel-enum-update-channel-status.js";
 import {
-  listInteractionChannelResponseSchema,
+  listInteractionChannelResponseInternalSchema,
   type ListInteractionChannelResponse,
 } from "../models/list-interaction-channel-response.js";
 import type { Servers } from "../servers.js";
@@ -51,7 +52,7 @@ export class FlexV1InteractionChannel {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/Interactions/{InteractionSid}/Channels/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Interactions/{InteractionSid}/Channels/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "InteractionSid", value: request.interactionSid, schema: s.string() },
@@ -62,7 +63,7 @@ export class FlexV1InteractionChannel {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: flexV1InteractionInteractionChannelSchema },
+        success: { kind: "json", schema: flexV1InteractionInteractionChannelInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -90,7 +91,7 @@ export class FlexV1InteractionChannel {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default13("/v1/Interactions/{InteractionSid}/Channels"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Interactions/{InteractionSid}/Channels"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "InteractionSid", value: request.interactionSid, schema: s.string() }],
         query: [
@@ -102,7 +103,7 @@ export class FlexV1InteractionChannel {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listInteractionChannelResponseSchema },
+        success: { kind: "json", schema: listInteractionChannelResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -130,7 +131,7 @@ export class FlexV1InteractionChannel {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default13("/v1/Interactions/{InteractionSid}/Channels/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioFlex("/v1/Interactions/{InteractionSid}/Channels/{Sid}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "InteractionSid", value: request.interactionSid, schema: s.string() },
@@ -146,16 +147,12 @@ export class FlexV1InteractionChannel {
               value: request.status,
               schema: interactionChannelEnumUpdateChannelStatusSchema,
             },
-            {
-              name: "Routing",
-              value: request.routing,
-              schema: s.optional(s.record(s.string(), s.unknown())),
-            },
+            { name: "Routing", value: request.routing, schema: s.optional(s.unknown()) },
           ],
         },
       },
       {
-        success: { kind: "json", schema: flexV1InteractionInteractionChannelSchema },
+        success: { kind: "json", schema: flexV1InteractionInteractionChannelInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -176,6 +173,14 @@ export namespace FlexV1InteractionChannel {
     sid: string;
   };
 
+  export const fetchInteractionChannelRequestSchema: Schema<FetchInteractionChannelRequest> = s.lazySchema(
+    () =>
+      s.object<FetchInteractionChannelRequest>({
+        interactionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KD[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UO[0-9a-fA-F]{32}$")),
+      }),
+  );
+
   export type ListInteractionChannelRequest = {
     /**
      * The unique string created by Twilio to identify an Interaction resource, prefixed with KD.
@@ -190,6 +195,15 @@ export namespace FlexV1InteractionChannel {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listInteractionChannelRequestSchema: Schema<ListInteractionChannelRequest> = s.lazySchema(() =>
+    s.object<ListInteractionChannelRequest>({
+      interactionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KD[0-9a-fA-F]{32}$")),
+      pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+      page: s.optional(s.int().check(s.gte(0))),
+      pageToken: s.optional(s.string()),
+    }),
+  );
 
   export type UpdateInteractionChannelRequest = {
     /**
@@ -207,6 +221,16 @@ export namespace FlexV1InteractionChannel {
      * is set to `inactive`. Allowed Value for routing status is `closed`. Otherwise Optional, if
      * not specified, all tasks will be set to `wrapping`.
      */
-    routing?: Record<string, unknown>;
+    routing?: unknown;
   };
+
+  export const updateInteractionChannelRequestSchema: Schema<UpdateInteractionChannelRequest> = s.lazySchema(
+    () =>
+      s.object<UpdateInteractionChannelRequest>({
+        interactionSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^KD[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^UO[0-9a-fA-F]{32}$")),
+        status: interactionChannelEnumUpdateChannelStatusSchema,
+        routing: s.optional(s.unknown()),
+      }),
+  );
 }

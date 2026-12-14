@@ -5,12 +5,13 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  listTrustProductEntityAssignmentResponseSchema,
+  listTrustProductEntityAssignmentResponseInternalSchema,
   type ListTrustProductEntityAssignmentResponse,
 } from "../models/list-trust-product-entity-assignment-response.js";
 import {
-  trusthubV1TrustProductTrustProductEntityAssignmentSchema,
+  trusthubV1TrustProductTrustProductEntityAssignmentInternalSchema,
   type TrusthubV1TrustProductTrustProductEntityAssignment,
 } from "../models/trusthub-v1-trust-product-trust-product-entity-assignment.js";
 import type { Servers } from "../servers.js";
@@ -47,7 +48,9 @@ export class TrusthubV1TrustProductsEntityAssignments {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default9("/v1/TrustProducts/{TrustProductSid}/EntityAssignments"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
+          "/v1/TrustProducts/{TrustProductSid}/EntityAssignments",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "TrustProductSid", value: request.trustProductSid, schema: s.string() }],
         query: [],
@@ -58,7 +61,7 @@ export class TrusthubV1TrustProductsEntityAssignments {
         },
       },
       {
-        success: { kind: "json", schema: trusthubV1TrustProductTrustProductEntityAssignmentSchema },
+        success: { kind: "json", schema: trusthubV1TrustProductTrustProductEntityAssignmentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -86,7 +89,9 @@ export class TrusthubV1TrustProductsEntityAssignments {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default9("/v1/TrustProducts/{TrustProductSid}/EntityAssignments/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
+          "/v1/TrustProducts/{TrustProductSid}/EntityAssignments/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "TrustProductSid", value: request.trustProductSid, schema: s.string() },
@@ -125,7 +130,9 @@ export class TrusthubV1TrustProductsEntityAssignments {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/TrustProducts/{TrustProductSid}/EntityAssignments/{Sid}"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
+          "/v1/TrustProducts/{TrustProductSid}/EntityAssignments/{Sid}",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [
           { name: "TrustProductSid", value: request.trustProductSid, schema: s.string() },
@@ -136,7 +143,7 @@ export class TrusthubV1TrustProductsEntityAssignments {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: trusthubV1TrustProductTrustProductEntityAssignmentSchema },
+        success: { kind: "json", schema: trusthubV1TrustProductTrustProductEntityAssignmentInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -164,7 +171,9 @@ export class TrusthubV1TrustProductsEntityAssignments {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default9("/v1/TrustProducts/{TrustProductSid}/EntityAssignments"),
+        urlTemplate: this.#servers.defaultTwilioTrusthub(
+          "/v1/TrustProducts/{TrustProductSid}/EntityAssignments",
+        ),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "TrustProductSid", value: request.trustProductSid, schema: s.string() }],
         query: [
@@ -177,7 +186,7 @@ export class TrusthubV1TrustProductsEntityAssignments {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: listTrustProductEntityAssignmentResponseSchema },
+        success: { kind: "json", schema: listTrustProductEntityAssignmentResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -193,6 +202,16 @@ export namespace TrusthubV1TrustProductsEntityAssignments {
     objectSid: string;
   };
 
+  export const createTrustProductEntityAssignmentRequestSchema: Schema<CreateTrustProductEntityAssignmentRequest> =
+    s.lazySchema(() =>
+      s.object<CreateTrustProductEntityAssignmentRequest>({
+        trustProductSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        objectSid: s
+          .string()
+          .check(s.minLength(34), s.maxLength(34), s.pattern("^[a-zA-Z]{2}[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type DeleteTrustProductEntityAssignmentRequest = {
     /** The unique string that we created to identify the TrustProduct resource. */
     trustProductSid: string;
@@ -200,12 +219,28 @@ export namespace TrusthubV1TrustProductsEntityAssignments {
     sid: string;
   };
 
+  export const deleteTrustProductEntityAssignmentRequestSchema: Schema<DeleteTrustProductEntityAssignmentRequest> =
+    s.lazySchema(() =>
+      s.object<DeleteTrustProductEntityAssignmentRequest>({
+        trustProductSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BV[0-9a-fA-F]{32}$")),
+      }),
+    );
+
   export type FetchTrustProductEntityAssignmentRequest = {
     /** The unique string that we created to identify the TrustProduct resource. */
     trustProductSid: string;
     /** The unique string that we created to identify the Identity resource. */
     sid: string;
   };
+
+  export const fetchTrustProductEntityAssignmentRequestSchema: Schema<FetchTrustProductEntityAssignmentRequest> =
+    s.lazySchema(() =>
+      s.object<FetchTrustProductEntityAssignmentRequest>({
+        trustProductSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        sid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BV[0-9a-fA-F]{32}$")),
+      }),
+    );
 
   export type ListTrustProductEntityAssignmentRequest = {
     /** The unique string that we created to identify the TrustProduct resource. */
@@ -225,4 +260,15 @@ export namespace TrusthubV1TrustProductsEntityAssignments {
     /** The page token. This is provided by the API. */
     pageToken?: string;
   };
+
+  export const listTrustProductEntityAssignmentRequestSchema: Schema<ListTrustProductEntityAssignmentRequest> =
+    s.lazySchema(() =>
+      s.object<ListTrustProductEntityAssignmentRequest>({
+        trustProductSid: s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^BU[0-9a-fA-F]{32}$")),
+        objectType: s.optional(s.string()),
+        pageSize: s.optional(s.int().check(s.gte(1), s.lte(1000))),
+        page: s.optional(s.int().check(s.gte(0))),
+        pageToken: s.optional(s.string()),
+      }),
+    );
 }

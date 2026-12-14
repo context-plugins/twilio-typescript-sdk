@@ -8,7 +8,7 @@ Accessor: `client.insightsV1ConferenceApi` · Source: `src/resources/insights-v1
 
 ### fetchConference2
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchConference2(request: InsightsV1ConferenceApi.FetchConference2Request, options?: RequestOptions): ApiPromise<InsightsV1Conference, ApiError>`
 - **Wire**: `GET /v1/Conferences/{ConferenceSid}`
 - **Auth**: `accountSidAuthToken`
@@ -28,12 +28,12 @@ Accessor: `client.insightsV1ConferenceApi` · Source: `src/resources/insights-v1
 
 ### listConference2
 
-- **Server**: `default14` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listConference2(request: InsightsV1ConferenceApi.ListConference2Request, options?: RequestOptions): ApiPromise<ListConferenceResponse1, ApiError>`
+- **Server**: `defaultTwilioInsights` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listConference2(request?: InsightsV1ConferenceApi.ListConference2Request, options?: RequestOptions): ApiPromise<ListConferenceResponseTwilioInsights, ApiError>`
 - **Wire**: `GET /v1/Conferences`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListConferenceResponse1`
+- **Returns**: `ListConferenceResponseTwilioInsights`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `InsightsV1ConferenceApi.ListConference2Request` (13):
@@ -56,5 +56,5 @@ Accessor: `client.insightsV1ConferenceApi` · Source: `src/resources/insights-v1
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ListConferenceResponse1` | `listConferenceResponse1Schema` | `src/models/list-conference-response1.ts` |
+| `ListConferenceResponseTwilioInsights` | `listConferenceResponseTwilioInsightsSchema` | `src/models/list-conference-response-twilio-insights.ts` |
 

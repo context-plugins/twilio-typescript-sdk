@@ -68,10 +68,10 @@ Accessor: `client.api20100401Member` · Source: `src/resources/api20100401-membe
 | `queueSid` | `path` | `QueueSid` | `string` | yes |
 | `callSid` | `path` | `CallSid` | `string` | yes |
 | `url` | `form` | `Url` | `string` | yes |
-| `method` | `form` | `Method` | `Method2` | no |
+| `method` | `form` | `Method` | `MethodUpdateMember` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Method2` | `method2Schema` | `src/models/method2.ts` |
+| `MethodUpdateMember` | `methodUpdateMemberSchema` | `src/models/method-update-member.ts` |
 | `ApiV2010AccountQueueMember` | `apiV2010AccountQueueMemberSchema` | `src/models/api-v2010-account-queue-member.ts` |
 

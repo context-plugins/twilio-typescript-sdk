@@ -8,7 +8,7 @@ Accessor: `client.taskrouterV1Workflow` · Source: `src/resources/taskrouter-v1-
 
 ### createWorkflow
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createWorkflow(request: TaskrouterV1Workflow.CreateWorkflowRequest, options?: RequestOptions): ApiPromise<TaskrouterV1WorkspaceWorkflow, ApiError>`
 - **Wire**: `POST /v1/Workspaces/{WorkspaceSid}/Workflows`
 - **Auth**: `accountSidAuthToken`
@@ -34,7 +34,7 @@ Accessor: `client.taskrouterV1Workflow` · Source: `src/resources/taskrouter-v1-
 
 ### deleteWorkflow
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteWorkflow(request: TaskrouterV1Workflow.DeleteWorkflowRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -52,7 +52,7 @@ Accessor: `client.taskrouterV1Workflow` · Source: `src/resources/taskrouter-v1-
 
 ### fetchWorkflow
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchWorkflow(request: TaskrouterV1Workflow.FetchWorkflowRequest, options?: RequestOptions): ApiPromise<TaskrouterV1WorkspaceWorkflow, ApiError>`
 - **Wire**: `GET /v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -73,7 +73,7 @@ Accessor: `client.taskrouterV1Workflow` · Source: `src/resources/taskrouter-v1-
 
 ### listWorkflow
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listWorkflow(request: TaskrouterV1Workflow.ListWorkflowRequest, options?: RequestOptions): ApiPromise<ListWorkflowResponse, ApiError>`
 - **Wire**: `GET /v1/Workspaces/{WorkspaceSid}/Workflows`
 - **Auth**: `accountSidAuthToken`
@@ -97,7 +97,7 @@ Accessor: `client.taskrouterV1Workflow` · Source: `src/resources/taskrouter-v1-
 
 ### updateWorkflow
 
-- **Server**: `default8` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTaskrouter` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateWorkflow(request: TaskrouterV1Workflow.UpdateWorkflowRequest, options?: RequestOptions): ApiPromise<TaskrouterV1WorkspaceWorkflow, ApiError>`
 - **Wire**: `POST /v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}`
 - **Auth**: `accountSidAuthToken`

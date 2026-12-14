@@ -5,7 +5,7 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { verifyV2SafelistSchema, type VerifyV2Safelist } from "../models/verify-v2-safelist.js";
+import { verifyV2SafelistInternalSchema, type VerifyV2Safelist } from "../models/verify-v2-safelist.js";
 import type { Servers } from "../servers.js";
 
 export class VerifyV2SafelistApi {
@@ -40,7 +40,7 @@ export class VerifyV2SafelistApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        urlTemplate: this.#servers.default3("/v2/SafeList/Numbers"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/SafeList/Numbers"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [],
@@ -51,7 +51,7 @@ export class VerifyV2SafelistApi {
         },
       },
       {
-        success: { kind: "json", schema: verifyV2SafelistSchema },
+        success: { kind: "json", schema: verifyV2SafelistInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -79,7 +79,7 @@ export class VerifyV2SafelistApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        urlTemplate: this.#servers.default3("/v2/SafeList/Numbers/{PhoneNumber}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/SafeList/Numbers/{PhoneNumber}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "PhoneNumber", value: request.phoneNumber, schema: s.string() }],
         query: [],
@@ -115,7 +115,7 @@ export class VerifyV2SafelistApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default3("/v2/SafeList/Numbers/{PhoneNumber}"),
+        urlTemplate: this.#servers.defaultTwilioVerify("/v2/SafeList/Numbers/{PhoneNumber}"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [{ name: "PhoneNumber", value: request.phoneNumber, schema: s.string() }],
         query: [],
@@ -123,7 +123,7 @@ export class VerifyV2SafelistApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: verifyV2SafelistSchema },
+        success: { kind: "json", schema: verifyV2SafelistInternalSchema },
         errorFactory: ApiError,
       },
       options,

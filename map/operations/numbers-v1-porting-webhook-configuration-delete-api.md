@@ -8,7 +8,7 @@ Accessor: `client.numbersV1PortingWebhookConfigurationDeleteApi` · Source: `src
 
 ### deletePortingWebhookConfigurationDelete
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deletePortingWebhookConfigurationDelete(request: NumbersV1PortingWebhookConfigurationDeleteApi.DeletePortingWebhookConfigurationDeleteRequest, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/Porting/Configuration/Webhook/{WebhookType}`
 - **Auth**: `accountSidAuthToken`

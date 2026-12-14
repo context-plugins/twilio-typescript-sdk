@@ -1,9 +1,12 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { businessInformation1Schema, type BusinessInformation1 } from "./business-information1.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  businessInformationWithManagingCompanyProfileSchema,
+  type BusinessInformationWithManagingCompanyProfile,
+} from "./business-information-with-managing-company-profile.js";
 import { complianceKeywordsSchema, type ComplianceKeywords } from "./compliance-keywords.js";
 import { contentExamplesSchema, type ContentExamples } from "./content-examples.js";
-import { setup1Schema, type Setup1 } from "./setup1.js";
+import { setupWithRequestTypeSchema, type SetupWithRequestType } from "./setup-with-request-type.js";
 import { smsCampaignDetailsSchema, type SmsCampaignDetails } from "./sms-campaign-details.js";
 import { stateSchema, type State } from "./state.js";
 import { userSignUpSchema, type UserSignUp } from "./user-sign-up.js";
@@ -32,9 +35,9 @@ export type ShortCodeApplication = {
   /** The state of the application. */
   state?: State;
   /** Setup configuration for the application. */
-  setup?: Setup1;
+  setup?: SetupWithRequestType;
   /** Business information associated with the application. */
-  businessInformation?: BusinessInformation1;
+  businessInformation?: BusinessInformationWithManagingCompanyProfile;
   /** User sign-up configuration for the application. */
   userSignUp?: UserSignUp;
   /** Compliance keywords for the application. */
@@ -51,9 +54,11 @@ export type ShortCodeApplication = {
   createdBy?: string;
   /** The identity of the user who last updated the application. */
   updatedBy?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const shortCodeApplicationSchema: Schema<ShortCodeApplication> = s.object<ShortCodeApplication>({
+const shortCodeApplicationProperties: s.Shape<ShortCodeApplication> = {
   sid: s.optional(s.string()),
   applicationRequirementsSid: s.optional(s.string()),
   applicationRequirementsVersion: s.optional(s.int()),
@@ -65,8 +70,8 @@ export const shortCodeApplicationSchema: Schema<ShortCodeApplication> = s.object
   notificationEmails: s.optional(s.array(s.string())),
   isoCountry: s.optional(s.string()),
   state: s.optional(s.lazy(() => stateSchema)),
-  setup: s.optional(s.lazy(() => setup1Schema)),
-  businessInformation: s.optional(s.lazy(() => businessInformation1Schema)),
+  setup: s.optional(s.lazy(() => setupWithRequestTypeSchema)),
+  businessInformation: s.optional(s.lazy(() => businessInformationWithManagingCompanyProfileSchema)),
   userSignUp: s.optional(s.lazy(() => userSignUpSchema)),
   complianceKeywords: s.optional(s.lazy(() => complianceKeywordsSchema)),
   contentExamples: s.optional(s.lazy(() => contentExamplesSchema)),
@@ -94,4 +99,21 @@ export const shortCodeApplicationSchema: Schema<ShortCodeApplication> = s.object
     createdBy: "created_by",
     updatedBy: "updated_by",
   },
-});
+};
+
+export const shortCodeApplicationInternalSchema: Schema<ShortCodeApplication> =
+  s.object<ShortCodeApplication>(shortCodeApplicationProperties, { additionalProperties: s.json() });
+
+export const shortCodeApplicationSchema: Schema<ShortCodeApplication> = s.lazySchema(() =>
+  s.object<ShortCodeApplication>(
+    {
+      ...shortCodeApplicationProperties,
+      sid: s.optional(s.string().check(s.minLength(34), s.maxLength(34), s.pattern("^AP[0-9a-fA-F]{32}$"))),
+      reviewer: s.optional(s.string().check(s.maxLength(34))),
+      zendeskTicketId: s.optional(s.string().check(s.maxLength(34))),
+      notificationEmails: s.optional(s.array(s.string()).check(s.maxLength(5))),
+      isoCountry: s.optional(s.string().check(s.minLength(2), s.maxLength(2))),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

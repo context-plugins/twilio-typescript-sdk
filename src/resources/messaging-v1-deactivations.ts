@@ -1,13 +1,14 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import * as s from "../core/validation/index.js";
 import {
-  recordingAddOnResultPayloadDataSchema,
-  type RecordingAddOnResultPayloadData,
-} from "../models/recording-add-on-result-payload-data.js";
+  messagingV1DeactivationInternalSchema,
+  type MessagingV1Deactivation,
+} from "../models/messaging-v1-deactivation.js";
 import type { Servers } from "../servers.js";
 
 export class MessagingV1Deactivations {
@@ -35,13 +36,13 @@ export class MessagingV1Deactivations {
    * could not be obtained
    */
   fetchDeactivation(
-    request: MessagingV1Deactivations.FetchDeactivationRequest,
+    request: MessagingV1Deactivations.FetchDeactivationRequest = {},
     options?: RequestOptions,
   ): ApiPromise<undefined, MessagingV1Deactivations.FetchDeactivationError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        urlTemplate: this.#servers.default1("/v1/Deactivations"),
+        urlTemplate: this.#servers.defaultTwilioMessaging("/v1/Deactivations"),
         auth: this.#auth.accountSidAuthToken,
         pathParams: [],
         query: [{ name: "Date", value: request.date, schema: s.optional(s.dateOnly()) }],
@@ -67,15 +68,13 @@ export namespace MessagingV1Deactivations {
   };
 
   export class FetchDeactivationError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"recordingAddOnResultPayloadData", RecordingAddOnResultPayloadData>
-    >;
+    declare readonly payload: Declared<"messagingV1Deactivation", MessagingV1Deactivation> | Undeclared;
 
     static readonly errors: ErrorDecoders<FetchDeactivationError> = [
       {
         on: 307,
-        kind: "recordingAddOnResultPayloadData",
-        decode: { kind: "json", schema: recordingAddOnResultPayloadDataSchema },
+        kind: "messagingV1Deactivation",
+        decode: { kind: "json", schema: messagingV1DeactivationInternalSchema },
       },
     ];
   }

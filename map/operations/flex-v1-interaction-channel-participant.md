@@ -8,7 +8,7 @@ Accessor: `client.flexV1InteractionChannelParticipant` · Source: `src/resources
 
 ### createInteractionChannelParticipant
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createInteractionChannelParticipant(request: FlexV1InteractionChannelParticipant.CreateInteractionChannelParticipantRequest, options?: RequestOptions): ApiPromise<FlexV1InteractionInteractionChannelInteractionChannelParticipant, ApiError>`
 - **Wire**: `POST /v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants`
 - **Auth**: `accountSidAuthToken`
@@ -24,8 +24,8 @@ Accessor: `client.flexV1InteractionChannelParticipant` · Source: `src/resources
 | `interactionSid` | `path` | `InteractionSid` | `string` | yes |
 | `channelSid` | `path` | `ChannelSid` | `string` | yes |
 | `type` | `form` | `Type` | `InteractionChannelParticipantEnumType` | yes |
-| `mediaProperties` | `form` | `MediaProperties` | `Record<string, unknown>` | yes |
-| `routingProperties` | `form` | `RoutingProperties` | `Record<string, unknown>` | no |
+| `mediaProperties` | `form` | `MediaProperties` | `unknown` | yes |
+| `routingProperties` | `form` | `RoutingProperties` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Accessor: `client.flexV1InteractionChannelParticipant` · Source: `src/resources
 
 ### listInteractionChannelParticipant
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `listInteractionChannelParticipant(request: FlexV1InteractionChannelParticipant.ListInteractionChannelParticipantRequest, options?: RequestOptions): ApiPromise<ListInteractionChannelParticipantResponse, ApiError>`
 - **Wire**: `GET /v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants`
 - **Auth**: `accountSidAuthToken`
@@ -58,7 +58,7 @@ Accessor: `client.flexV1InteractionChannelParticipant` · Source: `src/resources
 
 ### updateInteractionChannelParticipant
 
-- **Server**: `default13` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioFlex` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateInteractionChannelParticipant(request: FlexV1InteractionChannelParticipant.UpdateInteractionChannelParticipantRequest, options?: RequestOptions): ApiPromise<FlexV1InteractionInteractionChannelInteractionChannelParticipant, ApiError>`
 - **Wire**: `POST /v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants/{Sid}`
 - **Auth**: `accountSidAuthToken`

@@ -8,7 +8,7 @@ Accessor: `client.trusthubV1EndUserApi` · Source: `src/resources/trusthub-v1-en
 
 ### createEndUser2
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `createEndUser2(request: TrusthubV1EndUserApi.CreateEndUser2Request, options?: RequestOptions): ApiPromise<TrusthubV1EndUser, ApiError>`
 - **Wire**: `POST /v1/EndUsers`
 - **Auth**: `accountSidAuthToken`
@@ -23,7 +23,7 @@ Accessor: `client.trusthubV1EndUserApi` · Source: `src/resources/trusthub-v1-en
 | --- | --- | --- | --- | --- |
 | `friendlyName` | `form` | `FriendlyName` | `string` | yes |
 | `type` | `form` | `Type` | `string` | yes |
-| `attributes` | `form` | `Attributes` | `Record<string, unknown>` | no |
+| `attributes` | `form` | `Attributes` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Accessor: `client.trusthubV1EndUserApi` · Source: `src/resources/trusthub-v1-en
 
 ### deleteEndUser2
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `deleteEndUser2(request: TrusthubV1EndUserApi.DeleteEndUser2Request, options?: RequestOptions): ApiPromise<undefined, ApiError>`
 - **Wire**: `DELETE /v1/EndUsers/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -48,7 +48,7 @@ Accessor: `client.trusthubV1EndUserApi` · Source: `src/resources/trusthub-v1-en
 
 ### fetchEndUser2
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchEndUser2(request: TrusthubV1EndUserApi.FetchEndUser2Request, options?: RequestOptions): ApiPromise<TrusthubV1EndUser, ApiError>`
 - **Wire**: `GET /v1/EndUsers/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -68,12 +68,12 @@ Accessor: `client.trusthubV1EndUserApi` · Source: `src/resources/trusthub-v1-en
 
 ### listEndUser2
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `listEndUser2(request: TrusthubV1EndUserApi.ListEndUser2Request, options?: RequestOptions): ApiPromise<ListEndUserResponse1, ApiError>`
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `listEndUser2(request?: TrusthubV1EndUserApi.ListEndUser2Request, options?: RequestOptions): ApiPromise<ListEndUserResponseTwilioTrusthub, ApiError>`
 - **Wire**: `GET /v1/EndUsers`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ListEndUserResponse1`
+- **Returns**: `ListEndUserResponseTwilioTrusthub`
 - **Error**: `TwilioSdkError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `TrusthubV1EndUserApi.ListEndUser2Request` (3):
@@ -86,11 +86,11 @@ Accessor: `client.trusthubV1EndUserApi` · Source: `src/resources/trusthub-v1-en
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ListEndUserResponse1` | `listEndUserResponse1Schema` | `src/models/list-end-user-response1.ts` |
+| `ListEndUserResponseTwilioTrusthub` | `listEndUserResponseTwilioTrusthubSchema` | `src/models/list-end-user-response-twilio-trusthub.ts` |
 
 ### updateEndUser2
 
-- **Server**: `default9` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioTrusthub` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `updateEndUser2(request: TrusthubV1EndUserApi.UpdateEndUser2Request, options?: RequestOptions): ApiPromise<TrusthubV1EndUser, ApiError>`
 - **Wire**: `POST /v1/EndUsers/{Sid}`
 - **Auth**: `accountSidAuthToken`
@@ -105,7 +105,7 @@ Accessor: `client.trusthubV1EndUserApi` · Source: `src/resources/trusthub-v1-en
 | --- | --- | --- | --- | --- |
 | `sid` | `path` | `Sid` | `string` | yes |
 | `friendlyName` | `form` | `FriendlyName` | `string` | no |
-| `attributes` | `form` | `Attributes` | `Record<string, unknown>` | no |
+| `attributes` | `form` | `Attributes` | `unknown` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |

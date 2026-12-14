@@ -3,7 +3,7 @@ import type { EnumSchema } from "../core/validation/schema.js";
 
 /**
  * The type of business, valid values are PRIVATE_PROFIT, PUBLIC_PROFIT, NON_PROFIT,
- * SOLE_PROPRIETOR, GOVERNMENT. Required field., Type of Business.
+ * SOLE_PROPRIETOR, GOVERNMENT. Required field.
  */
 export const TollfreeVerificationEnumBusinessType = {
   PrivateProfit: "PRIVATE_PROFIT",

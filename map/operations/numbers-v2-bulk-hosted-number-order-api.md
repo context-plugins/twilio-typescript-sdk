@@ -8,8 +8,8 @@ Accessor: `client.numbersV2BulkHostedNumberOrderApi` · Source: `src/resources/n
 
 ### createBulkHostedNumberOrder
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
-- **Signature**: `createBulkHostedNumberOrder(request: NumbersV2BulkHostedNumberOrderApi.CreateBulkHostedNumberOrderRequest, options?: RequestOptions): ApiPromise<NumbersV2BulkHostedNumberOrder, ApiError>`
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
+- **Signature**: `createBulkHostedNumberOrder(request?: NumbersV2BulkHostedNumberOrderApi.CreateBulkHostedNumberOrderRequest, options?: RequestOptions): ApiPromise<NumbersV2BulkHostedNumberOrder, ApiError>`
 - **Wire**: `POST /v2/HostedNumber/Orders/Bulk`
 - **Auth**: `accountSidAuthToken`
 - **Request body**: `application/json` — the `body` field, a bare top-level JSON map with no fixed keys. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
@@ -29,7 +29,7 @@ Accessor: `client.numbersV2BulkHostedNumberOrderApi` · Source: `src/resources/n
 
 ### fetchBulkHostedNumberOrder
 
-- **Server**: `default5` — not the `default` group; see Servers & auth in sdk-map.md
+- **Server**: `defaultTwilioNumbers` — not the `default` group; see Servers & auth in sdk-map.md
 - **Signature**: `fetchBulkHostedNumberOrder(request: NumbersV2BulkHostedNumberOrderApi.FetchBulkHostedNumberOrderRequest, options?: RequestOptions): ApiPromise<NumbersV2BulkHostedNumberOrder, ApiError>`
 - **Wire**: `GET /v2/HostedNumber/Orders/Bulk/{BulkHostingSid}`
 - **Auth**: `accountSidAuthToken`

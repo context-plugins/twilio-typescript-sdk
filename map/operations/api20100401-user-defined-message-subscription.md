@@ -24,11 +24,11 @@ Accessor: `client.api20100401UserDefinedMessageSubscription` · Source: `src/res
 | `callSid` | `path` | `CallSid` | `string` | yes |
 | `callback` | `form` | `Callback` | `string` | yes |
 | `idempotencyKey` | `form` | `IdempotencyKey` | `string` | no |
-| `method` | `form` | `Method` | `Method3` | no |
+| `method` | `form` | `Method` | `MethodCreateUserDefinedMessageSubscription` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Method3` | `method3Schema` | `src/models/method3.ts` |
+| `MethodCreateUserDefinedMessageSubscription` | `methodCreateUserDefinedMessageSubscriptionSchema` | `src/models/method-create-user-defined-message-subscription.ts` |
 | `ApiV2010AccountCallUserDefinedMessageSubscription` | `apiV2010AccountCallUserDefinedMessageSubscriptionSchema` | `src/models/api-v2010-account-call-user-defined-message-subscription.ts` |
 
 ### deleteUserDefinedMessageSubscription
